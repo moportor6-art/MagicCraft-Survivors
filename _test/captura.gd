@@ -5,6 +5,22 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var seg := float(args[0]) if args.size() > 0 else 60.0
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
+	await process_frame
+	for a in args:
+		if a.begins_with("mapa="):
+			root.get_node("Datos").mapa_id = int(a.substr(5))
+		if a.begins_with("jefe="):
+			root.get_node("Datos").set_meta("jefe_prueba", a.substr(5))
+	if args.has("seleccion"):
+		var m: Node = load("res://escenas/menu.tscn").instantiate()
+		root.add_child(m)
+		await process_frame
+		m.add_child(load("res://scripts/ui/seleccion.gd").new())
+		for i in 6:
+			await process_frame
+		root.get_viewport().get_texture().get_image().save_png(salida)
+		quit()
+		return
 	var escena: Node = load("res://escenas/partida.tscn").instantiate()
 	root.add_child(escena)
 	await process_frame
@@ -12,6 +28,9 @@ func _initialize() -> void:
 	p.jugador.vida_max = 99999.0
 	p.jugador.vida = 99999.0
 	var dt := 1.0 / 30.0
+	if root.get_node("Datos").has_meta("jefe_prueba"):
+		var jb = p._crear_enemigo(str(root.get_node("Datos").get_meta("jefe_prueba")), p.jugador.position + Vector2(260, -60), 50.0, false)
+		p.hud.jefe(jb)
 	while p.tiempo < seg:
 		var a: float = p.tiempo * 0.35
 		p.entrada_tactil = Vector2(cos(a), sin(a)) * 0.6

@@ -35,12 +35,12 @@ func _ready() -> void:
 	s.add_theme_font_size_override("font_size", 20)
 	c.add_child(s)
 	var b := Button.new()
-	b.text = "Jugar: Piso 1"
+	b.text = "Jugar"
 	b.custom_minimum_size = Vector2(0, 84)
 	b.add_theme_font_size_override("font_size", 32)
 	b.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
-		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+		add_child(preload("res://scripts/ui/seleccion.gd").new()))
 	c.add_child(b)
 	var bo := Button.new()
 	bo.text = "Opciones"

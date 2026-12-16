@@ -8,12 +8,19 @@ func _initialize() -> void:
 	if args.size() > 0:
 		seg = float(args[0])
 	await process_frame
+	for a in args:
+		if a.begins_with("mapa="):
+			root.get_node("Datos").mapa_id = int(a.substr(5))
+		if a.begins_with("estrellas="):
+			root.get_node("Datos").estrellas = int(a.substr(10))
 	var escena: Node = load("res://escenas/partida.tscn").instantiate()
 	root.add_child(escena)
 	await process_frame
 	var p: Node = escena
 	p.jugador.vida_max = 99999.0 if args.has("inmortal") else (p.jugador.vida_max * 2.0 if args.has("experto") else p.jugador.vida_max)
 	p.jugador.vida = p.jugador.vida_max
+	if args.has("fuerte"):
+		p.bendecir("dano", 250.0)
 	var dt := 1.0 / 30.0
 	var t0 := Time.get_ticks_msec()
 	var ultimo_min := -1
@@ -31,6 +38,8 @@ func _initialize() -> void:
 				mov = (b.n.position - p.jugador.position).normalized()
 		var huir := Vector2.ZERO
 		for e in p.enemigos_cerca(p.jugador.position, 110.0):
+			if not is_instance_valid(e):
+				continue
 			huir += (p.jugador.position - e.position).normalized()
 		if huir.length() > 0.5:
 			mov = (mov + huir.normalized() * 1.5).normalized()
@@ -38,6 +47,8 @@ func _initialize() -> void:
 		if p.en_pausa:
 			# elige una mejora
 			for c in p.hud.get_children():
+				if not is_instance_valid(c) or c.is_queued_for_deletion():
+					continue
 				if c.has_signal("elegido"):
 					var o: Array = c.opciones
 					var elegida: Dictionary = o[randi() % o.size()]
@@ -78,7 +89,7 @@ func _initialize() -> void:
 				for s in v.ranuras:
 					ns.append(root.get_node("Datos").hechizos[s].nombre.left(10) + str(root.get_node("Datos").hechizos[s].level) if s != 0 else "_")
 				desc += "[%s] " % ", ".join(ns)
-			print("min %d nv %d vida %d/%d enemigos %d proy %d bajas %d reliquias %d  %s" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.proyectiles.size(), p.bajas, p.reliquias.size(), desc])
+			print("min %d nv %d vida %d/%d enemigos %d proy %d bajas %d reliquias %d ev %d jefes %s  %s" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.proyectiles.size(), p.bajas, p.reliquias.size(), p.eventos.size(), str(p.enemigos.filter(func(x): return x.es_jefe).map(func(x): return "%s f%d %d/%d" % [x.clave, x.fase, x.vida, x.vida_max])), desc])
 		if Time.get_ticks_msec() % 1 == 0:
 			await process_frame if int(p.tiempo * 30) % 300 == 0 else null
 	print("FIN tiempo %.0f s, terminada %s, muerto %s, nivel %d, bajas %d, max enemigos %d, max proyectiles %d, daño %d, real %.1f s" % [p.tiempo, p.terminada, p.jugador.muerto, p.nivel, p.bajas, max_e, max_p, p.dano_total, (Time.get_ticks_msec() - t0) / 1000.0])

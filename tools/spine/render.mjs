@@ -5,6 +5,7 @@ import { createCanvas, loadImage } from "canvas";
 import * as spine from "@esotericsoftware/spine-core";
 const [dir, name, out, fpsS, scaleS, skinsS, ...anims] = process.argv.slice(2);
 const fps = +fpsS, scale = +scaleS;
+const EXP = +(process.env.EXPANDIR || 0.4);
 const atlasText = fs.readFileSync(path.join(dir, name + ".atlas"), "utf8");
 const atlas = new spine.TextureAtlas(atlasText);
 const pages = {};
@@ -50,7 +51,7 @@ function render(ctx, ox, oy) {
       const a=tris[i]*2,b=tris[i+1]*2,c=tris[i+2]*2;
       // pequeño engorde de 0.4 px para tapar costuras
       const cx=(verts[a]+verts[b]+verts[c])/3, cy=(verts[a+1]+verts[b+1]+verts[c+1])/3;
-      const g=(x,y)=>{const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;return [x+dx/l*0.4,y+dy/l*0.4]};
+      const g=(x,y)=>{const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;return [x+dx/l*EXP,y+dy/l*EXP]};
       const [x0,y0]=g(ox+verts[a],oy-verts[a+1]),[x1,y1]=g(ox+verts[b],oy-verts[b+1]),[x2,y2]=g(ox+verts[c],oy-verts[c+1]);
       drawTri(ctx,img,x0,y0,x1,y1,x2,y2,uvs[a],uvs[a+1],uvs[b],uvs[b+1],uvs[c],uvs[c+1]);
     }
@@ -70,6 +71,7 @@ for (const an of anims) {
   const pad=4, W=Math.ceil(maxX-minX)+pad*2, H=Math.ceil(maxY-minY)+pad*2;
   const cols=Math.min(frames,8), rows=Math.ceil(frames/cols);
   const sheet = createCanvas(W*cols, H*rows); const sctx = sheet.getContext("2d");
+  if (process.env.SIN_AA) sctx.antialias = "none";
   for (let f=0; f<frames; f++) { sk.setToSetupPose(); state.setAnimation(0, an, true); state.update(f/fps); state.apply(sk); sk.updateWorldTransform(spine.Physics.update);
     const fx=(f%cols)*W, fy=Math.floor(f/cols)*H; sctx.save(); sctx.beginPath(); sctx.rect(fx,fy,W,H); sctx.clip(); render(sctx, fx+pad-minX, fy+pad+maxY); sctx.restore(); }
   const safe = an.replace(/[^\w]+/g,"_");

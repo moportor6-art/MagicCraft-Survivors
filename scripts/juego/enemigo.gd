@@ -37,6 +37,18 @@ var _golpe := 0.0
 var _fase_furia := false
 var _escala_base := 1.0
 var _estado_t_caida := -1.0
+# 0.8: jefes con fases y hojas del Spine original
+var fase := 0
+var _patron := ""
+var _patrones: Array = []
+var _aux := 0.0
+var _aux2 := 0
+var _lluvia: Array = []          # [{pos, t}] golpes avisados
+var _hoja: Dictionary = {}       # nombre -> {tex, cols, frames, w, h, pivot}
+var _hoja_anim := ""
+var _hoja_fps := 10.0
+var _anims: Dictionary = {}
+var es_segador := false
 
 func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void:
 	clave = k
@@ -44,9 +56,14 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	ia = str(d.get("ia", "caminar"))
 	es_jefe = int(d.get("tipo", 3)) == 5
 	es_elite = elite or int(d.get("tipo", 3)) == 4
+	es_segador = ia == "segador"
 	vuela = bool(d.get("vuela", false)) or ia == "volar"
 	var esc_min := 1.0 + float(Datos.b("enemigos", "vida_por_minuto", 0.06)) * minuto
 	vida_max = float(d.get("vida", 20)) * mult_vida * (1.0 if es_jefe else esc_min)
+	if not es_segador:
+		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult", 1.0))
+	_patrones = d.get("patrones", [])
+	_anims = d.get("anims", {})
 	vida = vida_max
 	var vmin: Dictionary = Datos.b("enemigos", "velocidad_minima", {})
 	velocidad = maxf(float(d.get("velocidad", 1.0)), float(vmin.get(k, 0.0)))
@@ -54,10 +71,55 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 		velocidad = 1.2
 	empuje_ratio = maxf(0.0, float(d.get("empuje", 1.0)))  # negativo en el original = no se deja empujar
 	var tams: Dictionary = Datos.b("enemigos", "tam", {})
-	_tam = float(tams.get(k, 1.0))
+	_tam = float(tams.get(k, d.get("tam", 1.0)))
 	radio = _tam * 0.38
-	dano_contacto = float(Datos.b("enemigos", "dano_contacto_jefe" if es_jefe else ("dano_contacto_elite" if es_elite else "dano_contacto"), 5))
-	_cargar_aspecto()
+	dano_contacto = float(Datos.b("enemigos", "dano_contacto_jefe" if es_jefe else ("dano_contacto_elite" if es_elite else "dano_contacto"), 5)) * Datos.dif("dano")
+	if es_segador:
+		dano_contacto = 9999.0
+	if d.has("hoja"):
+		_cargar_hoja(str(d.hoja))
+	else:
+		_cargar_aspecto()
+
+## Jefe del Spine original pre-renderizado: cada animación es una hoja con celdas iguales.
+func _cargar_hoja(nombre: String) -> void:
+	var meta: Dictionary = Datos._leer("res://assets/jefes/%s/meta.json" % nombre)
+	_hoja_fps = float(meta.get("fps", 10))
+	for a in meta.get("anims", {}):
+		var m: Dictionary = meta.anims[a]
+		_hoja[a] = {"tex": Datos.tex("res://assets/jefes/%s/%s.png" % [nombre, a]), "cols": int(m.cols), "frames": int(m.frames),
+			"w": float(m.w), "h": float(m.h), "pivot": Vector2(float(m.pivot[0]), float(m.pivot[1]))}
+	_sombra = Sprite2D.new()
+	_sombra.texture = Datos.tex("res://assets/fx/shadowcircle.png")
+	_sombra.modulate = Color(0, 0, 0, 0.35)
+	_sombra.scale = Vector2(_tam * Datos.PX / 128.0 * 0.9, _tam * Datos.PX / 128.0 * 0.3)
+	add_child(_sombra)
+	_spr = Sprite2D.new()
+	add_child(_spr)
+	var a0: String = str(_anims.get("idle", _hoja.keys()[0] if not _hoja.is_empty() else ""))
+	_poner_anim(a0)
+	if _hoja.has(a0):
+		var h: Dictionary = _hoja[a0]
+		_escala_base = _tam * Datos.PX / maxf(h.w, h.h)
+		_spr.scale = Vector2.ONE * _escala_base
+
+func _poner_anim(a: String) -> void:
+	if not _hoja.has(a) or a == _hoja_anim:
+		return
+	_hoja_anim = a
+	var h: Dictionary = _hoja[a]
+	_spr.texture = h.tex
+	_spr.hframes = int(h.cols)
+	_spr.vframes = int(ceili(float(h.frames) / float(h.cols)))
+	_spr.frame = 0
+	# el pivote (pies) de la animación queda en el origen del nodo
+	_spr.offset = Vector2(h.w / 2.0 - h.pivot.x, h.h / 2.0 - h.pivot.y)
+
+func _animar_hoja() -> void:
+	if _hoja_anim == "":
+		return
+	var h: Dictionary = _hoja[_hoja_anim]
+	_spr.frame = int(_t * _hoja_fps) % int(h.frames)
 
 func _cargar_aspecto() -> void:
 	var carpeta := clave
@@ -109,6 +171,10 @@ func _montar_arana() -> void:
 
 func actualizar(delta: float, objetivo: Vector2) -> void:
 	_t += delta
+	if es_segador:
+		congelado = 0.0
+		lento = 0.0
+		empuje = Vector2.ZERO
 	if quemadura > 0:
 		quemadura -= delta
 		recibir(quemadura_dps * delta, Vector2.ZERO, false, false)
@@ -148,6 +214,16 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 			mov = _ia_elite(delta, dir, v)
 		"jefe_salto":
 			mov = _ia_jefe(delta, dir, dist, v, objetivo)
+		"jefe_fases":
+			mov = _ia_fases(delta, dir, dist, v, objetivo)
+		"segador":
+			# acelera sin parar y atraviesa todo
+			velocidad += delta * 0.08
+			mov = dir * v
+			_spr.rotation = sin(_t * 3.0) * 0.15
+			_altura = 10.0 + sin(_t * 2.5) * 6.0
+	if not _hoja.is_empty():
+		_animar_hoja()
 	if lento > 0.0:
 		lento -= delta
 		mov *= 0.5
@@ -155,7 +231,7 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 	position += mov * delta + empuje * delta
 	empuje = empuje.move_toward(Vector2.ZERO, 14.0 * Datos.PX * delta)
 	if absf(mov.x) > 1.0 and ia != "rodar":
-		_spr.flip_h = mov.x > 0
+		_spr.flip_h = (mov.x < 0) if not _hoja.is_empty() else (mov.x > 0)
 	_spr.position.y = -_altura
 	var centro := Vector2(0, -_tam * Datos.PX * 0.42 - _altura)
 	var largo := _tam * Datos.PX * 0.55
@@ -313,11 +389,131 @@ func _ia_jefe(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vecto
 				_estado_t = randf_range(1.0, 1.8)
 			return Vector2.ZERO
 
+# ---------------------------------------------------------------- jefes con fases (0.8)
+## Cada jefe tiene patrones; a 66 % y 33 % de vida entra en otra fase: más patrones, más rápido.
+func _ia_fases(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vector2) -> Vector2:
+	var nueva := 0
+	if vida < vida_max * 0.33:
+		nueva = 2
+	elif vida < vida_max * 0.66:
+		nueva = 1
+	if nueva > fase:
+		fase = nueva
+		_spr.modulate = Color(1.0, 0.82 - fase * 0.12, 0.82 - fase * 0.15)
+		if partida:
+			partida.hud.aviso("¡Fase %d!" % (fase + 1))
+			partida.hud.sacudir(10.0)
+			partida.onda_jefe(position, 3.0, 12 + fase * 6, dano_contacto * 0.6)
+	var rapidez := 1.0 + fase * 0.25
+	_estado_t -= delta * rapidez
+	_lluvia_tick(delta)
+	if _estado == 0:
+		if not _hoja.is_empty():
+			_poner_anim(str(_anims.get("mover", _anims.get("idle", ""))))
+		else:
+			var sq := 1.0 + sin(_t * 4.0) * 0.05
+			_spr.scale = Vector2(_escala_base * (2.0 - sq), _escala_base * sq)
+		if _estado_t <= 0:
+			var disp: Array = _patrones.slice(0, mini(_patrones.size(), fase + 2)) if fase < 2 else _patrones
+			if disp.is_empty():
+				disp = ["anillo"]
+			_patron = str(disp[randi() % disp.size()])
+			_estado = 1
+			_estado_t = 0.55
+			_aux = 0.0
+			_aux2 = 0
+			_dir = dir
+			if not _hoja.is_empty():
+				_poner_anim(str(_anims.get("ataque", _anims.get("idle", ""))))
+		return dir * v * (0.55 if dist > 3.0 * Datos.PX else 0.0)
+	if _estado == 1:
+		# aviso antes de atacar
+		_spr.scale = Vector2.ONE * _escala_base * (1.0 + sin(_t * 30.0) * 0.03)
+		if _estado_t <= 0:
+			_estado = 2
+			_estado_t = {"anillo": 0.3, "abanico": 1.2, "espiral": 2.6, "embestida": 0.8, "lluvia": 0.4, "invocar": 0.4, "teleporte": 0.6}.get(_patron, 0.5)
+			_empezar_patron(objetivo)
+		return Vector2.ZERO
+	# estado 2: patrón en curso
+	var mov := _patron_tick(delta * rapidez, objetivo, v)
+	if _estado_t <= 0:
+		_estado = 0
+		_estado_t = randf_range(1.4, 2.4) - fase * 0.3
+	return mov
+
+func _empezar_patron(objetivo: Vector2) -> void:
+	if partida == null:
+		return
+	match _patron:
+		"anillo":
+			Sonido.efecto("SE_Boss1_Land", -4, 0.2)
+			partida.onda_jefe(position, 2.0, 14 + fase * 6, dano_contacto * 0.5)
+		"lluvia":
+			for i in 5 + fase * 3:
+				var p := objetivo + Vector2.from_angle(randf() * TAU) * randf_range(0.0, 4.0) * Datos.PX
+				if i == 0:
+					p = objetivo
+				partida.anillo(p, 1.3, Color(1.0, 0.3, 0.3))
+				_lluvia.append({"pos": p, "t": 0.9 + i * 0.08})
+		"invocar":
+			var ros: Array = Datos.mapa().get("roster", [])
+			for i in 3 + fase:
+				if ros.is_empty():
+					break
+				var k: String = str(ros[randi() % ros.size()])
+				partida._crear_enemigo(k, position + Vector2.from_angle(randf() * TAU) * 2.0 * Datos.PX, 1.0 + partida.minuto() * 0.05, false)
+			partida.anillo(position, 2.5, Color(0.7, 0.4, 1.0))
+		"teleporte":
+			var tw := create_tween()
+			tw.tween_property(_spr, "modulate:a", 0.0, 0.25)
+			tw.tween_callback(func():
+				if not vivo or partida == null:
+					return
+				position = partida.pos_jugador() + Vector2.from_angle(randf() * TAU) * 5.0 * Datos.PX
+				partida.onda_jefe(position, 1.6, 10 + fase * 4, dano_contacto * 0.4))
+			tw.tween_property(_spr, "modulate:a", 1.0, 0.25)
+
+func _patron_tick(delta: float, objetivo: Vector2, v: float) -> Vector2:
+	if partida == null:
+		return Vector2.ZERO
+	var base := position + Vector2(0, -_tam * Datos.PX * 0.4)
+	match _patron:
+		"abanico":
+			_aux -= delta
+			if _aux <= 0:
+				_aux = 0.4
+				var a := (objetivo - position).angle()
+				var n := 5 + fase * 2
+				for i in n:
+					partida.bala_enemiga(base, Vector2.from_angle(a + (i - (n - 1) / 2.0) * 0.17), 5.0 + fase)
+		"espiral":
+			_aux -= delta
+			if _aux <= 0:
+				_aux = 0.09
+				_aux2 += 1
+				for k in 2 + fase:
+					partida.bala_enemiga(base, Vector2.from_angle(_aux2 * 0.42 + TAU * k / (2 + fase)), 4.0)
+		"embestida":
+			_spr.position.x = 0
+			return _dir * v * 5.5
+	return Vector2.ZERO
+
+func _lluvia_tick(delta: float) -> void:
+	if _lluvia.is_empty() or partida == null:
+		return
+	for l in _lluvia:
+		l.t -= delta
+		if l.t <= 0:
+			partida.chispa(l.pos, Color(1.0, 0.45, 0.3), 2.5)
+			if (l.pos as Vector2).distance_to(partida.pos_jugador()) < 1.3 * Datos.PX:
+				partida.jugador.recibir(dano_contacto * 0.6)
+	_lluvia = _lluvia.filter(func(x): return x.t > 0)
+
 func en_el_aire() -> bool:
 	return _altura > 40.0
 
 func recibir(d: float, dir: Vector2, critico: bool, mostrar: bool = true) -> void:
-	if not vivo:
+	if not vivo or es_segador:
 		return
 	vida -= d
 	_golpe = 0.08

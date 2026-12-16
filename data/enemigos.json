@@ -251,5 +251,1052 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood"
+ },
+ "u300501": {
+  "id": 300501,
+  "vida": 600,
+  "velocidad": 2.0,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u101801": {
+  "id": 101801,
+  "vida": 51,
+  "velocidad": 5,
+  "empuje": 2,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Snake"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.16,
+  "icono": true
+ },
+ "u102101": {
+  "id": 102101,
+  "vida": 55,
+  "velocidad": 3,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost3"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.18,
+  "icono": true
+ },
+ "u101802": {
+  "id": 101802,
+  "vida": 51,
+  "velocidad": 5,
+  "empuje": 2,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Snake"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true
+ },
+ "u102102": {
+  "id": 102102,
+  "vida": 97,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost3"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.24,
+  "icono": true
+ },
+ "u101902": {
+  "id": 101902,
+  "vida": 63,
+  "velocidad": 5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u101502": {
+  "id": 101502,
+  "vida": 76,
+  "velocidad": 2,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true
+ },
+ "u100601": {
+  "id": 100601,
+  "vida": 13,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh4"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.19,
+  "icono": true
+ },
+ "u101302": {
+  "id": 101302,
+  "vida": 85,
+  "velocidad": 5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.17,
+  "icono": true
+ },
+ "u101501": {
+  "id": 101501,
+  "vida": 55,
+  "velocidad": 2,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true
+ },
+ "u105601": {
+  "id": 105601,
+  "vida": 102,
+  "velocidad": 4,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.23,
+  "icono": true
+ },
+ "u101301": {
+  "id": 101301,
+  "vida": 51,
+  "velocidad": 5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.17,
+  "icono": true
+ },
+ "u101702": {
+  "id": 101702,
+  "vida": 55,
+  "velocidad": 2.5,
+  "empuje": 0.7,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true
+ },
+ "u300302": {
+  "id": 300302,
+  "vida": 770,
+  "velocidad": 4.0,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u300301": {
+  "id": 300301,
+  "vida": 770,
+  "velocidad": 4.0,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u102702": {
+  "id": 102702,
+  "vida": 66,
+  "velocidad": 5.5,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.23,
+  "icono": true
+ },
+ "u103701": {
+  "id": 103701,
+  "vida": 62,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "embestir",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u102401": {
+  "id": 102401,
+  "vida": 30,
+  "velocidad": 2,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.11,
+  "icono": true
+ },
+ "u102701": {
+  "id": 102701,
+  "vida": 35,
+  "velocidad": 5,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.14,
+  "icono": true
+ },
+ "u102402": {
+  "id": 102402,
+  "vida": 51,
+  "velocidad": 2,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true
+ },
+ "u103801": {
+  "id": 103801,
+  "vida": 67,
+  "velocidad": 1.0,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.19,
+  "icono": true
+ },
+ "u102403": {
+  "id": 102403,
+  "vida": 71,
+  "velocidad": 2,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true
+ },
+ "u102501": {
+  "id": 102501,
+  "vida": 30,
+  "velocidad": 3,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.14,
+  "icono": true
+ },
+ "u105001": {
+  "id": 105001,
+  "vida": 95,
+  "velocidad": 1.0,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true
+ },
+ "u103001": {
+  "id": 103001,
+  "vida": 90,
+  "velocidad": 2,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.16,
+  "icono": true
+ },
+ "u102801": {
+  "id": 102801,
+  "vida": 140,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u103102": {
+  "id": 103102,
+  "vida": 62,
+  "velocidad": 3,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.23,
+  "icono": true
+ },
+ "u300701": {
+  "id": 300701,
+  "vida": 896,
+  "velocidad": 3.0,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Elite7",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u300401": {
+  "id": 300401,
+  "vida": 896,
+  "velocidad": 2.0,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u104401": {
+  "id": 104401,
+  "vida": 31,
+  "velocidad": 2.5,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 11,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost3"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u104201": {
+  "id": 104201,
+  "vida": 73,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 0,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u105401": {
+  "id": 105401,
+  "vida": 40,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u104402": {
+  "id": 104402,
+  "vida": 31,
+  "velocidad": 2.5,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 11,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost3"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u103601": {
+  "id": 103601,
+  "vida": 38,
+  "velocidad": 5.5,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u105201": {
+  "id": 105201,
+  "vida": 50,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.23,
+  "icono": true
+ },
+ "u105402": {
+  "id": 105402,
+  "vida": 119,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 18,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u103602": {
+  "id": 103602,
+  "vida": 75,
+  "velocidad": 5.5,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 13,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u104202": {
+  "id": 104202,
+  "vida": 177,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 0,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u105202": {
+  "id": 105202,
+  "vida": 150,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 18,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u104403": {
+  "id": 104403,
+  "vida": 94,
+  "velocidad": 2.5,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 11,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost3"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u104301": {
+  "id": 104301,
+  "vida": 83,
+  "velocidad": 3,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.22,
+  "icono": true
+ },
+ "u300801": {
+  "id": 300801,
+  "vida": 1036,
+  "velocidad": 2.0,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Boss3Stage2"
+  ],
+  "efecto_muerte": "EF_Dead_Boss3Stage2",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u300901": {
+  "id": 300901,
+  "vida": 1036,
+  "velocidad": 3.5999999999999996,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Elite9"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u104002": {
+  "id": 104002,
+  "vida": 80,
+  "velocidad": 4,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u103301": {
+  "id": 103301,
+  "vida": 77,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Monster33"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true
+ },
+ "u102802": {
+  "id": 102802,
+  "vida": 75,
+  "velocidad": 4,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true
+ },
+ "u105002": {
+  "id": 105002,
+  "vida": 57,
+  "velocidad": 1.0,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.27,
+  "icono": true
+ },
+ "u301101": {
+  "id": 301101,
+  "vida": 1120,
+  "velocidad": 2.0,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "u300601": {
+  "id": 300601,
+  "vida": 1120,
+  "velocidad": 2.16,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true
+ },
+ "j_ojo": {
+  "id": 300302,
+  "vida": 2600,
+  "velocidad": 2.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.0,
+  "patrones": [
+   "anillo",
+   "abanico",
+   "espiral"
+  ],
+  "icono": true
+ },
+ "j_sombra": {
+  "id": 300701,
+  "vida": 4200,
+  "velocidad": 2.8,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.0,
+  "patrones": [
+   "embestida",
+   "abanico",
+   "invocar"
+  ],
+  "icono": true
+ },
+ "j_gusano": {
+  "id": 500401,
+  "vida": 6000,
+  "velocidad": 1.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 5.5,
+  "patrones": [
+   "lluvia",
+   "anillo",
+   "invocar"
+  ],
+  "hoja": "Boss9",
+  "anims": {
+   "idle": "Body_Idle",
+   "ataque": "Body_Beat"
+  }
+ },
+ "j_mago": {
+  "id": 501501,
+  "vida": 7000,
+  "velocidad": 2.5,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.4,
+  "patrones": [
+   "abanico",
+   "espiral",
+   "teleporte"
+  ],
+  "hoja": "Boss15",
+  "anims": {
+   "idle": "Idle",
+   "mover": "Move",
+   "ataque": "Attack_1"
+  }
+ },
+ "j_buzo": {
+  "id": 501301,
+  "vida": 14000,
+  "velocidad": 3.0,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "embestida",
+   "lluvia",
+   "espiral"
+  ],
+  "hoja": "Boss13_2",
+  "anims": {
+   "idle": "idle",
+   "ataque": "bump_1"
+  }
+ },
+ "j_coral": {
+  "id": 301201,
+  "vida": 12000,
+  "velocidad": 3.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.4,
+  "patrones": [
+   "abanico",
+   "embestida",
+   "anillo"
+  ]
+ },
+ "j_abismo": {
+  "id": 301001,
+  "vida": 26000,
+  "velocidad": 2.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 4.4,
+  "patrones": [
+   "espiral",
+   "invocar",
+   "lluvia",
+   "teleporte"
+  ]
+ },
+ "segador": {
+  "id": 509901,
+  "vida": 99999999,
+  "velocidad": 3.2,
+  "empuje": 0.0,
+  "vuela": true,
+  "ia": "segador",
+  "tipo": 5,
+  "restos": 0,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "",
+  "tam": 2.4,
+  "icono": true
  }
 }

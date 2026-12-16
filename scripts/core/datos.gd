@@ -7,6 +7,20 @@ var familias: Dictionary = {}        # familia -> [ids por nivel]
 var varitas: Dictionary = {}         # id -> datos
 var reliquias: Dictionary = {}       # id -> datos
 var enemigos: Dictionary = {}        # clave -> datos
+var pisos: Array = []                # mapas jugables (0.8): uno por bioma del original
+## Partida elegida en el menú de mapas
+var mapa_id := 1
+var estrellas := 1
+var progreso: Dictionary = {"mapas": {}}
+const ARCHIVO_PROGRESO := "user://progreso.json"
+## Dificultad ★1..★5: vida, daño, intervalo de aparición, recompensas
+const DIFICULTAD := [
+	{"vida": 0.75, "dano": 0.7, "intervalo": 1.15, "premio": 0.9, "elites": 1.2},
+	{"vida": 1.0, "dano": 1.0, "intervalo": 1.0, "premio": 1.0, "elites": 1.0},
+	{"vida": 1.45, "dano": 1.3, "intervalo": 0.88, "premio": 1.2, "elites": 0.85},
+	{"vida": 2.0, "dano": 1.6, "intervalo": 0.78, "premio": 1.4, "elites": 0.72},
+	{"vida": 2.8, "dano": 2.0, "intervalo": 0.68, "premio": 1.7, "elites": 0.6},
+]
 var _texturas: Dictionary = {}
 const PX := 64.0
 ## Material aditivo compartido: un solo material para todos los brillos permite dibujarlos en lote.
@@ -34,6 +48,9 @@ func _ready() -> void:
 	for r in _leer("res://data/reliquias.json"):
 		reliquias[int(r.id)] = r
 	enemigos = _leer("res://data/enemigos.json")
+	var ps: Variant = _leer("res://data/pisos.json")
+	pisos = ps if ps is Array else []
+	_cargar_progreso()
 	get_tree().root.size_changed.connect(_orientacion)
 	_orientacion()
 
@@ -87,3 +104,39 @@ func texto_con_valores(texto: String, d: Dictionary, nivel_reliquia: int = 1) ->
 			s = s.left(-2)
 		t = t.replace("PowFloat2&DMG", s).replace("PowInt2&DMG", s).replace(k + "&range", s).replace(k, s)
 	return t
+
+# ---------------------------------------------------------------- mapas y dificultad (0.8/0.9)
+func mapa() -> Dictionary:
+	for p in pisos:
+		if int(p.id) == mapa_id:
+			return p
+	return pisos[0] if not pisos.is_empty() else {}
+
+func dif(clave: String) -> float:
+	return float(DIFICULTAD[clampi(estrellas, 1, 5) - 1].get(clave, 1.0))
+
+func _cargar_progreso() -> void:
+	if FileAccess.file_exists(ARCHIVO_PROGRESO):
+		var d: Variant = JSON.parse_string(FileAccess.open(ARCHIVO_PROGRESO, FileAccess.READ).get_as_text())
+		if d is Dictionary:
+			progreso = d
+	if not progreso.has("mapas"):
+		progreso["mapas"] = {}
+	mapa_id = int(progreso.get("ultimo_mapa", 1))
+	estrellas = int(progreso.get("ultimas_estrellas", 1))
+
+func guardar_progreso() -> void:
+	progreso["ultimo_mapa"] = mapa_id
+	progreso["ultimas_estrellas"] = estrellas
+	var f := FileAccess.open(ARCHIVO_PROGRESO, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(progreso, " "))
+
+## Estrellas máximas con las que se ganó un mapa (0 = nunca)
+func mejor_estrella(id: int) -> int:
+	return int(progreso.mapas.get(str(id), 0))
+
+func registrar_victoria() -> void:
+	var k := str(mapa_id)
+	progreso.mapas[k] = maxi(int(progreso.mapas.get(k, 0)), estrellas)
+	guardar_progreso()

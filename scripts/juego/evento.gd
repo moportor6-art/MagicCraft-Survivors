@@ -1,0 +1,135 @@
+extends Node2D
+## Eventos del mapa (0.9): altar, estatua, cofre maldito y sala de desafío.
+## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
+
+const PX := 64.0
+const RADIO := {"altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const BENDICIONES := [
+	["dano", 12.0, "+12 % de daño"],
+	["vida", 20.0, "+20 de vida máxima"],
+	["velocidad", 10.0, "+10 % de velocidad"],
+	["critico", 8.0, "+8 % de crítico"],
+]
+
+var partida: Node = null
+var tipo := "altar"
+var progreso := 0.0
+var activo := false
+var tiempo_desafio := 0.0
+var _spawn := 0.0
+var _hecho := false
+var _t := 0.0
+var _lbl: Label
+var _spr: Sprite2D
+
+func _ready() -> void:
+	z_index = -1
+	_spr = Sprite2D.new()
+	match tipo:
+		"altar":
+			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
+		"estatua":
+			_spr.texture = Datos.tex("res://assets/mapa/eventos/estatua.png")
+		"cofre_maldito":
+			_spr.texture = Datos.tex("res://assets/iconos/recompensa/0.png")
+			_spr.modulate = Color(0.75, 0.45, 1.0)
+	if _spr.texture:
+		var t := _spr.texture
+		_spr.scale = Vector2.ONE * (1.6 * PX / maxf(t.get_width(), t.get_height()))
+		_spr.offset = Vector2(0, -t.get_height() * 0.4)
+		add_child(_spr)
+	_lbl = Label.new()
+	_lbl.add_theme_font_size_override("font_size", 18)
+	_lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.02, 0.1))
+	_lbl.add_theme_constant_override("outline_size", 6)
+	_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_lbl.size = Vector2(260, 30)
+	_lbl.position = Vector2(-130, -2.4 * PX if tipo != "desafio" else -RADIO.desafio * PX - 34)
+	add_child(_lbl)
+	_texto()
+
+func coste_estatua() -> int:
+	return 15 + int(partida.get_meta("estatuas_usadas", 0)) * 12
+
+func _texto() -> void:
+	match tipo:
+		"altar": _lbl.text = "Altar: quédate dentro"
+		"estatua": _lbl.text = "Estatua: %d ● por una bendición" % coste_estatua()
+		"cofre_maldito": _lbl.text = "Cofre maldito"
+		"desafio": _lbl.text = "Desafío: entra al círculo" if not activo else "¡Aguanta! %d" % ceili(tiempo_desafio)
+
+func radio_px() -> float:
+	return float(RADIO.get(tipo, 1.5)) * PX
+
+## Devuelve false cuando el evento terminó.
+func actualizar(delta: float) -> bool:
+	if _hecho:
+		return false
+	_t += delta
+	var dentro: bool = partida.pos_jugador().distance_to(position) < radio_px()
+	match tipo:
+		"altar":
+			progreso = clampf(progreso + (delta / 3.0 if dentro else -delta / 6.0), 0.0, 1.0)
+			if progreso >= 1.0:
+				partida.mejoras_pendientes += 1
+				partida.jugador.curar(partida.jugador.vida_max * 0.25)
+				_fin("¡El altar te bendice!")
+		"estatua":
+			if dentro and partida.oro >= coste_estatua():
+				partida.oro -= coste_estatua()
+				partida.set_meta("estatuas_usadas", int(partida.get_meta("estatuas_usadas", 0)) + 1)
+				var b: Array = BENDICIONES[randi() % BENDICIONES.size()]
+				partida.bendecir(str(b[0]), float(b[1]))
+				_fin("Estatua: " + str(b[2]))
+		"cofre_maldito":
+			if dentro:
+				for i in 3:
+					partida._crear_enemigo(partida.tipo_elite(), position + Vector2.from_angle(TAU * i / 3.0) * 4.0 * PX, 1.0 + partida.minuto() * 0.1, true)
+				partida.cofres_pendientes += 2
+				partida.maldicion_t = 60.0
+				_fin("¡Maldición! Más enemigos durante 60 s")
+		"desafio":
+			if not activo and dentro:
+				activo = true
+				tiempo_desafio = 25.0
+				Sonido.efecto("SE_Monster16_Charge", -4)
+			elif activo:
+				if not dentro:
+					_fin("Desafío fallido: saliste del círculo")
+					return false
+				tiempo_desafio -= delta
+				_spawn -= delta
+				if _spawn <= 0.0:
+					_spawn = 0.55
+					var ros: Array = Datos.mapa().get("roster", [])
+					for i in 3:
+						if ros.is_empty():
+							break
+						var p := position + Vector2.from_angle(randf() * TAU) * radio_px() * 1.05
+						partida._crear_enemigo(str(ros[randi() % ros.size()]), p, 1.0 + partida.minuto() * 0.06, false)
+				if tiempo_desafio <= 0.0:
+					partida.cofres_pendientes += 1
+					for i in 10:
+						partida._soltar("oro", position + Vector2.from_angle(i) * 40.0, 1)
+					_fin("¡Desafío superado!")
+			_texto()
+	queue_redraw()
+	return not _hecho
+
+func _fin(msg: String) -> void:
+	_hecho = true
+	partida.hud.aviso(msg)
+	partida.anillo(position, float(RADIO.get(tipo, 1.5)), COLOR.get(tipo, Color.WHITE))
+	Sonido.efecto("SE_RewardShow", -6)
+
+func _draw() -> void:
+	var c: Color = COLOR.get(tipo, Color.WHITE)
+	var r := radio_px()
+	var pulso := 0.6 + sin(_t * 3.0) * 0.2
+	draw_arc(Vector2.ZERO, r, 0, TAU, 64, Color(c, 0.35 * pulso + 0.15), 4.0, true)
+	if tipo == "desafio" and activo:
+		draw_arc(Vector2.ZERO, r, -PI / 2, -PI / 2 + TAU * (tiempo_desafio / 25.0), 64, Color(c, 0.9), 7.0, true)
+	if tipo == "altar" and progreso > 0.0:
+		draw_arc(Vector2.ZERO, r * 0.8, -PI / 2, -PI / 2 + TAU * progreso, 48, Color(0.6, 1.0, 1.0, 0.9), 8.0, true)
+	draw_circle(Vector2.ZERO, r, Color(c, 0.06))

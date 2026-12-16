@@ -1,0 +1,628 @@
+[
+ {
+  "id": 1,
+  "nombre": "Bosque de setas",
+  "pisos_originales": [
+   1,
+   2
+  ],
+  "tema": "bosque",
+  "musica": "BGM_Chapter1",
+  "ambiente": "Ambient_T3",
+  "vida_mult": 1.0,
+  "roster": [
+   "seta",
+   "bolita",
+   "limo_agua",
+   "limo_moco",
+   "bolita_b",
+   "calamar",
+   "arana",
+   "seta_roja",
+   "arana_roja",
+   "piedra",
+   "esfera_morada",
+   "esfera_amarilla",
+   "limo_fuego"
+  ],
+  "elites": [
+   "gusano",
+   "u300501"
+  ],
+  "oleadas": null,
+  "jefes": null
+ },
+ {
+  "id": 2,
+  "nombre": "Cripta de huesos",
+  "pisos_originales": [
+   3,
+   4
+  ],
+  "tema": "cripta",
+  "musica": "BGM_Chapter2",
+  "ambiente": "Ambient_T5",
+  "vida_mult": 1.0,
+  "roster": [
+   "u100601",
+   "u101801",
+   "u101802",
+   "u101301",
+   "u102101",
+   "u101501",
+   "u101702",
+   "u101902",
+   "u101502",
+   "u101302",
+   "u102102",
+   "u105601"
+  ],
+  "elites": [
+   "u300302",
+   "u300301"
+  ],
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.8,
+    "grupo": 2,
+    "tipos": {
+     "u100601": 3,
+     "u101801": 4,
+     "u101802": 5,
+     "u101301": 3
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.4,
+    "grupo": 3,
+    "tipos": {
+     "u101801": 3,
+     "u101802": 4,
+     "u101301": 5,
+     "u102101": 3
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.2,
+    "grupo": 3,
+    "tipos": {
+     "u101802": 3,
+     "u101301": 4,
+     "u102101": 5,
+     "u101501": 3,
+     "u101702": 4
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.9,
+    "grupo": 4,
+    "tipos": {
+     "u101301": 3,
+     "u102101": 4,
+     "u101501": 5,
+     "u101702": 3,
+     "u101902": 4
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.5,
+    "grupo": 4,
+    "tipos": {
+     "u101501": 3,
+     "u101702": 4,
+     "u101902": 5,
+     "u101502": 3,
+     "u101302": 4,
+     "u102102": 5
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.25,
+    "grupo": 5,
+    "tipos": {
+     "u101702": 3,
+     "u101902": 4,
+     "u101502": 5,
+     "u101302": 3,
+     "u102102": 4,
+     "u105601": 5
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.05,
+    "grupo": 5,
+    "tipos": {
+     "u101902": 3,
+     "u101502": 4,
+     "u101302": 5,
+     "u102102": 3,
+     "u105601": 4
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 10,
+    "tipo": "j_ojo",
+    "vida_mult": 1.2,
+    "escolta": [
+     "u300302"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 20,
+    "tipo": "j_gusano",
+    "vida_mult": 1.3,
+    "escolta": [
+     "u300302",
+     "u300302"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 30,
+    "tipo": "j_mago",
+    "vida_mult": 1.95,
+    "escolta": [
+     "u300302",
+     "u300302",
+     "u300302"
+    ],
+    "final": true
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "nombre": "Ruinas carmesí",
+  "pisos_originales": [
+   5,
+   6
+  ],
+  "tema": "ruinas",
+  "musica": "BGM_Chapter3",
+  "ambiente": "Ambient_T6",
+  "vida_mult": 1.0,
+  "roster": [
+   "u102401",
+   "u102501",
+   "u102701",
+   "u102402",
+   "u103701",
+   "u103102",
+   "u102702",
+   "u103801",
+   "u102403",
+   "u103001",
+   "u105001",
+   "u102801"
+  ],
+  "elites": [
+   "u300701",
+   "u300401"
+  ],
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.8,
+    "grupo": 2,
+    "tipos": {
+     "u102401": 3,
+     "u102501": 4,
+     "u102701": 5,
+     "u102402": 3
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.4,
+    "grupo": 3,
+    "tipos": {
+     "u102501": 3,
+     "u102701": 4,
+     "u102402": 5,
+     "u103701": 3
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.2,
+    "grupo": 3,
+    "tipos": {
+     "u102701": 3,
+     "u102402": 4,
+     "u103701": 5,
+     "u103102": 3,
+     "u102702": 4
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.9,
+    "grupo": 4,
+    "tipos": {
+     "u102402": 3,
+     "u103701": 4,
+     "u103102": 5,
+     "u102702": 3,
+     "u103801": 4
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.5,
+    "grupo": 4,
+    "tipos": {
+     "u103102": 3,
+     "u102702": 4,
+     "u103801": 5,
+     "u102403": 3,
+     "u103001": 4,
+     "u105001": 5
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.25,
+    "grupo": 5,
+    "tipos": {
+     "u102702": 3,
+     "u103801": 4,
+     "u102403": 5,
+     "u103001": 3,
+     "u105001": 4,
+     "u102801": 5
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.05,
+    "grupo": 5,
+    "tipos": {
+     "u103801": 3,
+     "u102403": 4,
+     "u103001": 5,
+     "u105001": 3,
+     "u102801": 4
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 10,
+    "tipo": "j_sombra",
+    "vida_mult": 0.84,
+    "escolta": [
+     "u300701"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 20,
+    "tipo": "j_mago",
+    "vida_mult": 1.26,
+    "escolta": [
+     "u300701",
+     "u300701"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 30,
+    "tipo": "j_gusano",
+    "vida_mult": 2.58,
+    "escolta": [
+     "u300701",
+     "u300701",
+     "u300701"
+    ],
+    "final": true
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "nombre": "Templo de las runas",
+  "pisos_originales": [
+   7,
+   8
+  ],
+  "tema": "templo",
+  "musica": "BGM_Chapter4",
+  "ambiente": "Ambient_T8",
+  "vida_mult": 1.0,
+  "roster": [
+   "u104401",
+   "u104402",
+   "u103601",
+   "u105401",
+   "u105201",
+   "u104201",
+   "u103602",
+   "u104301",
+   "u104403",
+   "u105402",
+   "u105202",
+   "u104202"
+  ],
+  "elites": [
+   "u300801",
+   "u300901"
+  ],
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.8,
+    "grupo": 2,
+    "tipos": {
+     "u104401": 3,
+     "u104402": 4,
+     "u103601": 5,
+     "u105401": 3
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.4,
+    "grupo": 3,
+    "tipos": {
+     "u104402": 3,
+     "u103601": 4,
+     "u105401": 5,
+     "u105201": 3
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.2,
+    "grupo": 3,
+    "tipos": {
+     "u103601": 3,
+     "u105401": 4,
+     "u105201": 5,
+     "u104201": 3,
+     "u103602": 4
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.9,
+    "grupo": 4,
+    "tipos": {
+     "u105401": 3,
+     "u105201": 4,
+     "u104201": 5,
+     "u103602": 3,
+     "u104301": 4
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.5,
+    "grupo": 4,
+    "tipos": {
+     "u104201": 3,
+     "u103602": 4,
+     "u104301": 5,
+     "u104403": 3,
+     "u105402": 4,
+     "u105202": 5
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.25,
+    "grupo": 5,
+    "tipos": {
+     "u103602": 3,
+     "u104301": 4,
+     "u104403": 5,
+     "u105402": 3,
+     "u105202": 4,
+     "u104202": 5
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.05,
+    "grupo": 5,
+    "tipos": {
+     "u104301": 3,
+     "u104403": 4,
+     "u105402": 5,
+     "u105202": 3,
+     "u104202": 4
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 10,
+    "tipo": "j_gusano",
+    "vida_mult": 0.66,
+    "escolta": [
+     "u300801"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 20,
+    "tipo": "j_mago",
+    "vida_mult": 1.41,
+    "escolta": [
+     "u300801",
+     "u300801"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 30,
+    "tipo": "j_buzo",
+    "vida_mult": 1.23,
+    "escolta": [
+     "u300801",
+     "u300801",
+     "u300801"
+    ],
+    "final": true
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "nombre": "Abismo de coral",
+  "pisos_originales": [
+   6,
+   7,
+   8
+  ],
+  "tema": "abismo",
+  "musica": "BGM_Chapter5",
+  "ambiente": "Ambient_T8",
+  "vida_mult": 1.4,
+  "roster": [
+   "u103601",
+   "u105401",
+   "u105201",
+   "u105002",
+   "u104201",
+   "u103602",
+   "u102802",
+   "u103301",
+   "u104002",
+   "u105402",
+   "u105202",
+   "u104202"
+  ],
+  "elites": [
+   "u301101",
+   "u300601"
+  ],
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.8,
+    "grupo": 2,
+    "tipos": {
+     "u103601": 3,
+     "u105401": 4,
+     "u105201": 5,
+     "u105002": 3
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.4,
+    "grupo": 3,
+    "tipos": {
+     "u105401": 3,
+     "u105201": 4,
+     "u105002": 5,
+     "u104201": 3
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.2,
+    "grupo": 3,
+    "tipos": {
+     "u105201": 3,
+     "u105002": 4,
+     "u104201": 5,
+     "u103602": 3,
+     "u102802": 4
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.9,
+    "grupo": 4,
+    "tipos": {
+     "u105002": 3,
+     "u104201": 4,
+     "u103602": 5,
+     "u102802": 3,
+     "u103301": 4
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.5,
+    "grupo": 4,
+    "tipos": {
+     "u103602": 3,
+     "u102802": 4,
+     "u103301": 5,
+     "u104002": 3,
+     "u105402": 4,
+     "u105202": 5
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.25,
+    "grupo": 5,
+    "tipos": {
+     "u102802": 3,
+     "u103301": 4,
+     "u104002": 5,
+     "u105402": 3,
+     "u105202": 4,
+     "u104202": 5
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.05,
+    "grupo": 5,
+    "tipos": {
+     "u103301": 3,
+     "u104002": 4,
+     "u105402": 5,
+     "u105202": 3,
+     "u104202": 4
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 10,
+    "tipo": "j_coral",
+    "vida_mult": 0.36,
+    "escolta": [
+     "u301101"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 20,
+    "tipo": "j_buzo",
+    "vida_mult": 0.78,
+    "escolta": [
+     "u301101",
+     "u301101"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 30,
+    "tipo": "j_abismo",
+    "vida_mult": 0.73,
+    "escolta": [
+     "u301101",
+     "u301101",
+     "u301101"
+    ],
+    "final": true
+   }
+  ]
+ }
+]

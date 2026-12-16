@@ -1,0 +1,169 @@
+extends Control
+## Elegir mapa (uno por bioma del original) y dificultad ★1..★5 (0.9). Sin class_name.
+
+const DESC_DIF := [
+	"★ Paseo: enemigos con menos vida y daño",
+	"★★ Normal: la experiencia de referencia",
+	"★★★ Difícil: más vida, más daño, más oleadas",
+	"★★★★ Pesadilla: élites frecuentes, mejores premios",
+	"★★★★★ Infierno: solo para varitas rotas",
+]
+
+var _tarjetas: Array[Button] = []
+var _dif: Array[Button] = []
+var _info: Label
+var _desc: Label
+var _fondo: TextureRect
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fondo = TextureRect.new()
+	_fondo.stretch_mode = TextureRect.STRETCH_TILE
+	_fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fondo.modulate = Color(0.45, 0.42, 0.55)
+	add_child(_fondo)
+	var sc := ScrollContainer.new()
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(sc)
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for k in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 24)
+	sc.add_child(m)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	m.add_child(v)
+	var t := _lbl("Elige el mapa", 40)
+	t.add_theme_color_override("font_color", Color(0.95, 0.8, 1.0))
+	v.add_child(t)
+	var g := GridContainer.new()
+	g.columns = 2 if get_viewport_rect().size.x < get_viewport_rect().size.y else 3
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 12)
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(g)
+	for p in Datos.pisos:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(200, 150)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.toggle_mode = true
+		b.clip_contents = true
+		var tr := TextureRect.new()
+		tr.texture = _suelo(str(p.tema))
+		tr.stretch_mode = TextureRect.STRETCH_TILE
+		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		tr.offset_left = 4; tr.offset_top = 4; tr.offset_right = -4; tr.offset_bottom = -4
+		tr.modulate = Color(0.75, 0.75, 0.8)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(tr)
+		var ros: Array = p.get("roster", [])
+		if not ros.is_empty():
+			var ic := TextureRect.new()
+			ic.texture = Datos.tex("res://assets/enemigos/%s/0.png" % str(ros[ros.size() - 1]))
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+			ic.offset_left = -90; ic.offset_right = -10; ic.offset_top = -30; ic.offset_bottom = 50
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(ic)
+		var l := _lbl("%d. %s" % [int(p.id), str(p.nombre)], 24)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		l.position = Vector2(12, 10)
+		b.add_child(l)
+		var pis: Array = p.get("pisos_originales", [])
+		var best := Datos.mejor_estrella(int(p.id))
+		var l2 := _lbl("Pisos %s del original\n%s" % [", ".join(pis.map(func(x): return str(int(x)))), ("Ganado " + "★".repeat(best)) if best > 0 else "Sin ganar"], 16)
+		l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		l2.position = Vector2(12, 46)
+		l2.add_theme_color_override("font_color", Color(1, 0.88, 0.5) if best > 0 else Color(0.85, 0.85, 0.9))
+		b.add_child(l2)
+		var id := int(p.id)
+		b.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			Datos.mapa_id = id
+			_refrescar())
+		g.add_child(b)
+		_tarjetas.append(b)
+	v.add_child(_lbl("Dificultad", 30))
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 8)
+	v.add_child(h)
+	for i in 5:
+		var bd := Button.new()
+		bd.text = "★".repeat(i + 1)
+		bd.toggle_mode = true
+		bd.custom_minimum_size = Vector2(110, 60)
+		bd.add_theme_font_size_override("font_size", 20)
+		var e := i + 1
+		bd.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			Datos.estrellas = e
+			_refrescar())
+		h.add_child(bd)
+		_dif.append(bd)
+	_desc = _lbl("", 18)
+	v.add_child(_desc)
+	_info = _lbl("", 18)
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_info)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	v.add_child(hb)
+	var volver := Button.new()
+	volver.text = "Volver"
+	volver.custom_minimum_size = Vector2(180, 76)
+	volver.add_theme_font_size_override("font_size", 26)
+	volver.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		queue_free())
+	hb.add_child(volver)
+	var ir := Button.new()
+	ir.text = "Comenzar"
+	ir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ir.custom_minimum_size = Vector2(0, 76)
+	ir.add_theme_font_size_override("font_size", 32)
+	ir.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		Datos.guardar_progreso()
+		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+	hb.add_child(ir)
+	_refrescar()
+
+func _suelo(tema: String) -> Texture2D:
+	if tema == "bosque":
+		return Datos.tex("res://assets/mapa/suelo0.png")
+	return Datos.tex("res://assets/mapa/%s/suelo.png" % tema)
+
+func _lbl(t: String, tam: int) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.02, 0.1))
+	l.add_theme_constant_override("outline_size", 7)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+func _refrescar() -> void:
+	for i in _tarjetas.size():
+		_tarjetas[i].button_pressed = int(Datos.pisos[i].id) == Datos.mapa_id
+		_tarjetas[i].modulate = Color.WHITE if _tarjetas[i].button_pressed else Color(0.75, 0.75, 0.8)
+	for i in _dif.size():
+		_dif[i].button_pressed = i + 1 == Datos.estrellas
+	_desc.text = DESC_DIF[clampi(Datos.estrellas, 1, 5) - 1]
+	var p := Datos.mapa()
+	_fondo.texture = _suelo(str(p.get("tema", "bosque")))
+	var jefes: Array = []
+	var lj: Variant = p.get("jefes")
+	if lj is Array:
+		for j in lj:
+			jefes.append(NOMBRE_JEFE.get(str(j.tipo), str(j.tipo)))
+	else:
+		jefes = ["Bola de carne ×3"]
+	_info.text = "%s · %d tipos de enemigo · Jefes: %s · 30 min" % [str(p.get("nombre", "")), (p.get("roster", []) as Array).size(), ", ".join(jefes)]
+
+const NOMBRE_JEFE := {"jefe1": "Bola de carne", "j_ojo": "Ojo vigía", "j_gusano": "Gusano ocular", "j_mago": "Archimago", "j_buzo": "El Buzo",
+	"j_sombra": "Sombra sonriente", "j_coral": "Fauces de coral", "j_abismo": "Señor del abismo"}

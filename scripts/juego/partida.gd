@@ -4,6 +4,7 @@ extends Node2D
 const PX := 64.0
 ## Las clases nuevas desde la 0.2 se cargan con preload: la APK 0.2 no conoce sus class_name.
 const INVOCACION := preload("res://scripts/juego/invocacion.gd")
+const EVENTO := preload("res://scripts/juego/evento.gd")
 const CELDA := 128.0
 
 var jugador: Jugador
@@ -59,6 +60,15 @@ var _cuadro := 0
 var _brasas_t := 0.0
 var entrada_tactil := Vector2.ZERO
 var duracion := 1800.0
+# 0.8/0.9: mapa elegido, eventos, bendiciones y el Segador
+var mapa: Dictionary = {}
+var eventos: Array = []
+var _evento_t := 40.0
+var bendiciones: Dictionary = {}   # dano, vida, velocidad, critico (estatuas, pociones...)
+var maldicion_t := 0.0
+var segador: Enemigo = null
+var _deco_lista: Array = []
+var _deco_ruta := ""
 
 func _ready() -> void:
 	randomize()
@@ -69,12 +79,21 @@ func _ready() -> void:
 	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
+	mapa = Datos.mapa()
+	var tema := str(mapa.get("tema", "bosque"))
 	_suelo = Sprite2D.new()
-	_suelo.texture = Datos.tex("res://assets/mapa/suelo0.png")
+	if tema == "bosque":
+		_suelo.texture = Datos.tex("res://assets/mapa/suelo0.png")
+		_deco_lista = DECO
+		_deco_ruta = "res://assets/mapa/deco/%s.png"
+	else:
+		_suelo.texture = Datos.tex("res://assets/mapa/%s/suelo.png" % tema)
+		_deco_lista = DECO_TEMAS.get(tema, [])
+		_deco_ruta = "res://assets/mapa/" + tema + "/deco/%s.png"
 	_suelo.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_suelo.region_enabled = true
 	_suelo.region_rect = Rect2(0, 0, 4096, 4096)
-	_suelo.modulate = Color(0.82, 0.86, 0.8)
+	_suelo.modulate = TINTE_TEMA.get(tema, Color(0.82, 0.86, 0.8))
 	_capa_suelo.add_child(_suelo)
 	jugador = Jugador.new()
 	_capa_mundo.add_child(jugador)
@@ -97,7 +116,10 @@ func _ready() -> void:
 	add_child(hud)
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
-	Sonido.musica("BGM_Chapter1")
+	Sonido.musica(musica_mapa())
+
+func musica_mapa() -> String:
+	return str(mapa.get("musica", "BGM_Chapter1"))
 
 func _ajustar_zoom() -> void:
 	var s := get_viewport_rect().size
@@ -134,6 +156,9 @@ func _process(delta: float) -> void:
 	_balas(delta)
 	_botin(delta)
 	_reliquias_activas(delta)
+	_eventos(delta)
+	if maldicion_t > 0.0:
+		maldicion_t -= delta
 	if tiempo >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
 		_victoria()
 	if mejoras_pendientes > 0 or cofres_pendientes > 0:
@@ -208,6 +233,13 @@ func _actualizar_suelo() -> void:
 			(_deco_chunks[k] as Node2D).queue_free()
 			_deco_chunks.erase(k)
 
+const TINTE_TEMA := {"cripta": Color(0.78, 0.76, 0.8), "ruinas": Color(0.85, 0.75, 0.78), "templo": Color(0.8, 0.82, 0.92), "abismo": Color(0.82, 0.78, 0.92)}
+const DECO_TEMAS := {
+	"cripta": ["T0_D1_1", "T0_D1_2", "T0_D1_3", "T0_D2_1", "T0_D2_2", "T0_D2_3", "T0_D3_0", "T0_D3_1", "T0_D3_2", "T0_D3_3", "T0_D2_H1", "T0_D2_H2"],
+	"ruinas": ["T6_D1_1", "T6_D1_2", "T6_D1_3", "T6_D3_1_Full", "T6_D3_2_Full", "T6_D3_1_Null", "T22_D1_1", "T22_D1_2", "T22_D3_1_Full", "T22_D3_2_Full"],
+	"templo": ["T8_D1_1", "T8_D1_2", "T8_D2_1", "T8_D2_2", "T8_D3_0", "T8_D3_1", "T8_Ornament_1", "T8_Ornament_3", "T8_Ornament_4", "T9_D2_1", "T9_D3_1", "T9_Ornament_3"],
+	"abismo": ["T12_D2_1", "T12_D2_2", "T12_D2_3", "T12_Ornament_2", "T12_Ornament_3", "T12_Ornament_6", "T12_Ornament_8", "T12_Ornament_10", "T11_SO1_1", "T11_SO1_2", "T11_D1_1_H"],
+}
 const DECO := ["d4_1", "d4_2", "d4_3", "d4_fruit", "d2_21", "d2_22", "d2_23", "d2_11", "d2_12", "d1_1", "d1_2", "d2_1", "d2_2", "thick", "d2_h11", "d2_h14", "d2_h21", "d2_h22"]
 func _crear_chunk(k: Vector2i) -> Node2D:
 	var n := Node2D.new()
@@ -215,22 +247,24 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(k)
 	for i in rng.randi_range(2, 5):
-		var nombre: String = DECO[rng.randi() % DECO.size()]
-		var t := Datos.tex("res://assets/mapa/deco/%s.png" % nombre)
+		if _deco_lista.is_empty():
+			break
+		var nombre: String = _deco_lista[rng.randi() % _deco_lista.size()]
+		var t := Datos.tex(_deco_ruta % nombre)
 		if t == null:
 			continue
 		var s := Sprite2D.new()
 		s.texture = t
 		s.offset = Vector2(0, -t.get_height() * 0.45)
 		var esc := 1.3 * PX / maxf(t.get_width(), t.get_height())
-		if nombre.begins_with("d4"):
+		if nombre.begins_with("d4") or nombre.contains("Ornament_3") or nombre.contains("Ornament_4"):
 			esc *= 1.4
 		s.scale = Vector2.ONE * esc
 		s.position = Vector2(k.x * 1024.0 + rng.randf() * 1024.0, k.y * 1024.0 + rng.randf() * 1024.0)
 		if s.position.length() < 200:
 			continue
 		n.add_child(s)
-		if nombre.begins_with("d2_h"):
+		if nombre.begins_with("d2_h") or nombre.contains("_H") or nombre.contains("Full"):
 			var g := Sprite2D.new()
 			g.texture = Datos.tex("res://assets/fx/glow1.png")
 			var m := Datos.mat_suma
@@ -248,12 +282,15 @@ func minuto() -> float:
 func _spawns(delta: float) -> void:
 	var tope := int(Datos.b("combate", "tope_enemigos", 260))
 	var ol: Dictionary = {}
-	for o in Datos.b("enemigos", "oleadas", []):
+	var lista_ol: Variant = mapa.get("oleadas")
+	if not (lista_ol is Array):
+		lista_ol = Datos.b("enemigos", "oleadas", [])
+	for o in lista_ol:
 		if minuto() >= float(o.desde):
 			ol = o
 	_spawn_t -= delta
 	if _spawn_t <= 0 and enemigos.size() < tope and _jefe_final == null:
-		_spawn_t = float(ol.get("cada_seg", 1.0))
+		_spawn_t = float(ol.get("cada_seg", 1.0)) * Datos.dif("intervalo") * (0.6 if maldicion_t > 0.0 else 1.0)
 		var tipos: Dictionary = ol.get("tipos", {})
 		var total := 0.0
 		for v in tipos.values():
@@ -274,17 +311,20 @@ func _spawns(delta: float) -> void:
 	if minuto() >= desde:
 		_elite_t -= delta
 		if _elite_t <= 0:
-			_elite_t = float(Datos.b("partida", "elite_cada_seg", 110))
-			_crear_enemigo(str(Datos.b("enemigos", "elite_tipo", "gusano")), _punto_borde(randf() * TAU), float(Datos.b("enemigos", "elite_vida_mult", 1.0)) * (1.0 + minuto() * 0.08), true)
+			_elite_t = float(Datos.b("partida", "elite_cada_seg", 110)) * Datos.dif("elites")
+			_crear_enemigo(tipo_elite(), _punto_borde(randf() * TAU), float(Datos.b("enemigos", "elite_vida_mult", 1.0)) * (1.0 + minuto() * 0.08), true)
 			hud.aviso("¡Aparece un élite!")
-	for j in Datos.b("enemigos", "jefes", []):
+	var lista_j: Variant = mapa.get("jefes")
+	if not (lista_j is Array):
+		lista_j = Datos.b("enemigos", "jefes", [])
+	for j in lista_j:
 		var m := float(j.minuto)
 		if minuto() >= m and not _jefes_hechos.has(m):
 			_jefes_hechos[m] = true
 			var e := _crear_enemigo(str(j.tipo), _punto_borde(randf() * TAU), float(j.vida_mult), false)
 			e.es_final = bool(j.get("final", false))
 			hud.jefe(e)
-			Sonido.musica("BGM_Boss")
+			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 4 and bool(j.get("final", false))) else "BGM_Boss")
 			for esc in j.get("escolta", []):
 				_crear_enemigo(str(esc), _punto_borde(randf() * TAU), 1.0 + minuto() * 0.08, true)
 			if e.es_final:
@@ -292,6 +332,18 @@ func _spawns(delta: float) -> void:
 				hud.aviso("¡Jefe final del piso!")
 			else:
 				hud.aviso("¡Jefe!")
+
+	# el Segador llega si el jefe final sigue vivo 2 minutos después del tiempo
+	if segador == null and _jefe_final != null and tiempo >= duracion + 120.0:
+		segador = _crear_enemigo("segador", _punto_borde(randf() * TAU), 1.0, false)
+		hud.aviso("¡Llega el Segador! Mata al jefe ya")
+		Sonido.musica("BGM_BossHide")
+
+func tipo_elite() -> String:
+	var l: Array = mapa.get("elites", [])
+	if l.is_empty():
+		return str(Datos.b("enemigos", "elite_tipo", "gusano"))
+	return str(l[randi() % l.size()])
 
 func _punto_borde(ang: float) -> Vector2:
 	var s := get_viewport_rect().size / camara.zoom
@@ -346,8 +398,8 @@ func enemigo_muerto(e: Enemigo) -> void:
 		gema = "gema_elite"
 	elif e.vida_max > 60:
 		gema = "gema_grande"
-	_soltar("exp", e.position, float(Datos.b("experiencia", gema, 1)))
-	var prob := float(Datos.b("oro", "probabilidad_moneda", 0.08)) * (1.0 + float(rel.get("monedas", 0)) / 100.0)
+	_soltar("exp", e.position, float(Datos.b("experiencia", gema, 1)) * Datos.dif("premio"))
+	var prob := float(Datos.b("oro", "probabilidad_moneda", 0.08)) * (1.0 + float(rel.get("monedas", 0)) / 100.0) * Datos.dif("premio")
 	if randf() < prob:
 		_soltar("oro", e.position + Vector2(randf_range(-10, 10), 6), 1)
 	if randf() < float(Datos.b("oro", "probabilidad_corazon", 0.012)):
@@ -358,7 +410,7 @@ func enemigo_muerto(e: Enemigo) -> void:
 			_soltar("oro", e.position + Vector2.from_angle(i) * 30, 1)
 	if e.es_jefe:
 		hud.jefe(null)
-		Sonido.musica("BGM_Chapter1")
+		Sonido.musica(musica_mapa())
 		if e == _jefe_final:
 			_jefe_final = null
 			_victoria()
@@ -903,6 +955,10 @@ func _recalcular_reliquias() -> void:
 			"berserker":
 				rel.berserker_umbral = i1
 				rel.berserker = i2
+	dano_pct += float(bendiciones.get("dano", 0.0))
+	vida_extra += float(bendiciones.get("vida", 0.0))
+	rel.velocidad = float(rel.get("velocidad", 0.0)) + float(bendiciones.get("velocidad", 0.0))
+	rel.critico = float(rel.get("critico", 0.0)) + float(bendiciones.get("critico", 0.0))
 	if rel.has("berserker") and jugador.vida < jugador.vida_max * float(rel.berserker_umbral) / 100.0:
 		dano_pct += float(rel.berserker)
 	rel.dano_mult = 1.0 + dano_pct / 100.0
@@ -1089,6 +1145,7 @@ func _victoria() -> void:
 	if terminada:
 		return
 	terminada = true
+	Datos.registrar_victoria()
 	Sonido.efecto("SE_RewardShow")
 	hud.final(true)
 
@@ -1099,3 +1156,32 @@ func _derrota() -> void:
 	terminada = true
 	Sonido.parar_musica()
 	hud.final(false)
+
+# ---------------------------------------------------------------- eventos del mapa (0.9)
+## Altares, estatuas, cofres malditos y salas de desafío aparecen cerca del jugador cada cierto tiempo.
+func _eventos(delta: float) -> void:
+	_evento_t -= delta
+	if _evento_t <= 0.0:
+		_evento_t = 65.0
+		if eventos.size() < 3 and _jefe_final == null:
+			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "desafio", "desafio"]
+			var ev: Node2D = EVENTO.new()
+			ev.partida = self
+			ev.tipo = tipos[randi() % tipos.size()]
+			ev.position = jugador.position + Vector2.from_angle(randf() * TAU) * randf_range(10.0, 15.0) * PX
+			_capa_deco.add_child(ev)
+			eventos.append(ev)
+			hud.aviso({"altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+	var quedan: Array = []
+	for ev in eventos:
+		if not is_instance_valid(ev):
+			continue
+		if ev.actualizar(delta) and ev.position.distance_to(jugador.position) < 45.0 * PX:
+			quedan.append(ev)
+		else:
+			ev.queue_free()
+	eventos = quedan
+
+func bendecir(clave: String, cant: float) -> void:
+	bendiciones[clave] = float(bendiciones.get(clave, 0.0)) + cant
+	_recalcular_reliquias()

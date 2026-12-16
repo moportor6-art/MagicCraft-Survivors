@@ -27,10 +27,10 @@ const RADIO_JOY := 90.0
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe"}
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "joystick": "libre"},
+	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -175,6 +175,20 @@ func _ready() -> void:
 	_jefe_bar.custom_minimum_size = Vector2(520, 16)
 	_jefe_box.add_child(_jefe_bar)
 	bj.add_child(_jefe_box)
+	# minimapa (0.9): enemigos, élites, jefe y eventos alrededor del mago
+	var bm := _bloque("minimapa", raiz)
+	bm.custom_minimum_size = Vector2(150, 150)
+	_minimapa = Minimapa.new()
+	_minimapa.hud = self
+	_minimapa.size = Vector2(150, 150)
+	_minimapa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bm.add_child(_minimapa)
+	# flecha al jefe (y a los eventos) en el borde de la pantalla
+	_flechas = Flechas.new()
+	_flechas.hud = self
+	_flechas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_flechas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(_flechas)
 	_aviso = _texto(36)
 	_aviso.set_anchors_preset(Control.PRESET_CENTER)
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -190,6 +204,73 @@ func _ready() -> void:
 	raiz.add_child(_joy_punta)
 	get_viewport().size_changed.connect(func(): call_deferred("aplicar_perfil"))
 	call_deferred("aplicar_perfil")
+
+var _minimapa: Control
+var _flechas: Control
+
+class Minimapa extends Control:
+	var hud: Node
+	const ALCANCE := 28.0   # metros del centro al borde
+	func _process(_d: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		var p: Node = hud.partida
+		if p == null:
+			return
+		var c := size / 2.0
+		var r := size.x / 2.0
+		draw_circle(c, r, Color(0.05, 0.03, 0.1, 0.6))
+		draw_arc(c, r, 0, TAU, 48, Color(0.8, 0.7, 1.0, 0.6), 2.0, true)
+		var jp: Vector2 = p.jugador.position
+		var k := r / (ALCANCE * 64.0)
+		var n := 0
+		for e in p.enemigos:
+			if not is_instance_valid(e) or not e.vivo:
+				continue
+			var d: Vector2 = (e.position - jp) * k
+			if e.es_jefe:
+				d = d.limit_length(r - 6.0)
+				draw_circle(c + d, 6.0, Color(1.0, 0.25, 0.9))
+			elif e.es_elite:
+				if d.length() < r - 3.0:
+					draw_circle(c + d, 3.5, Color(1.0, 0.7, 0.2))
+			else:
+				n += 1
+				if n < 180 and d.length() < r - 2.0:
+					draw_rect(Rect2(c + d - Vector2.ONE, Vector2(2, 2)), Color(1.0, 0.3, 0.3, 0.8))
+		for ev in p.eventos:
+			if not is_instance_valid(ev):
+				continue
+			var d2: Vector2 = ((ev.position - jp) * k).limit_length(r - 5.0)
+			draw_circle(c + d2, 4.5, ev.COLOR.get(ev.tipo, Color.WHITE))
+		draw_circle(c, 3.5, Color.WHITE)
+
+class Flechas extends Control:
+	var hud: Node
+	func _process(_d: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		var p: Node = hud.partida
+		if p == null:
+			return
+		var xf: Transform2D = p.get_viewport().get_canvas_transform()
+		var vis := Rect2(Vector2.ZERO, size).grow(-34.0)
+		for e in p.enemigos:
+			if is_instance_valid(e) and e.vivo and e.es_jefe:
+				_flecha(xf * e.position, vis, Color(1.0, 0.25, 0.9), 22.0)
+		for ev in p.eventos:
+			if is_instance_valid(ev):
+				_flecha(xf * ev.position, vis, Color(ev.COLOR.get(ev.tipo, Color.WHITE), 0.75), 13.0)
+	func _flecha(sp: Vector2, vis: Rect2, col: Color, t: float) -> void:
+		if vis.has_point(sp):
+			return
+		var c := vis.get_center()
+		var d := sp - c
+		var esc := minf(absf(vis.size.x / 2.0 / maxf(absf(d.x), 0.001)), absf(vis.size.y / 2.0 / maxf(absf(d.y), 0.001)))
+		var pos := c + d * minf(esc, 1.0)
+		var dir := d.normalized()
+		var lado := dir.orthogonal()
+		draw_colored_polygon(PackedVector2Array([pos + dir * t, pos - dir * t * 0.6 + lado * t * 0.7, pos - dir * t * 0.6 - lado * t * 0.7]), col)
 
 func _barra(fg: Color, bg: Color) -> ProgressBar:
 	var b := ProgressBar.new()
@@ -479,13 +560,13 @@ func final(victoria: bool) -> void:
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
 	var t := _texto(40)
-	t.text = "¡Piso superado!" if victoria else "Has caído"
+	t.text = ("¡%s superado!" % str(partida.mapa.get("nombre", "Piso"))) if victoria else "Has caído"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_color_override("font_color", Color(1, 0.85, 0.4) if victoria else Color(1, 0.5, 0.55))
 	v.add_child(t)
 	var s := _texto(22)
 	var tt := int(partida.tiempo)
-	s.text = "Tiempo: %02d:%02d\nNivel: %d\nEnemigos derrotados: %d\nDaño total: %d\nMonedas: %d" % [tt / 60, tt % 60, partida.nivel, partida.bajas, int(partida.dano_total), partida.oro]
+	s.text = "%s  %s\n" % [str(partida.mapa.get("nombre", "")), "★".repeat(Datos.estrellas)] + "Tiempo: %02d:%02d\nNivel: %d\nEnemigos derrotados: %d\nDaño total: %d\nMonedas: %d" % [tt / 60, tt % 60, partida.nivel, partida.bajas, int(partida.dano_total), partida.oro]
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(s)
 	v.add_child(_boton("Jugar otra vez", func(): get_tree().change_scene_to_file("res://escenas/partida.tscn")))

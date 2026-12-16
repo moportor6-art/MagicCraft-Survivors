@@ -1,5 +1,38 @@
 # Cambios
 
+## 0.9 — Enemigos, jefes y mapas originales (0.8 + 0.9, parche)
+
+Llega **por el actualizador**.
+
+**Mapas** (botón **Jugar** → elige mapa y dificultad)
+- **5 mapas de 30 minutos**, uno por bioma del mundo aéreo, con el **suelo y la decoración originales** de cada tema:
+  1. **Bosque de setas** (pisos 1 y 2): el de siempre.
+  2. **Cripta de huesos** (pisos 3 y 4): cajas, cráneos, braseros y lápidas del tema 0.
+  3. **Ruinas carmesí** (pisos 5 y 6): cristales rosas y verdes de los temas 6 y 22.
+  4. **Templo de las runas** (pisos 7 y 8): columnas, obeliscos y ornamentos de los temas 8 y 9.
+  5. **Abismo de coral** (pisos 6 a 8, los enemigos más duros): corales y estalactitas de los temas 11 y 12.
+- **Dificultad ★ a ★★★★★** por mapa: cambia la vida y el daño de los enemigos, la frecuencia de oleadas y élites, y los premios de experiencia y oro. El menú guarda con cuántas estrellas ganaste cada mapa.
+- **Minimapa** (bloque nuevo del editor de HUD): enemigos, élites, jefe y eventos alrededor del mago.
+- **Flecha al jefe** en el borde de la pantalla cuando está fuera de vista; flechas más pequeñas hacia los eventos.
+- **Eventos del mapa** (uno cada ~65 s, hasta 3 a la vez, marcados en el minimapa):
+  - **Altar**: quédate 3 s dentro y te da una mejora y cura un 25 %.
+  - **Estatua**: paga monedas (15, luego más caro) por una bendición para toda la partida: +12 % de daño, +20 de vida, +10 % de velocidad o +8 % de crítico.
+  - **Cofre maldito**: da 2 cofres, pero salen 3 élites y durante 60 s aparecen más enemigos.
+  - **Sala de desafío**: entra al círculo y aguanta 25 s sin salir mientras llegan enemigos; premio: un cofre y oro.
+
+**Enemigos y jefes**
+- **49 enemigos y élites nuevos** sacados de las salas originales de cada piso (`RoomConfig` + `UnitConfig`), con su arte original, si vuelan, su velocidad, sus restos y sonidos de muerte. Su vida se ajusta para que cada mapa empiece desde nivel 1.
+- **Élites por mapa** (dos tipos distintos en cada uno).
+- **Jefes con fases** en los minutos 10, 20 y 30: Ojo vigía, Gusano ocular, **Archimago** y **El Buzo** (animados con su Spine original), Sombra sonriente, Fauces de coral y **Señor del abismo**. Al bajar al 66 % y al 33 % de vida cambian de fase: más rápidos, más patrones y una onda de balas. Patrones: anillo de balas, abanico apuntado, espiral, embestida, **lluvia de golpes avisados**, invocar enemigos del mapa y teletransporte.
+- **El Segador**: si el jefe final sigue vivo 2 minutos después del tiempo, aparece, no se le puede hacer daño, acelera sin parar y mata de un toque.
+- Música de cada capítulo en su mapa y música de jefe final del capítulo 5 en los mapas 4 y 5.
+
+**Simplificado respecto al original**: los mapas son abiertos (sin salas ni paredes); los patrones de jefes están rehechos a mano (no son los ataques exactos del original); los enemigos nuevos usan el arte del bestiario (un solo dibujo, animado por código).
+
+**Pruebas**: bot de 30 minutos en los 5 mapas con ★2, ★3 y ★4: sin errores; los jefes pasan por sus 3 fases y el Segador aparece al minuto 32.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.5 — Todos los hechizos y modificadores (parche)
 
 **Funcionalidades**
