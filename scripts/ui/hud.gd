@@ -494,7 +494,9 @@ func _process(delta: float) -> void:
 		_tiempo.text = ("Final · %02d:%02d" % [t / 60, t % 60]) if partida.en_final else "Piso %d/10 · %02d:%02d" % [Datos.mapa_id, t / 60, t % 60]
 	elif partida.cl:
 		_tiempo.text = ("Final · %02d:%02d" % [t / 60, t % 60]) if partida.en_final else "Clásico · Piso %d/10 · %02d:%02d" % [Datos.mapa_id, t / 60, t % 60]
-	_datos.text = "☠ %d    ● %d" % [partida.bajas, partida.oro]
+	if _minimapa and partida.cl == null:
+		_minimapa.visible = not partida.rel.has("m_niebla")   # 2.0: Puerta de niebla
+	_datos.text = "☠ %d    ● %d" % [partida.bajas, partida.oro] + (("    Llaves %d" % partida.llaves) if partida.llaves > 0 else "")
 	_refrescar_varitas()
 	_fps.visible = bool(Opciones.v.get("mostrar_fps", false))
 	if _fps.visible:
@@ -663,6 +665,7 @@ func jefe(e: Enemigo) -> void:
 		_jefe_nombre.text = str(Datos.enemigos.get(e.clave, {}).get("nombre", "Jefe"))
 		if partida:
 			partida.cinematica("jefe:%s" % e.clave)
+			partida.al_aparecer_jefe()
 
 func sacudir(f: float = 5.0) -> void:
 	_sacudida = maxf(_sacudida, f)
@@ -773,6 +776,16 @@ func final(victoria: bool) -> void:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_color_override("font_color", Color(1, 0.85, 0.4) if victoria else Color(1, 0.5, 0.55))
 	v.add_child(t)
+	if not victoria:
+		# 1.2: la ilustración de "vuelta al campamento" del original (con la de la temporada)
+		var td := Datos.arte_temporada("derrota")
+		if td:
+			var im := TextureRect.new()
+			im.texture = td
+			im.custom_minimum_size = Vector2(0, 96)
+			im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			v.add_child(im)
 	var s := _texto(22)
 	var tt := int(partida.tiempo)
 	s.text = "%s  %s\n" % [str(partida.mapa.get("nombre", "")), "★".repeat(Datos.estrellas)] + "Tiempo: %02d:%02d\nNivel: %d\nEnemigos derrotados: %d\nDaño total: %d\nMonedas: %d" % [tt / 60, tt % 60, partida.nivel, partida.bajas, int(partida.dano_total), partida.oro]

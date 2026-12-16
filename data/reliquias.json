@@ -3187,5 +3187,395 @@
   "desc": "En modo infinito, PS máximos +int1",
   "precio": 0,
   "solo_sin_fin": true
+ },
+ {
+  "id": 13,
+  "efecto": "alas",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "13",
+  "nombre": "Alas de duendecillo",
+  "desc": "Vuelas: las trampas (telarañas, pinchos, pozos, lanzallamas y cintas) no te afectan y vas un 5 % más rápido.",
+  "precio": 38
+ },
+ {
+  "id": 28,
+  "efecto": "orbe_mercader",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "28",
+  "nombre": "Orbe del mercader",
+  "desc": "Modo clásico: cada piso tiene una sala especial más (tienda o evento). Resto de modos: el mercader viene 2 veces más por partida.",
+  "precio": 87
+ },
+ {
+  "id": 32,
+  "efecto": "pipa",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "32",
+  "nombre": "Pipa",
+  "desc": "Las habilidades de tu personaje se recargan un 12 % más rápido por nivel.",
+  "precio": 28
+ },
+ {
+  "id": 39,
+  "efecto": "orejas",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "39",
+  "nombre": "Orejas élficas",
+  "desc": "Lanzar hechizos ya no te frena: +10 % de velocidad de movimiento.",
+  "precio": 14
+ },
+ {
+  "id": 52,
+  "efecto": "perforador",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "52",
+  "nombre": "Perforador de nubes",
+  "desc": "Tus hechizos atraviesan a 1 enemigo más.",
+  "precio": 12
+ },
+ {
+  "id": 59,
+  "efecto": "llave_plata",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "59",
+  "nombre": "Llave de plata",
+  "desc": "Abres cofres y salas cerradas sin gastar llaves.",
+  "precio": 58
+ },
+ {
+  "id": 62,
+  "efecto": "llave_sangre",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "62",
+  "nombre": "Llave de sangre",
+  "desc": "Al derrotar a un jefe eliges una reliquia escarlata (de la rareza más alta).",
+  "precio": 25
+ },
+ {
+  "id": 64,
+  "efecto": "sombrero",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "64",
+  "nombre": "Sombrero de explorador",
+  "desc": "Modo clásico: cada piso tiene una sala más. Resto de modos: aparecen más eventos y más a menudo.",
+  "precio": 42
+ },
+ {
+  "id": 67,
+  "efecto": "brujula",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "67",
+  "nombre": "Brújula plateada",
+  "desc": "Modo clásico: en cada sala nueva que pisas aparece un cofre o una estatua. Resto de modos: un evento cada 40 s.",
+  "precio": 68
+ },
+ {
+  "id": 69,
+  "efecto": "llave_reinicio",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "69",
+  "nombre": "Llave del reinicio",
+  "desc": "Reforja todas tus varitas, hechizos, reliquias, pociones y maldiciones. Después la reliquia desaparece.",
+  "precio": 46
+ },
+ {
+  "id": 70,
+  "efecto": "pandora",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "70",
+  "nombre": "Caja de Pandora",
+  "desc": "Modo clásico: al cruzar una puerta se reforjan los int1 primeros hechizos de tu bolsa. Resto de modos: cada 60 s.",
+  "precio": 20
+ },
+ {
+  "id": 76,
+  "efecto": "refrigerante",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   25,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "76",
+  "nombre": "Refrigerante",
+  "desc": "Las habilidades de tu personaje se recargan un int1% más rápido.",
+  "precio": 16
+ },
+ {
+  "id": 83,
+  "efecto": "ojo_cerradura",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   5,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "83",
+  "nombre": "Ojo de cerradura mental",
+  "desc": "Por cada int1 llaves que tengas, todo el DAÑO +int2%",
+  "precio": 25
  }
 ]

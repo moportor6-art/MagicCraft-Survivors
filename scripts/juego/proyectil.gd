@@ -90,7 +90,7 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 	dir = direccion.normalized()
 	vel = float(p.velocidad) * Datos.PX
 	vida = maxf(0.05, float(p.duracion))
-	penetracion = int(p.penetracion)
+	penetracion = int(p.penetracion) + int(partida.rel.get("perforador", 0)) if partida else int(p.penetracion)
 	rebotes = int(p.rebotes)
 	_color = COLORES.get(p.comp, Color.WHITE)
 	if p.comp == "arcoiris":

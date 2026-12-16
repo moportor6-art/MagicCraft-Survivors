@@ -109,6 +109,16 @@ func recalcular(rel: Dictionary) -> void:
 			"parati": pasivos[c] = [float(h.float2), int(h.int1), float(h.damage)]
 			"nairu": pasivos[c] = [float(h.float2), int(h.int1), float(h.damage)]
 			"ashir": pasivos[c] = float(h.damage)
+			"modo_carga": pasivos[c] = float(h.get("int1", 3))
+			"aumento_area":
+				# el primer modificador a su derecha se aplica a todas las demás varitas (hasta su nivel)
+				for j2 in range(k + 1, ranuras.size()):
+					var hm: Dictionary = Datos.hechizos.get(ranuras[j2], {})
+					if hm.is_empty():
+						continue
+					if str(hm.get("tipo", "")) == "modificador" and str(hm.get("comportamiento", "")) != "aumento_area" and (int(h.level) >= 3 or int(hm.get("level", 1)) <= int(h.level)):
+						pasivos[c] = hm
+					break
 			"rompe_mov", "rompe_quieto", "rompe_tiempo", "rompe_lanzar": pasivos[c] = float(h.float1)
 	mp_max = ((float(datos.get("maxMP", 50)) + extra_pm) * (1.0 + extra_pct / 100.0) * float(glob.get("pm_max", 1.0)) + float(rel.get("pm", 0))) * (1.0 + float(rel.get("pm_pct", 0.0)) / 100.0)
 	mp_regen = (float(datos.get("mpRecovery", 10)) + extra_regen + float(rel.get("pm_regen", 0)) + float(glob.get("regen_suma", 0.0))) * regen_mult * maxf(0.1, 1.0 + float(rel.get("pm_regen_pct", 0.0)) / 100.0)
@@ -205,6 +215,10 @@ func _sacar(lista: Array[int], i: int, por_sacar: int, saltar: Array = []) -> Di
 	var salva_coste := 100.0
 	var salva_angulo := 0.0
 	var grupo: Array = []
+	# 2.0: Aumento de área de otras varitas
+	for par in glob.get("mods_area", []):
+		if par[1] != self:
+			mods.append(par[0])
 	var intervalo := 0.0
 	var coste := 0.0
 	var gatillo_der: Dictionary = {}

@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"sintetizador": 1.3, "refundidor": 1.3, "bendicion_sangre": 1.3, "tienda_pociones": 1.4, "manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"sintetizador": Color(0.6, 0.9, 1.0), "refundidor": Color(0.8, 0.7, 1.0), "bendicion_sangre": Color(1.0, 0.25, 0.3), "tienda_pociones": Color(1.0, 0.5, 0.8), "manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"cofre_cerrado": 1.1, "sintetizador": 1.3, "refundidor": 1.3, "bendicion_sangre": 1.3, "tienda_pociones": 1.4, "manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"cofre_cerrado": Color(1.0, 0.8, 0.3), "sintetizador": Color(0.6, 0.9, 1.0), "refundidor": Color(0.8, 0.7, 1.0), "bendicion_sangre": Color(1.0, 0.25, 0.3), "tienda_pociones": Color(1.0, 0.5, 0.8), "manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -42,6 +42,9 @@ func _ready() -> void:
 		"manantial":
 			var fuente: String = {"cripta": "T0", "cripta_honda": "T0", "ruinas": "T6", "ruinas_cristal": "T6", "templo": "T9", "templo_azul": "T9", "abismo": "T11", "abismo_hondo": "T11"}.get(str(partida.mapa.get("tema", "")), "T3")
 			_spr.texture = Datos.tex("res://assets/mapa/trampas/SO17_1Base_%s.png" % fuente)
+		"cofre_cerrado":
+			_spr.texture = Datos.tex("res://assets/iconos/recompensa/0.png")
+			_spr.modulate = Color(1.0, 0.85, 0.5)
 		"sintetizador", "refundidor":
 			_spr.texture = Datos.tex("res://assets/mapa/trampas/SO15.png")
 			_spr.modulate = COLOR[tipo]
@@ -87,6 +90,7 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"cofre_cerrado": _lbl.text = "Cofre cerrado: necesita una llave"
 		"sintetizador": _lbl.text = "Sintetizador: fusiona hechizos de la bolsa"
 		"refundidor": _lbl.text = "Refundidor: reforja la bolsa"
 		"bendicion_sangre": _lbl.text = "Altar de sangre: 25 % de tu vida máx. por 2 cofres"
@@ -126,6 +130,17 @@ func actualizar(delta: float) -> bool:
 				_texto()
 				if tiempo_desafio <= 0.0:
 					_fin("El mercader se ha ido")
+		"cofre_cerrado":
+			if dentro and not activo:
+				activo = true
+				if partida.usar_llave():
+					partida.cofres_pendientes += 2
+					partida.oro += 15
+					_fin("Cofre abierto: 2 cofres y 15 monedas")
+				else:
+					partida.hud.aviso("Necesitas una llave (las sueltan élites y jefes)")
+			elif not dentro:
+				activo = false
 		"sintetizador":
 			if dentro:
 				_fin(_sintetizar())
@@ -176,6 +191,7 @@ func actualizar(delta: float) -> bool:
 				activo = false
 		"visitante":
 			if dentro:
+				partida.cinematica("npc:%d" % int(npc.get("id", 0)))
 				_regalo_npc()
 				var fr: Array = npc.get("frases", [])
 				_fin("%s: «%s»" % [str(npc.get("nombre", "")), str(fr[randi() % fr.size()]) if not fr.is_empty() else "..."])
@@ -295,6 +311,15 @@ func _regalo_npc() -> void:
 		"escudo": j.escudo += 30.0
 		"cofre": partida.cofres_pendientes += 1
 		"dano": partida.bendecir("dano", 10.0)
+		"sushi":
+			j.curar(j.vida_max * 0.5)
+			partida.bendecir("dano", 10.0)
+		"pesca":
+			partida.oro += 40
+			partida.dar_pocion(partida._pocion_al_azar())
+		"hechizos":
+			for k in 2:
+				partida.bolsa.append(partida.hechizo_al_azar(clampi(1 + int(partida.minuto() / 12.0), 1, 3)))
 
 func _fin(msg: String) -> void:
 	_hecho = true

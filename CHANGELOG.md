@@ -1,5 +1,52 @@
 # Cambios
 
+## 2.0 — Juego completo en Android (incluye la 1.2)
+
+La 1.2 y la 2.0 salen juntas en este parche.
+
+### 1.2 — Contenido extra del juego
+- **8 aspectos de colaboración del mago**, montados con las piezas originales del esqueleto del juego:
+  - Dave the Diver, Raven (Lost Castle 2), Cabeza de TV, Tomate, Rana, Calabaza (Halloween), Gata y Caballo (Año Nuevo lunar).
+  - Nueva pantalla **Aspectos** en el menú: se desbloquean con diamantes, y el de la temporada en curso es gratis mientras dure.
+  - El aspecto cambia cómo se ve tu personaje en todos los modos (no sus estadísticas).
+- **19 punteros de objetivo del original** (las caritas que usa el juego como cursor), con su versión Normal, Difícil y Pesadilla. El puntero flota sobre el enemigo al que apuntan tus varitas.
+- **Temporadas** (automáticas según la fecha, o eligiendo una en Opciones): Halloween, Navidad, Año Nuevo lunar y verano.
+  - Cambian los cofres del suelo, la cabecera del menú y la ilustración de la pantalla de derrota, con el arte de temporada del juego.
+- **Dave the Diver**: Dave, Bancho (con su restaurante de sushi) y Raven (Lost Castle 2) aparecen como visitantes en las partidas, cada uno con su regalo y su cinemática original.
+- **John Watson** tiene sus diálogos al cambiar de fase: la armadura Sea Blue y el submarino Dekken-9.
+- **El Productor** usa ya sus sprites del juego (corre y se ríe) en lugar de su retrato.
+- **Los 5 jefes mecánicos del juego**: Tanque, Horno, Pionero mecánico, Matriz defensiva y Comandante de la legión.
+  - Nuevo **piso extra 11, «Legión mecánica»**: se abre al ganar el piso 10 y tiene los 5 jefes seguidos.
+  - También salen en las últimas etapas de Sin Fin.
+  - Su arte es el modelo de la galería del juego: no tienen animación propia.
+
+### 2.0 — Revisión de 0 a 100
+Comparé todo el contenido del juego original con el del port: hechizos, varitas, reliquias, pociones, maldiciones, enemigos, logros y Grimorio. Esto es lo que faltaba:
+- **Hechizos y varitas: todo lo que se puede conseguir en el original ya estaba.** Los 49 hechizos que no están en el port son internos o de monstruos, no los puede conseguir el jugador. La única varita que falta tampoco se puede conseguir.
+- **13 reliquias más** (las de salas, puertas, llaves y habilidades activas), adaptadas al survivor y al modo clásico:
+  - Alas de duendecillo, Orbe del mercader, Pipa, Orejas élficas, Perforador de nubes, Llave de plata, Llave de sangre.
+  - Sombrero de explorador, Brújula plateada, Llave del reinicio, Caja de Pandora, Refrigerante, Ojo de cerradura mental.
+- **Llaves**, como en el original:
+  - Las sueltan los élites (20 %) y los jefes. En el modo clásico, también las salas limpias (15 %).
+  - La sala del tesoro del clásico está cerrada con llave (y ahora da 2 cofres).
+  - Nuevo evento «Cofre cerrado» en los demás modos.
+- **4 pociones más**: Renovación, Cerrajera, Levitación y Maestro de llaves.
+- **15 maldiciones más**: Puerta de niebla, Trampas mejoradas, Diamantes de baja pureza, Timidez, Puerta de espinas, Cerraduras complejas, Bolsa desgastada, Equilibrio inestable, Afasia, Grilletes, Apuesta sombría, Disipación mágica, Degeneración neural, Monstruo escurridizo y Olvidé la llave.
+- **Efectos que no hacían nada y ahora funcionan**:
+  - El hechizo **Modo carga**: sin enemigos acumula lanzamientos y los suelta de golpe.
+  - El hechizo **Aumento de área**: el modificador de su derecha se aplica a tus otras varitas.
+  - La maldición **Recursos caducados**: lo que no recoges a tiempo desaparece.
+- **8 logros nuevos**: Mundo completo, el Productor, Sin Fin oleada 10 y 25, Legión mecánica, 20 cinemáticas, un aspecto equipado y 10 llaves usadas.
+  - «Maestro del mundo aéreo» cuenta solo los 10 pisos del mundo, no el piso extra.
+- **Grimorio al 100 % posible**: quité dos variantes de enemigo que no salían nunca y no se podían descubrir.
+- **Arreglos**:
+  - La Poción de renovación colgaba el juego al cambiar los eventos.
+  - La pantalla de mapas se veía cortada en vertical.
+  - La tienda del modo clásico ya se puede volver a visitar.
+- **Pruebas automáticas**: 22 pruebas.
+  - Nueva prueba de todo el contenido 2.0 en el survivor y en el modo clásico.
+  - El bot juega ahora los pisos 1, 3, 5, 7, 9, 10 y 11.
+
 ## 1.1 — Modo clásico por salas y cinemáticas
 
 - **Modo clásico**: el Magicraft original por salas dentro del port, con los 10 pisos en orden y la misma build de principio a fin.

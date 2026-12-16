@@ -943,5 +943,320 @@
   "nombre": "No puedo contenerme",
   "desc": "Reduce en int1 las opciones de recompensa de hechizo",
   "sin_fin": false
+ },
+ {
+  "id": 2,
+  "efecto": "niebla",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Puerta de niebla",
+  "desc": "No ves qué hay detrás de las puertas (modo clásico) ni el minimapa.",
+  "sin_fin": false
+ },
+ {
+  "id": 3,
+  "efecto": "trampas_fuertes",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   100,
+   100
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Trampas mejoradas",
+  "desc": "Las trampas infligen un int1% más de DAÑO tanto a ti como a tus invocaciones.",
+  "sin_fin": false
+ },
+ {
+  "id": 10,
+  "efecto": "baja_pureza",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Diamantes de baja pureza",
+  "desc": "Las monedas que recoges valen un 50 % más, pero al acabar ganas un 40 % menos de diamantes.",
+  "sin_fin": false
+ },
+ {
+  "id": 12,
+  "efecto": "timidez",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   5,
+   3
+  ],
+  "nombre": "Timidez",
+  "desc": "No puedes lanzar hechizos durante float1 s al entrar en una sala (modo clásico) o cuando aparece un jefe.",
+  "sin_fin": true
+ },
+ {
+  "id": 16,
+  "efecto": "espinas",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   2,
+   2
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Puerta de espinas",
+  "desc": "Recibes int1 de daño cada vez que cruzas una puerta (modo clásico) o cada minuto.",
+  "sin_fin": true
+ },
+ {
+  "id": 17,
+  "efecto": "cerraduras",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Cerraduras complejas",
+  "desc": "Necesitarás 2 llaves para abrir todos los cofres y puertas cerrados.",
+  "sin_fin": false
+ },
+ {
+  "id": 18,
+  "efecto": "bolsa_gastada",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Bolsa desgastada",
+  "desc": "Pierdes int1 moneda cada vez que cruzas una puerta (modo clásico) o cada minuto.",
+  "sin_fin": true
+ },
+ {
+  "id": 26,
+  "efecto": "equilibrio",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   100,
+   100
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Equilibrio inestable",
+  "desc": "Retroceso: cada hechizo que lanzas te empuja un poco hacia atrás.",
+  "sin_fin": true
+ },
+ {
+  "id": 32,
+  "efecto": "afasia",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Afasia",
+  "desc": "No puedes leer: las descripciones de las mejoras salen ocultas.",
+  "sin_fin": true
+ },
+ {
+  "id": 34,
+  "efecto": "grilletes",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Grilletes",
+  "desc": "Encadenado a una bola pesada: -25 % de velocidad de movimiento.",
+  "sin_fin": true
+ },
+ {
+  "id": 40,
+  "efecto": "apuesta",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   5,
+   0
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Apuesta sombría",
+  "desc": "Al limpiar una sala (modo clásico) o vencer a un jefe: si recibiste daño, -int1 de vida máxima; si no, +int2.",
+  "sin_fin": true
+ },
+ {
+  "id": 42,
+  "efecto": "disipacion",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Disipación mágica",
+  "desc": "Al entrar en una sala (modo clásico) o al aparecer un jefe, el maná de todas tus varitas se pone a 0.",
+  "sin_fin": true
+ },
+ {
+  "id": 55,
+  "efecto": "degeneracion",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   55,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Degeneración neural",
+  "desc": "Lanzar hechizos te frena: -20 % de velocidad mientras disparas.",
+  "sin_fin": true
+ },
+ {
+  "id": 58,
+  "efecto": "escurridizo",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   5,
+   0
+  ],
+  "int2": [
+   7,
+   0
+  ],
+  "float1": [
+   0.2,
+   0
+  ],
+  "nombre": "Monstruo escurridizo",
+  "desc": "Cuando caen objetos al suelo, a veces aparece un monstruo escurridizo y se lleva uno.",
+  "sin_fin": true
+ },
+ {
+  "id": 61,
+  "efecto": "olvido_llave",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Olvidé la llave",
+  "desc": "Pierdes todas las llaves y después desaparece esta maldición.",
+  "sin_fin": false
  }
 ]

@@ -424,6 +424,7 @@ func _ia_fases(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vect
 		_spr.modulate = Color(1.0, 0.82 - fase * 0.12, 0.82 - fase * 0.15)
 		if partida:
 			partida.hud.aviso("¡Fase %d!" % (fase + 1))
+			partida.cinematica("jefe_fase:%s:%d" % [clave, fase])
 			Sonido.efecto("SE_Elite10_Roar1")
 			partida.hud.sacudir(10.0)
 			Opciones.vibrar(80)

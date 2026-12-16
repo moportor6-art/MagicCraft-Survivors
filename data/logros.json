@@ -294,5 +294,69 @@
   "tipo": "grimorio",
   "n": 100,
   "premio": 300
+ },
+ {
+  "id": "x_mundo",
+  "nombre": "El mundo, salvado",
+  "desc": "Completa el Mundo completo o el modo clásico",
+  "tipo": "mundos",
+  "n": 1,
+  "premio": 200
+ },
+ {
+  "id": "x_productor",
+  "nombre": "Debería comprar el juego",
+  "desc": "Derrota al Productor en Pesadilla",
+  "tipo": "productor",
+  "n": 1,
+  "premio": 300
+ },
+ {
+  "id": "x_sf10",
+  "nombre": "Sin Fin: oleada 10",
+  "desc": "Llega a la oleada 10 de Sin Fin",
+  "tipo": "sin_fin",
+  "n": 10,
+  "premio": 60
+ },
+ {
+  "id": "x_sf25",
+  "nombre": "Sin Fin: oleada 25",
+  "desc": "Llega a la oleada 25 de Sin Fin",
+  "tipo": "sin_fin",
+  "n": 25,
+  "premio": 150
+ },
+ {
+  "id": "x_legion",
+  "nombre": "Contra la legión",
+  "desc": "Gana el piso extra Legión mecánica",
+  "tipo": "ganar_mapa",
+  "n": 11,
+  "premio": 200
+ },
+ {
+  "id": "x_cines",
+  "nombre": "Espectador",
+  "desc": "Ve 20 cinemáticas",
+  "tipo": "cines",
+  "n": 20,
+  "premio": 40
+ },
+ {
+  "id": "x_aspecto",
+  "nombre": "Cambio de look",
+  "desc": "Equipa un aspecto de colaboración",
+  "tipo": "aspectos",
+  "n": 1,
+  "premio": 20
+ },
+ {
+  "id": "x_llaves",
+  "nombre": "Llavero",
+  "desc": "Usa 10 llaves",
+  "tipo": "llaves_usadas",
+  "n": 10,
+  "premio": 40
  }
 ]

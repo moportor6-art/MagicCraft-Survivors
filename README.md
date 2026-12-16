@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su a
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**versión actual: 1.1** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**versión actual: 2.0** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
@@ -19,9 +19,10 @@ Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/
 - **Pisos sueltos (1 a 10)**: cada uno con sus 3 jefes del original, dificultad de ★ a ★★★★★, modo Normal, Difícil o Pesadilla, y desafíos.
 - **Mundo completo**: los 10 pisos en orden con el mismo personaje y la misma build (unos 20 min el piso 1 y 15 min cada uno de los demás). Al acabar el piso 10 llega el jefe final, el Devorador eterno en su forma verdadera, y en Pesadilla también un jefe secreto. Se puede guardar y continuar.
 - **Modo clásico**: el original por salas. Entras, se cierran las puertas, limpias la sala, eliges recompensa y buscas la sala del jefe. Los 10 pisos en orden, con tienda, tesoro, eventos y desafíos.
+- **Piso extra 11, Legión mecánica**: los 5 jefes mecánicos del juego, al ganar el piso 10.
 - **Sin Fin**: las oleadas del modo infinito del original, con un jefe cada 5 oleadas, reliquias modificadas, récord y ranking local. Se desbloquea al superar el piso 3.
 
-Las **cinemáticas** de la historia salen en todos los modos y se pueden saltar; en Opciones eliges si salen solo la primera vez, siempre o nunca, y en Historia se vuelven a ver.
+Los **aspectos de colaboración** (Dave the Diver, Lost Castle 2, TV Man…), los **punteros** y las **temporadas** (Halloween, Navidad, Año Nuevo lunar, verano) están en el menú Aspectos y en Opciones. Las **cinemáticas** de la historia salen en todos los modos y se pueden saltar; en Opciones eliges si salen solo la primera vez, siempre o nunca, y en Historia se vuelven a ver.
 
 ## Pruebas automáticas
 `_test/todas.sh` lanza todas las pruebas con Godot sin ventana (guardado, controles, reliquias y pociones, maldiciones, laboratorio, contenido, Sin Fin, Mundo completo, todas las familias de hechizos y el bot en varios pisos) y dice si alguna falla. `_test/todas.sh completo` añade el bot que juega el Mundo completo entero (unos 25 min). `_test/bot.gd` es el bot de balance: imprime una línea por minuto y cuánto dura cada jefe.

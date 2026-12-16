@@ -328,5 +328,49 @@
   "float2": 0,
   "nombre": "Poción del caos",
   "desc": "Obtienes aleatoriamente de 1 a int1 maldiciones y de 1 a int2 reliquias"
+ },
+ {
+  "id": 7,
+  "efecto": "renovacion",
+  "precio": 6,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción de renovación",
+  "desc": "Modo clásico: cambia lo que hay en las salas que aún no visitaste y renueva la tienda. Resto de modos: cambia los eventos cercanos por otros."
+ },
+ {
+  "id": 8,
+  "efecto": "cerrajera",
+  "precio": 4,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción cerrajera",
+  "desc": "Te da 2 llaves (y en el modo clásico abre la sala cerrada en la que estés)."
+ },
+ {
+  "id": 11,
+  "efecto": "levitacion",
+  "precio": 3,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción de levitación",
+  "desc": "¡Levitas! Durante 30 s (o hasta cruzar la siguiente puerta) las trampas no te afectan y vas un 20 % más rápido."
+ },
+ {
+  "id": 26,
+  "efecto": "maestro_llaves",
+  "precio": 6,
+  "int1": 1,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción del maestro de llaves",
+  "desc": "Duplica la cantidad de llaves que tengas o añade int1 si no tienes ninguna."
  }
 ]

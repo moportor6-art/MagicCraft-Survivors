@@ -120,7 +120,7 @@ func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 	tipo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(tipo)
 	var d := Label.new()
-	d.text = info.desc
+	d.text = "??? (Afasia: no puedes leer)" if partida and partida.rel.has("m_afasia") else info.desc
 	d.add_theme_font_size_override("font_size", 16)
 	d.add_theme_color_override("font_color", Color(0.85, 0.82, 0.9))
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

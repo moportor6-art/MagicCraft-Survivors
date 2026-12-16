@@ -29,6 +29,15 @@ func _ready() -> void:
 	t.add_theme_color_override("font_outline_color", Color(0.15, 0.03, 0.25))
 	t.add_theme_constant_override("outline_size", 12)
 	c.add_child(t)
+	# 1.2: cabecera de temporada del original (Halloween, Navidad, primavera, verano)
+	var tm := Datos.arte_temporada("menu")
+	if tm:
+		var bt := TextureRect.new()
+		bt.texture = tm
+		bt.custom_minimum_size = Vector2(0, 70)
+		bt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		c.add_child(bt)
 	var s := Label.new()
 	s.text = "Tus varitas lanzan solas. Tú armas la cadena."
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -76,7 +85,7 @@ func _ready() -> void:
 	c.add_child(fila)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
-	for par in [["Personajes", "res://scripts/ui/personajes.gd", fila], ["Grimorio y logros", "res://scripts/ui/grimorio.gd", fila], ["Historia", "res://scripts/ui/historia.gd", fila2], ["Nimiao", "res://scripts/ui/chica.gd", fila2], ["Laboratorio", "res://scripts/ui/laboratorio.gd", fila2]]:
+	for par in [["Personajes", "res://scripts/ui/personajes.gd", fila], ["Aspectos", "res://scripts/ui/aspectos.gd", fila], ["Grimorio y logros", "res://scripts/ui/grimorio.gd", fila], ["Historia", "res://scripts/ui/historia.gd", fila2], ["Nimiao", "res://scripts/ui/chica.gd", fila2], ["Laboratorio", "res://scripts/ui/laboratorio.gd", fila2]]:
 		var bx := Button.new()
 		bx.text = par[0]
 		bx.size_flags_horizontal = Control.SIZE_EXPAND_FILL

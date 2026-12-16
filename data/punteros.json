@@ -1,0 +1,97 @@
+[
+ {
+  "id": "Dave",
+  "nombre": "Dave the Diver",
+  "temporada": ""
+ },
+ {
+  "id": "Frog",
+  "nombre": "Rana",
+  "temporada": ""
+ },
+ {
+  "id": "Girl",
+  "nombre": "Chica",
+  "temporada": ""
+ },
+ {
+  "id": "Haoyou",
+  "nombre": "Amigo",
+  "temporada": ""
+ },
+ {
+  "id": "Huang",
+  "nombre": "Huang",
+  "temporada": ""
+ },
+ {
+  "id": "Jojo",
+  "nombre": "Jojo",
+  "temporada": ""
+ },
+ {
+  "id": "Maoniang",
+  "nombre": "Gata",
+  "temporada": ""
+ },
+ {
+  "id": "Nangua",
+  "nombre": "Calabaza",
+  "temporada": "halloween"
+ },
+ {
+  "id": "NvLiu",
+  "nombre": "NvLiu",
+  "temporada": ""
+ },
+ {
+  "id": "Origin",
+  "nombre": "Original",
+  "temporada": ""
+ },
+ {
+  "id": "Reaper",
+  "nombre": "Segador",
+  "temporada": ""
+ },
+ {
+  "id": "TVMan",
+  "nombre": "TV Man",
+  "temporada": ""
+ },
+ {
+  "id": "Taptap",
+  "nombre": "TapTap",
+  "temporada": ""
+ },
+ {
+  "id": "Tomato",
+  "nombre": "Tomate",
+  "temporada": ""
+ },
+ {
+  "id": "WormSnow",
+  "nombre": "Gusano de nieve",
+  "temporada": "navidad"
+ },
+ {
+  "id": "Xia_nan",
+  "nombre": "Verano (él)",
+  "temporada": "verano"
+ },
+ {
+  "id": "Xia_nv",
+  "nombre": "Verano (ella)",
+  "temporada": "verano"
+ },
+ {
+  "id": "Xiahe",
+  "nombre": "Verano",
+  "temporada": "verano"
+ },
+ {
+  "id": "Xueren",
+  "nombre": "Muñeco de nieve",
+  "temporada": "navidad"
+ }
+]

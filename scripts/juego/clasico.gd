@@ -49,7 +49,7 @@ func nuevo_piso() -> void:
 	combate = false
 	_jefe = null
 	var piso: int = Datos.mapa_id
-	var n := 10 + mini(4, piso / 2)
+	var n := 10 + mini(4, piso / 2) + (1 if partida.rel.has("sombrero") else 0)
 	var usadas := {Vector2i.ZERO: 0}
 	salas.append({"g": Vector2i.ZERO, "tipo": "inicio", "limpia": true, "visitada": true, "puertas": {}})
 	var intentos := 0
@@ -91,7 +91,7 @@ func nuevo_piso() -> void:
 		if i != jefe:
 			libres.append(i)
 	libres.sort_custom(func(a, b): return (salas[a].puertas as Dictionary).size() < (salas[b].puertas as Dictionary).size())
-	var especiales := ["tesoro", "tienda", "evento"] + (["desafio"] if piso >= 2 else [])
+	var especiales := ["tesoro", "tienda", "evento"] + (["desafio"] if piso >= 2 else []) + (["tienda" if randf() < 0.5 else "evento"] if partida.rel.has("orbe_mercader") else [])
 	for t in especiales:
 		if libres.is_empty():
 			break
@@ -170,12 +170,18 @@ func _cruzar(destino: int, d: String) -> void:
 	partida.balas.clear()
 	var nueva := not bool(s.visitada)
 	s.visitada = true
+	partida._al_cruzar_puerta(true)
+	if nueva and partida.rel.has("brujula") and str(s.tipo) in ["normal", "desafio"]:
+		if randf() < 0.5:
+			partida.cofres_pendientes += 1
+		else:
+			partida.crear_evento("estatua", centro(actual) + Vector2(3.0, -2.0) * PX)
 	_portal_spr.visible = portal and salas[actual].tipo == "jefe"
 	queue_redraw()
 	_refrescar_mapa()
 	if not bool(s.limpia) and str(s.tipo) in ["normal", "desafio", "jefe"]:
 		_empezar_combate()
-	elif nueva:
+	elif nueva or bool(s.get("cerrada", false)):
 		_sala_especial()
 	elif s.tipo == "tienda":
 		volver_a_tienda()
@@ -272,6 +278,9 @@ func _limpiar_sala() -> void:
 		if b.tipo == "exp" or b.tipo == "oro":
 			b.atraido = true
 	Sonido.efecto("SE_RewardShow", -4)
+	if randf() < 0.15:
+		partida.cambiar_llaves(1)
+	partida._apuesta()
 	match str(s.tipo):
 		"normal":
 			partida.mejoras_pendientes += 1
@@ -300,9 +309,15 @@ func _sala_especial() -> void:
 	var s: Dictionary = salas[actual]
 	match str(s.tipo):
 		"tesoro":
-			partida.cofres_pendientes += 1
+			# como en el original, el tesoro está cerrado con llave
+			if not partida.usar_llave():
+				s["cerrada"] = true
+				partida.hud.aviso("Sala del tesoro cerrada: necesitas una llave")
+				return
+			s["cerrada"] = false
+			partida.cofres_pendientes += 2
 			partida.dar_pocion(partida._pocion_al_azar())
-			partida.hud.aviso("Sala del tesoro: un cofre y una poción")
+			partida.hud.aviso("Sala del tesoro: 2 cofres y una poción")
 			Sonido.efecto("SE_RewardShow")
 		"tienda":
 			if not _ev_tienda.has(actual):
@@ -314,6 +329,25 @@ func _sala_especial() -> void:
 			var tipos := ["altar", "estatua", "cofre_maldito", "altar_maldito", "visitante", "sintetizador", "refundidor", "bendicion_sangre", "tienda_pociones", "manantial"]
 			var ev: Node2D = partida.crear_evento(tipos[randi() % tipos.size()], centro(actual) + Vector2(0, -1.5 * PX))
 			partida.hud.aviso("Algo te espera en esta sala")
+
+## Poción de renovación: cambia el tipo de las salas especiales sin visitar y renueva el surtido de las tiendas.
+func renovar() -> void:
+	for i in salas.size():
+		var s: Dictionary = salas[i]
+		if not bool(s.visitada) and str(s.tipo) in ["tesoro", "tienda", "evento"]:
+			s.tipo = ["tesoro", "tienda", "evento"][randi() % 3]
+	for k in _ev_tienda:
+		if is_instance_valid(_ev_tienda[k]):
+			_ev_tienda[k].remove_meta("surtido")
+	queue_redraw()
+	_refrescar_mapa()
+
+## Poción cerrajera: abre la sala del tesoro cerrada en la que estás.
+func abrir_cerrada() -> void:
+	var s: Dictionary = salas[actual]
+	if bool(s.get("cerrada", false)):
+		partida.cambiar_llaves(2 if partida.rel.has("m_cerraduras") else 1)
+		_sala_especial()
 
 func volver_a_tienda() -> void:
 	if salas[actual].tipo == "tienda" and _ev_tienda.has(actual):
@@ -381,7 +415,7 @@ func _draw() -> void:
 		draw_line(p - lado, p + lado, col, 16.0 if combate else 8.0)
 		if not combate:
 			var dest: Dictionary = salas[int(salas[actual].puertas[d])]
-			var ic := str(ICONO.get(dest.tipo, "")) if bool(dest.visitada) or dest.tipo in ["jefe", "tienda", "tesoro"] else ""
+			var ic := str(ICONO.get(dest.tipo, "")) if (bool(dest.visitada) or dest.tipo in ["jefe", "tienda", "tesoro"]) and not partida.rel.has("m_niebla") else ""
 			if ic != "":
 				draw_string(ThemeDB.fallback_font, p - dv * 1.2 * PX + Vector2(-10, 12), ic, HORIZONTAL_ALIGNMENT_CENTER, -1, 34, COLOR.get(dest.tipo, Color.WHITE))
 
@@ -446,6 +480,6 @@ func _dibujar_mapa() -> void:
 		_mapa_ui.draw_rect(Rect2(p - Vector2(t, t) / 2.0, Vector2(t, t)), col)
 		if i == actual:
 			_mapa_ui.draw_rect(Rect2(p - Vector2(t, t) / 2.0, Vector2(t, t)).grow(3), Color.WHITE, false, 2.0)
-		var ic := str(ICONO.get(s.tipo, ""))
+		var ic := str(ICONO.get(s.tipo, "")) if not partida.rel.has("m_niebla") or bool(s.visitada) else ""
 		if ic != "":
 			_mapa_ui.draw_string(ThemeDB.fallback_font, p + Vector2(-6, 7), ic, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.05, 0.05, 0.1))

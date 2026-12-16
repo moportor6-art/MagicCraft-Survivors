@@ -3622,42 +3622,6 @@
   "nombre": "Devorador eterno",
   "desc": "La codicia del Devorador por la magia no tiene fin. Ordena a los monstruos invadir otros mundos y recolectar esencia mágica, y después devora a esos mismos monstruos."
  },
- "caracol_dificil": {
-  "id": 100401,
-  "vida": 129999999,
-  "velocidad": 1.1,
-  "empuje": 0.0,
-  "vuela": false,
-  "ia": "segador",
-  "tipo": 3,
-  "restos": 0,
-  "tipo_restos": 1,
-  "sonidos_muerte": [],
-  "efecto_muerte": "",
-  "tam": 1.3650000000000002,
-  "icono": true,
-  "nombre": "Limo",
-  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo.",
-  "prob": 1
- },
- "caracol_pesadilla": {
-  "id": 100471,
-  "vida": 169999998,
-  "velocidad": 1.1,
-  "empuje": 0.0,
-  "vuela": false,
-  "ia": "segador",
-  "tipo": 3,
-  "restos": 0,
-  "tipo_restos": 1,
-  "sonidos_muerte": [],
-  "efecto_muerte": "",
-  "tam": 1.4300000000000002,
-  "icono": true,
-  "nombre": "Limo de fuego",
-  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar.",
-  "prob": 0.25
- },
  "u100403_dificil": {
   "id": 100413,
   "vida": 121,
@@ -4124,5 +4088,130 @@
   "nombre": "Productor • Li Shujian",
   "desc": "Su forma de atacar, extremadamente rastrera, hace sufrir a los jugadores.",
   "secreto": true
+ },
+ "j_tanque": {
+  "id": 505001,
+  "vida": 9000,
+  "velocidad": 2.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "lluvia",
+   "abanico",
+   "anillo"
+  ],
+  "nombre": "Tanque",
+  "desc": "Un vehículo pesado equipado con cañones y ametralladoras que alterna entre bombardeos y ráfagas de barrido.",
+  "mecanico": true
+ },
+ "j_horno": {
+  "id": 505101,
+  "vida": 8000,
+  "velocidad": 3.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "embestida",
+   "lluvia",
+   "espiral"
+  ],
+  "nombre": "Horno",
+  "desc": "Hostiga a su objetivo con embestidas y bombardeos incendiarios que dejan zonas ardientes en el suelo.",
+  "mecanico": true
+ },
+ "j_pionero": {
+  "id": 505201,
+  "vida": 9500,
+  "velocidad": 3.0,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "anillo",
+   "embestida",
+   "abanico",
+   "espiral"
+  ],
+  "nombre": "Pionero mecánico",
+  "desc": "Despliega dispositivos láser en distintas formaciones para bloquear el campo de batalla y se reposiciona con rápidas embestidas.",
+  "mecanico": true
+ },
+ "j_matriz": {
+  "id": 505401,
+  "vida": 11000,
+  "velocidad": 1.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "invocar",
+   "espiral",
+   "anillo",
+   "lluvia"
+  ],
+  "nombre": "Matriz defensiva",
+  "desc": "Se divide en varias unidades armadas que cubren juntas el campo de batalla con proyectiles y láseres.",
+  "mecanico": true
+ },
+ "j_comandante": {
+  "id": 505601,
+  "vida": 16000,
+  "velocidad": 2.8,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 4.4,
+  "patrones": [
+   "invocar",
+   "embestida",
+   "abanico",
+   "lluvia",
+   "espiral",
+   "teleporte"
+  ],
+  "nombre": "Comandante de la legión",
+  "desc": "Convoca distintas unidades de élite para realizar bombardeos coordinados, luego combina ataques de filo y disparos a corta y larga distancia.",
+  "mecanico": true
  }
 }

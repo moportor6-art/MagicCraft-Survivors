@@ -631,7 +631,12 @@
    "j_abismo",
    "j_alas",
    "j_buzo",
-   "j_devorador"
+   "j_devorador",
+   "j_tanque",
+   "j_horno",
+   "j_pionero",
+   "j_matriz",
+   "j_comandante"
   ]
  ],
  "dano_etapa": [

@@ -17,6 +17,9 @@ var chica: Array = []                # árbol de Nimiao, la chica monstruo (0.16
 var historia: Array = []             # 10 capítulos de escenas
 var cinematicas: Array = []          # 1.1: cinemáticas (diálogos del original con puesta en escena)
 var clasico := false                 # 1.1: modo clásico por salas
+var aspectos: Array = []             # 1.2: aspectos de colaboración del mago
+var punteros: Array = []             # 1.2: punteros de objetivo
+const NOMBRE_TEMPORADA := {"normal": "Normal", "halloween": "Halloween", "navidad": "Navidad", "primavera": "Año Nuevo lunar / primavera", "verano": "Verano"}
 var npcs: Array = []
 var laboratorio: Array = []          # investigaciones (0.17)
 var grupos_reliquias: Array = []
@@ -86,7 +89,7 @@ func _ready() -> void:
 	if md is Array:
 		for x in md:
 			maldiciones[int(x.id)] = x
-	for par in [["laboratorio", "res://data/laboratorio.json"], ["grupos_reliquias", "res://data/grupos_reliquias.json"], ["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["cinematicas", "res://data/cinematicas.json"], ["npcs", "res://data/npc.json"]]:
+	for par in [["laboratorio", "res://data/laboratorio.json"], ["grupos_reliquias", "res://data/grupos_reliquias.json"], ["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["cinematicas", "res://data/cinematicas.json"], ["aspectos", "res://data/aspectos.json"], ["punteros", "res://data/punteros.json"], ["npcs", "res://data/npc.json"]]:
 		var dd: Variant = _leer(par[1])
 		set(par[0], dd if dd is Array else [])
 	var pj: Variant = _leer("res://data/personajes.json")
@@ -291,7 +294,7 @@ func _cargar_progreso_desde_memoria() -> void:
 	# 0.16: núcleos del caos para Nimiao; quien ya jugaba recibe núcleos por los jefes que derrotó
 	if not progreso.has("nucleos"):
 		progreso["nucleos"] = int(float((progreso.get("stats", {}) as Dictionary).get("jefes_total", 0))) + (10 if (progreso.get("stats", {}) as Dictionary).has("partidas") else 0)
-	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas", "lab", "cines"]:
+	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas", "lab", "cines", "aspectos"]:
 		if not (progreso.get(k) is Array):
 			progreso[k] = []
 	if not progreso.has("diamantes"):
@@ -389,6 +392,65 @@ func marcar_cine(id: String) -> void:
 		progreso.cines.append(id)
 		guardar_progreso()
 
+# ---------------------------------------------------------------- 1.2: temporadas, aspectos y punteros
+## Temporada: la de Opciones, o según la fecha (Halloween, Navidad, Año Nuevo lunar, verano).
+func temporada() -> String:
+	var t := str(Opciones.v.get("temporada", "auto"))
+	if t != "auto":
+		return t
+	var f := Time.get_date_dict_from_system()
+	var m := int(f.month)
+	var d := int(f.day)
+	if (m == 10 and d >= 15) or (m == 11 and d <= 5):
+		return "halloween"
+	if m == 12 or (m == 1 and d <= 6):
+		return "navidad"
+	if (m == 1 and d >= 20) or m == 2:
+		return "primavera"
+	if m == 7 or m == 8:
+		return "verano"
+	return "normal"
+
+func aspecto_actual() -> String:
+	var a := str(progreso.get("aspecto", ""))
+	return a if a == "" or aspecto_abierto(a) else ""
+
+func aspecto_abierto(id: String) -> bool:
+	if id == "" or opciones_libre() or (progreso.get("aspectos", []) as Array).has(id):
+		return true
+	for a in aspectos:
+		if str(a.id) == id:
+			return int(a.get("coste", 0)) <= 0 or str(a.get("temporada", "")) == temporada()
+	return false
+
+func puntero_actual() -> String:
+	var p := str(progreso.get("puntero", ""))
+	return p if p != "" else "Origin"
+
+## Textura del puntero según el modo (Normal / Difícil / Pesadilla), como en el original.
+func textura_puntero() -> Texture2D:
+	var p := puntero_actual()
+	var suf: String = {"dificil": "_Hard", "pesadilla": "_Nightmare"}.get(modo, "_Normal")
+	var t := tex("res://assets/colab/punteros/Pointer_%s%s.png" % [p, suf])
+	return t if t else tex("res://assets/colab/punteros/Pointer_%s.png" % p)
+
+## Arte de temporada: cofres, pantalla de derrota y cabecera del menú.
+func arte_temporada(cual: String) -> Texture2D:
+	var t := temporada()
+	var suf: String = {"halloween": "Halloween", "navidad": "Christmas", "primavera": "Spring", "verano": "Summer"}.get(t, "")
+	match cual:
+		"cofre":
+			if suf != "" and suf != "Spring":
+				return tex("res://assets/colab/temporada/SO4_1_Close_%s.png" % suf)
+		"derrota":
+			if suf == "Halloween":
+				suf = "Holloween"
+			return tex("res://assets/colab/temporada/PlayerDeadBackCamp%s.png" % ("_" + suf if suf != "" else ""))
+		"menu":
+			if suf != "":
+				return tex("res://assets/colab/temporada/UICampSkin_%s.png" % suf)
+	return null
+
 ## Recorrido por pisos (Mundo completo o modo clásico): la build se conserva de piso en piso.
 func recorrido() -> bool:
 	return mundo or clasico
@@ -407,6 +469,9 @@ func personaje(id: int = -1) -> Dictionary:
 	return personajes[0] if not personajes.is_empty() else {}
 
 func carpeta_personaje() -> String:
+	var asp := aspecto_actual()
+	if asp != "" and ResourceLoader.exists("res://assets/aspectos/%s/GroundIdleDown.png" % asp):
+		return "res://assets/aspectos/" + asp
 	var c := "res://assets/personajes/%d" % personaje_id
 	return c if ResourceLoader.exists(c + "/GroundIdleDown.png") else "res://assets/mago"
 
@@ -434,12 +499,14 @@ func _cumple(tipo: String, n: float) -> bool:
 					return true
 			return false
 		"todos_5":
-			for i in range(1, pisos.size() + 1):
+			for i in range(1, mini(10, pisos.size()) + 1):   # los 10 pisos del mundo aéreo (no el extra)
 				if mejor_estrella(i) < 5:
 					return false
 			return true
 		"personajes": return pj_desbloqueados() >= int(n)
 		"grimorio": return grimorio_pct() >= n
+		"cines": return (progreso.get("cines", []) as Array).size() >= int(n)
+		"aspectos": return (1 if str(progreso.get("aspecto", "")) != "" else 0) >= int(n)
 	return stat(tipo) >= n
 
 func pj_desbloqueado(id: int) -> bool:

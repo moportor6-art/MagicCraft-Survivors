@@ -19,6 +19,7 @@ var v := {
 	"apuntado_manual": false, # segundo joystick (derecha) para apuntar
 	"trampas": true,          # trampas del mapa (0.18)
 	"cinematicas": "primera", # 1.1: primera (solo la primera vez) / siempre / nunca
+	"temporada": "auto",      # 1.2: auto (según la fecha) / normal / halloween / navidad / primavera / verano
 	"zona_muerta_mando": 0.2,     # todo desbloqueado (personajes y mapas) para probar
 }
 const ARCHIVO := "user://opciones.json"

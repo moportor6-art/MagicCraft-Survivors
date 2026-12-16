@@ -113,6 +113,16 @@ func _pestana_graficos() -> Control:
 	cine.selected = maxi(0, modos_cine.find(str(Opciones.v.get("cinematicas", "primera"))))
 	cine.item_selected.connect(func(i): Opciones.poner("cinematicas", modos_cine[i]))
 	c.add_child(cine)
+	c.add_child(_texto("Temporada (cofres, menú, pantalla de derrota y aspectos gratis de temporada)"))
+	var temp := OptionButton.new()
+	temp.add_theme_font_size_override("font_size", 22)
+	temp.custom_minimum_size = Vector2(0, 54)
+	var temps := ["auto", "normal", "halloween", "navidad", "primavera", "verano"]
+	for x in ["Según la fecha", "Normal", "Halloween", "Navidad", "Año Nuevo lunar / primavera", "Verano"]:
+		temp.add_item(x)
+	temp.selected = maxi(0, temps.find(str(Opciones.v.get("temporada", "auto"))))
+	temp.item_selected.connect(func(i): Opciones.poner("temporada", temps[i]))
+	c.add_child(temp)
 	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
 	c.add_child(_texto("Máximo de proyectiles en pantalla"))
 	var tope := OptionButton.new()

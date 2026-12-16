@@ -83,6 +83,10 @@ func _ready() -> void:
 		l2.add_theme_color_override("font_color", Color(1, 0.88, 0.5) if best > 0 else Color(0.85, 0.85, 0.9))
 		b.add_child(l2)
 		var id := int(p.id)
+		# 1.2: el piso extra (Legión mecánica) se abre al ganar el piso 10
+		if bool(p.get("extra", false)) and Datos.mejor_estrella(10) <= 0 and not Datos.opciones_libre():
+			b.disabled = true
+			l2.text = "Piso extra\nGana el piso 10 para abrirlo"
 		b.pressed.connect(func():
 			Sonido.efecto("SE_UIClick")
 			Datos.mapa_id = id

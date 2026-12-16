@@ -45,13 +45,17 @@ func _sprite(n: String, tam_m: float) -> Sprite2D:
 	return s
 
 func dano() -> float:
-	return 5.0 + float(partida.mapa.get("id", 1)) * 1.2
+	var m := 1.0 + (float(partida.rel.m_trampas_fuertes[0]) / 100.0 if partida.rel.has("m_trampas_fuertes") else 0.0)
+	return (5.0 + float(partida.mapa.get("id", 1)) * 1.2) * m
 
 func actualizar(delta: float) -> void:
 	_t += delta
 	_golpe_t -= delta
 	var j: Node = partida.jugador
 	var dj: Vector2 = j.position - position
+	# 2.0: con Alas de duendecillo o levitando, las trampas no te tocan (a los enemigos sí)
+	if partida.rel.has("alas") or partida._levita_t > 0.0:
+		dj = Vector2(99999, 99999)
 	match tipo:
 		"telarana":
 			if dj.length() < 1.4 * PX:

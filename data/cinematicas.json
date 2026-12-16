@@ -2170,5 +2170,290 @@
     "lado": "izq"
    }
   ]
+ },
+ {
+  "id": "dave",
+  "titulo": "Dave, el buceador",
+  "cuando": "npc:9992",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "Espera, ¿dónde estoy? ¿Sigo en la Fosa Azul?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "«Ha pasado un siglo, pero por fin ha llegado el héroe...».",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "¿Héroe? ¿Qué quiere decir eso?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Se llama inmersión narrativa.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿A ti también te trajeron aquí mientras estabas jugando a algo?",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "¿Jugando a algo? Soy un buceador.",
+    "lado": "der"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "Estaba a punto de irme a pescar, pero me atrapó un torbellino en cuanto empecé mi inmersión.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Estás en un mundo invadido por Dioses Antiguos. El tiempo y espacio son un caos.\nA lo mejor por eso estás aquí.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No es difícil regresar a tu mundo original. Derrota a los Dioses Antiguos y encontrarás la manera.",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "¿En serio? ¿Y a qué estamos esperando? ¡En marcha!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ya, bueno, eso mismo me dijeron cuando aparecí aquí y mírame.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Pero ahora que estás aquí, a lo mejor podemos resolver esto más rápido.",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "t": "Lo único que quiero es entregar el pescado antes de que abra el restaurante de sushi.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "bancho",
+  "titulo": "El restaurante de sushi",
+  "cuando": "npc:801",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Bancho? ¿Tú también estás aquí? ¿Has abierto un restaurante de sushi aquí?",
+    "lado": "izq"
+   },
+   {
+    "r": 801,
+    "n": "Bancho",
+    "t": "Acabo de prepararlo todo. Me he pasado toda la tarde desconectando en el restaurante, y en un abrir y cerrar de ojos, estoy en un sitio totalmente nuevo.",
+    "lado": "der"
+   },
+   {
+    "r": 801,
+    "n": "Bancho",
+    "t": "No importa el lugar, la misión de hacer el sushi perfecto nunca acaba.\n¡El espíritu de la cocina está vivito y coleando!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Está en su propio mundo.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Verte con tanta emoción me hace sentir mejor. ¿Puedo coger algo de sushi?",
+    "lado": "izq"
+   },
+   {
+    "r": 801,
+    "n": "Bancho",
+    "t": "Claro. El restaurante de sushi está abierto.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "raven",
+  "titulo": "Raven, de Riyado",
+  "cuando": "npc:9993",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "Espera. ¿Esto... no es la región del Castillo Negro?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿El Castillo Negro? Nunca había oído hablar de él. ¿Tú también caíste aquí de repente?",
+    "lado": "izq"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "Parece que la teletransportación se desvió mucho de su destino. Me llamo Raven y vengo de Riyado.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¡Genial! ¡Otro compañero más!",
+    "lado": "izq"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "Investigaba alteraciones mágicas en la frontera. Tras activar un dispositivo de teletransporte Etéreo de origen desconocido, acabé aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "La misión se ha interrumpido y mis compañeros han desaparecido... Esto es un desastre. Perdona, he perdido la compostura. El pánico no resolverá nada.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No pasa nada. Yo también acabé aquí con solo ir al baño.",
+    "lado": "izq"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "...De acuerdo. Ya que conoces este lugar, puedo ayudarte con mis hechizos.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Entonces toma estos hechizos. Mételos en una varita y podrás usarlos.",
+    "lado": "izq"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "Espera, ¿los hechizos se pueden meter directamente en una varita?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Sí. Solo tienes que meterlos.",
+    "lado": "izq"
+   },
+   {
+    "r": 9993,
+    "n": "Raven",
+    "t": "...Tendré que replantearme lo que significa ser «mago».",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "watson_2",
+  "titulo": "Armadura Sea Blue",
+  "cuando": "jefe_fase:j_buzo:1",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9902,
+    "n": "John Watson",
+    "t": "*Tos* ¿Así que este es el poder mágico?",
+    "lado": "der"
+   },
+   {
+    "r": 9902,
+    "n": "John Watson",
+    "t": "¡La armadura RX-93 Sea Blue eco-friendly no te dejará escapar!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "...",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Vaya hueso duro de roer...",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "watson_3",
+  "titulo": "Submarino Dekken-9",
+  "cuando": "jefe_fase:j_buzo:2",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9903,
+    "n": "John Watson",
+    "t": "¿Todavía te resistes? ¡Esto no tiene perdón!",
+    "lado": "der"
+   },
+   {
+    "r": 9903,
+    "n": "John Watson",
+    "t": "¡Prepárate para el juicio del submarino Dekken-9, fabricado con materiales ecológicos y una aleación de titanio!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No parece muy eco-friendly...",
+    "lado": "izq"
+   },
+   {
+    "r": 9903,
+    "n": "John Watson",
+    "t": "¡Vaya! ¡La magia oscura de este extraño mundo no se anda con bromas!",
+    "lado": "der"
+   },
+   {
+    "r": 9903,
+    "n": "John Watson",
+    "t": "Soy John Watson de Sea Blue...",
+    "lado": "der"
+   }
+  ]
  }
 ]

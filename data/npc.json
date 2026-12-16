@@ -284,8 +284,8 @@
  {
   "id": 801,
   "nombre": "Bancho",
-  "regalo": "cofre",
-  "desc_regalo": "Te da un cofre.",
+  "regalo": "sushi",
+  "desc_regalo": "Su sushi te cura la mitad de la vida y da +10 % de daño.",
   "frases": [
    "No importa el lugar, la misión de hacer el sushi perfecto nunca acaba.\n¡El espíritu de la cocina está vivito y coleando!",
    "Claro. El restaurante de sushi está abierto.",
@@ -339,5 +339,38 @@
    "Algunos pueden volar.",
    "En algunas zonas hay, pero necesitas autorización."
   ]
+ },
+ {
+  "id": 9992,
+  "nombre": "Dave",
+  "regalo": "pesca",
+  "desc_regalo": "Comparte su pesca: 40 monedas y una poción.",
+  "frases": [
+   "Espera, ¿dónde estoy? ¿Sigo en la Fosa Azul?",
+   "¿Héroe? ¿Qué quiere decir eso?",
+   "¿Jugando a algo? Soy un buceador.",
+   "Estaba a punto de irme a pescar, pero me atrapó un torbellino en cuanto empecé mi inmersión.",
+   "¿En serio? ¿Y a qué estamos esperando? ¡En marcha!",
+   "Lo único que quiero es entregar el pescado antes de que abra el restaurante de sushi.",
+   "He encontrado el espejo del pueblo del mar que permite viajar entre mundos.",
+   "Bueno, la magia de aquí también está muy bien. Si te apetece correr una aventura, dímelo."
+  ],
+  "colab": "Dave the Diver"
+ },
+ {
+  "id": 9993,
+  "nombre": "Raven",
+  "regalo": "hechizos",
+  "desc_regalo": "Te enseña 2 hechizos para tu bolsa.",
+  "frases": [
+   "Espera. ¿Esto... no es la región del Castillo Negro?",
+   "Parece que la teletransportación se desvió mucho de su destino. Me llamo Raven y vengo de Riyado.",
+   "Investigaba alteraciones mágicas en la frontera. Tras activar un dispositivo de teletransporte Etéreo de origen desconocido, acabé aquí.",
+   "La misión se ha interrumpido y mis compañeros han desaparecido... Esto es un desastre. Perdona, he perdido la compostura. El pánico no resolverá nada.",
+   "...De acuerdo. Ya que conoces este lugar, puedo ayudarte con mis hechizos.",
+   "Espera, ¿los hechizos se pueden meter directamente en una varita?",
+   "...Tendré que replantearme lo que significa ser «mago»."
+  ],
+  "colab": "Lost Castle 2"
  }
 ]

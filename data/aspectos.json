@@ -1,0 +1,73 @@
+[
+ {
+  "id": "",
+  "nombre": "Original",
+  "colab": "",
+  "puntero": "Origin",
+  "coste": 0
+ },
+ {
+  "id": "dave",
+  "nombre": "Dave the Diver",
+  "colab": "Dave the Diver",
+  "puntero": "Dave",
+  "coste": 400,
+  "temporada": ""
+ },
+ {
+  "id": "lc2",
+  "nombre": "Raven",
+  "colab": "Lost Castle 2",
+  "puntero": "LC2",
+  "coste": 400,
+  "temporada": ""
+ },
+ {
+  "id": "tv",
+  "nombre": "Cabeza de TV",
+  "colab": "TV Man",
+  "puntero": "TVMan",
+  "coste": 300,
+  "temporada": ""
+ },
+ {
+  "id": "tomate",
+  "nombre": "Tomate",
+  "colab": "Tomate",
+  "puntero": "Tomato",
+  "coste": 300,
+  "temporada": ""
+ },
+ {
+  "id": "rana",
+  "nombre": "Rana",
+  "colab": "Rana",
+  "puntero": "Frog",
+  "coste": 300,
+  "temporada": ""
+ },
+ {
+  "id": "calabaza",
+  "nombre": "Calabaza",
+  "colab": "Halloween",
+  "puntero": "Nangua",
+  "coste": 300,
+  "temporada": "halloween"
+ },
+ {
+  "id": "gata",
+  "nombre": "Gata",
+  "colab": "Maoniang",
+  "puntero": "Maoniang",
+  "coste": 300,
+  "temporada": ""
+ },
+ {
+  "id": "caballo",
+  "nombre": "Caballo",
+  "colab": "Año Nuevo lunar",
+  "puntero": "Origin",
+  "coste": 300,
+  "temporada": "primavera"
+ }
+]
