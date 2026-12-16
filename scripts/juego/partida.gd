@@ -2,6 +2,8 @@ extends Node2D
 ## Partida de 30 minutos en el primer piso (tema 3 del original: bosque de setas y velas).
 
 const PX := 64.0
+## Las clases nuevas desde la 0.2 se cargan con preload: la APK 0.2 no conoce sus class_name.
+const INVOCACION := preload("res://scripts/juego/invocacion.gd")
 const CELDA := 128.0
 
 var jugador: Jugador
@@ -554,7 +556,7 @@ func _invocar(d: Dictionary) -> void:
 	if invocaciones.size() >= 12:
 		invocaciones[0].terminar()
 	for k in maxi(1, int(d.cantidad)) if d.comp == "inv_pilar" else 1:
-		var inv := Invocacion.new()
+		var inv: Node2D = INVOCACION.new()
 		_capa_mundo.add_child(inv)
 		inv.iniciar(d.duplicate(), jugador.position + Vector2.from_angle(randf() * TAU) * 60.0, self)
 		invocaciones.append(inv)

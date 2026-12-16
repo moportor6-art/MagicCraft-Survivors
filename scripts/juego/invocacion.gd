@@ -1,4 +1,3 @@
-class_name Invocacion
 extends Node2D
 ## Criatura invocada por un hechizo: acompaña al mago y ataca sola.
 ## Cada invocación usa el daño del hechizo original; su aspecto es el icono del hechizo hasta que lleguen
