@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.1.2 — HUD por piezas sueltas
+
+- **El editor de HUD ya separa cada valor**: antes "Vida y nivel" movía juntos el nivel, la barra de vida, las reliquias y los FPS, y "Bajas y monedas" movía juntas las bajas, las monedas y las llaves. Ahora cada uno es un recuadro propio: **Nivel, Vida, Reliquias, FPS, Bajas, Monedas y Llaves**, cada uno con su posición y su tamaño.
+- **Las reliquias ya no se montan sobre las bajas y las monedas**: van en filas (10 por fila en horizontal, 8 en vertical) que bajan al llenarse.
+- Nueva colocación por defecto; el minimapa y la barra de jefe se apartan de las reliquias (solo si seguían en su sitio de siempre).
+- Los HUD ya guardados conservan todo lo demás; solo la vida y las bajas vuelven a su sitio por defecto, porque cambió lo que contienen.
+- Las Llaves y los FPS se ven en el editor aunque no tengas llaves o tengas los FPS apagados, para poder colocarlos.
+- Nueva prueba automática: ninguna pieza del HUD se pisa con otra con 25 reliquias, y mover una no mueve las demás.
+
 ## 2.1.1 — Arreglos de visibilidad (auditoría)
 
 - **Altares, mercaderes, estatuas y demás eventos se ven otra vez**: estaban dibujados por debajo del suelo (los 17 tipos de evento y las trampas). Seguían funcionando, pero no se veían.

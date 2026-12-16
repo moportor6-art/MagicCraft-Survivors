@@ -155,9 +155,8 @@ func _aplicar_preajuste(n: String) -> void:
 					base[k][2] = 1.25
 		"Zurdo":
 			# varitas a la izquierda y joystick a la derecha
-			base["varitas"][0] = 1.0 - float(base["varitas"][0])
-			base["estado"][0] = 1.0 - float(base["estado"][0])
-			base["datos"][0] = 1.0 - float(base["datos"][0])
+			for k in ["varitas", "nivel", "estado", "reliquias", "datos", "monedas", "llaves"]:
+				base[k][0] = 1.0 - float(base[k][0])
 			base["joystick"] = "derecha"
 		"Mínimo":
 			for k in base:

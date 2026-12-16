@@ -9,7 +9,9 @@ var _vida_txt: Label
 var _exp: ProgressBar
 var _nivel: Label
 var _tiempo: Label
-var _datos: Label
+var _bajas: Label
+var _monedas: Label
+var _llaves: Label
 var _varitas_box: VBoxContainer
 var _jefe_box: Control
 var _jefe_bar: ProgressBar
@@ -33,7 +35,7 @@ func ocultar_estado(si: bool) -> void:
 	if si == _oculto:
 		return
 	_oculto = si
-	for k in ["estado", "datos"]:
+	for k in ["estado", "datos", "monedas", "llaves"]:
 		if bloques.has(k):
 			bloques[k].visible = not si
 
@@ -41,16 +43,17 @@ func apuntando() -> bool:
 	return _apu_dedo != -1
 var _sacudida := 0.0
 var _pausa: Control
-var _reliq_box: HBoxContainer
+var _reliq_box: HFlowContainer
 var _fps: Label
 const RADIO_JOY := 90.0
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
+## 2.1.2: "estado" y "datos" se separan en piezas sueltas (nivel, vida, reliquias, FPS, bajas, monedas, llaves).
+const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.7, 0.86, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.82, 0.8, 1.0], "joystick": "libre"},
+	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.7, 0.86, 1.0], "joystick": "libre"},
+	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.82, 0.8, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -80,12 +83,29 @@ func _cargar_perfiles() -> void:
 			if perfiles.has(o):
 				perfiles[o]["joystick"] = "libre"
 		perfiles["v04"] = true
-	for o in POR_DEFECTO:
-		if not perfiles.has(o):
-			perfiles[o] = POR_DEFECTO[o].duplicate(true)
+	# 2.1.2: "estado" y "datos" ya no son bloques agrupados; sus posiciones viejas no valen para las piezas sueltas
+	if not perfiles.has("v212"):
+		for clave in ["horizontal", "vertical", "pc"]:
+			if perfiles.has(clave) and perfiles[clave] is Dictionary:
+				var o2 := "vertical" if clave == "vertical" else "horizontal"
+				for k in ["estado", "datos"]:
+					perfiles[clave][k] = POR_DEFECTO[o2][k].duplicate()
+				# minimapa y barra de jefe se apartan de las reliquias si seguían en su sitio de antes
+				var viejos := {"horizontal": {"minimapa": [0.07, 0.32]}, "vertical": {"minimapa": [0.12, 0.17], "jefe": [0.5, 0.085]}}
+				for k in viejos[o2]:
+					var d = perfiles[clave].get(k)
+					if d is Array and is_equal_approx(float(d[0]), viejos[o2][k][0]) and is_equal_approx(float(d[1]), viejos[o2][k][1]):
+						d[0] = POR_DEFECTO[o2][k][0]; d[1] = POR_DEFECTO[o2][k][1]
+		perfiles["v212"] = true
+	for clave in ["horizontal", "vertical", "pc"]:
+		var o := "vertical" if clave == "vertical" else "horizontal"
+		if not perfiles.has(clave):
+			if clave == "pc":
+				continue
+			perfiles[clave] = POR_DEFECTO[o].duplicate(true)
 		for k in POR_DEFECTO[o]:
-			if not perfiles[o].has(k):
-				perfiles[o][k] = POR_DEFECTO[o][k]
+			if not perfiles[clave].has(k):
+				perfiles[clave][k] = POR_DEFECTO[o][k] if not (POR_DEFECTO[o][k] is Array) else POR_DEFECTO[o][k].duplicate()
 
 func guardar_perfiles() -> void:
 	var f := FileAccess.open(ARCHIVO_HUD, FileAccess.WRITE)
@@ -104,6 +124,11 @@ func tam_bloque(k: String) -> Vector2:
 func aplicar_perfil() -> void:
 	var vp := get_viewport().get_visible_rect().size
 	var pf := perfil()
+	# reliquias: 10 por fila en horizontal y 8 en vertical
+	if bloques.has("reliquias"):
+		var ancho := (8 if orientacion() == "vertical" else 10) * FILA_RELIQ
+		bloques["reliquias"].custom_minimum_size.x = ancho
+		_reliq_box.size = Vector2(ancho, _reliq_box.size.y)
 	for k in bloques:
 		var d: Array = pf.get(k, POR_DEFECTO[orientacion()][k])
 		var b: Control = bloques[k]
@@ -111,9 +136,15 @@ func aplicar_perfil() -> void:
 		b.scale = Vector2(esc, esc)
 		var t := tam_bloque(k) * esc
 		var pos := Vector2(float(d[0]) * vp.x, float(d[1]) * vp.y) - t / 2.0
+		if k == "reliquias":
+			# crece hacia abajo al llenarse de filas: se ancla por la primera fila
+			pos.y = float(d[1]) * vp.y - FILA_RELIQ * esc / 2.0
 		pos.x = clampf(pos.x, 4.0, maxf(4.0, vp.x - t.x - 4.0))
 		pos.y = clampf(pos.y, 14.0, maxf(14.0, vp.y - t.y - 4.0))
 		b.position = pos
+
+const FILA_RELIQ := 36.0
+const RELIQ_POR_FILA := 10
 
 func _bloque(k: String, raiz: Control) -> Control:
 	var b := Control.new()
@@ -135,26 +166,34 @@ func _ready() -> void:
 	_exp.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_exp.offset_bottom = 12
 	raiz.add_child(_exp)
-	# vida y nivel
-	var be := _bloque("estado", raiz)
-	be.custom_minimum_size = Vector2(270, 100)
+	# nivel
+	var bn := _bloque("nivel", raiz)
+	bn.custom_minimum_size = Vector2(96, 30)
 	_nivel = _texto(22)
-	be.add_child(_nivel)
+	bn.add_child(_nivel)
+	# vida
+	var be := _bloque("estado", raiz)
+	be.custom_minimum_size = Vector2(260, 22)
 	_vida = _barra(Color(0.9, 0.22, 0.3), Color(0.15, 0.05, 0.08, 0.85))
-	_vida.position = Vector2(0, 32)
 	_vida.size = Vector2(260, 22)
 	be.add_child(_vida)
 	_vida_txt = _texto(16)
-	_vida_txt.position = Vector2(8, 33)
+	_vida_txt.position = Vector2(8, 1)
 	be.add_child(_vida_txt)
-	_reliq_box = HBoxContainer.new()
-	_reliq_box.position = Vector2(0, 62)
-	_reliq_box.add_theme_constant_override("separation", 2)
+	# reliquias: filas de 10 que bajan al llenarse (ya no se montan sobre bajas y monedas)
+	var br := _bloque("reliquias", raiz)
+	br.custom_minimum_size = Vector2(RELIQ_POR_FILA * FILA_RELIQ, FILA_RELIQ)
+	_reliq_box = HFlowContainer.new()
+	_reliq_box.size = Vector2(RELIQ_POR_FILA * FILA_RELIQ, FILA_RELIQ)
+	_reliq_box.add_theme_constant_override("h_separation", 2)
+	_reliq_box.add_theme_constant_override("v_separation", 2)
 	_reliq_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	be.add_child(_reliq_box)
+	br.add_child(_reliq_box)
+	# FPS y contadores
+	var bf := _bloque("fps", raiz)
+	bf.custom_minimum_size = Vector2(300, 22)
 	_fps = _texto(14)
-	_fps.position = Vector2(0, 100)
-	be.add_child(_fps)
+	bf.add_child(_fps)
 	# tiempo
 	var bt := _bloque("tiempo", raiz)
 	bt.custom_minimum_size = Vector2(200, 46)
@@ -162,13 +201,10 @@ func _ready() -> void:
 	_tiempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tiempo.size = Vector2(200, 46)
 	bt.add_child(_tiempo)
-	# bajas y monedas
-	var bd := _bloque("datos", raiz)
-	bd.custom_minimum_size = Vector2(230, 30)
-	_datos = _texto(18)
-	_datos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_datos.size = Vector2(230, 30)
-	bd.add_child(_datos)
+	# bajas, monedas y llaves (cada una por separado)
+	_bajas = _dato("datos", raiz)
+	_monedas = _dato("monedas", raiz)
+	_llaves = _dato("llaves", raiz)
 	# botón de pausa
 	var bpz := _bloque("pausa", raiz)
 	bpz.custom_minimum_size = Vector2(58, 54)
@@ -225,7 +261,7 @@ func _ready() -> void:
 	bpo.add_child(_pociones_box)
 	# escudo encima de la barra de vida
 	_escudo_bar = _barra(Color(0.55, 0.75, 1.0, 0.85), Color(0, 0, 0, 0))
-	_escudo_bar.position = Vector2(0, 32)
+	_escudo_bar.position = Vector2(0, 0)
 	_escudo_bar.size = Vector2(260, 8)
 	be.add_child(_escudo_bar)
 	# minimapa (0.9): enemigos, élites, jefe y eventos alrededor del mago
@@ -345,6 +381,15 @@ func _barra(fg: Color, bg: Color) -> ProgressBar:
 	b.add_theme_stylebox_override("background", g)
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return b
+
+func _dato(k: String, raiz: Control) -> Label:
+	var b := _bloque(k, raiz)
+	b.custom_minimum_size = Vector2(100, 30)
+	var l := _texto(18)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(100, 30)
+	b.add_child(l)
+	return l
 
 func _texto(t: int) -> Label:
 	var l := Label.new()
@@ -526,9 +571,13 @@ func _process(delta: float) -> void:
 		_tiempo.text = ("Final · %02d:%02d" % [t / 60, t % 60]) if partida.en_final else "Clásico · Piso %d/10 · %02d:%02d" % [Datos.mapa_id, t / 60, t % 60]
 	if _minimapa and partida.cl == null:
 		_minimapa.visible = not partida.rel.has("m_niebla")   # 2.0: Puerta de niebla
-	_datos.text = "☠ %d    ● %d" % [partida.bajas, partida.oro] + (("    Llaves %d" % partida.llaves) if partida.llaves > 0 else "")
+	_bajas.text = "☠ %d" % partida.bajas
+	_monedas.text = "● %d" % partida.oro
+	_llaves.text = "Llaves %d" % partida.llaves
+	# sin llaves no se ve, salvo en el editor de HUD para poder colocarlo
+	_llaves.visible = partida.llaves > 0 or editor != null
 	_refrescar_varitas()
-	_fps.visible = bool(Opciones.v.get("mostrar_fps", false))
+	_fps.visible = bool(Opciones.v.get("mostrar_fps", false)) or editor != null
 	if _fps.visible:
 		_fps.text = "FPS %d · enemigos %d · hechizos %d" % [Engine.get_frames_per_second(), partida.enemigos.size(), partida.proyectiles.size()]
 	if _jefe and is_instance_valid(_jefe) and _jefe.vivo:
