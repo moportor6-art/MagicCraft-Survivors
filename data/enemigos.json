@@ -1293,7 +1293,7 @@
   "desc": "Una criatura capaz de atravesar libremente el límite del Vacío, escupiendo bolas del Vacío que contaminan el suelo."
  },
  "j_gusano": {
-  "id": 500401,
+  "id": 500901,
   "vida": 6000,
   "velocidad": 1.6,
   "empuje": 0.0,
@@ -1317,8 +1317,8 @@
    "idle": "Body_Idle",
    "ataque": "Body_Beat"
   },
-  "nombre": "El Indescriptible",
-  "desc": "Una criatura maligna a la que le crecen tentáculos por todo su cuerpo."
+  "nombre": "Calamar gigante",
+  "desc": "Un calamar excepcionalmente grande. Su cuerpo es blando, pero sus dientes son afilados. Se dice que su intenso sabor a cloruro de amonio lo hace incomestible."
  },
  "j_mago": {
   "id": 501501,
@@ -1401,8 +1401,8 @@
   "desc": "Una bestia guardiana gigante domesticada por el Mago corrupto Sabur. La corrupción de los Dioses Antiguos la volvió aún más feroz."
  },
  "j_abismo": {
-  "id": 301001,
-  "vida": 26000,
+  "id": 500501,
+  "vida": 14000,
   "velocidad": 2.6,
   "empuje": 0.0,
   "vuela": false,
@@ -1421,8 +1421,8 @@
    "lluvia",
    "teleporte"
   ],
-  "nombre": "Alas pálidas",
-  "desc": "Monstruos voladores antiguos que sobresalen en combate aéreo."
+  "nombre": "Señor del abismo",
+  "desc": "Monstruo marino gigante que domina el poder del agua."
  },
  "segador": {
   "id": 509901,
@@ -1458,8 +1458,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Araña",
-  "desc": "Arañas afectadas por la energía de los Dioses antiguos que se encuentran normalmente en el bosque. Son mucho más grandes que las del mundo del protagonista.",
+  "nombre": "Araña saltarina",
+  "desc": "Tras haber sido afectadas por el poder de los Dioses antiguos, las arañas saltarinas cazan dando saltos agresivos.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1479,8 +1479,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Araña",
-  "desc": "Arañas afectadas por la energía de los Dioses antiguos que se encuentran normalmente en el bosque. Son mucho más grandes que las del mundo del protagonista.",
+  "nombre": "Araña de patas largas",
+  "desc": "Araña saltarina mutada con patas largas que le permiten moverse más rápido.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1500,8 +1500,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Araña de ojos rojos",
-  "desc": "Arañas rojas mutadas capaces de lanzar balas de magia roja por su único ojo.",
+  "nombre": "Araña venenosa",
+  "desc": "Sujetos verdes mutados de las arañas saltarinas y afectados por cristales venenosos que pueden disparar balas mágicas venenosas.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1521,8 +1521,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Araña de ojos rojos",
-  "desc": "Arañas rojas mutadas capaces de lanzar balas de magia roja por su único ojo.",
+  "nombre": "Araña venenosa de patas largas",
+  "desc": "Araña venenosa mutada con patas largas que le permiten moverse más rápido.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1563,8 +1563,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Limo",
-  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo.",
+  "nombre": "Limo de fuego",
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar.",
   "icono": true,
   "prob": 0.25,
   "tam": 1.1
@@ -1584,8 +1584,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Limo mucoso",
-  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan mucosidad en el suelo.",
+  "nombre": "Limo mucoso grande",
+  "desc": "Individuos grandes entre los limos mucosos. Se reproducen escupiendo individuos más pequeños.",
   "icono": true,
   "prob": 1,
   "tam": 1.05
@@ -1605,8 +1605,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Limo mucoso",
-  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan mucosidad en el suelo.",
+  "nombre": "Limo de fuego",
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar.",
   "icono": true,
   "prob": 0.25,
   "tam": 1.1
@@ -1626,8 +1626,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Limo grande",
-  "desc": "Individuos grandes entre los limos. Se reproducen escupiendo individuos más pequeños.",
+  "nombre": "Rey limo",
+  "desc": "Un limo gigante raro que reina entre los limos por su impresionante tamaño.",
   "icono": true,
   "prob": 0.3,
   "tam": 1.05
@@ -1647,8 +1647,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Limo grande",
-  "desc": "Individuos grandes entre los limos. Se reproducen escupiendo individuos más pequeños.",
+  "nombre": "Limo de fuego grande",
+  "desc": "Individuos grandes entre los limos de fuego que se reproducen escupiendo individuos más pequeños.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1667,8 +1667,8 @@
    "SE_Dead_Flesh"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Mosca carnívora",
-  "desc": "Criaturas parásitas tímidas que buscan refugio cerca de otros seres vivos.",
+  "nombre": "Mosca carnívora molesta",
+  "desc": "Mosca carnívora con otra estrategia de supervivencia: rodear al enemigo e interrumpir sus acciones.",
   "icono": true,
   "prob": 0.7,
   "tam": 1.05
@@ -1687,8 +1687,8 @@
    "SE_Dead_Flesh"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Mosca carnívora",
-  "desc": "Criaturas parásitas tímidas que buscan refugio cerca de otros seres vivos.",
+  "nombre": "Mosca carnívora molesta",
+  "desc": "Mosca carnívora con otra estrategia de supervivencia: rodear al enemigo e interrumpir sus acciones.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1707,8 +1707,8 @@
    "SE_Dead_Flesh"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Mosca carnívora malévola",
-  "desc": "Una mosca carnívora con una gran boca que puede escupir balas mágicas para protegerse a sí misma y a su huésped.",
+  "nombre": "Mosca carnívora malévola molesta",
+  "desc": "Mosca carnívora malévola con otra estrategia de supervivencia: rodear al enemigo e interrumpir sus acciones.",
   "icono": true,
   "prob": 0.7,
   "tam": 1.05
@@ -1727,8 +1727,8 @@
    "SE_Dead_Flesh"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Mosca carnívora malévola",
-  "desc": "Una mosca carnívora con una gran boca que puede escupir balas mágicas para protegerse a sí misma y a su huésped.",
+  "nombre": "Mosca carnívora malévola molesta",
+  "desc": "Mosca carnívora malévola con otra estrategia de supervivencia: rodear al enemigo e interrumpir sus acciones.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1748,8 +1748,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Hongo infeccioso",
-  "desc": "Cazadores fúngicos mutantes. Atraen a sus compañeros de una manera especial.",
+  "nombre": "Hongo de esporas",
+  "desc": "El sujeto más mutado entre los hongos infecciosos. Libera esporas curativas para sanar a los aliados tras su muerte.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1769,8 +1769,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Hongo infeccioso",
-  "desc": "Cazadores fúngicos mutantes. Atraen a sus compañeros de una manera especial.",
+  "nombre": "Hongo jugoso",
+  "desc": "Una variedad de hongo particularmente jugosa. La niebla de esporas húmedas que emite dura más tiempo.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1790,8 +1790,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Hongo mutante",
-  "desc": "Aberraciones entre los hongos infecciosos que prefieren cazar disparando balas mágicas.",
+  "nombre": "Hongo de esporas mutante",
+  "desc": "El sujeto más mutado entre los hongos mutantes. Libera esporas curativas para sanar a los aliados tras su muerte.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1811,8 +1811,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Hongo mutante",
-  "desc": "Aberraciones entre los hongos infecciosos que prefieren cazar disparando balas mágicas.",
+  "nombre": "Hongo jugoso mutante",
+  "desc": "Una variedad de hongo mutado particularmente jugosa. La niebla de esporas húmedas que emite dura más tiempo.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1832,8 +1832,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Orbe recolector",
-  "desc": "Criaturas reptantes en la base de la cadena alimentaria. Se alimentan mientras excretan la magia de su comida en el entorno circundante.",
+  "nombre": "Orbe recolector de cuello largo",
+  "desc": "Una variante del orbe recolector. La bala mágica expulsada desde su boquilla alargada rebota al aterrizar.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1853,8 +1853,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Orbe recolector",
-  "desc": "Criaturas reptantes en la base de la cadena alimentaria. Se alimentan mientras excretan la magia de su comida en el entorno circundante.",
+  "nombre": "Orbe recolector de cuello largo",
+  "desc": "Una variante del orbe recolector. La bala mágica expulsada desde su boquilla alargada rebota al aterrizar.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1874,8 +1874,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Orbe recolector mucoso",
-  "desc": "Un orbe recolector que ha ingerido cristales de limo. Escupe balas mágicas con atributos de limo y deja limo en el suelo.",
+  "nombre": "Orbe recolector mucoso de cuello largo",
+  "desc": "Una variante del orbe recolector mucoso. La bala mágica expulsada desde su boquilla alargada rebota al aterrizar.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1895,8 +1895,8 @@
    "SE_Dead_Flesh2"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Orbe recolector mucoso",
-  "desc": "Un orbe recolector que ha ingerido cristales de limo. Escupe balas mágicas con atributos de limo y deja limo en el suelo.",
+  "nombre": "Orbe recolector mucoso de cuello largo",
+  "desc": "Una variante del orbe recolector mucoso. La bala mágica expulsada desde su boquilla alargada rebota al aterrizar.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -1915,8 +1915,8 @@
    "SE_Dead_Rock"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Roca aturdidora",
-  "desc": "Una criatura de piedra capaz de distorsionar las leyes de la física. Al ser atacada, invierte la fuerza de retroceso que recibe.",
+  "nombre": "Roca crítica",
+  "desc": "Una roca aturdidora llena de energía inestable que puede causar una explosión cuando muere.",
   "icono": true,
   "prob": 0.9,
   "tam": 1.05
@@ -1935,8 +1935,8 @@
    "SE_Dead_Rock"
   ],
   "efecto_muerte": "EF_Dead_Blood",
-  "nombre": "Roca aturdidora",
-  "desc": "Una criatura de piedra capaz de distorsionar las leyes de la física. Al ser atacada, invierte la fuerza de retroceso que recibe.",
+  "nombre": "Roca crítica",
+  "desc": "Una roca aturdidora llena de energía inestable que puede causar una explosión cuando muere.",
   "icono": true,
   "prob": 0.8,
   "tam": 1.1
@@ -2039,8 +2039,8 @@
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.2389999999999999,
   "icono": true,
-  "nombre": "Espectro",
-  "desc": "Una criatura formada por almas humanas que alberga simplemente odio hacia los vivos.",
+  "nombre": "Espectro sombrío",
+  "desc": "Fantasmas resentidos capaces de realizar evasiones de sombra.",
   "prob": 0.9
  },
  "u102101_pesadilla": {
@@ -2059,8 +2059,8 @@
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.298,
   "icono": true,
-  "nombre": "Espectro",
-  "desc": "Una criatura formada por almas humanas que alberga simplemente odio hacia los vivos.",
+  "nombre": "Espectro del Vacío",
+  "desc": "Fantasmas con el poder del Vacío que pueden adoptar una forma del Vacío cuando se alejan de sus enemigos.",
   "prob": 0.8
  },
  "u101802_dificil": {
@@ -2119,8 +2119,8 @@
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.302,
   "icono": true,
-  "nombre": "Espectro brillante",
-  "desc": "Fantasmas poderosos capaces de teletransportarse.",
+  "nombre": "Espectro sombrío brillante",
+  "desc": "Fantasmas resentidos y brillantes capaces de realizar evasiones de sombra.",
   "prob": 0.9
  },
  "u102102_pesadilla": {
@@ -2139,8 +2139,8 @@
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.364,
   "icono": true,
-  "nombre": "Espectro brillante",
-  "desc": "Fantasmas poderosos capaces de teletransportarse.",
+  "nombre": "Espectro del Vacío brillante",
+  "desc": "Fantasmas brillantes con el poder del Vacío que pueden adoptar una forma del Vacío cuando se alejan de sus enemigos.",
   "prob": 0.8
  },
  "u101902_dificil": {
@@ -2201,8 +2201,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2705,
   "icono": true,
-  "nombre": "Bola saltarina de larvas chupasangre",
-  "desc": "Un orbe carnoso a punto de estallar. Su interior es un nido para larvas chupasangre.",
+  "nombre": "Bola saltarina de larvas chupasangre grande",
+  "desc": "Una pelota saltarina de larvas chupasangre más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
   "prob": 0.2
  },
  "u101502_pesadilla": {
@@ -2221,8 +2221,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.331,
   "icono": true,
-  "nombre": "Bola saltarina de larvas chupasangre",
-  "desc": "Un orbe carnoso a punto de estallar. Su interior es un nido para larvas chupasangre.",
+  "nombre": "Bola saltarina de larvas chupasangre grande",
+  "desc": "Una pelota saltarina de larvas chupasangre más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
   "prob": 0.8
  },
  "u100601_dificil": {
@@ -2321,8 +2321,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2705,
   "icono": true,
-  "nombre": "Bola saltarina",
-  "desc": "Un orbe carnoso a punto de estallar. Es mejor no situarse en su misma línea horizontal o vertical.",
+  "nombre": "Bola saltarina grande",
+  "desc": "Una pelota saltarina más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
   "prob": 0.2
  },
  "u101501_pesadilla": {
@@ -2341,8 +2341,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.331,
   "icono": true,
-  "nombre": "Bola saltarina",
-  "desc": "Un orbe carnoso a punto de estallar. Es mejor no situarse en su misma línea horizontal o vertical.",
+  "nombre": "Bola saltarina grande",
+  "desc": "Una pelota saltarina más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
   "prob": 0.8
  },
  "u101301_dificil": {
@@ -2444,8 +2444,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2915,
   "icono": true,
-  "nombre": "Murciélago aullador macho",
-  "desc": "El espécimen macho del murciélago aullador. Es más grande y con gritos aún más penetrantes.",
+  "nombre": "Murciélago circundante macho",
+  "desc": "Murciélagos aulladores macho que giran alrededor de su objetivo haciendo que sea aún más difícil librarse de ellos.",
   "prob": 0.9
  },
  "u102702_pesadilla": {
@@ -2465,8 +2465,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.353,
   "icono": true,
-  "nombre": "Murciélago aullador macho",
-  "desc": "El espécimen macho del murciélago aullador. Es más grande y con gritos aún más penetrantes.",
+  "nombre": "Murciélago circundante macho",
+  "desc": "Murciélagos aulladores macho que giran alrededor de su objetivo haciendo que sea aún más difícil librarse de ellos.",
   "prob": 0.8
  },
  "u103701_dificil": {
@@ -2568,8 +2568,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.1969999999999998,
   "icono": true,
-  "nombre": "Murciélago aullador",
-  "desc": "Una criatura voladora que vive en el Vacío capaz de emitir gritos mágicos.",
+  "nombre": "Murciélago circundante",
+  "desc": "Murciélagos aulladores que giran alrededor de su objetivo haciendo que sea aún más difícil librarse de ellos.",
   "prob": 0.9
  },
  "u102701_pesadilla": {
@@ -2589,8 +2589,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.254,
   "icono": true,
-  "nombre": "Murciélago aullador",
-  "desc": "Una criatura voladora que vive en el Vacío capaz de emitir gritos mágicos.",
+  "nombre": "Murciélago circundante",
+  "desc": "Murciélagos aulladores que giran alrededor de su objetivo haciendo que sea aún más difícil librarse de ellos.",
   "prob": 0.8
  },
  "u102402_dificil": {
@@ -2732,8 +2732,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.1969999999999998,
   "icono": true,
-  "nombre": "Ojo sangriento",
-  "desc": "Criaturas flotando en el Vacío con órganos similares a ojos capaces de disparar balas de energía concentrada.",
+  "nombre": "Ojo rastreador",
+  "desc": "Ojos sangrientos más poderosos. Las balas disparadas pueden generar trayectorias breves para bloquear temporalmente el campo de batalla.",
   "prob": 0.9
  },
  "u102501_pesadilla": {
@@ -2753,8 +2753,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.254,
   "icono": true,
-  "nombre": "Ojo sangriento",
-  "desc": "Criaturas flotando en el Vacío con órganos similares a ojos capaces de disparar balas de energía concentrada.",
+  "nombre": "Ojo rastreador",
+  "desc": "Ojos sangrientos más poderosos. Las balas disparadas pueden generar trayectorias breves para bloquear temporalmente el campo de batalla.",
   "prob": 0.8
  },
  "u103001_dificil": {
@@ -2774,8 +2774,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.218,
   "icono": true,
-  "nombre": "Carcelero encadenado",
-  "desc": "Una criatura mágica capaz de crear ilusiones para confundir a los objetivos. Todas las ilusiones están unidas por cadenas mágicas.",
+  "nombre": "Carcelero de cadena larga",
+  "desc": "Carceleros encadenados mejorados capaces de generar más grilletes.",
   "prob": 0.9
  },
  "u103001_pesadilla": {
@@ -2795,8 +2795,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.276,
   "icono": true,
-  "nombre": "Carcelero encadenado",
-  "desc": "Una criatura mágica capaz de crear ilusiones para confundir a los objetivos. Todas las ilusiones están unidas por cadenas mágicas.",
+  "nombre": "Carcelero de cadena larga",
+  "desc": "Carceleros encadenados mejorados capaces de generar más grilletes.",
   "prob": 0.8
  },
  "u102801_dificil": {
@@ -2816,8 +2816,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3650000000000002,
   "icono": true,
-  "nombre": "Deambulador",
-  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos reunidos. Si no se elimina rápidamente, pronto arrasará todo a su paso.",
+  "nombre": "Deambulador pegajoso",
+  "desc": "Deambulador parcialmente pegajoso que tiene la posibilidad de producir individuos grandes y poderosos.",
   "prob": 0.9
  },
  "u102801_pesadilla": {
@@ -2837,8 +2837,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.4300000000000002,
   "icono": true,
-  "nombre": "Deambulador",
-  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos reunidos. Si no se elimina rápidamente, pronto arrasará todo a su paso.",
+  "nombre": "Deambulador pegajoso",
+  "desc": "Deambulador parcialmente pegajoso que tiene la posibilidad de producir individuos grandes y poderosos.",
   "prob": 0.8
  },
  "u103102_dificil": {
@@ -3025,8 +3025,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3125,
   "icono": true,
-  "nombre": "Corazón de carne y sangre",
-  "desc": "Lo único que hace esta criatura parecida a un corazón es emitir constantemente vitalidad a su alrededor. En el Vacío, la vida ha sido distorsionada en tales formas.",
+  "nombre": "Corazón mucoso",
+  "desc": "Un corazón de sangre y carne que ha sido infectado y continuamente exuda mucosidad. Aquellos que entren en su rango serán afectados por el efecto de desaceleración.",
   "prob": 0.9
  },
  "u103301_pesadilla": {
@@ -3045,8 +3045,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.375,
   "icono": true,
-  "nombre": "Corazón de carne y sangre",
-  "desc": "Lo único que hace esta criatura parecida a un corazón es emitir constantemente vitalidad a su alrededor. En el Vacío, la vida ha sido distorsionada en tales formas.",
+  "nombre": "Corazón mucoso",
+  "desc": "Un corazón de sangre y carne que ha sido infectado y continuamente exuda mucosidad. Aquellos que entren en su rango serán afectados por el efecto de desaceleración.",
   "prob": 0.8
  },
  "u102802_dificil": {
@@ -3066,8 +3066,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3650000000000002,
   "icono": true,
-  "nombre": "Deambulador mutante",
-  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos mutados. Si no se elimina rápidamente, pronto lo inundarán todo.",
+  "nombre": "Deambulador pegajoso mutante",
+  "desc": "Deambulador mutado parcialmente pegajoso que tiene la posibilidad de producir individuos grandes y poderosos.",
   "prob": 0.9
  },
  "u102802_pesadilla": {
@@ -3087,8 +3087,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.4300000000000002,
   "icono": true,
-  "nombre": "Deambulador mutante",
-  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos mutados. Si no se elimina rápidamente, pronto lo inundarán todo.",
+  "nombre": "Deambulador pegajoso mutante",
+  "desc": "Deambulador mutado parcialmente pegajoso que tiene la posibilidad de producir individuos grandes y poderosos.",
   "prob": 0.8
  },
  "caracol": {
@@ -3105,6 +3105,969 @@
   "efecto_muerte": "",
   "tam": 1.3,
   "icono": true,
-  "nombre": "Caracol incansable"
+  "nombre": "Limo",
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo."
+ },
+ "u100403": {
+  "id": 100403,
+  "vida": 31,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.13,
+  "icono": true,
+  "nombre": "Limo venenoso",
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan veneno en el suelo."
+ },
+ "u103401": {
+  "id": 103401,
+  "vida": 112,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 0,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "",
+  "tam": 1.3,
+  "icono": true,
+  "nombre": "Monstruo explosivo",
+  "desc": "¡Cuidado! Esta bomba viviente de mal temperamento explotará, llevándose a cualquiera que se atreva a atacarla con ella."
+ },
+ "u100503": {
+  "id": 100503,
+  "vida": 37,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.24,
+  "icono": true,
+  "nombre": "Mosca carnívora malévola azul",
+  "desc": "Mosca carnívora mutante capaz de escupir dos balas mágicas, pero con mala puntería."
+ },
+ "u101503": {
+  "id": 101503,
+  "vida": 73,
+  "velocidad": 2,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true,
+  "nombre": "Bola saltarina mocosa",
+  "desc": "Un orbe carnoso a punto de estallar. Deja un charco de limo tras su muerte."
+ },
+ "u101602": {
+  "id": 101602,
+  "vida": 69,
+  "velocidad": 2,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true,
+  "nombre": "Roca aturdidora grande",
+  "desc": "Una roca aturdidora más poderosa. Atrae aún más a los atacantes cuando es golpeada."
+ },
+ "u103802": {
+  "id": 103802,
+  "vida": 146,
+  "velocidad": 1.0,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "nombre": "Rueda voladora viviente grande",
+  "desc": "Una gran rueda voladora viviente capaz de lanzar una mayor cantidad de anillos de energía a la vez."
+ },
+ "u102601": {
+  "id": 102601,
+  "vida": 167,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 50,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Monster26"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "nombre": "Calavera gigante",
+  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos."
+ },
+ "u102502": {
+  "id": 102502,
+  "vida": 113,
+  "velocidad": 5,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "nombre": "Cúmulo de ojos sangrientos",
+  "desc": "Ojos sangrientos agrupados que actúan independientemente cuando se rompen."
+ },
+ "u104001": {
+  "id": 104001,
+  "vida": 70,
+  "velocidad": 3,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true,
+  "nombre": "Ciempiés colilargo",
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas."
+ },
+ "u103002": {
+  "id": 103002,
+  "vida": 130,
+  "velocidad": 2,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true,
+  "nombre": "Abusador encadenado",
+  "desc": "Una criatura mágica capaz de crear muchas ilusiones para confundir a los objetivos. Todas las ilusiones están unidas por cadenas mágicas."
+ },
+ "u104901": {
+  "id": 104901,
+  "vida": 479,
+  "velocidad": 1.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 30,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Monster49"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "nombre": "Gigante de hielo",
+  "desc": "Una criatura gigantesca capaz de escupir bombas mágicas de hielo y lanzar ataques de frío con un rango ampliado."
+ },
+ "u104801": {
+  "id": 104801,
+  "vida": 149,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "tam": 1.3,
+  "icono": true,
+  "nombre": "Pilar sombrío",
+  "desc": "Un pilar totémico parasitado por monstruos, capaz de otorgar escudos de invulnerabilidad a los enemigos cercanos."
+ },
+ "j_gusano_jardin": {
+  "id": 501401,
+  "vida": 3000,
+  "velocidad": 3.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.0,
+  "patrones": [
+   "embestida",
+   "abanico",
+   "invocar"
+  ],
+  "nombre": "Gusano de jardín",
+  "desc": "Un gusano gigante y glotón que escupe restos de comida sin digerir para bloquear el paso y luego aplasta a sus objetivos con su enorme cuerpo."
+ },
+ "j_huevo": {
+  "id": 500201,
+  "vida": 3500,
+  "velocidad": 1.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.0,
+  "patrones": [
+   "invocar",
+   "lluvia",
+   "anillo"
+  ],
+  "nombre": "Huevo de araña venenosa",
+  "desc": "Los huevos de una gigantesca araña venenosa capaces de usar varios ataques venenosos."
+ },
+ "j_rafflesia": {
+  "id": 301101,
+  "vida": 4000,
+  "velocidad": 0.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.4,
+  "patrones": [
+   "espiral",
+   "lluvia",
+   "invocar"
+  ],
+  "nombre": "Rafflesia",
+  "desc": "Monstruos gigantes antiguos inmóviles conocidos por sus ataques de amplio alcance."
+ },
+ "j_baddy": {
+  "id": 301201,
+  "vida": 5000,
+  "velocidad": 3.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.2,
+  "patrones": [
+   "embestida",
+   "abanico",
+   "anillo"
+  ],
+  "nombre": "Bestia corrupta Baddy",
+  "desc": "Una bestia guardiana gigante domesticada por el Mago corrupto Sabur. La corrupción de los Dioses Antiguos la volvió aún más feroz."
+ },
+ "j_jaula": {
+  "id": 500301,
+  "vida": 7000,
+  "velocidad": 0.8,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.2,
+  "patrones": [
+   "anillo",
+   "espiral",
+   "lluvia",
+   "invocar"
+  ],
+  "nombre": "Jaula",
+  "desc": "Una enorme jaula cuadrada que contiene un espíritu maligno."
+ },
+ "j_trueno": {
+  "id": 301301,
+  "vida": 6000,
+  "velocidad": 2.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.2,
+  "patrones": [
+   "lluvia",
+   "teleporte",
+   "abanico"
+  ],
+  "nombre": "Señor del Trueno",
+  "desc": "Una deidad hereje con enormes cuernos capaz de manejar el poder del rayo."
+ },
+ "j_legion": {
+  "id": 301401,
+  "vida": 8000,
+  "velocidad": 1.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "invocar",
+   "anillo",
+   "lluvia"
+  ],
+  "nombre": "Legión del nido",
+  "desc": "Invoca continuamente criaturas del nido para formar una legión. Derrotar a sus miembros debilita a la propia legión."
+ },
+ "j_apostol": {
+  "id": 301501,
+  "vida": 8000,
+  "velocidad": 1.5,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.8,
+  "patrones": [
+   "teleporte",
+   "espiral",
+   "abanico"
+  ],
+  "nombre": "Apóstol",
+  "desc": "Un gigante dormido atado por múltiples cordones umbilicales que se vuelve violentamente feroz cuando los cordones se cortan."
+ },
+ "j_indescriptible": {
+  "id": 500401,
+  "vida": 12000,
+  "velocidad": 2.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.8,
+  "patrones": [
+   "espiral",
+   "lluvia",
+   "anillo",
+   "invocar"
+  ],
+  "nombre": "El Indescriptible",
+  "desc": "Una criatura maligna a la que le crecen tentáculos por todo su cuerpo."
+ },
+ "j_cangrejo": {
+  "id": 501001,
+  "vida": 13000,
+  "velocidad": 2.4,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 4.0,
+  "patrones": [
+   "embestida",
+   "abanico",
+   "lluvia"
+  ],
+  "nombre": "Cangrejo ermitaño del camión",
+  "desc": "Un cangrejo ermitaño gigante que habita en la Fosa Azul. Se refugia dentro de un camión abandonado y solo está activo por la noche."
+ },
+ "j_alas": {
+  "id": 301001,
+  "vida": 12000,
+  "velocidad": 3.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 3.6,
+  "patrones": [
+   "embestida",
+   "abanico",
+   "espiral"
+  ],
+  "nombre": "Alas pálidas",
+  "desc": "Monstruos voladores antiguos que sobresalen en combate aéreo."
+ },
+ "j_devorador": {
+  "id": 500601,
+  "vida": 20000,
+  "velocidad": 3.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 5.0,
+  "patrones": [
+   "embestida",
+   "invocar",
+   "espiral",
+   "lluvia",
+   "anillo"
+  ],
+  "nombre": "Devorador eterno",
+  "desc": "La codicia del Devorador por la magia no tiene fin. Ordena a los monstruos invadir otros mundos y recolectar esencia mágica, y después devora a esos mismos monstruos."
+ },
+ "caracol_dificil": {
+  "id": 100401,
+  "vida": 129999999,
+  "velocidad": 1.1,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "segador",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 1,
+  "sonidos_muerte": [],
+  "efecto_muerte": "",
+  "tam": 1.3650000000000002,
+  "icono": true,
+  "nombre": "Limo",
+  "prob": 1,
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo."
+ },
+ "caracol_pesadilla": {
+  "id": 100471,
+  "vida": 169999998,
+  "velocidad": 1.1,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "segador",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 1,
+  "sonidos_muerte": [],
+  "efecto_muerte": "",
+  "tam": 1.4300000000000002,
+  "icono": true,
+  "nombre": "Limo de fuego",
+  "prob": 0.25,
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar."
+ },
+ "u100403_dificil": {
+  "id": 100413,
+  "vida": 121,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.1864999999999999,
+  "icono": true,
+  "prob": 1,
+  "nombre": "Limo venenoso grande",
+  "desc": "Individuos grandes entre los limos venenosos. Se reproducen escupiendo individuos más pequeños."
+ },
+ "u100403_pesadilla": {
+  "id": 100471,
+  "vida": 53,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2429999999999999,
+  "icono": true,
+  "prob": 0.25,
+  "nombre": "Limo de fuego",
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar."
+ },
+ "u103401_dificil": {
+  "id": 103441,
+  "vida": 146,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 0,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "",
+  "tam": 1.3650000000000002,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Monstruo explosivo de metralla",
+  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano."
+ },
+ "u103401_pesadilla": {
+  "id": 103441,
+  "vida": 190,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 0,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "",
+  "tam": 1.4300000000000002,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Monstruo explosivo de metralla",
+  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano."
+ },
+ "u100503_dificil": {
+  "id": 100543,
+  "vida": 48,
+  "velocidad": 3.6,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.302,
+  "icono": true,
+  "prob": 0.7,
+  "nombre": "Mosca carnívora malévola azul molesta",
+  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería."
+ },
+ "u100503_pesadilla": {
+  "id": 100543,
+  "vida": 63,
+  "velocidad": 3.6,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.364,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Mosca carnívora malévola azul molesta",
+  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería."
+ },
+ "u101503_dificil": {
+  "id": 101543,
+  "vida": 190,
+  "velocidad": 2.0,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2705,
+  "icono": true,
+  "prob": 0.2,
+  "nombre": "Bola saltarina mocosa grande",
+  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior."
+ },
+ "u101503_pesadilla": {
+  "id": 101543,
+  "vida": 248,
+  "velocidad": 2.0,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.331,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Bola saltarina mocosa grande",
+  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior."
+ },
+ "u101602_dificil": {
+  "id": 101642,
+  "vida": 90,
+  "velocidad": 2.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3230000000000002,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Roca crítica grande",
+  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere."
+ },
+ "u101602_pesadilla": {
+  "id": 101642,
+  "vida": 117,
+  "velocidad": 2.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3860000000000001,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Roca crítica grande",
+  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere."
+ },
+ "u103802_dificil": {
+  "id": 103842,
+  "vida": 190,
+  "velocidad": 1.0,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3125,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Rueda voladora viviente grande mejorada",
+  "desc": "Una rueda voladora viviente particularmente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez."
+ },
+ "u103802_pesadilla": {
+  "id": 103872,
+  "vida": 248,
+  "velocidad": 1.0,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.375,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Rueda voladora viviente eterna",
+  "desc": "Una rueda voladora viviente extremadamente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez."
+ },
+ "u102601_dificil": {
+  "id": 102601,
+  "vida": 217,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 50,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Monster26"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3125,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Calavera gigante",
+  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos."
+ },
+ "u102601_pesadilla": {
+  "id": 102601,
+  "vida": 284,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 50,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Monster26"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.375,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Calavera gigante",
+  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos."
+ },
+ "u102502_dificil": {
+  "id": 102542,
+  "vida": 147,
+  "velocidad": 5.0,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3125,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Cúmulo de ojos rastreadores",
+  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen."
+ },
+ "u102502_pesadilla": {
+  "id": 102542,
+  "vida": 192,
+  "velocidad": 5.0,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.375,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Cúmulo de ojos rastreadores",
+  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen."
+ },
+ "u104001_dificil": {
+  "id": 104001,
+  "vida": 91,
+  "velocidad": 3.0,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2705,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Ciempiés colilargo",
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas."
+ },
+ "u104001_pesadilla": {
+  "id": 104001,
+  "vida": 119,
+  "velocidad": 3.0,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.331,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Ciempiés colilargo",
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas."
+ },
+ "u103002_dificil": {
+  "id": 103042,
+  "vida": 169,
+  "velocidad": 2.0,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3230000000000002,
+  "icono": true,
+  "prob": 0.9,
+  "nombre": "Torturador de cadena larga",
+  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes."
+ },
+ "u103002_pesadilla": {
+  "id": 103042,
+  "vida": 221,
+  "velocidad": 2.0,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3860000000000001,
+  "icono": true,
+  "prob": 0.8,
+  "nombre": "Torturador de cadena larga",
+  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes."
  }
 }

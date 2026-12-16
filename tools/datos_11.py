@@ -70,8 +70,8 @@ json.dump(R, open(os.path.join(REPO, "data/reliquias.json"), "w"), ensure_ascii=
 # --- personajes: desbloqueo adaptado al survivor (el original usa capítulos, armas concretas o el DLC)
 DESBLOQUEO = {
     1: {"tipo": "libre"}, 2: {"tipo": "libre"},
-    3: {"tipo": "ganar_mapa", "n": 2, "texto": "Gana el mapa 2 (Cripta de huesos)"},
-    4: {"tipo": "jugar_mapa", "n": 4, "texto": "Juega el mapa 4 (Templo de las runas)"},
+    3: {"tipo": "ganar_mapa", "n": 3, "texto": "Gana el piso 3 (Cripta de huesos)"},
+    4: {"tipo": "jugar_mapa", "n": 7, "texto": "Juega el piso 7 (Templo de las runas)"},
     5: {"tipo": "varitas", "n": 3, "texto": "Ten 3 varitas equipadas a la vez"},
     6: {"tipo": "bajas_total", "n": 3000, "texto": "Derrota a 3000 enemigos en total"},
     7: {"tipo": "jefes_total", "n": 10, "texto": "Derrota a 10 jefes en total"},
@@ -106,11 +106,11 @@ for n, p in [(1000, 15), (10000, 60), (50000, 200)]:
     lg("b%d" % n, "Cazador %d" % n, "Derrota a %d enemigos en total" % n, "bajas_total", n, p)
 for n, p in [(1, 10), (10, 40), (50, 150)]:
     lg("j%d" % n, "Matajefes %d" % n, "Derrota a %d jefes en total" % n, "jefes_total", n, p)
-for m in range(1, 6):
-    lg("m%d" % m, "Mapa %d superado" % m, "Gana el mapa %d" % m, "ganar_mapa", m, 25 + 10 * m)
+for m in range(1, 11):
+    lg("m%d" % m, "Piso %d superado" % m, "Gana el piso %d" % m, "ganar_mapa", m, 20 + 8 * m)
 for e in range(3, 6):
     lg("e%d" % e, "%s" % ("★" * e), "Gana cualquier mapa con %s" % ("★" * e), "ganar_estrellas", e, 30 * e)
-lg("todos5", "Maestro del mundo aéreo", "Gana los 5 mapas con ★★★★★", "todos_5", 5, 500)
+lg("todos5", "Maestro del mundo aéreo", "Gana los 10 pisos con ★★★★★", "todos_5", 5, 600)
 lg("rel50", "Coleccionista", "Consigue 50 reliquias en total", "reliquias_total", 50, 20)
 lg("rel350", "Gran coleccionista", "Consigue 350 reliquias en total", "reliquias_total", 350, 120)
 lg("poc50", "Sediento", "Bebe 50 pociones en total", "pociones_total", 50, 20)

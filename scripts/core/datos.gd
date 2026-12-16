@@ -255,6 +255,19 @@ func _cargar_progreso() -> void:
 	_cargar_progreso_desde_memoria()
 
 func _cargar_progreso_desde_memoria() -> void:
+	# 0.15: de 5 mapas a 10 pisos (el mapa k pasa a ser el piso 2k-1)
+	if int(progreso.get("mapas_v", 1)) < 2:
+		var nuevo := {}
+		for k in progreso.get("mapas", {}):
+			nuevo[str(2 * int(k) - 1)] = progreso.mapas[k]
+		progreso["mapas"] = nuevo
+		if progreso.get("jugados") is Array:
+			progreso["jugados"] = (progreso.jugados as Array).map(func(x): return 2 * int(x) - 1)
+		if progreso.get("misiones") is Array:
+			progreso["misiones"] = (progreso.misiones as Array).map(func(x): return "m%d_%s" % [2 * int(str(x).get_slice("_", 0).substr(1)) - 1, str(x).get_slice("_", 1)])
+		if progreso.has("ultimo_mapa"):
+			progreso["ultimo_mapa"] = 2 * int(progreso.ultimo_mapa) - 1
+		progreso["mapas_v"] = 2
 	if not progreso.has("mapas"):
 		progreso["mapas"] = {}
 	for k in ["pj", "stats", "vistos"]:
@@ -329,7 +342,7 @@ func _cumple(tipo: String, n: float) -> bool:
 					return true
 			return false
 		"todos_5":
-			for i in range(1, 6):
+			for i in range(1, pisos.size() + 1):
 				if mejor_estrella(i) < 5:
 					return false
 			return true

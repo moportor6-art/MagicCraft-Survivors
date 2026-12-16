@@ -73,43 +73,83 @@
  },
  {
   "id": "m1",
-  "nombre": "Mapa 1 superado",
-  "desc": "Gana el mapa 1",
+  "nombre": "Piso 1 superado",
+  "desc": "Gana el piso 1",
   "tipo": "ganar_mapa",
   "n": 1,
-  "premio": 35
+  "premio": 28
  },
  {
   "id": "m2",
-  "nombre": "Mapa 2 superado",
-  "desc": "Gana el mapa 2",
+  "nombre": "Piso 2 superado",
+  "desc": "Gana el piso 2",
   "tipo": "ganar_mapa",
   "n": 2,
-  "premio": 45
+  "premio": 36
  },
  {
   "id": "m3",
-  "nombre": "Mapa 3 superado",
-  "desc": "Gana el mapa 3",
+  "nombre": "Piso 3 superado",
+  "desc": "Gana el piso 3",
   "tipo": "ganar_mapa",
   "n": 3,
-  "premio": 55
+  "premio": 44
  },
  {
   "id": "m4",
-  "nombre": "Mapa 4 superado",
-  "desc": "Gana el mapa 4",
+  "nombre": "Piso 4 superado",
+  "desc": "Gana el piso 4",
   "tipo": "ganar_mapa",
   "n": 4,
-  "premio": 65
+  "premio": 52
  },
  {
   "id": "m5",
-  "nombre": "Mapa 5 superado",
-  "desc": "Gana el mapa 5",
+  "nombre": "Piso 5 superado",
+  "desc": "Gana el piso 5",
   "tipo": "ganar_mapa",
   "n": 5,
-  "premio": 75
+  "premio": 60
+ },
+ {
+  "id": "m6",
+  "nombre": "Piso 6 superado",
+  "desc": "Gana el piso 6",
+  "tipo": "ganar_mapa",
+  "n": 6,
+  "premio": 68
+ },
+ {
+  "id": "m7",
+  "nombre": "Piso 7 superado",
+  "desc": "Gana el piso 7",
+  "tipo": "ganar_mapa",
+  "n": 7,
+  "premio": 76
+ },
+ {
+  "id": "m8",
+  "nombre": "Piso 8 superado",
+  "desc": "Gana el piso 8",
+  "tipo": "ganar_mapa",
+  "n": 8,
+  "premio": 84
+ },
+ {
+  "id": "m9",
+  "nombre": "Piso 9 superado",
+  "desc": "Gana el piso 9",
+  "tipo": "ganar_mapa",
+  "n": 9,
+  "premio": 92
+ },
+ {
+  "id": "m10",
+  "nombre": "Piso 10 superado",
+  "desc": "Gana el piso 10",
+  "tipo": "ganar_mapa",
+  "n": 10,
+  "premio": 100
  },
  {
   "id": "e3",
@@ -138,10 +178,10 @@
  {
   "id": "todos5",
   "nombre": "Maestro del mundo aéreo",
-  "desc": "Gana los 5 mapas con ★★★★★",
+  "desc": "Gana los 10 pisos con ★★★★★",
   "tipo": "todos_5",
   "n": 5,
-  "premio": 500
+  "premio": 600
  },
  {
   "id": "rel50",

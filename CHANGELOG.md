@@ -1,5 +1,24 @@
 # Cambios
 
+## 0.15 — Los jefes originales y los 10 pisos (parche)
+
+**10 pisos** en lugar de 5 mapas, uno por piso del original, cada uno con su roster de enemigos sacado de sus propias salas (`RoomConfig`) y su suelo y decoración:
+1 Bosque de setas · 2 Bosque profundo (tema 16) · 3 Cripta de huesos · 4 Cripta del mago (tema 18) · 5 Ruinas carmesí · 6 Ruinas de cristal (tema 22) · 7 Templo de las runas · 8 Templo sumergido (tema 9) · 9 Abismo de coral · 10 Corazón del abismo (tema 11).
+
+**Los 11 jefes de capítulo del original y 6 jefes de élite**, con su **nombre y arte originales** (retratos completos de `bossicons` o su Spine), en los minutos 10, 20 y 30 de cada piso; el del minuto 30 es el jefe del piso en el original:
+Gusano de jardín, **Huevo de araña venenosa**, **Acumulación de restos**, **Calamar gigante** (Spine), Rafflesia, Bestia corrupta Baddy, **Jaula**, Señor del Trueno, **Mago maldito** (Spine), Legión del nido, Apóstol, **El Indescriptible**, **Cangrejo ermitaño del camión**, **Señor del abismo**, Alas pálidas, **John Watson** (Spine) y, en el último piso, el **Devorador eterno**.
+- Cada uno con sus patrones y sus 3 fases; la vida sube un 8 % por piso.
+- La barra de jefe muestra su nombre original.
+- Los jefes aceleran si te alejas demasiado, para que la pelea no se quede atrás.
+
+**Tu progreso se conserva**: los mapas ganados 1 a 5 pasan a ser los pisos 1, 3, 5, 7 y 9 (también las misiones). Hay 10 logros de piso y "Maestro del mundo aéreo" ahora pide los 10 pisos con ★★★★★. Los personajes que pedían el mapa 2 o 4 ahora piden el piso 3 o 7 (los mismos biomas).
+
+**Arreglos**: la maldición Rigidez ya no puede encadenarse hasta dejarte sin disparar (3 s de margen tras cada rigidez); las invocaciones de los jefes respetan el tope de enemigos.
+
+**Pruebas**: bot de 30 minutos en los 10 pisos: sin errores y los 10 terminan con el jefe final derrotado.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.14 — Maldiciones y dificultades originales (parche)
 
 **45 maldiciones originales** (`CurseConfig`), con su icono, nombre y texto, que se acumulan durante la partida:

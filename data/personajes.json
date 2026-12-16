@@ -53,8 +53,8 @@
   ],
   "desbloqueo": {
    "tipo": "ganar_mapa",
-   "n": 2,
-   "texto": "Gana el mapa 2 (Cripta de huesos)"
+   "n": 3,
+   "texto": "Gana el piso 3 (Cripta de huesos)"
   }
  },
  {
@@ -75,8 +75,8 @@
   ],
   "desbloqueo": {
    "tipo": "jugar_mapa",
-   "n": 4,
-   "texto": "Juega el mapa 4 (Templo de las runas)"
+   "n": 7,
+   "texto": "Juega el piso 7 (Templo de las runas)"
   }
  },
  {

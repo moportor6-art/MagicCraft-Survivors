@@ -42,14 +42,14 @@ func _ready() -> void:
 	t.add_theme_color_override("font_color", Color(0.95, 0.8, 1.0))
 	v.add_child(t)
 	var g := GridContainer.new()
-	g.columns = 2 if get_viewport_rect().size.x < get_viewport_rect().size.y else 3
+	g.columns = 2 if get_viewport_rect().size.x < get_viewport_rect().size.y else 5
 	g.add_theme_constant_override("h_separation", 12)
 	g.add_theme_constant_override("v_separation", 12)
 	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(g)
 	for p in Datos.pisos:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(200, 150)
+		b.custom_minimum_size = Vector2(200, 130)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true
 		b.clip_contents = true
@@ -71,7 +71,7 @@ func _ready() -> void:
 			ic.offset_left = -90; ic.offset_right = -10; ic.offset_top = -30; ic.offset_bottom = 50
 			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(ic)
-		var l := _lbl("%d. %s" % [int(p.id), str(p.nombre)], 24)
+		var l := _lbl("%d. %s" % [int(p.id), str(p.nombre)], 24 if g.columns <= 3 else 17)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		l.position = Vector2(12, 10)
 		b.add_child(l)
@@ -230,7 +230,7 @@ func _refrescar() -> void:
 	var lj: Variant = p.get("jefes")
 	if lj is Array:
 		for j in lj:
-			jefes.append(NOMBRE_JEFE.get(str(j.tipo), str(j.tipo)))
+			jefes.append(str(Datos.enemigos.get(str(j.tipo), {}).get("nombre", NOMBRE_JEFE.get(str(j.tipo), str(j.tipo)))))
 	else:
 		jefes = ["Bola de carne ×3"]
 	_info.text = "%s · %d tipos de enemigo · Jefes: %s · 30 min" % [str(p.get("nombre", "")), (p.get("roster", []) as Array).size(), ", ".join(jefes)]

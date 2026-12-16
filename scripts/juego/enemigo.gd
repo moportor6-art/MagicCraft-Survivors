@@ -436,7 +436,15 @@ func _ia_fases(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vect
 			_dir = dir
 			if not _hoja.is_empty():
 				_poner_anim(str(_anims.get("ataque", _anims.get("idle", ""))))
-		return dir * v * (0.55 if dist > 3.0 * Datos.PX else 0.0)
+		# si el jugador se aleja, el jefe acelera para no quedarse atrás
+		var ritmo := 0.0
+		if dist > 10.0 * Datos.PX:
+			ritmo = 2.2
+		elif dist > 6.0 * Datos.PX:
+			ritmo = 1.2
+		elif dist > 3.0 * Datos.PX:
+			ritmo = 0.55
+		return dir * maxf(v, 2.5 * Datos.PX if ritmo > 1.0 else 0.0) * ritmo
 	if _estado == 1:
 		# aviso antes de atacar
 		_spr.scale = Vector2.ONE * _escala_base * (1.0 + sin(_t * 30.0) * 0.03)
@@ -471,7 +479,7 @@ func _empezar_patron(objetivo: Vector2) -> void:
 			Sonido.efecto("SE_Boss5_Portal", -4)
 			var ros: Array = Datos.mapa().get("roster", [])
 			for i in 3 + fase:
-				if ros.is_empty():
+				if ros.is_empty() or partida.enemigos.size() > int(Datos.b("combate", "tope_enemigos", 260)) + 40:
 					break
 				var k: String = str(ros[randi() % ros.size()])
 				partida._crear_enemigo(k, position + Vector2.from_angle(randf() * TAU) * 2.0 * Datos.PX, 1.0 + partida.minuto() * 0.05, false)

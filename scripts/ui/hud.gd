@@ -189,8 +189,8 @@ func _ready() -> void:
 	_jefe_box = VBoxContainer.new()
 	_jefe_box.visible = false
 	_jefe_box.size = Vector2(520, 44)
-	var jl := _texto(18); jl.text = "JEFE"; jl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_jefe_box.add_child(jl)
+	_jefe_nombre = _texto(18); _jefe_nombre.text = "JEFE"; _jefe_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_jefe_box.add_child(_jefe_nombre)
 	_jefe_bar = _barra(Color(0.85, 0.3, 0.9), Color(0.1, 0.05, 0.12, 0.85))
 	_jefe_bar.custom_minimum_size = Vector2(520, 16)
 	_jefe_box.add_child(_jefe_bar)
@@ -639,9 +639,13 @@ func aviso(t: String) -> void:
 	_aviso.modulate.a = 1.0
 	tw.tween_property(_aviso, "modulate:a", 0.0, 1.2).set_delay(1.5)
 
+var _jefe_nombre: Label
+
 func jefe(e: Enemigo) -> void:
 	_jefe = e
 	_jefe_box.visible = e != null
+	if e != null:
+		_jefe_nombre.text = str(Datos.enemigos.get(e.clave, {}).get("nombre", "Jefe"))
 
 func sacudir(f: float = 5.0) -> void:
 	_sacudida = maxf(_sacudida, f)

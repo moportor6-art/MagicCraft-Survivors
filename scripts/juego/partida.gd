@@ -102,7 +102,7 @@ var _segador_t := 0.0
 var resumen_meta: Dictionary = {}
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
-var _rigidez_t := 0.0
+var _rigidez_t := -3.0
 var _bomba_t := 15.0
 var _reloj_t := 10.0
 var _hist_pos: Array = []
@@ -128,7 +128,8 @@ func _ready() -> void:
 		_deco_ruta = "res://assets/mapa/deco/%s.png"
 	else:
 		_suelo.texture = Datos.tex("res://assets/mapa/%s/suelo.png" % tema)
-		_deco_lista = DECO_TEMAS.get(tema, [])
+		var dj: Variant = Datos._leer("res://assets/mapa/%s/deco.json" % tema)
+		_deco_lista = dj if dj is Array else DECO_TEMAS.get(tema, [])
 		_deco_ruta = "res://assets/mapa/" + tema + "/deco/%s.png"
 	_suelo.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_suelo.region_enabled = true
@@ -316,7 +317,7 @@ func _actualizar_suelo() -> void:
 			(_deco_chunks[k] as Node2D).queue_free()
 			_deco_chunks.erase(k)
 
-const TINTE_TEMA := {"cripta": Color(0.78, 0.76, 0.8), "ruinas": Color(0.85, 0.75, 0.78), "templo": Color(0.8, 0.82, 0.92), "abismo": Color(0.82, 0.78, 0.92)}
+const TINTE_TEMA := {"bosque_rojo": Color(0.85, 0.8, 0.8), "cripta_honda": Color(0.75, 0.72, 0.8), "ruinas_cristal": Color(0.8, 0.85, 0.88), "templo_azul": Color(0.8, 0.86, 0.95), "abismo_hondo": Color(0.85, 0.82, 0.95), "cripta": Color(0.78, 0.76, 0.8), "ruinas": Color(0.85, 0.75, 0.78), "templo": Color(0.8, 0.82, 0.92), "abismo": Color(0.82, 0.78, 0.92)}
 const DECO_TEMAS := {
 	"cripta": ["T0_D1_1", "T0_D1_2", "T0_D1_3", "T0_D2_1", "T0_D2_2", "T0_D2_3", "T0_D3_0", "T0_D3_1", "T0_D3_2", "T0_D3_3", "T0_D2_H1", "T0_D2_H2"],
 	"ruinas": ["T6_D1_1", "T6_D1_2", "T6_D1_3", "T6_D3_1_Full", "T6_D3_2_Full", "T6_D3_1_Null", "T22_D1_1", "T22_D1_2", "T22_D3_1_Full", "T22_D3_2_Full"],
@@ -411,7 +412,7 @@ func _spawns(delta: float) -> void:
 			e.set_meta("jefe_m", m)
 			hud.jefe(e)
 			Opciones.vibrar(120)
-			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 4 and bool(j.get("final", false))) else "BGM_Boss")
+			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 7 and bool(j.get("final", false))) else "BGM_Boss")
 			for esc in j.get("escolta", []):
 				_crear_enemigo(str(esc), _punto_borde(randf() * TAU), 1.0 + minuto() * 0.08, true)
 			if e.es_final:
@@ -1585,11 +1586,12 @@ func _maldiciones_al_recibir() -> void:
 	if rel.has("m_perpetuo") and randf() * 100.0 < float(rel.m_perpetuo[0]):
 		vida_permanente -= 1.0
 		_recalcular_reliquias()
-	if rel.has("m_rigidez"):
+	# Rigidez: no atacas un rato tras un golpe, pero luego tienes 3 s de margen para que no se encadene
+	if rel.has("m_rigidez") and _rigidez_t <= -3.0:
 		_rigidez_t = float(rel.m_rigidez[2])
 
 func _maldiciones_vivas(delta: float) -> void:
-	if _rigidez_t > 0.0:
+	if _rigidez_t > -3.0:
 		_rigidez_t -= delta
 	if entrada_tactil != Vector2.ZERO:
 		_ultima_dir = entrada_tactil.normalized()
