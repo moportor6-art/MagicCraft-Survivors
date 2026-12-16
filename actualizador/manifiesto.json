@@ -1,13 +1,13 @@
 {
- "version": "0.13",
+ "version": "0.14",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Apuntado manual con segundo joystick, cambio rápido de varita, mando Bluetooth y vibración",
+ "notas": "45 maldiciones originales y modos Difícil y Pesadilla con las variantes de enemigos",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.13.pck",
-  "tam": 46387712,
-  "sha256": "597b43a12092c7accc6ba39580b73e6cd54f222870a06c5801023ddacbab7369"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.14.pck",
+  "tam": 47389264,
+  "sha256": "a511a1d9ae9056c448b76cdbb4184ceb930e7131a35f8abba2352eadff27c5df"
  },
  "apk": {
   "version": "0.2",
