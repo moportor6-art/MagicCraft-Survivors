@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su a
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**Versión actual: 0.1** · Descarga la APK en [Releases](../../releases) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.2** · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
@@ -20,3 +20,11 @@ Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/
 - `assets/`: recursos convertidos del cliente.
 - `tools/`: extracción (`extraer/`), Spine a sprites (`spine/`), preparación de recursos y datos, roadmap.
 - `_test/`: bot de pruebas y capturas.
+
+## Actualizaciones
+El juego se actualiza solo desde **Opciones → Actualizador** con parches de la rama `builds`.
+Para publicar un parche (solo cambios de `scripts/`, `escenas/`, `data/` y `assets/`):
+1. `python3 tools/hacer_parche.py <commit de la APK base> <versión> salida/ --notas "texto"`
+2. Subir `salida/parche-<versión>.pck` y `salida/manifiesto.json` a la carpeta `actualizador/` de la rama `builds`.
+
+Cambios en `project.godot`, los autoloads o `scripts/core/actualizador.gd` necesitan una APK nueva (en `builds/apk/`, firmada con la misma clave) y un manifiesto `--sin-parche`.

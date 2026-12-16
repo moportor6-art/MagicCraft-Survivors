@@ -1,5 +1,29 @@
 # Cambios
 
+## 0.2 — Actualizador por parches (urgente) + arreglos
+
+**Funcionalidades**
+- **Actualizador por parches**, el mismo de Ragnarok y Animon: el juego busca la versión nueva al abrirse (se puede desactivar), avisa en el menú y la instala desde **Opciones → Actualizador** sin reinstalar la APK. Los parches (`.pck`) se descargan desde la rama `builds` del repo, se comprueban con SHA-256 y se aplican al reiniciar. Si una versión no arranca bien dos veces, el juego **vuelve solo a la anterior**. También hay botón para volver a la versión de la APK.
+- **Opciones** (menú y pausa), guardadas en el teléfono:
+  - Gráficos: límite de FPS (**sin tope** por defecto, 144, 120, 90, 60, 30), números de daño, estelas, sangre y restos, vibración.
+  - Sonido: volumen de música y efectos.
+  - Actualizador: versión instalada, buscar, descargar, reiniciar y volver a la APK.
+- **Muertes como en el original**: salpicadura de sangre en el suelo (`BloodSplat`), chorro al morir y trozos de carne que saltan y se quedan un rato (`Corpse_Meat`), con el sonido de muerte de cada monstruo (`deadSEs`; la piedra suena a roca). Las manchas y restos tienen tope para no cargar el móvil.
+- **Vibración** al recibir daño (desactivable).
+
+**Arreglos**
+- Los monstruos ya no se quedan congelados al morir: el nodo ahora se borra tras una animación de aplastado.
+- Los enemigos con empuje negativo en el original (piedras) ya no se acercan al recibir golpes.
+- Comprobaciones de seguridad para enemigos borrados a mitad de cuadro.
+
+**Rendimiento**: todos los brillos, chispas y estelas comparten un único material aditivo, así el móvil los dibuja en lote.
+
+**Archivos**: `scripts/core/actualizador.gd`, `scripts/core/opciones.gd`, `scripts/ui/opciones_ui.gd`, `tools/hacer_parche.py`, `data/version.json`, `assets/fx/sangre/`, `assets/fx/restos/`.
+
+**Pruebas**: parche de prueba generado con `tools/hacer_parche.py` (cambia la vida del jugador), instalado, cargado al reiniciar y revertido automáticamente tras dos arranques sin confirmar. Bot de 30 minutos sin errores.
+
+**Compatibilidad**: APK nueva necesaria una sola vez (la 0.1 no tenía actualizador). Está firmada con la misma clave que la 0.1, así que **se instala encima sin desinstalar**. A partir de aquí las mejoras llegan por parche.
+
 ## 0.1 — Prototipo jugable grande para Android
 
 **Funcionalidades**
