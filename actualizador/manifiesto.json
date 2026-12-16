@@ -1,13 +1,13 @@
 {
- "version": "2.1.2",
+ "version": "2.1.3",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "HUD por piezas: nivel, vida, reliquias, FPS, bajas, monedas y llaves se mueven por separado. La ventana de Opciones ya cabe en el móvil.",
+ "notas": "Cada varita en su propio bloque del editor de HUD",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.2.pck",
-  "tam": 88370768,
-  "sha256": "815315e5c6fcea59c9d5de0c7db12ac7eafb97eddaeab4e63e0751da100caf96"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.3.pck",
+  "tam": 88372976,
+  "sha256": "8451cd7fdbe74687809981b0325d16d227621b6507c9f446a52d76f9985a1700"
  },
  "apk": {
   "version": "0.2",
