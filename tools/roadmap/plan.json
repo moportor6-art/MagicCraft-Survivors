@@ -1,0 +1,523 @@
+{
+ "comun_capitulo": [],
+ "versiones": [
+  {
+   "v": "0.1",
+   "titulo": "Prototipo jugable grande para Android",
+   "desc": "Primera partida completa de 30 minutos con varita automática y hechizos reales.",
+   "issues": [
+    {
+     "t": "Extracción del primer piso",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Sprites, iconos y audio del primer piso",
+      "Decidir Spine: runtime de Godot o pre-render a hojas de sprites (recomendado pre-render)",
+      "Mago original en Spine 4.2 convertido"
+     ]
+    },
+    {
+     "t": "Mago y varita automática",
+     "l": [
+      "varitas"
+     ],
+     "b": [
+      "Mago original con sus animaciones",
+      "Varita con ranuras originales que lanza sola de izquierda a derecha",
+      "Maná e intervalo de la varita"
+     ]
+    },
+    {
+     "t": "Hechizos y mejoras",
+     "l": [
+      "hechizos"
+     ],
+     "b": [
+      "30+ hechizos y modificadores reales",
+      "Subida de nivel con 3 opciones: hechizo, modificador, ranura o reliquia",
+      "Gemas de EXP y oro"
+     ]
+    },
+    {
+     "t": "Enemigos y jefes del primer piso",
+     "l": [
+      "enemigos"
+     ],
+     "b": [
+      "Enemigos del primer piso con sus sprites y datos",
+      "Élites desde el minuto 5",
+      "Jefes en los minutos 10, 20 y 30",
+      "Pantalla de victoria y derrota con estadísticas"
+     ]
+    },
+    {
+     "t": "Primera APK",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Joystick táctil",
+      "Exportación a APK firmada",
+      "Prueba en Poco F8 Ultra"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.2",
+   "titulo": "Arquitectura para miles de proyectiles",
+   "desc": "Que los combos del original no congelen el móvil.",
+   "issues": [
+    {
+     "t": "Rendimiento",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "balance.json con todos los parámetros",
+      "Pooling de proyectiles y enemigos",
+      "Grid espacial y colisiones por lotes",
+      "Tope de proyectiles por varita y global",
+      "Perfil en Poco F8 Ultra sin tope de FPS",
+      "Bot de pruebas y simulador de balance"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.3",
+   "titulo": "Actualizador por parches + Opciones + Editor de HUD",
+   "desc": "El mismo sistema de Ragnarok y Animon.",
+   "issues": [
+    {
+     "t": "Actualizador",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Parches desde GitHub con huella nativa y vuelta atrás",
+      "tools/hacer_parche.py"
+     ]
+    },
+    {
+     "t": "Opciones y HUD",
+     "l": [
+      "hud"
+     ],
+     "b": [
+      "Opciones con pestañas: gráficos, audio, controles, rendimiento",
+      "Editor de HUD con perfiles horizontal/vertical y preajustes",
+      "Pantalla horizontal y vertical"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.4",
+   "titulo": "Varitas completas",
+   "desc": "Todas las varitas originales y el editor de varita.",
+   "issues": [
+    {
+     "t": "Varitas originales",
+     "l": [
+      "varitas"
+     ],
+     "b": [
+      "Ranuras, maná, regeneración, intervalo, recarga y rasgo de cada varita",
+      "Varias varitas equipadas a la vez",
+      "Varitas como botín, en cofres y en la tienda"
+     ]
+    },
+    {
+     "t": "Editor de varita",
+     "l": [
+      "varitas",
+      "hud"
+     ],
+     "b": [
+      "Arrastrar hechizos entre ranuras, varitas y bolsa en la pausa",
+      "Vista previa del orden y del coste de maná",
+      "Modo auto-armar",
+      "Apuntado por varita: cercano, fuerte, grupo o marcha"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.5",
+   "titulo": "Todos los hechizos y modificadores",
+   "desc": "Todo el catálogo de hechizos con sus combos.",
+   "issues": [
+    {
+     "t": "Hechizos",
+     "l": [
+      "hechizos"
+     ],
+     "b": [
+      "Proyectiles, láseres, minas, sierras, meteoros",
+      "Invocaciones y zonas",
+      "Elementos y estados con sus reacciones"
+     ]
+    },
+    {
+     "t": "Modificadores y gatillos",
+     "l": [
+      "hechizos"
+     ],
+     "b": [
+      "Gatillos al impactar, al expirar y con temporizador",
+      "Multilanzamiento y abanico",
+      "Daño, velocidad, tamaño, rebote, perforación, división, rastreo, elemento y maná"
+     ]
+    },
+    {
+     "t": "Pruebas de combos",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Combos conocidos armados por prueba automática",
+      "No pasar del tope ni bajar de los FPS objetivo",
+      "Calidad de efectos para móvil"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.6",
+   "titulo": "Reliquias, pociones y objetos",
+   "desc": "Todo el botín del original.",
+   "issues": [
+    {
+     "t": "Botín",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Todas las reliquias con sus efectos",
+      "Pociones con botón",
+      "Cofres y objetos de un uso"
+     ]
+    },
+    {
+     "t": "Tienda en partida",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Mercader original con el oro",
+      "Vender y reciclar hechizos sobrantes"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.7",
+   "titulo": "HUD e interfaz originales de Magicraft",
+   "desc": "Que se vea como el original.",
+   "issues": [
+    {
+     "t": "Interfaz original",
+     "l": [
+      "hud"
+     ],
+     "b": [
+      "Barras de vida y maná, marcos de ranura",
+      "Iconos y tooltips originales",
+      "Barra de jefe y pantalla de mejora con el estilo del original",
+      "Fuentes del juego",
+      "Menú con margen seguro, editor de menú y botones de desarrollador ocultos"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.8",
+   "titulo": "Enemigos y jefes",
+   "desc": "Todos los enemigos y jefes originales.",
+   "issues": [
+    {
+     "t": "Enemigos",
+     "l": [
+      "enemigos"
+     ],
+     "b": [
+      "Todos los enemigos por piso",
+      "Arquetipos: rápidos, resistentes, a distancia, explosivos, invocadores, voladores",
+      "Manadas, los que huyen heridos y ladrones de gemas",
+      "Élites con modificadores"
+     ]
+    },
+    {
+     "t": "Jefes",
+     "l": [
+      "enemigos"
+     ],
+     "b": [
+      "Jefes originales con fases y patrones",
+      "Duración mínima por fase (20 s normal, 50 s final)",
+      "Segador al pasarse del tiempo"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.9",
+   "titulo": "Mapas originales",
+   "desc": "Un mapa por piso del mundo aéreo.",
+   "issues": [
+    {
+     "t": "Mapas",
+     "l": [
+      "mapas"
+     ],
+     "b": [
+      "Un mapa por piso o bioma con sus tiles y decorados",
+      "Colisiones y minimapa con flecha al jefe",
+      "Altares, estatuas, cofres malditos y salas de desafío como eventos",
+      "Dificultad por mapa ★ → ★★★★★"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.10",
+   "titulo": "Audio y efectos originales",
+   "desc": "Sonido y efectos tal cual el original.",
+   "issues": [
+    {
+     "t": "Audio",
+     "l": [
+      "audio"
+     ],
+     "b": [
+      "Música de cada piso, jefes y título",
+      "Sonido de cada hechizo, impactos, interfaz y ambientes",
+      "Volumen por canal"
+     ]
+    },
+    {
+     "t": "Efectos",
+     "l": [
+      "hechizos"
+     ],
+     "b": [
+      "Efectos originales de lanzamiento, viaje e impacto de cada hechizo"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.11",
+   "titulo": "Personajes y meta-progresión",
+   "desc": "Todo lo que se gana entre partidas.",
+   "issues": [
+    {
+     "t": "Personajes",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Todos los personajes originales con su varita y pasiva inicial"
+     ]
+    },
+    {
+     "t": "Progresión",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Tienda permanente que dure 20–30 partidas",
+      "Logros y desbloqueos",
+      "Grimorio de hechizos, varitas, reliquias y enemigos con bonos"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.12",
+   "titulo": "Guardado, desafíos y rejugabilidad",
+   "desc": "Para seguir jugando.",
+   "issues": [
+    {
+     "t": "Guardado",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Ranuras, respaldo automático, exportar/importar",
+      "Guardar y salir a mitad de partida"
+     ]
+    },
+    {
+     "t": "Rejugabilidad",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Misiones por mapa",
+      "Desafíos: una sola varita, sin reliquias, solo invocaciones, contrarreloj, horda infinita",
+      "Récord por mapa"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.13",
+   "titulo": "Controles avanzados en Android",
+   "desc": "Más control en el móvil.",
+   "issues": [
+    {
+     "t": "Controles",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Apuntado manual opcional con un segundo joystick táctil",
+      "Cambio rápido de varita y botones de pociones",
+      "Vibración",
+      "Mando Bluetooth en el móvil"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.14",
+   "titulo": "Modo Sin Fin original",
+   "desc": "El modo de oleadas del original como modo aparte.",
+   "issues": [
+    {
+     "t": "Sin Fin",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "32 oleadas de EndlessWaveConfig y sus unidades",
+      "Maldiciones y reliquias de reemplazo (EndlessReplaceID)",
+      "Récords"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.0",
+   "titulo": "Todos los pisos, jefe final y versión estable",
+   "desc": "El mundo completo jugable en orden.",
+   "issues": [
+    {
+     "t": "Contenido final",
+     "l": [
+      "mapas",
+      "enemigos"
+     ],
+     "b": [
+      "Todos los pisos en orden",
+      "Jefe final del original"
+     ]
+    },
+    {
+     "t": "Versión estable",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Pruebas automáticas sin fallos",
+      "Bot en todos los mapas de ★ a ★★★★★",
+      "Balance de economía y jefes revisado"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.1",
+   "titulo": "Modo clásico",
+   "desc": "El original por salas dentro del mismo juego.",
+   "issues": [
+    {
+     "t": "Modo clásico",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Salas que se limpian y dan recompensa",
+      "Mismas varitas y hechizos del survivor"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.2",
+   "titulo": "Contenido extra del cliente",
+   "desc": "Colaboraciones y DLC gratuitos incluidos en los archivos.",
+   "issues": [
+    {
+     "t": "Colaboraciones",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Colaboraciones y aspectos del cliente: Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2",
+      "Aspectos de reliquias, animaciones y jefe de Dave"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.3",
+   "titulo": "Crossover con los otros ports",
+   "desc": "Personajes compartidos con Warcraft-Survivor.",
+   "issues": [
+    {
+     "t": "Crossover",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "El mago de Magicraft en Warcraft-Survivor y viceversa",
+      "Actualizador y launcher compartidos"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "2.0",
+   "titulo": "Juego completo en Android",
+   "desc": "Todo el contenido del original.",
+   "issues": [
+    {
+     "t": "Juego completo",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Todos los logros",
+      "Grimorio al 100 %",
+      "Modo libre con todos los mapas"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "2.1",
+   "titulo": "Port a PC (Windows)",
+   "desc": "Al final del desarrollo, cuando el juego esté completo en Android.",
+   "issues": [
+    {
+     "t": "Port a PC",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "EXE con teclado y ratón, apuntado con ratón opcional",
+      "Mando",
+      "Resoluciones, pantalla completa y opciones gráficas de PC",
+      "HUD de PC con el editor de perfiles",
+      "Mismo actualizador por parches",
+      "Guardado compartido con Android por exportar/importar"
+     ]
+    }
+   ]
+  }
+ ]
+}

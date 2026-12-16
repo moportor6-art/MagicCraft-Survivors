@@ -1,0 +1,140 @@
+# Roadmap de Magicraft Survivor
+
+Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor (Vampire Survivors + Brotato + Noita) con identidad propia: el mago no dispara a mano, **sus varitas lanzan solas** la cadena de hechizos que tú armas, de izquierda a derecha, igual que en el original.
+
+## Reglas de desarrollo
+- Inspeccionar antes de modificar, conservar lo que funciona y no reconstruir desde cero.
+- Implementar una versión a la vez y probarla antes de seguir (`_test/smoke.gd` + simulación con bot).
+- Todos los parámetros van en `data/balance.json`; los datos van separados del código.
+- Usar recursos originales de Magicraft (sprites, datos de hechizos, varitas y reliquias, audio, efectos); si falta algo, usar una alternativa compatible y documentarla.
+- **La lógica de las varitas es la del original**: ranuras, orden de lanzamiento, maná, intervalo, recarga, modificadores y gatillos. Si el survivor necesita cambiar un número, se cambia en `balance.json`, nunca en el código.
+- **Tope de seguridad de proyectiles**: Magicraft permite combos que generan miles de proyectiles. Siempre hay un límite configurable (por varita y global) para que el móvil no se congele.
+- Cada mapa dura 30 minutos (configurable) y se juega en un piso concreto del mundo original.
+- **Puro Android** durante todo el desarrollo: Godot 4.3, APK, controles táctiles, pantalla horizontal y vertical, sin tope de 60 FPS. **El port a PC va al final del roadmap** (versión 2.1), cuando el juego esté completo.
+- El cliente original ya trae variantes móviles de su interfaz (`LoadPlatformAsset`, prefabs `_Mobile`, botones virtuales): se usan como base del HUD táctil.
+- Cada versión entrega: funcionalidades, archivos, sistemas reutilizados, problemas, pruebas, errores pendientes y compatibilidad (`CHANGELOG.md`).
+- Actualizaciones **grandes**: cada versión mete varios sistemas completos, no un cambio suelto.
+
+## Versiones
+
+| Versión | Contenido | Estado |
+|---|---|---|
+| **0.0** | **Auditoría** (detalle abajo): cliente Unity **Mono** (código legible con ILSpy), tablas JSON de 343 hechizos, 136 varitas, 127 reliquias, 537 unidades, 61 maldiciones y 34 pociones, textos en español, personajes en Spine 4.2 e inventario en `docs/inventario.md` | ✅ |
+| **0.1** | **Prototipo jugable grande para Android**: extracción de sprites, iconos y audio del primer piso; mago original (Spine 4.2) con sus animaciones; varita automática con ranuras; 30+ hechizos y modificadores reales; enemigos del primer piso; gemas de EXP; mejoras al subir de nivel (hechizo, modificador, ranura, reliquia); oro, élites, jefes en el minuto 10, 20 y 30; partida de 30 min; joystick táctil y primera APK | ⬜ |
+| **0.2** | **Arquitectura para miles de proyectiles**: `balance.json`, pooling de proyectiles y enemigos, grid espacial, colisiones por lotes, tope de proyectiles, partículas baratas, perfil de rendimiento en móvil (Poco F8 Ultra) sin tope de FPS | ⬜ |
+| **0.3** | **URGENTE · Actualizador por parches + Opciones + Editor de HUD** (el mismo de Ragnarok y Animon): parches desde GitHub, vuelta atrás, opciones con pestañas (gráficos, audio, controles, rendimiento), editor de HUD con perfiles horizontal/vertical | ⬜ |
+| **0.4** | **Varitas completas** (detalle abajo): todas las varitas originales con sus ranuras, maná, regeneración, intervalo y recarga; hasta N varitas equipadas a la vez; **editor de varita** en la pausa (arrastrar hechizos entre ranuras y la bolsa); modo **auto-armar** para quien no quiera tocarlo | ⬜ |
+| **0.5** | **Todos los hechizos y modificadores** (detalle abajo): proyectiles, láseres, invocaciones, zonas, gatillos (al impactar, al expirar, con temporizador), multilanzamiento, modificadores de daño, velocidad, rebote, perforación, división y elemento; combos del original con su tope de seguridad | ⬜ |
+| **0.6** | **Reliquias, pociones y objetos**: todas las reliquias originales con sus efectos, pociones, cofres, objetos de un uso, tienda dentro de la partida con el mercader original, venta y reciclaje de hechizos sobrantes | ⬜ |
+| **0.7** | **HUD e interfaz originales de Magicraft**: barras de vida y maná, marcos de ranura, iconos de hechizos y reliquias, tooltips originales, barra de jefe, pantalla de mejora con el estilo del original y fuentes del juego | ⬜ |
+| **0.8** | **Enemigos y jefes** (detalle abajo): todos los enemigos originales por piso, arquetipos y comportamientos, élites con modificadores, **jefes originales con sus fases y ataques**, enemigos que lanzan hechizos y el **Segador** si te pasas del tiempo | ⬜ |
+| **0.9** | **Mapas originales**: un mapa por piso o bioma del mundo aéreo original, armado con sus tiles y decorados, colisiones, minimapa con flecha al jefe, eventos del piso (altares, estatuas, cofres malditos, salas de desafío) y dificultad por mapa ★ → ★★★★★ | ⬜ |
+| **0.10** | **Audio y efectos originales "tal cual"**: música de cada piso, de jefes y del título, sonido de cada hechizo, impactos, interfaz y ambientes; efectos visuales originales de cada hechizo (lanzamiento, viaje, impacto) | ⬜ |
+| **0.11** | **Personajes y meta-progresión**: todos los personajes jugables originales con sus varitas y pasivas iniciales; **tienda permanente** con la moneda de las partidas; **logros y desbloqueos** (personajes, varitas, mapas); **Grimorio** (enciclopedia de hechizos, varitas, reliquias y enemigos con bonos por descubrir) | ⬜ |
+| **0.12** | **Guardado, desafíos y rejugabilidad**: guardado con ranuras, respaldo automático y exportar/importar; guardar y salir a mitad de partida; misiones por mapa; desafíos (una sola varita, sin reliquias, solo invocaciones, contrarreloj, horda infinita) con premio; récord por mapa | ⬜ |
+| **0.13** | **Controles avanzados en Android**: apuntado manual opcional con un segundo joystick táctil, cambio rápido de varita, botones de pociones, vibración y **mando Bluetooth** en el móvil; todo por parche | ⬜ |
+| **0.14** | **Modo Sin Fin original**: las 32 oleadas de `EndlessWaveConfig` y sus unidades (`EndlessUnitConfig`) como modo aparte, con sus maldiciones, reliquias de reemplazo (`EndlessReplaceID`) y récords | ⬜ |
+| **1.0** | **Todos los pisos, jefe final y versión estable**: el mundo completo jugable en orden, el jefe final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
+| 1.1 | **Modo clásico**: el original por salas (entrar a una sala, limpiarla, elegir recompensa) dentro del mismo juego, con las varitas y hechizos del survivor | ⬜ |
+| 1.2 | **Contenido extra del cliente**: las colaboraciones y aspectos que trae el juego (Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2), con sus aspectos de reliquias, animaciones y jefe de Dave | ⬜ |
+| 1.3 | **Crossover con los otros ports**: el mago de Magicraft como personaje en Warcraft-Survivor y viceversa, compartiendo el actualizador y el launcher | ⬜ |
+| 2.0 | **Juego completo en Android**: todo el contenido del original, todos los logros, Grimorio al 100 % y modo libre con todos los mapas | ⬜ |
+| **2.1** | **Port a PC (Windows)**, al final del desarrollo: EXE con teclado y ratón (apuntado con el ratón opcional), mando, resoluciones y pantalla completa, opciones gráficas de PC (escalado, sombras, efectos completos sin el tope de móvil), HUD de PC con el editor de perfiles y el mismo actualizador por parches; el guardado se puede pasar entre Android y PC con exportar/importar | ⬜ |
+
+## Plan de las próximas versiones
+
+También irá en GitHub como hitos e issues. Se publica con `python3 tools/roadmap/publicar.py` desde `tools/roadmap/plan.json`.
+
+## 0.0 en detalle: auditoría (hecha)
+- **Compilación**: Unity **Mono** (`Magicraft_Data/Managed/Assembly-CSharp.dll`), no IL2CPP. El código se lee completo con ILSpy (3.682 archivos): la lógica de varitas, gatillos y hechizos se puede copiar fiel. Usa Unity DOTS (Entities, Burst, Rukhanka) para el combate.
+- **Datos**: tablas JSON en `TextAsset` (`Configs/…` dentro de `resources.assets`), cargadas con Newtonsoft. Se extraen con `tools/extraer/textos.py` (UnityPy).
+- **Contenido**: 343 entradas de hechizos (proyectiles, modificadores y pasivos, con 3 niveles), 136 varitas, 127 reliquias, 537 unidades (monstruos, élites, jefes, objetos), 61 maldiciones, 34 pociones, 26 investigaciones, 12 sets, 22 recursos, 4 tablas de salas de unas 285 salas cada una, modo Sin Fin con 32 oleadas.
+- **Textos**: 16 idiomas, **español de España incluido** (861 de 1.039 textos de hechizos con traducción; los vacíos son entradas sin texto).
+- **Arte**: 10.961 texturas, 6.632 sprites, 15.215 sistemas de partículas, 1.482 clips de animación. El mago y los personajes grandes (jefes, élites, NPC, compañeros) son **esqueletos Spine 4.2** (el mago tiene 350 piezas de aspecto).
+- **Audio**: 885 clips de audio de Unity (sin FMOD ni Wwise): se convierten directo a `.ogg`.
+- **Móvil**: el código ya distingue móvil (`GameMgr.IsMobile_Static`, `LoadPlatformAsset`, prefabs `_Mobile`, `MobileVirtualButtonData`).
+- **Decisión pendiente para la 0.1**: los esqueletos Spine se usan con el runtime oficial de Spine para Godot o se **pre-renderizan a hojas de sprites** (más ligero en Android y como en los otros ports). Recomendado: pre-renderizar.
+- Los archivos originales del juego **no** se suben al repo: solo herramientas y documentación. Detalle completo en `docs/inventario.md`.
+
+## 0.1 en detalle: prototipo jugable grande
+- Mago original con sus animaciones (quieto, andar, lanzar, daño, muerte) en 4 u 8 direcciones.
+- **Una varita** con sus ranuras originales que lanza sola hacia el enemigo más cercano, en orden de izquierda a derecha, con maná e intervalo.
+- 30+ hechizos y modificadores reales del primer tramo del juego, con sus datos originales.
+- Enemigos del primer piso con sus sprites, vida y ataques; oleadas que crecen con el tiempo.
+- Gemas de EXP, subida de nivel con elección de 3: **hechizo nuevo, modificador, ranura extra o reliquia**.
+- Oro que sueltan los enemigos (para la tienda de la 0.6).
+- Élites a partir del minuto 5 y jefes en los minutos 10, 20 y 30.
+- Pantalla de derrota y victoria con estadísticas.
+
+## 0.4 en detalle: varitas completas
+- Cada varita con sus datos originales: número de ranuras, maná máximo, regeneración, intervalo entre lanzamientos, tiempo de recarga y rasgo especial.
+- **Varias varitas a la vez** (cantidad configurable): cada una lanza su propia cadena en paralelo.
+- **Editor de varita** en la pausa: arrastrar hechizos entre ranuras, entre varitas y a la bolsa; vista previa del orden de lanzamiento y del coste de maná.
+- **Auto-armar**: opción que coloca los hechizos nuevos en el mejor hueco según el tipo (modificadores antes de su proyectil, gatillos con su carga).
+- **Apuntado**: al más cercano, al más fuerte, al grupo más denso o en la dirección de la marcha (por varita).
+- Las varitas aparecen como botín, en cofres y en la tienda.
+
+## 0.5 en detalle: hechizos y modificadores
+- **Proyectiles**: balas mágicas, bolas de fuego, rayos, láseres, minas, sierras, meteoros y el resto del original.
+- **Invocaciones** y **zonas** con su duración original.
+- **Gatillos**: al impactar, al expirar y con temporizador, lanzando el siguiente hechizo de la cadena como en el original.
+- **Multilanzamiento** y lanzamiento en abanico.
+- **Modificadores**: daño, velocidad, tamaño, rebote, perforación, división, rastreo, elemento y coste de maná.
+- **Elementos y estados**: quemar, congelar, electrocutar, veneno y los demás del original, con sus reacciones.
+- **Tope de seguridad** por varita y global, y opción de calidad de efectos para móviles.
+- Prueba automática: armar los combos más conocidos y comprobar que no pasan del tope ni bajan de los FPS objetivo.
+
+## 0.8 en detalle: enemigos y jefes
+- Todos los enemigos originales agrupados por piso, con su vida, velocidad, ataques y hechizos.
+- **Arquetipos**: rápidos, resistentes, a distancia, explosivos, invocadores y voladores.
+- **Comportamientos**: manadas, enemigos que huyen heridos y ladrones que roban gemas.
+- **Élites** con modificadores (escudo, regeneración, reflejar proyectiles, velocidad).
+- **Jefes originales** con sus fases, patrones de ataque y barra de jefe; duración mínima por fase (20 s jefe normal, 50 s jefe final) para que sus ataques se vean.
+- **Segador**: enemigo imparable si pasas del tiempo del mapa.
+
+## Sistemas del original y dónde entran
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| Varitas con ranuras, maná, intervalo y recarga | La varita lanza sola su cadena | 0.1 / 0.4 |
+| Hechizos (proyectiles, láseres, invocaciones) | Se consiguen al subir de nivel, en cofres y en la tienda | 0.1 / 0.5 |
+| Modificadores y gatillos | Mejoras que se colocan en las ranuras | 0.1 / 0.5 |
+| Reliquias | Mejoras pasivas al subir de nivel y en cofres | 0.1 / 0.6 |
+| Pociones | Objetos activos con botón | 0.6 |
+| Mercader y tienda | Tienda dentro de la partida con el oro | 0.6 |
+| Pisos y biomas del mundo aéreo | Un mapa de 30 min por piso | 0.9 |
+| Altares, estatuas y salas de desafío | Eventos dentro del mapa | 0.9 |
+| Jefes originales | Jefes de los minutos 10, 20 y 30 | 0.8 |
+| Personajes jugables | Selección de personaje con su varita inicial | 0.11 |
+| Progresión entre partidas | Tienda permanente y desbloqueos | 0.11 |
+| Maldiciones (61) | Penalizaciones a cambio de premios en el piso y en el Sin Fin | 0.9 / 0.14 |
+| Investigación (26) y recursos (22) | Árbol de mejoras permanentes de la tienda | 0.11 |
+| Sets de reliquias (12) | Bonos por juntar las reliquias de un set | 0.6 |
+| Compañeros (`Teammate`) y chica a activar (`ActivateGirl`) | Aliados que pelean solos | 0.11 |
+| Modo Sin Fin (32 oleadas) | Modo aparte | 0.14 |
+| Salas del original | Modo clásico aparte | 1.1 |
+| Colaboraciones del cliente | Contenido extra | 1.2 |
+
+## Tomado de Ragnarok Survivor y Animon Survivor (y dónde entra)
+| Función | Versión |
+|---|---|
+| Actualizador con parches, huella nativa y vuelta atrás | 0.3 |
+| Opciones con pestañas y editor de HUD con perfiles y preajustes | 0.3 |
+| Pooling y grid espacial | 0.2 |
+| Bot de pruebas y simulador de balance | 0.2 |
+| Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.8 |
+| Segador | 0.8 |
+| Minimapa y flecha guía | 0.9 |
+| Dificultad por mapa ★ → ★★★★★ | 0.9 |
+| Logros, desbloqueos en cadena y enciclopedia con bonos (→ Grimorio) | 0.11 |
+| Tienda permanente con moneda | 0.11 |
+| Rebalanceo de economía y jefes con bot (lección de la 0.18.1 de Animon: la tienda debe durar 20–30 partidas y los jefes 20–90 s) | 0.11 / 1.0 |
+| Guardado con ranuras, respaldo y exportar/importar | 0.12 |
+| Desafíos con multiplicador | 0.12 |
+| Menú con margen seguro, editor de menú y botones de desarrollador ocultos | 0.7 |
+
+## Estructura de una partida (configurable)
+- 0–5 min: supervivencia inicial con la varita de inicio.
+- 5–10 min: más enemigos, aparición de élites y primer cofre de varita.
+- 10 min: primer jefe.
+- 10–20 min: más densidad, mercader y segundo jefe en el minuto 20.
+- 20–30 min: oleadas avanzadas y jefe final del piso en el minuto 30.

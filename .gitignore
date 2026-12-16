@@ -1,0 +1,9 @@
+# Nunca subir archivos originales del juego ni lo extraído
+cliente/
+Magicraft_Data/
+extraido/
+*.assets
+*.resS
+*.resource
+*.rar
+.godot/
