@@ -1,0 +1,12 @@
+{
+ "version": "0.2",
+ "base_apk": "0.2",
+ "nativo": "4.3-stable (official)|p1",
+ "fecha": "2026-12-16",
+ "notas": "APK 0.2: actualizador, opciones y muertes con sangre",
+ "parche": null,
+ "apk": {
+  "version": "0.2",
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk"
+ }
+}
