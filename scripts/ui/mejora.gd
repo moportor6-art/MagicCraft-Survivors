@@ -1,0 +1,122 @@
+extends Control
+## Pantalla de mejora al subir de nivel (o al abrir un cofre): 3 opciones en tarjetas táctiles.
+
+signal elegido(opcion: Dictionary)
+
+var partida: Node
+var opciones: Array = []
+var es_cofre := false
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var fondo := ColorRect.new()
+	fondo.color = Color(0.03, 0.01, 0.07, 0.72)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(fondo)
+	var vp := get_viewport().get_visible_rect().size
+	var vertical := vp.y > vp.x
+	var caja := VBoxContainer.new()
+	caja.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	caja.offset_left = 20; caja.offset_right = -20; caja.offset_top = 30; caja.offset_bottom = -20
+	caja.alignment = BoxContainer.ALIGNMENT_CENTER
+	caja.add_theme_constant_override("separation", 16)
+	add_child(caja)
+	var t := Label.new()
+	t.text = "¡Cofre!" if es_cofre else "¡Nivel %d!" % partida.nivel
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 40)
+	t.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
+	t.add_theme_color_override("font_outline_color", Color(0.1, 0.02, 0.15))
+	t.add_theme_constant_override("outline_size", 8)
+	caja.add_child(t)
+	var fila: BoxContainer = VBoxContainer.new() if vertical else HBoxContainer.new()
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	fila.add_theme_constant_override("separation", 16)
+	caja.add_child(fila)
+	for o in opciones:
+		fila.add_child(_tarjeta(o, vertical))
+	Sonido.efecto("SE_RewardShow", -4)
+
+func _tarjeta(o: Dictionary, vertical: bool) -> Control:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(620, 150) if vertical else Vector2(330, 360)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
+	st.set_corner_radius_all(14); st.set_border_width_all(3)
+	var info := _info(o)
+	st.border_color = info.color
+	b.add_theme_stylebox_override("normal", st)
+	var sh := st.duplicate(); sh.bg_color = Color(0.2, 0.14, 0.3, 0.98)
+	b.add_theme_stylebox_override("hover", sh)
+	b.add_theme_stylebox_override("pressed", sh)
+	var c: BoxContainer = HBoxContainer.new() if vertical else VBoxContainer.new()
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.offset_left = 14; c.offset_right = -14; c.offset_top = 12; c.offset_bottom = -12
+	c.add_theme_constant_override("separation", 10)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(c)
+	var ic := TextureRect.new()
+	ic.texture = info.icono
+	ic.custom_minimum_size = Vector2(96, 96)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(ic)
+	var tx := VBoxContainer.new()
+	tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(tx)
+	var n := Label.new()
+	n.text = info.nombre
+	n.add_theme_font_size_override("font_size", 24)
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tx.add_child(n)
+	var tipo := Label.new()
+	tipo.text = info.tipo
+	tipo.add_theme_font_size_override("font_size", 16)
+	tipo.add_theme_color_override("font_color", info.color)
+	tipo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tx.add_child(tipo)
+	var d := Label.new()
+	d.text = info.desc
+	d.add_theme_font_size_override("font_size", 16)
+	d.add_theme_color_override("font_color", Color(0.85, 0.82, 0.9))
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tx.add_child(d)
+	b.pressed.connect(func(): elegido.emit(o))
+	return b
+
+func _info(o: Dictionary) -> Dictionary:
+	match o.tipo:
+		"hechizo":
+			var h: Dictionary = Datos.hechizos[int(o.id)]
+			var nom := "%s %s" % [h.nombre, "★".repeat(int(h.level))]
+			var tipo: String = {"proyectil": "Hechizo", "modificador": "Modificador", "pasivo": "Pasivo"}.get(str(h.tipo), "")
+			var mejora := false
+			for v in partida.varitas:
+				if v.tiene_familia(int(h.familia)) > 0:
+					mejora = true
+			if mejora:
+				tipo += " · mejora de nivel"
+			var desc := Datos.texto_con_valores(str(h.desc), h)
+			if str(h.tipo) == "proyectil":
+				desc = ("Daño %d · Maná %d" % [int(h.damage), int(h.mpCost)]) + ("\n" + desc if desc != "" else "")
+			var col: Color = {"proyectil": Color(0.75, 0.5, 1.0), "modificador": Color(0.4, 0.8, 1.0), "pasivo": Color(1.0, 0.8, 0.4)}.get(str(h.tipo), Color.WHITE)
+			return {"nombre": nom, "tipo": tipo, "desc": desc, "icono": Datos.icono_hechizo(int(o.id)), "color": col}
+		"reliquia":
+			var r: Dictionary = Datos.reliquias[o.id]
+			var lv := int(partida.reliquias.get(o.id, 0)) + 1
+			return {"nombre": str(r.nombre) + (" Nv.%d" % lv if lv > 1 else ""), "tipo": "Reliquia", "desc": Datos.texto_con_valores(str(r.desc), r, lv), "icono": Datos.icono_reliquia(int(o.id)), "color": Color(1.0, 0.55, 0.45)}
+		"varita":
+			var w: Dictionary = Datos.varitas[o.id]
+			var desc := "Ranuras %d · Maná %d · Recarga %.2f s" % [(w.ranuras as Array).size(), int(w.maxMP), float(w.coolDown)]
+			if str(w.get("desc", "")) != "":
+				desc += "\n" + Datos.texto_con_valores(str(w.desc), w)
+			var accion := "Varita nueva" if partida.varitas.size() < int(Datos.b("jugador", "varitas_max", 2)) else "Cambia tu segunda varita"
+			return {"nombre": str(w.nombre), "tipo": accion, "desc": desc, "icono": Datos.icono_varita(int(o.id)), "color": Color(0.5, 1.0, 0.6)}
+		"ranura":
+			return {"nombre": "Ranura extra", "tipo": "Varita", "desc": "Todas tus varitas ganan una ranura para hechizos.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
+	return {"nombre": "Curación", "tipo": "", "desc": "Recupera el 30 % de la vida.", "icono": Datos.tex("res://assets/iconos/recursos/31.png"), "color": Color(1, 0.4, 0.4)}

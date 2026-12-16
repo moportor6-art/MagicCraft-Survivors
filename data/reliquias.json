@@ -1,0 +1,611 @@
+[
+ {
+  "id": 1,
+  "efecto": "vida",
+  "max": 2,
+  "rareza": 1,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   115,
+   10
+  ],
+  "int3": [
+   -40,
+   -40
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "1",
+  "nombre": "Hombreras de titán",
+  "desc": "PS totales +int1.\nTamaño corporal ×int2%.\nRetroceso int3%."
+ },
+ {
+  "id": 3,
+  "efecto": "regen",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   30,
+   30
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0.5,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "3",
+  "nombre": "Colgante del espíritu del árbol",
+  "desc": "Restaura lentamente PS hasta int1 cuando están por debajo de int1."
+ },
+ {
+  "id": 5,
+  "efecto": "replica",
+  "max": 2,
+  "rareza": 3,
+  "int1": [
+   25,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "5",
+  "nombre": "Guantes de réplica",
+  "desc": "Una vez lanzado un hechizo, hay una probabilidad del int1% de duplicarlo en una dirección aleatoria."
+ },
+ {
+  "id": 6,
+  "efecto": "vampiro",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   1,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "6",
+  "nombre": "Mirada sanguinaria",
+  "desc": "Si tus PS no están al máximo, al derrotar a un enemigo hay una probabilidad del int1% de restaurar int2 PS."
+ },
+ {
+  "id": 7,
+  "efecto": "almas",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   20,
+   0
+  ],
+  "int2": [
+   100,
+   2
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "7",
+  "nombre": "Arcón óseo espiritual",
+  "desc": "Cuando un enemigo muere, hay una probabilidad del int1% de invocar un alma rastreadora que inflige PowInt2&DMG de DAÑO"
+ },
+ {
+  "id": 14,
+  "efecto": "monedas",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   8,
+   8
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "14",
+  "nombre": "Guantes de buscador",
+  "desc": "Al derrotar a un enemigo, hay una probabilidad del int1% de que suelte monedas."
+ },
+ {
+  "id": 22,
+  "efecto": "pm",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   30,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "22",
+  "nombre": "Sombrero de Merlín",
+  "desc": "PM totales +int1."
+ },
+ {
+  "id": 23,
+  "efecto": "pm_regen",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   2,
+   2
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "23",
+  "nombre": "Túnica de Merlín",
+  "desc": "Regeneración de PM +int1/s."
+ },
+ {
+  "id": 29,
+  "efecto": "pm_muerte",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   4,
+   4
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "29",
+  "nombre": "Botas de Merlín",
+  "desc": "Restaura int1 de PM cada vez que muere un enemigo"
+ },
+ {
+  "id": 34,
+  "efecto": "armadura",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   25,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "34",
+  "nombre": "Coraza de caballero",
+  "desc": "Reduce el DAÑO recibido en un int1%."
+ },
+ {
+  "id": 42,
+  "efecto": "esquiva",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   11,
+   11
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "42",
+  "nombre": "Trébol de cuatro hojas",
+  "desc": "Hay una probabilidad del int1% de esquivar ataques."
+ },
+ {
+  "id": 44,
+  "efecto": "ranura",
+  "max": 5,
+  "rareza": 3,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "44",
+  "nombre": "Taladro",
+  "desc": "Ranuras de hechizos de todas las varitas +int1"
+ },
+ {
+  "id": 46,
+  "efecto": "revivir",
+  "max": 2,
+  "rareza": 3,
+  "int1": [
+   50,
+   30
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "46",
+  "nombre": "Reloj de arena temporal",
+  "desc": "Cuando mueres, ganas una oportunidad de revivir con el int1% de los PS totales. Desaparece después de usarse."
+ },
+ {
+  "id": 47,
+  "efecto": "brasas",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   4,
+   0.5
+  ],
+  "float2": [
+   16,
+   2
+  ],
+  "icono": "47",
+  "nombre": "Corazón de brasas",
+  "desc": "Los enemigos en un radio de float1&range metros reciben PowFloat2&DMG de daño por segundo."
+ },
+ {
+  "id": 48,
+  "efecto": "critico",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   10,
+   8
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "48",
+  "nombre": "Máscara demoníaca",
+  "desc": "Incrementa la probabilidad de CRÍT. de todos los tipos de DAÑO en un int1%."
+ },
+ {
+  "id": 51,
+  "efecto": "dano",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "51",
+  "nombre": "Colmillos de bestia",
+  "desc": "Aumenta todo el DAÑO infligido en un int1%."
+ },
+ {
+  "id": 53,
+  "efecto": "empuje",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   50,
+   50
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "53",
+  "nombre": "Lente de varita",
+  "desc": "Empuje de los hechizos +int1%."
+ },
+ {
+  "id": 55,
+  "efecto": "dano_critico",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   250,
+   50
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "55",
+  "nombre": "Hoja de la furia",
+  "desc": "Incrementa el DAÑO CRÍT. del 200% a un int1%."
+ },
+ {
+  "id": 56,
+  "efecto": "area",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "56",
+  "nombre": "Lupa",
+  "desc": "Aumenta el radio de efecto de los hechizos y las reliquias en un int1%."
+ },
+ {
+  "id": 57,
+  "efecto": "velocidad",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   25,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "57",
+  "nombre": "Tentáculos salvajes",
+  "desc": "Velocidad de movimiento +int1%."
+ },
+ {
+  "id": 75,
+  "efecto": "berserker",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   50,
+   0
+  ],
+  "int2": [
+   50,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "75",
+  "nombre": "Berserker",
+  "desc": "Aumenta todo el DAÑO en un int2% cuando los PS están por debajo del int1%."
+ }
+]

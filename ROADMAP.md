@@ -20,7 +20,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | Versión | Contenido | Estado |
 |---|---|---|
 | **0.0** | **Auditoría** (detalle abajo): cliente Unity **Mono** (código legible con ILSpy), tablas JSON de 343 hechizos, 136 varitas, 127 reliquias, 537 unidades, 61 maldiciones y 34 pociones, textos en español, personajes en Spine 4.2 e inventario en `docs/inventario.md` | ✅ |
-| **0.1** | **Prototipo jugable grande para Android**: extracción de sprites, iconos y audio del primer piso; mago original (Spine 4.2) con sus animaciones; varita automática con ranuras; 30+ hechizos y modificadores reales; enemigos del primer piso; gemas de EXP; mejoras al subir de nivel (hechizo, modificador, ranura, reliquia); oro, élites, jefes en el minuto 10, 20 y 30; partida de 30 min; joystick táctil y primera APK | ⬜ |
+| **0.1** | **Prototipo jugable grande para Android**: extracción de sprites, iconos y audio del primer piso; mago original (Spine 4.2) con sus animaciones; varita automática con ranuras; 30+ hechizos y modificadores reales; enemigos del primer piso; gemas de EXP; mejoras al subir de nivel (hechizo, modificador, ranura, reliquia); oro, élites, jefes en el minuto 10, 20 y 30; partida de 30 min; joystick táctil y primera APK | ✅ |
 | **0.2** | **Arquitectura para miles de proyectiles**: `balance.json`, pooling de proyectiles y enemigos, grid espacial, colisiones por lotes, tope de proyectiles, partículas baratas, perfil de rendimiento en móvil (Poco F8 Ultra) sin tope de FPS | ⬜ |
 | **0.3** | **URGENTE · Actualizador por parches + Opciones + Editor de HUD** (el mismo de Ragnarok y Animon): parches desde GitHub, vuelta atrás, opciones con pestañas (gráficos, audio, controles, rendimiento), editor de HUD con perfiles horizontal/vertical | ⬜ |
 | **0.4** | **Varitas completas** (detalle abajo): todas las varitas originales con sus ranuras, maná, regeneración, intervalo y recarga; hasta N varitas equipadas a la vez; **editor de varita** en la pausa (arrastrar hechizos entre ranuras y la bolsa); modo **auto-armar** para quien no quiera tocarlo | ⬜ |
@@ -53,10 +53,10 @@ También irá en GitHub como hitos e issues. Se publica con `python3 tools/roadm
 - **Arte**: 10.961 texturas, 6.632 sprites, 15.215 sistemas de partículas, 1.482 clips de animación. El mago y los personajes grandes (jefes, élites, NPC, compañeros) son **esqueletos Spine 4.2** (el mago tiene 350 piezas de aspecto).
 - **Audio**: 885 clips de audio de Unity (sin FMOD ni Wwise): se convierten directo a `.ogg`.
 - **Móvil**: el código ya distingue móvil (`GameMgr.IsMobile_Static`, `LoadPlatformAsset`, prefabs `_Mobile`, `MobileVirtualButtonData`).
-- **Decisión pendiente para la 0.1**: los esqueletos Spine se usan con el runtime oficial de Spine para Godot o se **pre-renderizan a hojas de sprites** (más ligero en Android y como en los otros ports). Recomendado: pre-renderizar.
-- Los archivos originales del juego **no** se suben al repo: solo herramientas y documentación. Detalle completo en `docs/inventario.md`.
+- **Decisión tomada en la 0.1**: los esqueletos Spine se **pre-renderizan a hojas de sprites** con `tools/spine/render.mjs` (más ligero en Android y como en los otros ports).
+- Los archivos originales del cliente (`.assets`, `.resS`, ejecutables) **no** se suben al repo; sí los recursos convertidos que el juego necesita (sprites, iconos, audio y datos en `assets/` y `data/`). Detalle completo en `docs/inventario.md`.
 
-## 0.1 en detalle: prototipo jugable grande
+## 0.1 en detalle: prototipo jugable grande (hecha; detalle en CHANGELOG.md)
 - Mago original con sus animaciones (quieto, andar, lanzar, daño, muerte) en 4 u 8 direcciones.
 - **Una varita** con sus ranuras originales que lanza sola hacia el enemigo más cercano, en orden de izquierda a derecha, con maná e intervalo.
 - 30+ hechizos y modificadores reales del primer tramo del juego, con sus datos originales.

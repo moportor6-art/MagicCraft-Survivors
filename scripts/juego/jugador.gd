@@ -1,0 +1,130 @@
+class_name Jugador
+extends Node2D
+## El mago. Animaciones pre-renderizadas desde el esqueleto Spine original (Player, aspecto por defecto).
+
+signal murio
+signal danado(cantidad: float)
+
+var vida := 60.0
+var vida_max := 60.0
+var velocidad := 5.5
+var radio := 0.35
+var invencible := 0.0
+var direccion := Vector2.ZERO
+var mirando_arriba := false
+var muerto := false
+var revivir := 0          # cargas del Reloj de arena temporal
+var revivir_pct := 50.0
+var regen_hasta := 0.0    # Colgante del espíritu del árbol
+var regen_ritmo := 0.0
+var armadura_pct := 0.0
+var esquiva_pct := 0.0
+var _anim: AnimatedSprite2D
+var _cuerpo: Node2D
+var _sombra: Sprite2D
+var _parpadeo := 0.0
+var _paso := 0.0
+
+func _ready() -> void:
+	vida_max = float(Datos.b("jugador", "vida", 60))
+	vida = vida_max
+	velocidad = float(Datos.b("jugador", "velocidad", 5.5))
+	radio = float(Datos.b("jugador", "radio_cuerpo", 0.35))
+	_sombra = Sprite2D.new()
+	_sombra.texture = Datos.tex("res://assets/fx/shadowcircle.png")
+	_sombra.modulate = Color(0, 0, 0, 0.35)
+	_sombra.scale = Vector2(0.55, 0.22)
+	add_child(_sombra)
+	_cuerpo = Node2D.new()
+	add_child(_cuerpo)
+	_anim = AnimatedSprite2D.new()
+	_anim.sprite_frames = _crear_frames()
+	_anim.centered = false
+	var esc := float(Datos.b("jugador", "escala_sprite", 0.45))
+	_anim.scale = Vector2(esc, esc)
+	_cuerpo.add_child(_anim)
+	_poner("GroundIdleDown")
+
+func _crear_frames() -> SpriteFrames:
+	var meta: Dictionary = Datos._leer("res://assets/mago/meta.json")
+	var sf := SpriteFrames.new()
+	sf.remove_animation("default")
+	for nombre in meta.anims:
+		var a: Dictionary = meta.anims[nombre]
+		var t := Datos.tex("res://assets/mago/%s.png" % nombre)
+		sf.add_animation(nombre)
+		sf.set_animation_speed(nombre, float(meta.fps))
+		sf.set_animation_loop(nombre, nombre != "Dead")
+		var cols := int(a.get("cols", a.frames))
+		for f in int(a.frames):
+			var at := AtlasTexture.new()
+			at.atlas = t
+			at.region = Rect2((f % cols) * float(a.w), (f / cols) * float(a.h), float(a.w), float(a.h))
+			sf.add_frame(nombre, at)
+		sf.set_meta(nombre, Vector2(a.pivot[0], a.pivot[1]))
+	return sf
+
+func _poner(nombre: String) -> void:
+	if _anim.animation == nombre and _anim.is_playing():
+		return
+	_anim.play(nombre)
+	var piv: Vector2 = _anim.sprite_frames.get_meta(nombre)
+	_anim.position = -piv * _anim.scale.x
+
+func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
+	if muerto:
+		return
+	direccion = entrada.limit_length(1.0)
+	position += direccion * velocidad * mult_vel * Datos.PX * delta
+	if direccion.length() > 0.1:
+		if absf(direccion.y) > 0.25:
+			mirando_arriba = direccion.y < 0
+		if absf(direccion.x) > 0.1:
+			_cuerpo.scale.x = -1.0 if direccion.x > 0 else 1.0
+		_poner("GroundWalkUp" if mirando_arriba else "GroundWalkDown")
+		_anim.speed_scale = clampf(direccion.length() * mult_vel, 0.6, 1.6)
+		_paso -= delta
+		if _paso <= 0:
+			_paso = 0.33
+			Sonido.efecto("SE_PlayerFootStep", -14)
+	else:
+		_poner("GroundIdleUp" if mirando_arriba else "GroundIdleDown")
+		_anim.speed_scale = 1.0
+	if invencible > 0:
+		invencible -= delta
+		_parpadeo += delta * 20.0
+		_anim.modulate.a = 0.45 if int(_parpadeo) % 2 == 0 else 1.0
+	else:
+		_anim.modulate.a = 1.0
+	if regen_ritmo > 0 and vida < regen_hasta:
+		vida = minf(regen_hasta, vida + regen_ritmo * delta)
+
+func recibir(dano: float) -> void:
+	if muerto or invencible > 0:
+		return
+	if esquiva_pct > 0 and randf() * 100.0 < esquiva_pct:
+		invencible = 0.25
+		return
+	dano *= (1.0 - armadura_pct / 100.0)
+	vida -= dano
+	invencible = float(Datos.b("jugador", "invencible_seg", 0.6))
+	danado.emit(dano)
+	Sonido.efecto("SE_Dead_Flesh", -6, 0.12)
+	_anim.modulate = Color(1, 0.5, 0.5)
+	var tw := create_tween()
+	tw.tween_property(_anim, "modulate", Color.WHITE, 0.25)
+	if vida <= 0:
+		if revivir > 0:
+			revivir -= 1
+			vida = vida_max * revivir_pct / 100.0
+			invencible = 2.0
+			return
+		vida = 0
+		muerto = true
+		_anim.speed_scale = 1.0
+		_poner("Dead")
+		Sonido.efecto("SE_PlayerDead")
+		murio.emit()
+
+func curar(c: float) -> void:
+	vida = minf(vida_max, vida + c)

@@ -1,0 +1,37 @@
+extends SceneTree
+## Capturas de pantalla de una partida con el bot. Uso:
+## xvfb-run godot --rendering-driver opengl3 --resolution 1280x720 --script res://_test/captura.gd -- <seg> <salida.png> [mejoras]
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	var seg := float(args[0]) if args.size() > 0 else 60.0
+	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
+	var escena: Node = load("res://escenas/partida.tscn").instantiate()
+	root.add_child(escena)
+	await process_frame
+	var p: Node = escena
+	p.jugador.vida_max = 99999.0
+	p.jugador.vida = 99999.0
+	var dt := 1.0 / 30.0
+	while p.tiempo < seg:
+		var a: float = p.tiempo * 0.35
+		p.entrada_tactil = Vector2(cos(a), sin(a)) * 0.6
+		if p.en_pausa and not args.has("mejoras"):
+			for c in p.hud.get_children():
+				if c.has_signal("elegido"):
+					var o: Array = c.opciones
+					var el: Dictionary = o[0]
+					for x in o:
+						if x.tipo == "hechizo" or x.tipo == "varita":
+							el = x
+					c.elegido.emit(el)
+					break
+		elif p.en_pausa:
+			break
+		p._process(dt)
+		if int(p.tiempo * 30) % 90 == 0:
+			await process_frame
+	for i in 20:
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png(salida)
+	print("captura ", salida, " tiempo ", p.tiempo)
+	quit()

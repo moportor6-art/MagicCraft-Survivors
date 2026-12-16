@@ -1,0 +1,233 @@
+{
+ "_nota": "Todos los números del survivor. Los de hechizos, varitas, reliquias y enemigos vienen de las tablas originales (data/*.json); aquí solo va lo propio del survivor.",
+ "mundo": {
+  "px_por_metro": 64,
+  "zoom_horizontal": 1.0,
+  "zoom_vertical": 0.8
+ },
+ "partida": {
+  "duracion_seg": 1800,
+  "minuto_jefes": [
+   10,
+   20,
+   30
+  ],
+  "minuto_elites_desde": 5,
+  "elite_cada_seg": 80
+ },
+ "jugador": {
+  "vida": 60,
+  "velocidad": 5.5,
+  "invencible_seg": 0.8,
+  "radio_recogida": 2.4,
+  "radio_cuerpo": 0.35,
+  "escala_sprite": 0.45,
+  "varitas_max": 2
+ },
+ "varita": {
+  "alcance_apuntado": 9.5,
+  "dispersion_base": 4.0,
+  "varita_inicial": 1,
+  "ranuras_max": 12
+ },
+ "combate": {
+  "dano_critico": 200,
+  "tope_proyectiles": 450,
+  "tope_enemigos": 260,
+  "metros_por_velocidad": 1.0,
+  "empuje_metros": 0.08
+ },
+ "experiencia": {
+  "base": 5,
+  "por_nivel": 3.5,
+  "curva": 1.15,
+  "gema_chica": 1,
+  "gema_grande": 5,
+  "gema_elite": 25
+ },
+ "mejoras": {
+  "opciones": 3,
+  "nivel2_desde_min": 7,
+  "nivel3_desde_min": 17,
+  "peso_proyectil": 4,
+  "peso_modificador": 4,
+  "peso_pasivo": 1,
+  "peso_ranura": 2,
+  "peso_reliquia": 3,
+  "probabilidad_reliquia_rareza": [
+   0,
+   70,
+   25,
+   5
+  ]
+ },
+ "oro": {
+  "probabilidad_moneda": 0.08,
+  "valor_moneda": 1,
+  "cofre_elite": true,
+  "probabilidad_corazon": 0.012
+ },
+ "enemigos": {
+  "dano_contacto": 4,
+  "dano_contacto_elite": 7,
+  "dano_contacto_jefe": 10,
+  "dano_bala": 3,
+  "vida_por_minuto": 0.035,
+  "tam": {
+   "arana": 1.3,
+   "arana_roja": 1.4,
+   "limo_agua": 1.0,
+   "limo_moco": 1.0,
+   "limo_fuego": 1.2,
+   "bolita": 0.7,
+   "bolita_b": 0.8,
+   "seta": 1.1,
+   "seta_roja": 1.2,
+   "esfera_morada": 1.2,
+   "esfera_amarilla": 1.3,
+   "piedra": 1.2,
+   "calamar": 1.1,
+   "ojo": 1.0,
+   "gusano": 2.6,
+   "jefe1": 3.6
+  },
+  "velocidad_minima": {
+   "limo_agua": 2.2,
+   "limo_moco": 2.2,
+   "limo_fuego": 1.8,
+   "piedra": 1.0,
+   "calamar": 1.2,
+   "ojo": 2.6
+  },
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.8,
+    "grupo": 2,
+    "tipos": {
+     "seta": 5,
+     "limo_agua": 3,
+     "bolita": 2
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.4,
+    "grupo": 3,
+    "tipos": {
+     "seta": 4,
+     "limo_agua": 3,
+     "limo_moco": 2,
+     "bolita": 3,
+     "arana": 2
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.3,
+    "grupo": 3,
+    "tipos": {
+     "seta": 3,
+     "arana": 4,
+     "limo_moco": 3,
+     "esfera_morada": 2,
+     "ojo": 2,
+     "calamar": 1
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.9,
+    "grupo": 4,
+    "tipos": {
+     "arana": 4,
+     "seta_roja": 3,
+     "esfera_morada": 3,
+     "bolita_b": 3,
+     "ojo": 2,
+     "calamar": 2,
+     "piedra": 1
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.45,
+    "grupo": 4,
+    "tipos": {
+     "arana_roja": 3,
+     "seta_roja": 3,
+     "esfera_amarilla": 3,
+     "limo_fuego": 2,
+     "ojo": 3,
+     "calamar": 2,
+     "piedra": 2
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.2,
+    "grupo": 5,
+    "tipos": {
+     "arana_roja": 4,
+     "esfera_amarilla": 3,
+     "limo_fuego": 3,
+     "bolita_b": 3,
+     "ojo": 3,
+     "calamar": 3,
+     "piedra": 2
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.0,
+    "grupo": 5,
+    "tipos": {
+     "arana_roja": 4,
+     "esfera_amarilla": 4,
+     "limo_fuego": 4,
+     "ojo": 4,
+     "calamar": 3,
+     "piedra": 3,
+     "seta_roja": 2
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 10,
+    "tipo": "jefe1",
+    "vida_mult": 1.6,
+    "escolta": [
+     "gusano"
+    ]
+   },
+   {
+    "minuto": 20,
+    "tipo": "jefe1",
+    "vida_mult": 4.0,
+    "escolta": [
+     "gusano",
+     "gusano"
+    ]
+   },
+   {
+    "minuto": 30,
+    "tipo": "jefe1",
+    "vida_mult": 9.0,
+    "escolta": [
+     "gusano",
+     "gusano",
+     "gusano"
+    ],
+    "final": true
+   }
+  ],
+  "elite_vida_mult": 1.0,
+  "elite_tipo": "gusano"
+ },
+ "audio": {
+  "musica_db": -8,
+  "efectos_db": -4,
+  "max_voces": 14
+ }
+}

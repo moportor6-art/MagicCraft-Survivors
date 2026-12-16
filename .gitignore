@@ -7,3 +7,5 @@ extraido/
 *.resource
 *.rar
 .godot/
+build/
+*.keystore

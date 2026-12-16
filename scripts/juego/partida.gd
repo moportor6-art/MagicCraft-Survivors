@@ -1,0 +1,777 @@
+extends Node2D
+## Partida de 30 minutos en el primer piso (tema 3 del original: bosque de setas y velas).
+
+const PX := 64.0
+const CELDA := 128.0
+
+var jugador: Jugador
+var camara: Camera2D
+var hud: Node
+var varitas: Array[Varita] = []
+var enemigos: Array[Enemigo] = []
+var proyectiles: Array[Proyectil] = []
+var balas: Array = []          # balas enemigas: {nodo, vel, vida}
+var botin: Array = []          # {nodo, tipo, valor}
+var reliquias: Dictionary = {} # id -> nivel
+var rel: Dictionary = {}       # estadísticas sumadas de reliquias
+var dano_critico := 200.0
+var calidad_estelas := true
+
+var tiempo := 0.0
+var nivel := 1
+var exp := 0.0
+var exp_siguiente := 6.0
+var oro := 0
+var bajas := 0
+var dano_total := 0.0
+var en_pausa := false
+var terminada := false
+var mejoras_pendientes := 0
+var cofres_pendientes := 0
+var _grid: Dictionary = {}
+var _spawn_t := 0.0
+var _elite_t := 0.0
+var _jefes_hechos: Dictionary = {}
+var _jefe_final: Enemigo = null
+var _capa_suelo: Node2D
+var _capa_deco: Node2D
+var _capa_mundo: Node2D
+var _capa_fx: Node2D
+var _deco_chunks: Dictionary = {}
+var _suelo: Sprite2D
+var _numeros := 0
+var _brasas_t := 0.0
+var entrada_tactil := Vector2.ZERO
+var duracion := 1800.0
+
+func _ready() -> void:
+	randomize()
+	duracion = float(Datos.b("partida", "duracion_seg", 1800))
+	dano_critico = float(Datos.b("combate", "dano_critico", 200))
+	_capa_suelo = Node2D.new(); add_child(_capa_suelo)
+	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
+	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
+	_capa_fx = Node2D.new(); add_child(_capa_fx)
+	_suelo = Sprite2D.new()
+	_suelo.texture = Datos.tex("res://assets/mapa/suelo0.png")
+	_suelo.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	_suelo.region_enabled = true
+	_suelo.region_rect = Rect2(0, 0, 4096, 4096)
+	_suelo.modulate = Color(0.82, 0.86, 0.8)
+	_capa_suelo.add_child(_suelo)
+	jugador = Jugador.new()
+	_capa_mundo.add_child(jugador)
+	jugador.murio.connect(_derrota)
+	jugador.danado.connect(func(_d): if hud: hud.sacudir())
+	camara = Camera2D.new()
+	camara.position_smoothing_enabled = true
+	camara.position_smoothing_speed = 9.0
+	jugador.add_child(camara)
+	varitas.append(Varita.new(int(Datos.b("varita", "varita_inicial", 1))))
+	exp_siguiente = float(Datos.b("experiencia", "base", 6))
+	_recalcular_reliquias()
+	hud = preload("res://scripts/ui/hud.gd").new()
+	hud.partida = self
+	add_child(hud)
+	get_viewport().size_changed.connect(_ajustar_zoom)
+	_ajustar_zoom()
+	Sonido.musica("BGM_Chapter1")
+
+func _ajustar_zoom() -> void:
+	var s := get_viewport_rect().size
+	var z := float(Datos.b("mundo", "zoom_vertical" if s.y > s.x else "zoom_horizontal", 1.0))
+	camara.zoom = Vector2(z, z)
+
+func pos_jugador() -> Vector2:
+	return jugador.position
+
+# ---------------------------------------------------------------- bucle
+func _process(delta: float) -> void:
+	if en_pausa or terminada:
+		return
+	delta = minf(delta, 0.05)
+	tiempo += delta
+	_rehacer_grid()
+	var entrada := entrada_tactil
+	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if kb.length() > 0.1:
+		entrada = kb
+	jugador.mover(delta, entrada, 1.0 + float(rel.get("velocidad", 0)) / 100.0)
+	_actualizar_suelo()
+	_spawns(delta)
+	_varitas(delta)
+	_mover_enemigos(delta)
+	for pr in proyectiles:
+		pr.actualizar(delta)
+	_limpiar_proyectiles()
+	_balas(delta)
+	_botin(delta)
+	_reliquias_activas(delta)
+	if tiempo >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
+		_victoria()
+	if mejoras_pendientes > 0 or cofres_pendientes > 0:
+		_abrir_mejora()
+
+func _rehacer_grid() -> void:
+	_grid.clear()
+	for e in enemigos:
+		var c := Vector2i(floori(e.position.x / CELDA), floori(e.position.y / CELDA))
+		if not _grid.has(c):
+			_grid[c] = []
+		_grid[c].append(e)
+
+func enemigos_cerca(pos: Vector2, r: float) -> Array:
+	var res: Array = []
+	var a := Vector2i(floori((pos.x - r) / CELDA), floori((pos.y - r) / CELDA))
+	var b := Vector2i(floori((pos.x + r) / CELDA), floori((pos.y + r) / CELDA))
+	for x in range(a.x, b.x + 1):
+		for y in range(a.y, b.y + 1):
+			var l: Variant = _grid.get(Vector2i(x, y))
+			if l:
+				res.append_array(l)
+	return res
+
+func enemigo_mas_cercano(pos: Vector2, r: float, excluir: Dictionary = {}) -> Enemigo:
+	var mejor: Enemigo = null
+	var md := r * r
+	for e: Enemigo in enemigos_cerca(pos, r):
+		if not e.vivo or excluir.has(e.get_instance_id()):
+			continue
+		var d := e.position.distance_squared_to(pos)
+		if d < md:
+			md = d
+			mejor = e
+	return mejor
+
+# ---------------------------------------------------------------- suelo y decorado
+func _actualizar_suelo() -> void:
+	var p := jugador.position
+	var t := 512.0
+	_suelo.position = Vector2(floorf(p.x / t) * t, floorf(p.y / t) * t)
+	var ch := Vector2i(floori(p.x / 1024.0), floori(p.y / 1024.0))
+	for x in range(ch.x - 2, ch.x + 3):
+		for y in range(ch.y - 2, ch.y + 3):
+			var k := Vector2i(x, y)
+			if not _deco_chunks.has(k):
+				_deco_chunks[k] = _crear_chunk(k)
+	for k in _deco_chunks.keys():
+		if absi(k.x - ch.x) > 3 or absi(k.y - ch.y) > 3:
+			(_deco_chunks[k] as Node2D).queue_free()
+			_deco_chunks.erase(k)
+
+const DECO := ["d4_1", "d4_2", "d4_3", "d4_fruit", "d2_21", "d2_22", "d2_23", "d2_11", "d2_12", "d1_1", "d1_2", "d2_1", "d2_2", "thick", "d2_h11", "d2_h14", "d2_h21", "d2_h22"]
+func _crear_chunk(k: Vector2i) -> Node2D:
+	var n := Node2D.new()
+	_capa_deco.add_child(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(k)
+	for i in rng.randi_range(2, 5):
+		var nombre: String = DECO[rng.randi() % DECO.size()]
+		var t := Datos.tex("res://assets/mapa/deco/%s.png" % nombre)
+		if t == null:
+			continue
+		var s := Sprite2D.new()
+		s.texture = t
+		s.offset = Vector2(0, -t.get_height() * 0.45)
+		var esc := 1.3 * PX / maxf(t.get_width(), t.get_height())
+		if nombre.begins_with("d4"):
+			esc *= 1.4
+		s.scale = Vector2.ONE * esc
+		s.position = Vector2(k.x * 1024.0 + rng.randf() * 1024.0, k.y * 1024.0 + rng.randf() * 1024.0)
+		if s.position.length() < 200:
+			continue
+		n.add_child(s)
+		if nombre.begins_with("d2_h"):
+			var g := Sprite2D.new()
+			g.texture = Datos.tex("res://assets/fx/glow1.png")
+			var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			g.material = m
+			g.modulate = Color(1, 0.6, 0.3, 0.35)
+			g.scale = Vector2.ONE * 2.2
+			g.position = s.position + Vector2(0, -40)
+			n.add_child(g)
+	return n
+
+# ---------------------------------------------------------------- oleadas
+func minuto() -> float:
+	return tiempo / 60.0
+
+func _spawns(delta: float) -> void:
+	var tope := int(Datos.b("combate", "tope_enemigos", 260))
+	var ol: Dictionary = {}
+	for o in Datos.b("enemigos", "oleadas", []):
+		if minuto() >= float(o.desde):
+			ol = o
+	_spawn_t -= delta
+	if _spawn_t <= 0 and enemigos.size() < tope and _jefe_final == null:
+		_spawn_t = float(ol.get("cada_seg", 1.0))
+		var tipos: Dictionary = ol.get("tipos", {})
+		var total := 0.0
+		for v in tipos.values():
+			total += float(v)
+		var ang := randf() * TAU
+		for i in int(ol.get("grupo", 3)):
+			var r := randf() * total
+			var elegido := ""
+			for k in tipos:
+				r -= float(tipos[k])
+				if r <= 0:
+					elegido = k
+					break
+			if elegido == "":
+				elegido = tipos.keys()[0]
+			_crear_enemigo(elegido, _punto_borde(ang + randf_range(-0.4, 0.4)), 1.0, false)
+	var desde := float(Datos.b("partida", "minuto_elites_desde", 5))
+	if minuto() >= desde:
+		_elite_t -= delta
+		if _elite_t <= 0:
+			_elite_t = float(Datos.b("partida", "elite_cada_seg", 110))
+			_crear_enemigo(str(Datos.b("enemigos", "elite_tipo", "gusano")), _punto_borde(randf() * TAU), float(Datos.b("enemigos", "elite_vida_mult", 1.0)) * (1.0 + minuto() * 0.08), true)
+			hud.aviso("¡Aparece un élite!")
+	for j in Datos.b("enemigos", "jefes", []):
+		var m := float(j.minuto)
+		if minuto() >= m and not _jefes_hechos.has(m):
+			_jefes_hechos[m] = true
+			var e := _crear_enemigo(str(j.tipo), _punto_borde(randf() * TAU), float(j.vida_mult), false)
+			e.es_final = bool(j.get("final", false))
+			hud.jefe(e)
+			Sonido.musica("BGM_Boss")
+			for esc in j.get("escolta", []):
+				_crear_enemigo(str(esc), _punto_borde(randf() * TAU), 1.0 + minuto() * 0.08, true)
+			if e.es_final:
+				_jefe_final = e
+				hud.aviso("¡Jefe final del piso!")
+			else:
+				hud.aviso("¡Jefe!")
+
+func _punto_borde(ang: float) -> Vector2:
+	var s := get_viewport_rect().size / camara.zoom
+	var r := s.length() * 0.55 + 60.0
+	return jugador.position + Vector2.from_angle(ang) * r
+
+func _crear_enemigo(k: String, pos: Vector2, mult: float, elite: bool) -> Enemigo:
+	var e := Enemigo.new()
+	e.partida = self
+	e.position = pos
+	_capa_mundo.add_child(e)
+	e.configurar(k, minuto(), mult, elite)
+	enemigos.append(e)
+	return e
+
+func _mover_enemigos(delta: float) -> void:
+	var jp := jugador.position
+	for e in enemigos:
+		if not e.vivo:
+			continue
+		e.actualizar(delta, jp)
+		# separación entre enemigos (los voladores no empujan)
+		if not e.vuela:
+			for o: Enemigo in enemigos_cerca(e.position, e.radio * PX * 2.0):
+				if o == e or o.vuela:
+					continue
+				var d := e.position - o.position
+				var r := (e.radio + o.radio) * PX * 0.9
+				var l := d.length()
+				if l < r and l > 0.01:
+					e.position += d / l * (r - l) * 0.5
+		# contacto con el jugador
+		if not e.en_el_aire():
+			var r2 := (e.radio + jugador.radio) * PX
+			if e.position.distance_squared_to(jp) < r2 * r2:
+				jugador.recibir(e.dano_contacto)
+	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
+
+func enemigo_muerto(e: Enemigo) -> void:
+	bajas += 1
+	Sonido.efecto(["SE_Dead_Flesh", "SE_Dead_Flesh2", "SE_Dead_Flesh3"][randi() % 3], -8, 0.05)
+	chispa(e.position, Color(0.75, 0.35, 0.9), 2.0)
+	var gema := "gema_chica"
+	if e.es_elite:
+		gema = "gema_elite"
+	elif e.vida_max > 60:
+		gema = "gema_grande"
+	_soltar("exp", e.position, float(Datos.b("experiencia", gema, 1)))
+	var prob := float(Datos.b("oro", "probabilidad_moneda", 0.08)) * (1.0 + float(rel.get("monedas", 0)) / 100.0)
+	if randf() < prob:
+		_soltar("oro", e.position + Vector2(randf_range(-10, 10), 6), 1)
+	if randf() < float(Datos.b("oro", "probabilidad_corazon", 0.012)):
+		_soltar("corazon", e.position + Vector2(8, -6), 1)
+	if e.es_elite or e.es_jefe:
+		_soltar("cofre", e.position, 1)
+		for i in 6:
+			_soltar("oro", e.position + Vector2.from_angle(i) * 30, 1)
+	if e.es_jefe:
+		hud.jefe(null)
+		Sonido.musica("BGM_Chapter1")
+		if e == _jefe_final:
+			_jefe_final = null
+			_victoria()
+	# reliquias que actúan al matar
+	if rel.get("vampiro", 0) > 0 and jugador.vida < jugador.vida_max and randf() * 100.0 < float(rel.vampiro):
+		jugador.curar(float(rel.get("vampiro_ps", 1)))
+	if rel.get("pm_muerte", 0) > 0:
+		for v in varitas:
+			v.mp = minf(v.mp_max, v.mp + float(rel.pm_muerte))
+	if rel.get("almas", 0) > 0 and randf() * 100.0 < float(rel.almas):
+		var q: Dictionary = Datos.hechizos[10011].duplicate()
+		var pr := varitas[0]._parametros(q, [], rel)
+		pr.giro = 360.0
+		pr.duracion = 3.0
+		pr.dano = float(pr.dano) * float(rel.get("almas_dano", 100)) / 100.0
+		crear_proyectil(pr, e.position, Vector2.from_angle(randf() * TAU), e.position)
+
+# ---------------------------------------------------------------- varitas y hechizos
+func _varitas(delta: float) -> void:
+	var alcance := float(Datos.b("varita", "alcance_apuntado", 9.5)) * PX
+	var obj := enemigo_mas_cercano(jugador.position, alcance)
+	for v in varitas:
+		var disparos := v.actualizar(delta, obj != null and not jugador.muerto, rel)
+		for d in disparos:
+			_lanzar(d, obj)
+
+func _lanzar(d: Dictionary, obj: Enemigo) -> void:
+	if obj == null:
+		return
+	var desde := jugador.position + Vector2(0, -0.6 * PX)
+	var apunta := obj.position + Vector2(0, -obj.radio * PX)
+	var base := (apunta - desde).angle()
+	var n := int(d.cantidad)
+	var abanico := float(d.abanico)
+	var disp := float(d.angulo_extra) + float(Datos.b("varita", "dispersion_base", 4.0))
+	if d.get("preciso", false):
+		disp = maxf(0.0, disp - 30.0)
+	Sonido.efecto(str(d.sonido), -9, 0.05)
+	var lanzar := func():
+		for i in n:
+			var a := base
+			if n > 1:
+				a += deg_to_rad(-abanico * 0.5 + abanico * i / float(n - 1))
+			a += deg_to_rad(randf_range(-disp, disp) * 0.5)
+			crear_proyectil(d, desde, Vector2.from_angle(a), apunta)
+		if rel.get("replica", 0) > 0 and randf() * 100.0 < float(rel.replica):
+			crear_proyectil(d, desde, Vector2.from_angle(randf() * TAU), apunta)
+	if float(d.get("retraso", 0.0)) > 0:
+		get_tree().create_timer(float(d.retraso), false).timeout.connect(lanzar)
+	else:
+		lanzar.call()
+
+func crear_proyectil(d: Dictionary, desde: Vector2, dir: Vector2, obj: Vector2) -> void:
+	if proyectiles.size() >= int(Datos.b("combate", "tope_proyectiles", 450)):
+		return
+	var pr := Proyectil.new()
+	_capa_fx.add_child(pr)
+	proyectiles.append(pr)
+	pr.iniciar(d, desde, dir, obj, self)
+
+func _limpiar_proyectiles() -> void:
+	var vivos: Array[Proyectil] = []
+	var lejos := 1600.0
+	for pr in proyectiles:
+		if pr.vivo and pr.position.distance_squared_to(jugador.position) < lejos * lejos:
+			vivos.append(pr)
+		else:
+			pr.queue_free()
+	proyectiles = vivos
+
+# ---------------------------------------------------------------- balas enemigas
+func bala_enemiga(desde: Vector2, dir: Vector2, vel_m: float) -> void:
+	var s := Sprite2D.new()
+	s.texture = Datos.tex("res://assets/fx/glow1.png")
+	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	s.material = m
+	s.modulate = Color(1.0, 0.35, 0.3, 0.95)
+	s.scale = Vector2.ONE * 0.28
+	var c := Sprite2D.new()
+	c.texture = Datos.tex("res://assets/fx/flare_fatdot.png")
+	c.scale = Vector2.ONE * 0.16
+	c.modulate = Color(1, 0.8, 0.75)
+	s.add_child(c)
+	s.position = desde
+	_capa_fx.add_child(s)
+	balas.append({"n": s, "v": dir.normalized() * vel_m * PX, "t": 5.0})
+
+func onda_jefe(pos: Vector2, radio_m: float, n: int, dano: float) -> void:
+	anillo(pos, radio_m, Color(1.0, 0.6, 0.4))
+	if pos.distance_to(jugador.position) < radio_m * PX:
+		jugador.recibir(dano)
+	for i in n:
+		bala_enemiga(pos, Vector2.from_angle(TAU * i / n + randf() * 0.2), 4.5)
+	if hud:
+		hud.sacudir(8.0)
+
+func _balas(delta: float) -> void:
+	var dano := float(Datos.b("enemigos", "dano_bala", 4))
+	var r := (jugador.radio + 0.15) * PX
+	for b in balas:
+		b.t -= delta
+		b.n.position += b.v * delta
+		if b.n.position.distance_squared_to(jugador.position + Vector2(0, -20)) < r * r:
+			jugador.recibir(dano)
+			b.t = 0
+	for b in balas.filter(func(x): return x.t <= 0):
+		b.n.queue_free()
+	balas = balas.filter(func(x): return x.t > 0)
+
+# ---------------------------------------------------------------- botín
+func _soltar(tipo: String, pos: Vector2, valor: float) -> void:
+	if tipo == "exp" and botin.size() > 220:
+		# demasiadas gemas: se suman a la más cercana (rendimiento en móvil)
+		var cerca: Dictionary = {}
+		var md := 1e12
+		for b in botin:
+			if b.tipo == "exp":
+				var d: float = b.n.position.distance_squared_to(pos)
+				if d < md:
+					md = d
+					cerca = b
+		if not cerca.is_empty():
+			cerca.valor = float(cerca.valor) + valor
+			cerca.n.modulate = Color(1.0, 0.6, 1.0)
+			return
+	var s := Sprite2D.new()
+	match tipo:
+		"exp":
+			s.texture = Datos.tex("res://assets/iconos/recursos/12.png")
+			s.scale = Vector2.ONE * (0.32 if valor < 5 else (0.45 if valor < 20 else 0.6))
+			if valor >= 20:
+				s.modulate = Color(1.0, 0.6, 1.0)
+			elif valor >= 5:
+				s.modulate = Color(0.6, 1.0, 0.7)
+		"oro":
+			s.texture = Datos.tex("res://assets/iconos/recursos/11.png")
+			s.scale = Vector2.ONE * 0.35
+		"cofre":
+			s.texture = Datos.tex("res://assets/iconos/recompensa/0.png")
+			s.scale = Vector2.ONE * 0.55
+		"corazon":
+			s.texture = Datos.tex("res://assets/iconos/recursos/31.png")
+			s.scale = Vector2.ONE * 0.5
+	s.position = pos
+	_capa_deco.add_child(s)
+	botin.append({"n": s, "tipo": tipo, "valor": valor, "atraido": tipo == "cofre" and false})
+
+func _botin(delta: float) -> void:
+	var jp := jugador.position + Vector2(0, -16)
+	var iman := float(Datos.b("jugador", "radio_recogida", 1.6)) * PX * (1.0 + float(rel.get("area", 0)) / 200.0)
+	var quedan: Array = []
+	for b in botin:
+		var n: Sprite2D = b.n
+		var d := n.position.distance_to(jp)
+		if b.atraido or d < iman:
+			b.atraido = true
+			n.position = n.position.move_toward(jp, (420.0 + (iman - d) * 4.0) * delta)
+		if d < 22.0:
+			_recoger(b)
+			n.queue_free()
+		else:
+			quedan.append(b)
+	botin = quedan
+
+func _recoger(b: Dictionary) -> void:
+	match b.tipo:
+		"exp":
+			exp += float(b.valor)
+			Sonido.efecto("SE_PickItem", -16, 0.03)
+			while exp >= exp_siguiente:
+				exp -= exp_siguiente
+				nivel += 1
+				exp_siguiente = float(Datos.b("experiencia", "base", 6)) + float(Datos.b("experiencia", "por_nivel", 5)) * pow(nivel - 1, float(Datos.b("experiencia", "curva", 1.12)))
+				mejoras_pendientes += 1
+				Sonido.efecto("SE_LevelProgressBar", -2)
+		"oro":
+			oro += int(b.valor)
+			Sonido.efecto("SE_PickItem", -10, 0.03)
+		"cofre":
+			cofres_pendientes += 1
+			Sonido.efecto("SE_ChestOpen")
+		"corazon":
+			jugador.curar(15)
+
+# ---------------------------------------------------------------- mejoras al subir de nivel
+func _abrir_mejora() -> void:
+	en_pausa = true
+	var cofre := cofres_pendientes > 0
+	if cofre:
+		cofres_pendientes -= 1
+	else:
+		mejoras_pendientes -= 1
+	var ui := preload("res://scripts/ui/mejora.gd").new()
+	ui.partida = self
+	ui.opciones = generar_opciones(cofre)
+	ui.es_cofre = cofre
+	hud.add_child(ui)
+	ui.elegido.connect(func(o):
+		aplicar_opcion(o)
+		ui.queue_free()
+		en_pausa = false)
+
+func generar_opciones(cofre: bool) -> Array:
+	var m: Dictionary = Datos.balance.mejoras
+	var pool: Array = []
+	var nivel_max := 1
+	if minuto() >= float(m.nivel2_desde_min):
+		nivel_max = 2
+	if minuto() >= float(m.nivel3_desde_min):
+		nivel_max = 3
+	var hay_hueco := false
+	for v in varitas:
+		if v.huecos() > 0:
+			hay_hueco = true
+	for f in Datos.familias:
+		var ids: Array = Datos.familias[f]
+		var actual := 0
+		for v in varitas:
+			actual = maxi(actual, v.tiene_familia(f))
+		var lvl := randi_range(1, nivel_max)
+		if actual > 0:
+			if actual >= 3:
+				continue
+			lvl = actual + 1
+		elif not hay_hueco:
+			continue
+		var id := 0
+		for i in ids:
+			if int(Datos.hechizos[i].level) == lvl:
+				id = i
+		if id == 0:
+			continue
+		var tipo := str(Datos.hechizos[id].tipo)
+		var peso := float(m.get("peso_" + tipo, 1))
+		if actual > 0:
+			peso *= 0.8
+		pool.append({"tipo": "hechizo", "id": id, "peso": peso})
+	var ranmax := int(Datos.b("varita", "ranuras_max", 12))
+	if varitas[0].ranuras.size() < ranmax:
+		pool.append({"tipo": "ranura", "peso": float(m.peso_ranura) * (3.0 if not hay_hueco else 1.0)})
+	for r in Datos.reliquias:
+		var d: Dictionary = Datos.reliquias[r]
+		var lv := int(reliquias.get(r, 0))
+		if lv >= int(d.max):
+			continue
+		var pr: Array = m.probabilidad_reliquia_rareza
+		var rz := clampi(int(d.rareza), 0, pr.size() - 1)
+		pool.append({"tipo": "reliquia", "id": r, "peso": float(m.peso_reliquia) * float(pr[rz]) / 40.0 * (2.5 if cofre else 1.0)})
+	if cofre:
+		var vs: Array = []
+		for w in Datos.varitas:
+			if int(Datos.varitas[w].dropStage) == (1 if minuto() < 15 else 2):
+				vs.append(w)
+		vs.shuffle()
+		for w in vs.slice(0, 2):
+			pool.append({"tipo": "varita", "id": w, "peso": 6.0})
+	var res: Array = []
+	var n := int(m.opciones)
+	while res.size() < n and not pool.is_empty():
+		var total := 0.0
+		for o in pool:
+			total += float(o.peso)
+		var r := randf() * total
+		for o in pool:
+			r -= float(o.peso)
+			if r <= 0:
+				res.append(o)
+				pool.erase(o)
+				break
+	if res.is_empty():
+		res.append({"tipo": "curar"})
+	return res
+
+func aplicar_opcion(o: Dictionary) -> void:
+	Sonido.efecto("SE_UILevelRewardPickSpell")
+	match o.tipo:
+		"hechizo":
+			for v in varitas:
+				if v.colocar(int(o.id)):
+					break
+		"ranura":
+			for v in varitas:
+				v.ranuras.append(0)
+		"reliquia":
+			reliquias[o.id] = int(reliquias.get(o.id, 0)) + 1
+		"varita":
+			var nueva := Varita.new(int(o.id))
+			if varitas.size() < int(Datos.b("jugador", "varitas_max", 2)):
+				varitas.append(nueva)
+			else:
+				# cambia la segunda varita y conserva sus hechizos en la nueva si caben
+				var vieja: Varita = varitas[1]
+				for s in vieja.ranuras:
+					if s != 0:
+						nueva.colocar(s)
+				varitas[1] = nueva
+		"curar":
+			jugador.curar(jugador.vida_max * 0.3)
+	_recalcular_reliquias()
+
+func _recalcular_reliquias() -> void:
+	rel = {"dano_mult": 1.0, "empuje_mult": 1.0}
+	var vida_extra := 0.0
+	var dano_pct := 0.0
+	dano_critico = float(Datos.b("combate", "dano_critico", 200))
+	jugador.revivir = 0
+	for r in reliquias:
+		var d: Dictionary = Datos.reliquias[r]
+		var lv := int(reliquias[r])
+		var i1: float = float(d.int1[0]) + float(d.int1[1]) * (lv - 1)
+		var i2: float = float(d.int2[0]) + float(d.int2[1]) * (lv - 1)
+		var f1: float = float(d.float1[0]) + float(d.float1[1]) * (lv - 1)
+		match str(d.efecto):
+			"vida": vida_extra += i1
+			"regen":
+				jugador.regen_hasta = i1
+				jugador.regen_ritmo = maxf(0.5, f1 * 2.0)
+			"replica": rel.replica = i1
+			"vampiro":
+				rel.vampiro = i1
+				rel.vampiro_ps = i2
+			"almas":
+				rel.almas = i1
+				rel.almas_dano = i2
+			"monedas": rel.monedas = i1 * 10.0
+			"pm": rel.pm = i1
+			"pm_regen": rel.pm_regen = i1
+			"pm_muerte": rel.pm_muerte = i1
+			"armadura": jugador.armadura_pct = i1
+			"esquiva": jugador.esquiva_pct = i1
+			"ranura": pass
+			"revivir":
+				jugador.revivir = 1
+				jugador.revivir_pct = i1
+			"brasas":
+				rel.brasas = f1
+				rel.brasas_dano = 6.0 * lv
+			"critico": rel.critico = i1
+			"dano": dano_pct += i1
+			"empuje": rel.empuje_mult = 1.0 + i1 / 100.0
+			"dano_critico": dano_critico = i1
+			"area": rel.area = i1
+			"velocidad": rel.velocidad = i1
+			"berserker":
+				rel.berserker_umbral = i1
+				rel.berserker = i2
+	if rel.has("berserker") and jugador.vida < jugador.vida_max * float(rel.berserker_umbral) / 100.0:
+		dano_pct += float(rel.berserker)
+	rel.dano_mult = 1.0 + dano_pct / 100.0
+	var vm := float(Datos.b("jugador", "vida", 60)) + vida_extra
+	if vm > jugador.vida_max:
+		jugador.vida += vm - jugador.vida_max
+	jugador.vida_max = vm
+	# Taladro: ranuras extra en todas las varitas
+	var extra := 0
+	if reliquias.has(44):
+		var d44: Dictionary = Datos.reliquias[44]
+		extra = int(d44.int1[0]) + int(d44.int1[1]) * (int(reliquias[44]) - 1)
+	for v in varitas:
+		var base := (v.datos.get("ranuras", []) as Array).size()
+		while v.ranuras.size() < base + extra + v.get_meta("ranuras_compradas", 0):
+			v.ranuras.append(0)
+		v.recalcular(rel)
+
+func _reliquias_activas(delta: float) -> void:
+	if rel.has("berserker"):
+		var activo := jugador.vida < jugador.vida_max * float(rel.berserker_umbral) / 100.0
+		if activo != bool(rel.get("_berserk_on", false)):
+			rel._berserk_on = activo
+			_recalcular_reliquias()
+			rel._berserk_on = activo
+	if rel.has("brasas"):
+		_brasas_t -= delta
+		if _brasas_t <= 0:
+			_brasas_t = 1.0
+			for e: Enemigo in enemigos_cerca(jugador.position, float(rel.brasas) * PX):
+				if e.vivo and e.position.distance_to(jugador.position) < float(rel.brasas) * PX:
+					e.recibir(float(rel.brasas_dano) * float(rel.dano_mult), Vector2.ZERO, false)
+
+# ---------------------------------------------------------------- efectos
+func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:
+	if _capa_fx.get_child_count() > 700:
+		return
+	var s := Sprite2D.new()
+	s.texture = Datos.tex("res://assets/fx/flare04.png")
+	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	s.material = m
+	s.modulate = color
+	s.position = pos
+	s.scale = Vector2.ONE * 0.35 * tam
+	s.rotation = randf() * TAU
+	_capa_fx.add_child(s)
+	var tw := s.create_tween()
+	tw.tween_property(s, "scale", Vector2.ONE * 0.05, 0.22)
+	tw.parallel().tween_property(s, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(s.queue_free)
+
+func anillo(pos: Vector2, radio_m: float, color: Color) -> void:
+	var s := Sprite2D.new()
+	s.texture = Datos.tex("res://assets/fx/circle_chunkyborder.png")
+	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	s.material = m
+	s.modulate = Color(color, 0.9)
+	s.position = pos
+	var final := radio_m * PX * 2.0 / 128.0
+	s.scale = Vector2.ONE * final * 0.3
+	_capa_fx.add_child(s)
+	var g := Sprite2D.new()
+	g.texture = Datos.tex("res://assets/fx/glow_001.png")
+	g.material = m
+	g.modulate = Color(color, 0.55)
+	g.scale = Vector2.ONE * final
+	s.add_child(g)
+	var tw := s.create_tween()
+	tw.tween_property(s, "scale", Vector2.ONE * final, 0.18).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(s, "modulate:a", 0.0, 0.32)
+	tw.tween_callback(s.queue_free)
+
+func rayo(a: Vector2, b: Vector2, color: Color, ancho: float) -> void:
+	var l := Line2D.new()
+	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	l.material = m
+	l.width = ancho
+	l.default_color = color
+	var n := 8
+	for i in n + 1:
+		var k := i / float(n)
+		var q := a.lerp(b, k)
+		if i > 0 and i < n:
+			q += (b - a).orthogonal().normalized() * randf_range(-10, 10)
+		l.add_point(q)
+	_capa_fx.add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "modulate:a", 0.0, 0.18)
+	tw.tween_callback(l.queue_free)
+
+func numero(pos: Vector2, d: float, crit: bool) -> void:
+	dano_total += d
+	if _numeros > 60 or not hud.numeros_activos:
+		return
+	_numeros += 1
+	var lb := Label.new()
+	lb.text = str(int(round(d)))
+	lb.add_theme_font_size_override("font_size", 26 if crit else 18)
+	lb.add_theme_color_override("font_color", Color(1, 0.85, 0.3) if crit else Color.WHITE)
+	lb.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.15))
+	lb.add_theme_constant_override("outline_size", 6)
+	lb.position = pos + Vector2(randf_range(-14, 6), -10)
+	lb.z_index = 50
+	_capa_fx.add_child(lb)
+	var tw := lb.create_tween()
+	tw.tween_property(lb, "position:y", lb.position.y - 34, 0.5)
+	tw.parallel().tween_property(lb, "modulate:a", 0.0, 0.5).set_delay(0.2)
+	tw.tween_callback(func():
+		_numeros -= 1
+		lb.queue_free())
+
+# ---------------------------------------------------------------- final
+func _victoria() -> void:
+	if terminada:
+		return
+	terminada = true
+	Sonido.efecto("SE_RewardShow")
+	hud.final(true)
+
+func _derrota() -> void:
+	if terminada:
+		return
+	await get_tree().create_timer(1.6).timeout
+	terminada = true
+	Sonido.parar_musica()
+	hud.final(false)

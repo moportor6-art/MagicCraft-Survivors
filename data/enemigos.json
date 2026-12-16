@@ -1,0 +1,146 @@
+{
+ "arana": {
+  "id": 100101,
+  "vida": 50,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3
+ },
+ "arana_roja": {
+  "id": 100102,
+  "vida": 60,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3
+ },
+ "limo_agua": {
+  "id": 100401,
+  "vida": 30,
+  "velocidad": 0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3
+ },
+ "limo_moco": {
+  "id": 100402,
+  "vida": 30,
+  "velocidad": 0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3
+ },
+ "limo_fuego": {
+  "id": 100411,
+  "vida": 150,
+  "velocidad": 0,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "saltar_disparo",
+  "tipo": 3
+ },
+ "bolita": {
+  "id": 100501,
+  "vida": 25,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "rapido",
+  "tipo": 3
+ },
+ "bolita_b": {
+  "id": 100502,
+  "vida": 35,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "rapido",
+  "tipo": 3
+ },
+ "seta": {
+  "id": 100801,
+  "vida": 25,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3
+ },
+ "seta_roja": {
+  "id": 100803,
+  "vida": 60,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3
+ },
+ "esfera_morada": {
+  "id": 101001,
+  "vida": 75,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "rodar",
+  "tipo": 3
+ },
+ "esfera_amarilla": {
+  "id": 101002,
+  "vida": 85,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "rodar",
+  "tipo": 3
+ },
+ "piedra": {
+  "id": 101601,
+  "vida": 60,
+  "velocidad": 2,
+  "empuje": -1.5,
+  "vuela": false,
+  "ia": "embestir",
+  "tipo": 3
+ },
+ "calamar": {
+  "id": 102301,
+  "vida": 40,
+  "velocidad": 1,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3
+ },
+ "ojo": {
+  "id": 102001,
+  "vida": 5,
+  "velocidad": 2.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "volar",
+  "tipo": 3
+ },
+ "gusano": {
+  "id": 300201,
+  "vida": 650,
+  "velocidad": 6,
+  "empuje": 5,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4
+ },
+ "jefe1": {
+  "id": 500101,
+  "vida": 1700,
+  "velocidad": 7,
+  "empuje": 0,
+  "vuela": true,
+  "ia": "jefe_salto",
+  "tipo": 5
+ }
+}
