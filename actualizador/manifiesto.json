@@ -1,13 +1,13 @@
 {
- "version": "0.5.1",
+ "version": "0.9",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Todos los hechizos y modificadores (114 familias, invocaciones, gatillos)",
+ "notas": "Enemigos, jefes con fases, Segador, 5 mapas con biomas originales, eventos, minimapa y dificultad",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.5.1.pck",
-  "tam": 1490672,
-  "sha256": "1d03e476cb435bcef72e4c0a95bb2c7cd51dfb2da9cc174ceb44fbe521544532"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.9.pck",
+  "tam": 23437872,
+  "sha256": "93151154f50b2cbcb34d8461973313a7c2bb9cecc372943feaa6feaa8c339aa9"
  },
  "apk": {
   "version": "0.2",
