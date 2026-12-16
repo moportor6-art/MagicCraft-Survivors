@@ -21,7 +21,7 @@ func _initialize() -> void:
 		p.jugador.vida = p.jugador.vida_max
 		p._process(1.0 / 30.0)
 		if t % 300 == 0: await process_frame
-	var antes := [p.tiempo, p.nivel, p.oro, p.bajas, p.reliquias.size(), p.varitas.size(), p.varitas[0].ranuras, p.bolsa.size(), p.duracion, p._jefes_hechos.keys()]
+	var antes := [int(p.tiempo), p.nivel, p.oro, p.bajas, p.reliquias.size(), p.varitas.size(), p.varitas[0].ranuras, p.bolsa.size(), p.duracion, p._jefes_hechos.keys()]
 	print("ANTES ", antes)
 	print("guardado=", p.guardar_estado())
 	var d: Dictionary = JSON.parse_string(FileAccess.open(D.ruta_partida(), FileAccess.READ).get_as_text())
@@ -31,7 +31,7 @@ func _initialize() -> void:
 	var q: Node = load("res://escenas/partida.tscn").instantiate()
 	root.add_child(q)
 	await process_frame
-	var despues := [q.tiempo, q.nivel, q.oro, q.bajas, q.reliquias.size(), q.varitas.size(), q.varitas[0].ranuras, q.bolsa.size(), q.duracion, q._jefes_hechos.keys()]
+	var despues := [int(q.tiempo), q.nivel, q.oro, q.bajas, q.reliquias.size(), q.varitas.size(), q.varitas[0].ranuras, q.bolsa.size(), q.duracion, q._jefes_hechos.keys()]
 	print("DESPUES ", despues)
 	print("IGUAL=", str(antes) == str(despues))
 	for t in 30 * 60:

@@ -138,10 +138,13 @@ func actualizar(delta: float) -> bool:
 				_fin("Bolsa reforjada" if not partida.bolsa.is_empty() else "La bolsa estaba vacía")
 		"bendicion_sangre":
 			if dentro:
-				partida.vida_permanente -= partida.jugador.vida_max * 0.25
-				partida._recalcular_reliquias()
-				partida.cofres_pendientes += 2
-				_fin("Sacrificio aceptado: 2 cofres")
+				if partida.jugador.vida_max < 40.0:
+					_fin("El altar no acepta tan poca sangre")
+				else:
+					partida.vida_permanente -= partida.jugador.vida_max * 0.25
+					partida._recalcular_reliquias()
+					partida.cofres_pendientes += 2
+					_fin("Sacrificio aceptado: 2 cofres")
 		"tienda_pociones":
 			if dentro and not activo:
 				activo = true

@@ -1,5 +1,19 @@
 # Cambios
 
+## 1.0 — Versión estable: el mundo completo y el jefe final
+
+- **Mundo completo**: los 10 pisos en orden con el mismo personaje y la misma build. El piso 1 dura unos 20 min y los demás 15, cada uno con sus 3 jefes. Al pasar de piso recoges lo que quedó en el suelo, ganas un cofre y recuperas un 30 % de vida. Cada piso cuenta como ganado. Se puede guardar y continuar en cualquier piso.
+- **Jefe final del original**: al acabar el piso 10 aparece el **Devorador eterno en su forma verdadera**, con todos sus ataques y escolta de élites. En **Pesadilla**, después llega el jefe secreto del original, **Productor • Li Shujian**.
+- Completar el mundo da +150 ◆ (+300 ◆ con el jefe secreto) y cuenta en las estadísticas.
+- **Balance revisado con el bot**:
+  - El primer jefe de cada piso tiene un 25 % menos de vida (llegaba con la build demasiado verde).
+  - Si una pelea contra un jefe pasa de 75 s, el jefe pierde un 10 % de vida cada 12 s, como en el Sin Fin original. Ninguna pelea se eterniza.
+  - En Mundo completo cada piso pega más fuerte que el anterior, porque la build se conserva.
+- **Pruebas automáticas**: `_test/todas.sh` lanza todas las pruebas: guardado, controles, reliquias, maldiciones, laboratorio, contenido, Sin Fin, Mundo completo, todas las familias de hechizos y el bot en los pisos 1, 5 y 10. `_test/bot.gd` es el nuevo bot de balance: mide cuánto dura cada jefe.
+- Arreglos:
+  - La pantalla de mapas ya no se sale por los lados con el teléfono en vertical.
+  - El altar de sangre ya no deja la vida máxima en 1 si lo usas muchas veces.
+
 ## 0.19 — Modo Sin Fin
 
 - **Nuevo modo Sin Fin** (se desbloquea al superar el piso 3), con las tablas del original: 32 oleadas de `EndlessWaveConfig` (y sigue después) y las unidades de `EndlessUnitConfig` en 6 grupos (básicos, cuerpo a cuerpo, reforzados, tiradores, tiradores reforzados y apoyo). La lista de enemigos crece oleada a oleada como en el juego.

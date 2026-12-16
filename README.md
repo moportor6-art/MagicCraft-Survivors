@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su a
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**versión actual: 0.19** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**versión actual: 1.0** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
@@ -15,12 +15,20 @@ Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/
 - Toca el panel de varitas para abrir el editor y armar tus cadenas a mano.
 - Sobrevive 30 minutos y derrota al jefe final del piso.
 
+## Modos
+- **Pisos sueltos (1 a 10)**: cada uno con sus 3 jefes del original, dificultad de ★ a ★★★★★, modo Normal, Difícil o Pesadilla, y desafíos.
+- **Mundo completo**: los 10 pisos en orden con el mismo personaje y la misma build (unos 20 min el piso 1 y 15 min cada uno de los demás). Al acabar el piso 10 llega el jefe final, el Devorador eterno en su forma verdadera, y en Pesadilla también un jefe secreto. Se puede guardar y continuar.
+- **Sin Fin**: las oleadas del modo infinito del original, con un jefe cada 5 oleadas, reliquias modificadas, récord y ranking local. Se desbloquea al superar el piso 3.
+
+## Pruebas automáticas
+`_test/todas.sh` lanza todas las pruebas con Godot sin ventana (guardado, controles, reliquias y pociones, maldiciones, laboratorio, contenido, Sin Fin, Mundo completo, todas las familias de hechizos y el bot en varios pisos) y dice si alguna falla. `_test/todas.sh completo` añade el bot que juega el Mundo completo entero (unos 25 min). `_test/bot.gd` es el bot de balance: imprime una línea por minuto y cuánto dura cada jefe.
+
 ## Estructura
 - `data/`: datos originales convertidos (`hechizos`, `varitas`, `reliquias`, `enemigos`) y **`balance.json`** (todo lo del survivor).
 - `scripts/`: `core/` (datos, sonido), `juego/` (partida, jugador, varita, proyectil, enemigo), `ui/` (HUD, mejoras, menú).
 - `assets/`: recursos convertidos del cliente.
 - `tools/`: extracción (`extraer/`), Spine a sprites (`spine/`), preparación de recursos y datos, roadmap.
-- `_test/`: bot de pruebas y capturas.
+- `_test/`: pruebas automáticas, bots y capturas.
 
 ## Actualizaciones
 El juego se actualiza solo desde **Opciones → Actualizador** con parches de la rama `builds`.

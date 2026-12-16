@@ -124,6 +124,7 @@ func _ready() -> void:
 		h.add_child(bd)
 		_dif.append(bd)
 	_desc = _lbl("", 18)
+	_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 1.0: en vertical el texto largo ensanchaba la pantalla
 	v.add_child(_desc)
 	v.add_child(_lbl("Modo del original", 24))
 	var hm := HBoxContainer.new()
@@ -164,6 +165,7 @@ func _ready() -> void:
 			_desc.text = desc)
 		fd.add_child(bd)
 	_misiones = _lbl("", 17)
+	_misiones.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_misiones.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	v.add_child(_misiones)
 	_info = _lbl("", 18)
@@ -188,9 +190,27 @@ func _ready() -> void:
 	ir.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
 		Datos.sin_fin = false
+		Datos.mundo = false
 		Datos.guardar_progreso()
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	hb.add_child(ir)
+	# 1.0: Mundo completo, los 10 pisos en orden con la misma build (fila propia para que quepa en vertical)
+	var fila_modos := HBoxContainer.new()
+	fila_modos.add_theme_constant_override("separation", 12)
+	v.add_child(fila_modos)
+	v.move_child(fila_modos, hb.get_index())
+	var mub := Button.new()
+	mub.text = "Mundo completo\n10 pisos seguidos"
+	mub.custom_minimum_size = Vector2(230, 76)
+	mub.add_theme_font_size_override("font_size", 20)
+	mub.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		Datos.mundo = true
+		Datos.sin_fin = false
+		Datos.guardar_progreso()
+		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+	mub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila_modos.add_child(mub)
 	# 0.19: modo Sin Fin (se desbloquea al superar el piso 3)
 	var sfb := Button.new()
 	sfb.custom_minimum_size = Vector2(230, 76)
@@ -201,12 +221,14 @@ func _ready() -> void:
 		sfb.pressed.connect(func():
 			Sonido.efecto("SE_UIClick")
 			Datos.sin_fin = true
+			Datos.mundo = false
 			Datos.guardar_progreso()
 			get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	else:
 		sfb.text = "Sin Fin\n(supera el piso 3)"
 		sfb.disabled = true
-	hb.add_child(sfb)
+	sfb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila_modos.add_child(sfb)
 	var rkb := Button.new()
 	rkb.text = "Ranking"
 	rkb.custom_minimum_size = Vector2(150, 76)
@@ -221,7 +243,8 @@ func _ready() -> void:
 			lineas.append("%d. Oleada %d · %02d:%02d · %s · Nv.%d · %s" % [i, int(x.oleada), int(x.tiempo) / 60, int(x.tiempo) % 60, str(pj.get("nombre", "")), int(x.get("nivel", 1)), str(x.get("fecha", ""))])
 			i += 1
 		_info.text = "\n".join(lineas))
-	hb.add_child(rkb)
+	rkb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila_modos.add_child(rkb)
 	ir.call_deferred("grab_focus")
 	_refrescar()
 

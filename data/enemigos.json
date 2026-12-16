@@ -4069,5 +4069,60 @@
   "nombre": "Torturador de cadena larga",
   "desc": "Abusadores encadenados mejorados capaces de generar más grilletes.",
   "prob": 0.8
+ },
+ "j_devorador_final": {
+  "id": 500601,
+  "vida": 45000,
+  "velocidad": 3.6,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 6.2,
+  "patrones": [
+   "embestida",
+   "invocar",
+   "espiral",
+   "lluvia",
+   "anillo",
+   "abanico",
+   "teleporte"
+  ],
+  "nombre": "Devorador eterno (forma verdadera)",
+  "desc": "La codicia del Devorador por la magia no tiene fin. Ordena a los monstruos invadir otros mundos y recolectar esencia mágica, y después devora a esos mismos monstruos.",
+  "final_mundo": true
+ },
+ "j_productor": {
+  "id": 509901,
+  "vida": 30000,
+  "velocidad": 4.2,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "jefe_fases",
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 4.0,
+  "patrones": [
+   "teleporte",
+   "abanico",
+   "lluvia",
+   "espiral",
+   "invocar",
+   "anillo"
+  ],
+  "nombre": "Productor • Li Shujian",
+  "desc": "Su forma de atacar, extremadamente rastrera, hace sufrir a los jugadores.",
+  "secreto": true
  }
 }

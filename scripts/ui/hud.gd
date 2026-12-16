@@ -490,6 +490,8 @@ func _process(delta: float) -> void:
 	_nivel.text = "Nv. %d" % partida.nivel
 	var t := int(partida.tiempo)
 	_tiempo.text = ("Oleada %d · %02d:%02d" % [partida.sf.oleada, t / 60, t % 60]) if partida.sf else "%02d:%02d" % [t / 60, t % 60]
+	if Datos.mundo:
+		_tiempo.text = ("Final · %02d:%02d" % [t / 60, t % 60]) if partida.en_final else "Piso %d/10 · %02d:%02d" % [Datos.mapa_id, t / 60, t % 60]
 	_datos.text = "☠ %d    ● %d" % [partida.bajas, partida.oro]
 	_refrescar_varitas()
 	_fps.visible = bool(Opciones.v.get("mostrar_fps", false))
@@ -752,7 +754,7 @@ func final(victoria: bool) -> void:
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	var t := _texto(40)
-	t.text = ("¡%s superado!" % str(partida.mapa.get("nombre", "Piso"))) if victoria else ("Sin Fin: llegaste a la oleada %d" % partida.sf.oleada if partida.sf else "Has caído")
+	t.text = ("¡Has completado el mundo!" if Datos.mundo else "¡%s superado!" % str(partida.mapa.get("nombre", "Piso"))) if victoria else ("Sin Fin: llegaste a la oleada %d" % partida.sf.oleada if partida.sf else "Has caído")
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.add_theme_color_override("font_color", Color(1, 0.85, 0.4) if victoria else Color(1, 0.5, 0.55))
 	v.add_child(t)

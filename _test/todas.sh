@@ -1,0 +1,36 @@
+#!/bin/bash
+# 1.0: lanza todas las pruebas automáticas. Uso: _test/todas.sh [completo]
+# "completo" añade el bot de Mundo completo (unos 25 min).
+cd "$(dirname "$0")/.."
+G=${GODOT:-/opt/godot/Godot_v4.3-stable_linux.x86_64}
+fallos=0
+prueba() {  # nombre, marca esperada, segundos máx., script y argumentos
+	local nombre=$1 marca=$2 max=$3; shift 3
+	local salida
+	salida=$(timeout "$max" "$G" --headless --path . --script "$@" 2>&1)
+	if echo "$salida" | grep -q "SCRIPT ERROR"; then
+		echo "FALLO  $nombre: errores de script"; echo "$salida" | grep -A1 "SCRIPT ERROR" | head -4; fallos=$((fallos+1))
+	elif ! echo "$salida" | grep -q -- "$marca"; then
+		echo "FALLO  $nombre: falta \"$marca\""; echo "$salida" | tail -3; fallos=$((fallos+1))
+	else
+		echo "OK     $nombre"
+	fi
+}
+prueba "Guardado y exportar"            "IGUAL=true" 300 res://_test/guardado.gd
+prueba "Controles y mando"              "OK" 200 res://_test/controles.gd
+prueba "Reliquias, pociones y tienda"   "OK t=" 300 res://_test/reliquias.gd
+prueba "Maldiciones y dificultades"     "OK" 300 res://_test/maldiciones.gd
+prueba "Laboratorio y conjuntos"        "OK" 300 res://_test/laboratorio.gd
+prueba "Contenido 0.18"                 "OK" 400 res://_test/resto.gd
+prueba "Sin Fin: guardar y cargar"      "igual true" 300 res://_test/sf_guardado.gd
+prueba "Mundo completo y final"         "OK" 400 res://_test/mundo.gd
+prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
+for m in 1 5 10; do
+	prueba "Piso $m (bot, 30 min)"       "^FIN" 400 res://_test/smoke.gd -- 1900 inmortal fuerte mapa=$m
+done
+prueba "Sin Fin (bot, 15 min)"          "^FIN" 500 res://_test/smoke.gd -- 900 inmortal fuerte sinfin
+if [ "$1" = "completo" ]; then
+	prueba "Mundo completo (bot)"        "terminada true" 3000 res://_test/bot.gd -- 7000 inmortal mundo
+fi
+echo "----"
+if [ $fallos -eq 0 ]; then echo "TODAS LAS PRUEBAS OK"; else echo "$fallos PRUEBA(S) FALLIDA(S)"; exit 1; fi

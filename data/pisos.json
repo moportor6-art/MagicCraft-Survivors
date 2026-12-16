@@ -33,11 +33,12 @@
    {
     "minuto": 10,
     "tipo": "j_gusano_jardin",
-    "vida_mult": 0.91,
+    "vida_mult": 0.682,
     "escolta": [
      "gusano"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -180,11 +181,12 @@
    {
     "minuto": 10,
     "tipo": "j_huevo",
-    "vida_mult": 0.84,
+    "vida_mult": 0.63,
     "escolta": [
      "u300501"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -327,11 +329,12 @@
    {
     "minuto": 10,
     "tipo": "j_rafflesia",
-    "vida_mult": 0.79,
+    "vida_mult": 0.593,
     "escolta": [
      "u300302"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -474,11 +477,12 @@
    {
     "minuto": 10,
     "tipo": "j_jaula",
-    "vida_mult": 0.48,
+    "vida_mult": 0.36,
     "escolta": [
      "u300301"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -621,11 +625,12 @@
    {
     "minuto": 10,
     "tipo": "j_legion",
-    "vida_mult": 0.45,
+    "vida_mult": 0.338,
     "escolta": [
      "u300701"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -768,11 +773,12 @@
    {
     "minuto": 10,
     "tipo": "j_baddy",
-    "vida_mult": 0.76,
+    "vida_mult": 0.57,
     "escolta": [
      "u300401"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -911,11 +917,12 @@
    {
     "minuto": 10,
     "tipo": "j_trueno",
-    "vida_mult": 0.67,
+    "vida_mult": 0.503,
     "escolta": [
      "u300801"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -1057,11 +1064,12 @@
    {
     "minuto": 10,
     "tipo": "j_cangrejo",
-    "vida_mult": 0.33,
+    "vida_mult": 0.247,
     "escolta": [
      "u300901"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -1205,11 +1213,12 @@
    {
     "minuto": 10,
     "tipo": "j_abismo",
-    "vida_mult": 0.32,
+    "vida_mult": 0.24,
     "escolta": [
      "u300601"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,
@@ -1354,11 +1363,12 @@
    {
     "minuto": 10,
     "tipo": "j_buzo",
-    "vida_mult": 0.33,
+    "vida_mult": 0.247,
     "escolta": [
      "u300601"
     ],
-    "final": false
+    "final": false,
+    "ajuste_10": true
    },
    {
     "minuto": 20,

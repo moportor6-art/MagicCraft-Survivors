@@ -19,6 +19,7 @@ var npcs: Array = []
 var laboratorio: Array = []          # investigaciones (0.17)
 var grupos_reliquias: Array = []
 var sin_fin := false                 # 0.19: modo Sin Fin
+var mundo := false                   # 1.0: Mundo completo (pisos 1-10 seguidos)
 var sin_fin_datos: Dictionary = {}
 var modo := "normal"                 # normal / dificil / pesadilla (0.14)
 const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original

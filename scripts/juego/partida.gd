@@ -112,7 +112,21 @@ var _reabrir: Array = []      # Gafas de erudito / Segundo cerebro: elegir otra 
 var trampas: Array = []
 var _trampa_t := 12.0
 var en_telarana := false
-var sf: Node = null   # 0.19: modo Sin Fin   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var sf: Node = null   # 0.19: modo Sin Fin
+# 1.0: Mundo completo (los 10 pisos seguidos con el mismo personaje y la misma build)
+const MUNDO_RITMO := 2.0      # cada piso dura 15 min reales = los 30 min de contenido del piso
+
+## El piso 1 va más despacio (20 min): es el único en el que empiezas sin build.
+func ritmo_mundo() -> float:
+	return 1.5 if Datos.mapa_id == 1 else MUNDO_RITMO
+var tiempo_piso := 0.0
+var en_final := false
+var _final_jefe: Enemigo = null
+var _secreto: Enemigo = null
+var _mundo_hecho := false
+var _dano_hist: Array = []     # 1.0: [tiempo, daño total] cada 10 s, para medir tu daño por segundo
+var _dano_hist_t := 0.0
+var _jefes_t: Dictionary = {}   # 1.0: tiempo de pelea de cada jefe (se debilita si se alarga)   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -133,7 +147,7 @@ func _ready() -> void:
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
 	Datos.preparar_sin_fin(Datos.sin_fin)
-	if Datos.sin_fin and Datos.partida_a_cargar.is_empty():
+	if (Datos.sin_fin or Datos.mundo) and Datos.partida_a_cargar.is_empty():
 		Datos.mapa_id = 1
 	mapa = _mapa_actual()
 	var tema := str(mapa.get("tema", "bosque"))
@@ -151,6 +165,8 @@ func _mapa_actual() -> Dictionary:
 	if Datos.sin_fin:
 		m["nombre"] = "Sin Fin"
 		m["jefes"] = []
+	elif Datos.mundo:
+		m["nombre"] = "Mundo · Piso %d: %s" % [int(m.get("id", 1)), str(m.get("nombre", ""))]
 	return m
 
 ## 0.19: en Sin Fin el bioma cambia cada 5 oleadas.
@@ -234,7 +250,7 @@ func _ready_resto() -> void:
 	if not Datos.partida_a_cargar.is_empty():
 		cargar_estado(Datos.partida_a_cargar)
 		Datos.partida_a_cargar = {}
-		if sf:
+		if sf or Datos.mundo:
 			cambiar_tema()
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
@@ -259,6 +275,7 @@ func _process(delta: float) -> void:
 		return
 	delta = minf(delta, 0.05)
 	tiempo += delta
+	tiempo_piso += delta
 	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
 	_cuadro += 1
 	_rehacer_grid()
@@ -299,8 +316,18 @@ func _process(delta: float) -> void:
 	_reliquias_vivas(delta)
 	if maldicion_t > 0.0:
 		maldicion_t -= delta
-	if sf == null and tiempo >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
+	if sf == null and not en_final and minuto() * 60.0 >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
 		_victoria()
+	if en_final:
+		_mundo_final()
+	if sf == null:
+		_debilitar_jefes(delta)
+	_dano_hist_t -= delta
+	if _dano_hist_t <= 0.0:
+		_dano_hist_t = 10.0
+		_dano_hist.append([tiempo, dano_total])
+		if _dano_hist.size() > 13:
+			_dano_hist.pop_front()
 	if mejoras_pendientes > 0 or cofres_pendientes > 0:
 		_abrir_mejora()
 
@@ -417,6 +444,8 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 
 # ---------------------------------------------------------------- oleadas
 func minuto() -> float:
+	if Datos.mundo:
+		return tiempo_piso / 60.0 * ritmo_mundo()
 	return tiempo / 60.0
 
 func _spawns(delta: float) -> void:
@@ -433,7 +462,7 @@ func _spawns(delta: float) -> void:
 			ol = o
 	_spawn_t -= delta
 	if _spawn_t <= 0 and enemigos.size() < tope and _jefe_final == null:
-		_spawn_t = float(ol.get("cada_seg", 1.0)) * Datos.dif("intervalo") * (0.6 if maldicion_t > 0.0 else 1.0) * (0.5 if Datos.desafios.get("horda", false) else 1.0)
+		_spawn_t = float(ol.get("cada_seg", 1.0)) * Datos.dif("intervalo") * (0.6 if maldicion_t > 0.0 else 1.0) * (0.5 if Datos.desafios.get("horda", false) else 1.0) 
 		var tipos: Dictionary = ol.get("tipos", {})
 		var total := 0.0
 		for v in tipos.values():
@@ -468,6 +497,8 @@ func _spawns(delta: float) -> void:
 			_jefes_hechos[m] = true
 			var e := _crear_enemigo(str(j.tipo), _punto_borde(randf() * TAU), float(j.vida_mult), false)
 			e.es_final = bool(j.get("final", false))
+			if Datos.mundo:
+				_ajustar_a_dps(e, 45.0 if e.es_final else 30.0)
 			e.set_meta("jefe_m", m)
 			hud.jefe(e)
 			Opciones.vibrar(120)
@@ -483,7 +514,7 @@ func _spawns(delta: float) -> void:
 				hud.aviso("¡Jefe!")
 
 	# el Segador llega si el jefe final sigue vivo 2 minutos después del tiempo
-	if segador == null and _jefe_final != null and tiempo >= duracion + 120.0:
+	if segador == null and _jefe_final != null and minuto() * 60.0 >= duracion + 120.0 * (ritmo_mundo() if Datos.mundo else 1.0):
 		segador = _crear_enemigo("segador", _punto_borde(randf() * TAU), 1.0, false)
 		hud.aviso("¡Llega el Segador! Mata al jefe ya")
 		Sonido.efecto("SE_Boss10_Angry")
@@ -514,7 +545,8 @@ func _crear_enemigo(k: String, pos: Vector2, mult: float, elite: bool) -> Enemig
 	e.partida = self
 	e.position = pos
 	_capa_mundo.add_child(e)
-	e.configurar(k, minuto(), mult, elite)
+	# en Mundo completo la vida de los enemigos crece más despacio que el resto del piso (dura 15 min, no 30)
+	e.configurar(k, minuto() * (0.6 if Datos.mundo else 1.0), mult, elite)
 	enemigos.append(e)
 	return e
 
@@ -993,7 +1025,8 @@ func _botin(delta: float) -> void:
 func _recoger(b: Dictionary) -> void:
 	match b.tipo:
 		"exp":
-			exp += float(b.valor)
+			# en Mundo completo cada piso dura 15 min: la experiencia sube algo más rápido
+			exp += float(b.valor) * (1.3 if Datos.mundo else 1.0)
 			Sonido.efecto("SE_PickItem", -16, 0.03)
 			while exp >= exp_siguiente:
 				exp -= exp_siguiente
@@ -1648,11 +1681,121 @@ func numero(pos: Vector2, d: float, crit: bool) -> void:
 func _victoria() -> void:
 	if terminada:
 		return
+	if Datos.mundo and not _mundo_hecho:
+		if Datos.mapa_id < 10:
+			_siguiente_piso()
+		elif not en_final:
+			_empezar_final()
+		return
 	terminada = true
 	Datos.registrar_victoria()
 	cerrar_partida(true)
 	Sonido.efecto("SE_RewardShow")
 	hud.final(true)
+
+## 1.0 (balance): como el "BossFightWeaken" del Sin Fin original, un jefe que dura más de 75 s pierde
+## un 10 % de su vida cada 12 s. Así una pelea no se eterniza aunque la build vaya floja o haya muchas invocaciones.
+func _debilitar_jefes(delta: float) -> void:
+	for e in enemigos:
+		if not is_instance_valid(e) or not e.vivo or not e.es_jefe or e.es_segador:
+			continue
+		var id := e.get_instance_id()
+		var t: float = float(_jefes_t.get(id, 0.0)) + delta
+		_jefes_t[id] = t
+		if t > 75.0 and fmod(t - 75.0, 12.0) < delta:
+			e.recibir(e.vida_max * 0.10, Vector2.ZERO, false)
+			hud.aviso("%s se debilita" % str(Datos.enemigos.get(e.clave, {}).get("nombre", "El jefe")))
+
+# ---------------------------------------------------------------- Mundo completo (1.0)
+## Piso superado en Mundo completo: cuenta como victoria del piso y se pasa al siguiente con la misma build.
+func _siguiente_piso() -> void:
+	Datos.registrar_victoria()
+	Datos.mapa_id += 1
+	if not Datos.progreso.jugados.has(Datos.mapa_id):
+		Datos.progreso.jugados.append(Datos.mapa_id)
+	tiempo_piso = 0.0
+	_jefes_hechos.clear()
+	_jefe_final = null
+	if segador != null and is_instance_valid(segador):
+		segador.queue_free()
+	segador = null
+	for e in enemigos:
+		if is_instance_valid(e):
+			e.queue_free()
+	enemigos.clear()
+	for b in balas:
+		b.n.queue_free()
+	balas.clear()
+	# lo que quedó en el suelo del piso anterior se recoge al pasar
+	for b in botin:
+		if b.tipo == "exp" or b.tipo == "oro":
+			_recoger(b)
+		b.n.queue_free()
+	botin.clear()
+	_mercader_minutos = [3.0, 8.0, 13.0, 18.0, 23.0, 28.0]
+	_spawn_t = 2.0
+	_elite_t = 0.0
+	cambiar_tema()
+	cofres_pendientes += 1
+	jugador.curar(jugador.vida_max * 0.3)
+	hud.aviso("¡Piso superado! Piso %d" % Datos.mapa_id)
+	Sonido.efecto("SE_RewardShow")
+	Datos.guardar_progreso()
+
+## Tras el piso 10: el Devorador eterno en su forma verdadera. En Pesadilla, después llega el jefe secreto.
+func _empezar_final() -> void:
+	Datos.registrar_victoria()
+	en_final = true
+	for e in enemigos:
+		if is_instance_valid(e) and not e.es_jefe:
+			e.queue_free()
+	enemigos = enemigos.filter(func(e): return is_instance_valid(e) and not e.is_queued_for_deletion())
+	_final_jefe = _crear_enemigo("j_devorador_final", _punto_borde(randf() * TAU), 0.85, false)
+	_final_jefe.set_meta("jefe_m", -1.0)
+	_ajustar_a_dps(_final_jefe, 90.0)
+	hud.jefe(_final_jefe)
+	hud.aviso("¡El Devorador eterno muestra su forma verdadera!")
+	Sonido.musica("BGM_BossChapter5")
+	Sonido.efecto("SE_Boss10_Angry")
+	Opciones.vibrar(200)
+	for i in 3:
+		_crear_enemigo(tipo_elite(), _punto_borde(randf() * TAU), 2.0, true)
+
+## Tu daño por segundo de los últimos 2 minutos.
+func dps_reciente() -> float:
+	if _dano_hist.size() < 2:
+		return 0.0
+	var a: Array = _dano_hist[0]
+	var b: Array = _dano_hist[_dano_hist.size() - 1]
+	return (float(b[1]) - float(a[1])) / maxf(1.0, float(b[0]) - float(a[0]))
+
+## En Mundo completo la build crece mucho de piso en piso: los jefes aguantan al menos unos segundos a tu ritmo de daño
+## (el Devorador eterno absorbe la magia del mundo).
+func _ajustar_a_dps(e: Enemigo, segundos: float) -> void:
+	var minimo := dps_reciente() * segundos
+	if minimo > e.vida_max:
+		e.vida_max = minimo
+		e.vida = minimo
+
+func _mundo_final() -> void:
+	if _final_jefe != null and is_instance_valid(_final_jefe) and _final_jefe.vivo:
+		return
+	if Datos.modo == "pesadilla" and _secreto == null:
+		_secreto = _crear_enemigo("j_productor", _punto_borde(randf() * TAU), 0.85, false)
+		_secreto.set_meta("jefe_m", -2.0)
+		_ajustar_a_dps(_secreto, 75.0)
+		hud.jefe(_secreto)
+		hud.aviso("¿Qué hace aquí el productor?")
+		Sonido.musica("BGM_Boss_Dave")
+		return
+	if _secreto != null and is_instance_valid(_secreto) and _secreto.vivo:
+		return
+	en_final = false
+	_mundo_hecho = true
+	Datos.sumar_stat("mundos", 1)
+	if _secreto != null:
+		Datos.max_stat("productor", 1)
+	_victoria()
 
 func _derrota() -> void:
 	if terminada:
@@ -1866,7 +2009,8 @@ func guardar_estado() -> bool:
 		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "reciclajes": reciclajes, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
 		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))},
-		"sin_fin": sf.estado() if sf else {}}
+		"sin_fin": sf.estado() if sf else {},
+		"mundo": {"tiempo_piso": tiempo_piso, "final": en_final} if Datos.mundo else {}}
 	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
 	if f == null:
 		return false
@@ -1913,6 +2057,10 @@ func cargar_estado(d: Dictionary) -> void:
 		set_meta(k, d.meta[k])
 	if sf and d.get("sin_fin") is Dictionary:
 		sf.cargar(d.sin_fin)
+	if Datos.mundo and d.get("mundo") is Dictionary and not (d.mundo as Dictionary).is_empty():
+		tiempo_piso = float(d.mundo.get("tiempo_piso", 0.0))
+		if bool(d.mundo.get("final", false)):
+			_empezar_final.call_deferred()
 	_recalcular_reliquias()
 	jugador.vida = minf(float(d.vida), jugador.vida_max)
 	jugador.escudo = float(d.get("escudo", 0.0))
@@ -1954,6 +2102,11 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 	nuevos.append_array(Datos.revisar_desbloqueos())
 	if nuc > 0:
 		nuevos.push_front("+%d núcleos del caos (para Nimiao)" % nuc)
+	if _mundo_hecho:
+		var extra := 150 + (150 if _secreto != null else 0)
+		Datos.progreso.diamantes = int(Datos.progreso.diamantes) + extra
+		dia += extra
+		nuevos.push_front("¡Mundo completo! +%d ◆" % extra)
 	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
 	return resumen_meta
 
