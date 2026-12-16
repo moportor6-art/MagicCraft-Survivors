@@ -1,13 +1,13 @@
 {
- "version": "0.12",
+ "version": "0.13",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Guardado con 3 ranuras, respaldo, exportar/importar, guardar a mitad de partida, desafíos y misiones",
+ "notas": "Apuntado manual con segundo joystick, cambio rápido de varita, mando Bluetooth y vibración",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.12.pck",
-  "tam": 46383312,
-  "sha256": "2fda33e31d050bd21ce586251591981b5e73aef835cb51c8da9526ebeeb49ed5"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.13.pck",
+  "tam": 46387712,
+  "sha256": "597b43a12092c7accc6ba39580b73e6cd54f222870a06c5801023ddacbab7369"
  },
  "apk": {
   "version": "0.2",
