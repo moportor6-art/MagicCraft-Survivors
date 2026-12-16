@@ -10,7 +10,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 - **La lógica de las varitas es la del original**: ranuras, orden de lanzamiento, maná, intervalo, recarga, modificadores y gatillos. Si el survivor necesita cambiar un número, se cambia en `balance.json`, nunca en el código.
 - **Tope de seguridad de proyectiles**: Magicraft permite combos que generan miles de proyectiles. Siempre hay un límite configurable (por varita y global) para que el móvil no se congele.
 - Cada mapa dura 30 minutos (configurable) y se juega en un piso concreto del mundo original.
-- **Puro Android** durante todo el desarrollo: Godot 4.3, APK, controles táctiles, pantalla horizontal y vertical, sin tope de 60 FPS. **El port a PC va al final del roadmap** (versión 2.1), cuando el juego esté completo.
+- **Puro Android** durante todo el desarrollo: Godot 4.3, APK, controles táctiles, pantalla horizontal y vertical, sin tope de 60 FPS. **El port a PC va al final del desarrollo del juego** (versión 2.1), cuando esté completo. Después llega el port de *Wizards and Guns* y, con los dos hechos, el crossover (2.2).
 - El cliente original ya trae variantes móviles de su interfaz (`LoadPlatformAsset`, prefabs `_Mobile`, botones virtuales): se usan como base del HUD táctil.
 - Cada versión entrega: funcionalidades, archivos, sistemas reutilizados, problemas, pruebas, errores pendientes y compatibilidad (`CHANGELOG.md`).
 - Actualizaciones **grandes**: cada versión mete varios sistemas completos, no un cambio suelto.
@@ -42,9 +42,10 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | **1.0** | **Todos los pisos, jefe final y versión estable**: el mundo completo jugable en orden, el jefe final del original, balance revisado con el bot y pruebas automáticas sin fallos | ✅ |
 | **1.1** | **Modo clásico y cinemáticas**: el original por salas (entrar a una sala, limpiarla, elegir recompensa) dentro del mismo juego, con las varitas y hechizos del survivor; cinemáticas de la historia en todos los modos con botón para saltarlas | ✅ |
 | 1.2 | **Contenido extra del cliente**: las colaboraciones y aspectos que trae el juego (Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2), con sus aspectos de reliquias, animaciones y jefe de Dave | ⬜ |
-| 1.3 | **Crossover con los otros ports**: el mago de Magicraft como personaje en Warcraft-Survivor y viceversa, compartiendo el actualizador y el launcher | ⬜ |
 | 2.0 | **Juego completo en Android**: todo el contenido del original, todos los logros, Grimorio al 100 % y modo libre con todos los mapas | ⬜ |
-| **2.1** | **Port a PC (Windows)**, al final del desarrollo: EXE con teclado y ratón (apuntado con el ratón opcional), mando, resoluciones y pantalla completa, opciones gráficas de PC (escalado, sombras, efectos completos sin el tope de móvil), HUD de PC con el editor de perfiles y el mismo actualizador por parches; el guardado se puede pasar entre Android y PC con exportar/importar | ⬜ |
+| **2.1** | **Port a PC (Windows)**, al final del desarrollo de este juego: EXE con teclado y ratón (apuntado con el ratón opcional), mando, resoluciones y pantalla completa, opciones gráficas de PC (escalado, sombras, efectos completos sin el tope de móvil), HUD de PC con el editor de perfiles y el mismo actualizador por parches; el guardado se puede pasar entre Android y PC con exportar/importar | ⬜ |
+| — | **Pausa de MagicCraft-Survivors**: con la 2.1 el juego queda terminado. Se hace el **port survivor de *Wizards and Guns*** en su propio repo (mismo actualizador y formato de roadmap) | — |
+| 2.2 | **Crossover con *Wizards and Guns***, cuando su port esté hecho: su mago como personaje invitado aquí (su arma como varita especial, sus disparos como hechizos de ranura), su bioma, enemigos y jefe como piso extra (también en Sin Fin y en el modo clásico), reliquias inspiradas en su juego; y el mago de Magicraft como invitado en su port. Mismo actualizador y guardado compartido | ⬜ |
 
 ## Plan de las próximas versiones
 
