@@ -1,10 +1,14 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "APK 0.2: actualizador, opciones y muertes con sangre",
- "parche": null,
+ "notas": "0.3: editor de HUD, rendimiento para miles de hechizos, arreglo del error 44",
+ "parche": {
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.3.pck",
+  "tam": 134096,
+  "sha256": "13218920458831c36c44604349ca9800d7670dfb9f89cc6d127511fb098a47d4"
+ },
  "apk": {
   "version": "0.2",
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk"
