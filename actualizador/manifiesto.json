@@ -1,13 +1,13 @@
 {
- "version": "0.15.1",
+ "version": "0.16",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Arreglo: élites de los pisos 9 y 10",
+ "notas": "Historia con 202 escenas, Nimiao y sus núcleos del caos, NPC visitantes",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.15.1.pck",
-  "tam": 52000944,
-  "sha256": "998c2960f8eac11aef60e9695f3bc2973bdc01f8aef6e93b778abefec12b7f07"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.16.pck",
+  "tam": 53537312,
+  "sha256": "64a663322923564b2f369c2b57fc4e8328c415ebc4a64dae40e5e90e075b81fa"
  },
  "apk": {
   "version": "0.2",
