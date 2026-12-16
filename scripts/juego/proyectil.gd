@@ -401,6 +401,31 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 	if p.comp == "arpon":
 		e.quemadura = 3.0
 		e.quemadura_dps = maxf(e.quemadura_dps, float(p.f2))
+		# puntas de arpón (0.18)
+		var rr: Dictionary = partida.rel
+		if rr.has("arpon_pct"):
+			e.recibir(dano * float(rr.arpon_pct) / 100.0, Vector2.ZERO, false, false)
+		if rr.has("arpon_veneno"):
+			e.quemadura = maxf(e.quemadura, float(rr.arpon_veneno))
+			e.quemadura_dps = maxf(e.quemadura_dps, dano * 0.2)
+		if rr.has("arpon_hielo") and not e.es_jefe:
+			e.congelado = maxf(e.congelado, float(rr.arpon_hielo))
+		if rr.has("arpon_fuego"):
+			e.quemadura = maxf(e.quemadura, 3.0)
+			e.quemadura_dps = maxf(e.quemadura_dps, e.vida_max * float(rr.arpon_fuego[1 if e.es_jefe else 0]) / 100.0)
+		if rr.has("arpon_rayo"):
+			var ya_r := {e.get_instance_id(): true}
+			var desde := e.position
+			var d2 := dano
+			for k in 4:
+				var sig: Enemigo = partida.enemigo_mas_cercano(desde, 4.0 * Datos.PX, ya_r)
+				if sig == null:
+					break
+				d2 *= float(rr.arpon_rayo) / 100.0
+				ya_r[sig.get_instance_id()] = true
+				partida.impacto(sig.position, Color(0.6, 0.8, 1.0))
+				sig.recibir(d2, Vector2.ZERO, false)
+				desde = sig.position
 	if crit and p.has("atraccion"):
 		var n := 0
 		for o: Enemigo in partida.enemigos_cerca(e.position, float(p.atraccion[0]) * Datos.PX):

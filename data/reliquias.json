@@ -2288,5 +2288,408 @@
   "nombre": "Botas de caballero",
   "desc": "Inmunidad a las maldiciones que frenan o desvían tu movimiento (Atrofia muscular, Fricción nula, Espacio-tiempo inestable y Reloj antiguo).",
   "precio": 20
+ },
+ {
+  "id": 37,
+  "efecto": "maleficio",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   10,
+   5
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "37",
+  "nombre": "Máscara del maleficio",
+  "desc": "Todo el daño +int1% por cada maldición que tengas.",
+  "precio": 20,
+  "arpon": false
+ },
+ {
+  "id": 45,
+  "efecto": "merodeador",
+  "max": 2,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   5,
+   -2
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "45",
+  "nombre": "Capa del merodeador",
+  "desc": "Si no recibes daño en float1 segundos, te vuelves invisible: los enemigos pierden tu rastro hasta que te golpean.",
+  "precio": 22,
+  "arpon": false
+ },
+ {
+  "id": 61,
+  "efecto": "observacion",
+  "max": 2,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   -3,
+   -3
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "61",
+  "nombre": "Observación minuciosa",
+  "desc": "Muestra la barra de vida de élites y jefes sobre ellos.",
+  "precio": 12,
+  "arpon": false
+ },
+ {
+  "id": 73,
+  "efecto": "amuleto",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   33,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "73",
+  "nombre": "Amuleto de protección",
+  "desc": "Cada minuto hay un int1% de probabilidad de eliminar una maldición al azar.",
+  "precio": 48,
+  "arpon": false
+ },
+ {
+  "id": 77,
+  "efecto": "pagare",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "77",
+  "nombre": "Pagaré",
+  "desc": "Puedes comprar en el mercader aunque no tengas monedas suficientes, pero recibes una maldición al azar.",
+  "precio": 30,
+  "arpon": false
+ },
+ {
+  "id": 80,
+  "efecto": "segundo_cerebro",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "80",
+  "nombre": "Segundo cerebro",
+  "desc": "Cuando eliges una reliquia, puedes elegir int1 reliquia adicional de las mismas opciones.",
+  "precio": 218,
+  "arpon": false
+ },
+ {
+  "id": 903,
+  "efecto": "gafas",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "903",
+  "nombre": "Gafas de erudito",
+  "desc": "Cuando eliges un hechizo, puedes elegir int1 hechizo adicional de las mismas opciones.",
+  "precio": 138,
+  "arpon": false
+ },
+ {
+  "id": 961,
+  "efecto": "arpon_dano",
+  "max": 20,
+  "rareza": 1,
+  "int1": [
+   15,
+   15
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "961",
+  "nombre": "Punta de arpón mejorada",
+  "desc": "Daño de arpón +int1%",
+  "precio": 13,
+  "arpon": true
+ },
+ {
+  "id": 962,
+  "efecto": "arpon_veneno",
+  "max": 20,
+  "rareza": 2,
+  "int1": [
+   2,
+   2
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "962",
+  "nombre": "Punta de arpón venenosa",
+  "desc": "Golpear a un enemigo con un arpón le aplica veneno (quemadura) durante int1 segundos.",
+  "precio": 14,
+  "arpon": true
+ },
+ {
+  "id": 963,
+  "efecto": "arpon_rayo",
+  "max": 20,
+  "rareza": 2,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   40,
+   10
+  ],
+  "float2": [
+   5,
+   0.2
+  ],
+  "icono": "963",
+  "nombre": "Punta de arpón eléctrica",
+  "desc": "Al golpear a un enemigo, el arpón provoca un rayo en cadena. Cada impacto inflige el float1% del daño anterior (el primero se calcula a partir del daño del arpón) y se transmite a enemigos en un radio de float2&range metros, hasta 3 veces.",
+  "precio": 15,
+  "arpon": true
+ },
+ {
+  "id": 964,
+  "efecto": "arpon_hielo",
+  "max": 20,
+  "rareza": 2,
+  "int1": [
+   2,
+   2
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   2,
+   2
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "964",
+  "nombre": "Punta de arpón gélida",
+  "desc": "Golpear a un enemigo con un arpón lo congela durante float1 segundos",
+  "precio": 16,
+  "arpon": true
+ },
+ {
+  "id": 965,
+  "efecto": "arpon_fuego",
+  "max": 20,
+  "rareza": 3,
+  "int1": [
+   40,
+   40
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   4,
+   4
+  ],
+  "float2": [
+   0.4,
+   0.4
+  ],
+  "icono": "965",
+  "nombre": "Punta de arpón ígnea",
+  "desc": "Daño de arpón +int1%. Después de golpear a un enemigo, causa float1% de PS máx. (float2% para jefes) como daño por segundo durante 2 segundos",
+  "precio": 17,
+  "arpon": true
+ },
+ {
+  "id": 966,
+  "efecto": "arpon_capacidad",
+  "max": 20,
+  "rareza": 2,
+  "int1": [
+   2,
+   2
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "966",
+  "nombre": "Punta de arpón de capacidad ampliada",
+  "desc": "El arpón hace un 10 % más de daño por cada punta de capacidad (en el original: capacidad de arpón +int1).",
+  "precio": 18,
+  "arpon": true
  }
 ]

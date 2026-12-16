@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.18 — El contenido que faltaba
+
+- **7 reliquias más del original:** Maleficio (más daño por cada maldición), Merodeador (te vuelves invisible tras un rato sin recibir daño), Observación minuciosa (barras de vida en élites y jefes), Amuleto de protección (puede quitar maldiciones cada minuto), Pagaré (compras sin oro a cambio de una maldición), Segundo cerebro y Gafas de erudito (eliges otra reliquia u otro hechizo de la misma tanda).
+- **6 puntas de arpón** (solo salen si llevas un hechizo de arpón): daño, veneno, rayo encadenado, hielo, fuego por % de vida y capacidad. El Traje de buceo te da puntas en vez de pociones.
+- **6 pociones más:** Agua bendita, Pequeñez, Purificadora, Lágrima, Transformación y Caos.
+- **10 varitas Estandarte** (aparecen en cofres desde el minuto 20).
+- **Prototipo de hechizo:** cae de los élites a tu bolsa. Llévalo al **Sintetizador** para subir de nivel un hechizo, o fusiona 3 del mismo nivel.
+- **Máquinas nuevas:** Sintetizador, Refundidor (reforja la bolsa), Altar de sangre (25 % de vida máx. por 2 cofres) y Tienda de pociones.
+- **Trampas del original por bioma:** telarañas, pinchos, pozos, lanzallamas giratorio y cintas transportadoras. Pinchos, lanzallamas y cintas también afectan a los enemigos. Se pueden quitar en Opciones.
+- Los manantiales usan las fuentes del juego original según el bioma.
+
 ## 0.17 — Laboratorio y conjuntos de reliquias (parche)
 
 **Laboratorio** (menú → Laboratorio): **25 investigaciones originales** (`ResearchConfig`), pagadas con diamantes (coste original ×8) y con sus requisitos en cadena:

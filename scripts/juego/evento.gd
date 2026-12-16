@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"sintetizador": 1.3, "refundidor": 1.3, "bendicion_sangre": 1.3, "tienda_pociones": 1.4, "manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"sintetizador": Color(0.6, 0.9, 1.0), "refundidor": Color(0.8, 0.7, 1.0), "bendicion_sangre": Color(1.0, 0.25, 0.3), "tienda_pociones": Color(1.0, 0.5, 0.8), "manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -40,8 +40,17 @@ func _ready() -> void:
 		"visitante":
 			_spr.texture = Datos.tex("res://assets/npc/retratos/%d.png" % int(npc.get("id", 101)))
 		"manantial":
-			_spr.texture = Datos.tex("res://assets/fx/glow1.png")
-			_spr.modulate = Color(0.4, 0.8, 1.0, 0.8)
+			var fuente: String = {"cripta": "T0", "cripta_honda": "T0", "ruinas": "T6", "ruinas_cristal": "T6", "templo": "T9", "templo_azul": "T9", "abismo": "T11", "abismo_hondo": "T11"}.get(str(partida.mapa.get("tema", "")), "T3")
+			_spr.texture = Datos.tex("res://assets/mapa/trampas/SO17_1Base_%s.png" % fuente)
+		"sintetizador", "refundidor":
+			_spr.texture = Datos.tex("res://assets/mapa/trampas/SO15.png")
+			_spr.modulate = COLOR[tipo]
+		"bendicion_sangre":
+			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
+			_spr.modulate = Color(1.0, 0.35, 0.35)
+		"tienda_pociones":
+			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
+			_spr.modulate = Color(1.0, 0.75, 0.9)
 		"bayas":
 			_spr.texture = Datos.tex("res://assets/iconos/recursos/31.png")
 			_spr.modulate = Color(1.0, 0.6, 0.8)
@@ -78,6 +87,10 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"sintetizador": _lbl.text = "Sintetizador: fusiona hechizos de la bolsa"
+		"refundidor": _lbl.text = "Refundidor: reforja la bolsa"
+		"bendicion_sangre": _lbl.text = "Altar de sangre: 25 % de tu vida máx. por 2 cofres"
+		"tienda_pociones": _lbl.text = "Tienda de pociones"
 		"manantial": _lbl.text = "Manantial"
 		"bayas": _lbl.text = "Bayas silvestres"
 		"caja_fuerte": _lbl.text = "Caja fuerte"
@@ -113,6 +126,28 @@ func actualizar(delta: float) -> bool:
 				_texto()
 				if tiempo_desafio <= 0.0:
 					_fin("El mercader se ha ido")
+		"sintetizador":
+			if dentro:
+				_fin(_sintetizar())
+		"refundidor":
+			if dentro:
+				for k in partida.bolsa.size():
+					var h: Dictionary = Datos.hechizos[partida.bolsa[k]]
+					if str(h.get("comportamiento", "")) != "material":
+						partida.bolsa[k] = partida.hechizo_al_azar(int(h.level), partida.bolsa[k])
+				_fin("Bolsa reforjada" if not partida.bolsa.is_empty() else "La bolsa estaba vacía")
+		"bendicion_sangre":
+			if dentro:
+				partida.vida_permanente -= partida.jugador.vida_max * 0.25
+				partida._recalcular_reliquias()
+				partida.cofres_pendientes += 2
+				_fin("Sacrificio aceptado: 2 cofres")
+		"tienda_pociones":
+			if dentro and not activo:
+				activo = true
+				partida.abrir_tienda(self, false, true)
+			elif not dentro:
+				activo = false
 		"manantial":
 			if dentro:
 				partida.jugador.curar(partida.jugador.vida_max * float(Datos.lab("manantial")) / 100.0)
@@ -194,6 +229,55 @@ func actualizar(delta: float) -> bool:
 			_texto()
 	queue_redraw()
 	return not _hecho
+
+## Sintetizador: un Prototipo sube de nivel un hechizo del mismo nivel; si no, 3 hechizos del mismo nivel dan uno del siguiente.
+func _sintetizar() -> String:
+	var b: Array = partida.bolsa
+	var hechas := 0
+	for vuelta in 3:
+		var proto := -1
+		for k in b.size():
+			if str(Datos.hechizos[b[k]].get("comportamiento", "")) == "material":
+				proto = k
+				break
+		if proto >= 0:
+			var nv := int(Datos.hechizos[b[proto]].level)
+			var objetivo := -1
+			for k in b.size():
+				var h: Dictionary = Datos.hechizos[b[k]]
+				if k != proto and str(h.get("comportamiento", "")) != "material" and int(h.level) == nv and nv < 3:
+					objetivo = k
+					break
+			if objetivo >= 0:
+				var fam: Array = Datos.familias.get(Datos.hechizos[b[objetivo]].familia, [])
+				var nuevo: int = b[objetivo]
+				for i in fam:
+					if int(Datos.hechizos[i].level) == nv + 1:
+						nuevo = i
+				b[objetivo] = nuevo
+				b.remove_at(proto)
+				hechas += 1
+				continue
+		var por_nivel := {}
+		for k in b.size():
+			var h2: Dictionary = Datos.hechizos[b[k]]
+			if str(h2.get("comportamiento", "")) == "material" or int(h2.level) >= 3:
+				continue
+			por_nivel[int(h2.level)] = por_nivel.get(int(h2.level), []) + [k]
+		var hecho := false
+		for nv2 in por_nivel:
+			var idx: Array = por_nivel[nv2]
+			if idx.size() >= 3:
+				idx.sort()
+				for j in range(2, -1, -1):
+					b.remove_at(idx[j])
+				b.append(partida.hechizo_al_azar(int(nv2) + 1))
+				hechas += 1
+				hecho = true
+				break
+		if not hecho:
+			break
+	return ("Sintetizador: %d fusión(es)" % hechas) if hechas > 0 else "Sintetizador: necesitas un Prototipo o 3 hechizos del mismo nivel en la bolsa"
 
 func _regalo_npc() -> void:
 	var j: Node = partida.jugador

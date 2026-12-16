@@ -262,5 +262,71 @@
   "float2": 0,
   "nombre": "Poción proliferativa",
   "desc": "Recibes int1 pociones"
+ },
+ {
+  "id": 3,
+  "efecto": "agua_sagrada",
+  "precio": 7,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Agua sagrada",
+  "desc": "Elimina aleatoriamente una maldición."
+ },
+ {
+  "id": 16,
+  "efecto": "tamano",
+  "precio": 3,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0.83,
+  "float2": 0,
+  "nombre": "Poción de tamaño",
+  "desc": "Tu cuerpo se encoge un 17 % (eres más difícil de golpear)."
+ },
+ {
+  "id": 20,
+  "efecto": "purificadora",
+  "precio": 6,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción purificadora",
+  "desc": "Elimina todas las maldiciones.\nElimina todos los escudos y deja los PS en 1."
+ },
+ {
+  "id": 22,
+  "efecto": "lagrima",
+  "precio": 11,
+  "int1": 5,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Lágrima de la Diosa",
+  "desc": "Elimina todas las maldiciones si tienes int1 maldiciones diferentes activas."
+ },
+ {
+  "id": 24,
+  "efecto": "transformacion",
+  "precio": 5,
+  "int1": 0,
+  "int2": 0,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción de transformación",
+  "desc": "Cambia una de tus reliquias al azar por otra de la misma rareza."
+ },
+ {
+  "id": 37,
+  "efecto": "caos",
+  "precio": 12,
+  "int1": 4,
+  "int2": 2,
+  "float1": 0,
+  "float2": 0,
+  "nombre": "Poción del caos",
+  "desc": "Obtienes aleatoriamente de 1 a int1 maldiciones y de 1 a int2 reliquias"
  }
 ]

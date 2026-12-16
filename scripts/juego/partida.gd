@@ -106,7 +106,12 @@ var dano_por_familia: Dictionary = {}
 var _fuente := -1
 var grupos_activos: Array = []
 var _escudo_prev := 0.0
-var reciclajes := 0   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var reciclajes := 0
+# 0.18
+var _reabrir: Array = []      # Gafas de erudito / Segundo cerebro: elegir otra de las mismas opciones
+var trampas: Array = []
+var _trampa_t := 12.0
+var en_telarana := false   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -538,6 +543,9 @@ func enemigo_muerto(e: Enemigo) -> void:
 	_reliquias_al_matar(e)
 	if e.es_jefe or (e.es_elite and randf() < 0.3):
 		_soltar("pocion", e.position + Vector2(-12, 4), float(_pocion_al_azar()))
+	if e.es_elite and randf() < 0.15 and Datos.hechizos.has(40201):
+		bolsa.append(40202 if minuto() >= 15.0 and Datos.hechizos.has(40202) else 40201)
+		hud.aviso("Prototipo de hechizo a la bolsa")
 	# reliquias que actúan al matar
 	if rel.get("vampiro", 0) > 0 and jugador.vida < jugador.vida_max and randf() * 100.0 < float(rel.vampiro):
 		jugador.curar(float(rel.get("vampiro_ps", 1)))
@@ -966,7 +974,12 @@ func _abrir_mejora() -> void:
 	if cofre:
 		cofres_pendientes -= 1
 		if rel.has("pj_buzo"):
-			dar_pocion(_pocion_al_azar())
+			# Traje de buceo: una punta de arpón al azar (si llevas arpón) o una poción
+			var puntas: Array = [961, 962, 963, 964, 965, 966].filter(func(x): return Datos.reliquias.has(x))
+			if tiene_arpon() and not puntas.is_empty():
+				ganar_reliquia(puntas[randi() % puntas.size()])
+			else:
+				dar_pocion(_pocion_al_azar())
 		if rel.has("m_mimico") and randf() < float(rel.m_mimico[2]):
 			_crear_enemigo(tipo_elite(), jugador.position + Vector2.from_angle(randf() * TAU) * 3.0 * PX, 1.0 + minuto() * 0.1, true)
 			hud.aviso("¡El cofre era un mímico!")
@@ -977,11 +990,13 @@ func _abrir_mejora() -> void:
 		mejoras_pendientes -= 1
 	var ui := preload("res://scripts/ui/mejora.gd").new()
 	ui.partida = self
-	ui.opciones = generar_opciones(cofre)
+	ui.opciones = generar_opciones(cofre) if _reabrir.is_empty() else _reabrir
+	_reabrir = []
 	ui.es_cofre = cofre
 	hud.add_child(ui)
 	ui.elegido.connect(func(o):
 		aplicar_opcion(o)
+		_quizas_reabrir(ui.opciones, o)
 		ui.queue_free()
 		en_pausa = false)
 
@@ -998,7 +1013,7 @@ func generar_opciones(cofre: bool) -> Array:
 		if v.huecos() > 0:
 			hay_hueco = true
 	for f in Datos.familias:
-		if Datos.familia_bloqueada(f) or Datos.vetada(f):
+		if Datos.familia_bloqueada(f) or Datos.vetada(f) or str(Datos.hechizos[Datos.familias[f][0]].get("comportamiento", "")) == "material":
 			continue
 		var ids: Array = Datos.familias[f]
 		var actual := 0
@@ -1035,6 +1050,8 @@ func generar_opciones(cofre: bool) -> Array:
 		var lv := int(reliquias.get(r, 0))
 		if lv >= int(d.max) or bool(d.get("personaje", false)) or Datos.desafios.get("sin_reliquias", false) or Datos.reliquia_bloqueada(int(r)):
 			continue
+		if bool(d.get("arpon", false)) and not tiene_arpon():
+			continue
 		var pr: Array = m.probabilidad_reliquia_rareza
 		var rz := clampi(int(d.rareza), 0, pr.size() - 1)
 		pool.append({"tipo": "reliquia", "id": r, "peso": float(m.peso_reliquia) * float(pr[rz]) / 40.0 * (2.5 if cofre else 1.0)})
@@ -1048,6 +1065,10 @@ func generar_opciones(cofre: bool) -> Array:
 		vs.shuffle()
 		for w in vs.slice(0, 2):
 			pool.append({"tipo": "varita", "id": w, "peso": 6.0})
+		if minuto() >= 20.0:
+			var est: Array = Datos.varitas.keys().filter(func(w): return int(Datos.varitas[w].dropStage) == 200)
+			if not est.is_empty():
+				pool.append({"tipo": "varita", "id": est[randi() % est.size()], "peso": 3.0})
 	if cofre:
 		for i in 2:
 			pool.append({"tipo": "pocion", "id": _pocion_al_azar(), "peso": 2.0})
@@ -1074,6 +1095,7 @@ func generar_opciones(cofre: bool) -> Array:
 
 func aplicar_opcion(o: Dictionary) -> void:
 	fijadas.erase(o)
+	_ultima_eleccion = o
 	Sonido.efecto("SE_UILevelRewardPickSpell")
 	match o.tipo:
 		"hechizo":
@@ -1217,6 +1239,22 @@ func _recalcular_reliquias() -> void:
 			"tonico": _sumar("tonico", i1)
 			"campana": _sumar("campana", i1)
 			"cinturon_pociones": pociones_max += int(i1)
+			# ---- 0.18
+			"maleficio": dano_pct += i1 * maldiciones.size()
+			"merodeador": rel.merodeador = maxf(1.0, f1)
+			"observacion": rel.observacion = true
+			"amuleto": rel.amuleto = i1
+			"pagare": rel.pagare = true
+			"segundo_cerebro": rel.extra_rel = true
+			"gafas": rel.extra_hech = true
+			"arpon_dano": _sumar("arpon_pct", i1)
+			"arpon_veneno": rel.arpon_veneno = maxf(1.0, i1)
+			"arpon_rayo": rel.arpon_rayo = maxf(10.0, f1)
+			"arpon_hielo": rel.arpon_hielo = maxf(0.5, f1)
+			"arpon_fuego":
+				_sumar("arpon_pct", i1)
+				rel.arpon_fuego = [f1, f2]
+			"arpon_capacidad": _sumar("arpon_pct", 10.0 * lv)
 			# ---- 0.11: reliquias de personaje
 			"pj_espejo": _sumar("varitas_mod", i1)
 			"pj_espadachin": rel.pj_espadachin = maxf(0.5, f1)
@@ -1576,6 +1614,68 @@ func _derrota() -> void:
 	Sonido.parar_musica()
 	hud.final(false)
 
+# ---------------------------------------------------------------- 0.18: arpón, elección extra y trampas
+var _ultima_eleccion: Dictionary = {}
+
+func tiene_arpon() -> bool:
+	for v in varitas:
+		for s in v.ranuras + v.secundarias:
+			if str(Datos.hechizos.get(int(s), {}).get("comportamiento", "")).begins_with("arpon"):
+				return true
+	for s in bolsa:
+		if str(Datos.hechizos.get(int(s), {}).get("comportamiento", "")).begins_with("arpon"):
+			return true
+	return false
+
+## Gafas de erudito / Segundo cerebro: tras elegir, otra elección con las opciones que quedan del mismo tipo.
+func _quizas_reabrir(opciones: Array, o: Dictionary) -> void:
+	if bool(o.get("_extra", false)):
+		return
+	var tipo := str(o.get("tipo", ""))
+	var clave := "extra_hech" if tipo == "hechizo" else ("extra_rel" if tipo == "reliquia" else "")
+	if clave == "" or not rel.has(clave):
+		return
+	var resto: Array = []
+	for x in opciones:
+		if x != o and str(x.get("tipo", "")) == tipo:
+			var y: Dictionary = x.duplicate()
+			y["_extra"] = true
+			resto.append(y)
+	if resto.is_empty():
+		return
+	_reabrir = resto
+	mejoras_pendientes += 1
+
+## Trampas del original según el bioma (telarañas, pinchos, pozos, lanzallamas y cintas).
+const TRAMPAS_TEMA := {"bosque": ["telarana"], "bosque_rojo": ["telarana"], "cripta": ["pinchos", "telarana"], "cripta_honda": ["pinchos", "telarana"],
+	"ruinas": ["pozo", "pinchos"], "ruinas_cristal": ["pozo", "pinchos"], "templo": ["lanzallamas", "pinchos"], "templo_azul": ["lanzallamas", "pinchos"],
+	"abismo": ["cinta", "pozo"], "abismo_hondo": ["cinta", "pozo", "lanzallamas"]}
+
+func _trampas(delta: float) -> void:
+	en_telarana = false
+	if not bool(Opciones.v.get("trampas", true)):
+		return
+	_trampa_t -= delta
+	var lista: Array = TRAMPAS_TEMA.get(str(mapa.get("tema", "bosque")), [])
+	if _trampa_t <= 0.0 and trampas.size() < 7 and not lista.is_empty():
+		_trampa_t = 18.0
+		var t: Node2D = preload("res://scripts/juego/trampa.gd").new()
+		t.partida = self
+		t.tipo = str(lista[randi() % lista.size()])
+		t.position = jugador.position + Vector2.from_angle(randf() * TAU) * randf_range(6.0, 11.0) * PX
+		_capa_deco.add_child(t)
+		trampas.append(t)
+	var quedan: Array = []
+	for t in trampas:
+		if not is_instance_valid(t):
+			continue
+		if t.position.distance_to(jugador.position) > 32.0 * PX:
+			t.queue_free()
+			continue
+		t.actualizar(delta)
+		quedan.append(t)
+	trampas = quedan
+
 # ---------------------------------------------------------------- maldiciones (0.14)
 func maldicion_al_azar() -> int:
 	var l: Array = []
@@ -1846,7 +1946,8 @@ func varitas_max() -> int:
 	return maxi(1, int(Datos.b("jugador", "varitas_max", 3)) + int(rel.get("varitas_mod", 0.0)))
 
 func mult_velocidad() -> float:
-	var m := 1.0 + (float(rel.get("velocidad", 0)) + float(varitas[0].glob.get("velocidad", 0.0))) / 100.0
+	var m := 0.5 if en_telarana else 1.0
+	m *= 1.0 + (float(rel.get("velocidad", 0)) + float(varitas[0].glob.get("velocidad", 0.0))) / 100.0
 	if rel.has("tobillera"):
 		var t: Array = rel.tobillera
 		m *= lerpf(float(t[0]) / 100.0, float(t[1]) / 100.0, clampf(_sin_dano_t / maxf(0.1, float(t[2])), 0.0, 1.0))
@@ -1944,6 +2045,9 @@ func _reliquias_al_matar(e: Enemigo) -> void:
 
 func _reliquias_vivas(delta: float) -> void:
 	_sin_dano_t += delta
+	if rel.has("merodeador") and _sin_dano_t >= float(rel.merodeador):
+		invisible_t = maxf(invisible_t, 0.15)
+	_trampas(delta)
 	if rel.has("escudo_extra") and jugador.escudo > _escudo_prev + 0.01:
 		jugador.escudo += (jugador.escudo - _escudo_prev) * float(rel.escudo_extra) / 100.0
 	_escudo_prev = jugador.escudo
@@ -1969,6 +2073,14 @@ func _reliquias_vivas(delta: float) -> void:
 			jugador.escudo += float(rel.min_escudo)
 		if rel.has("min_cura") and jugador.vida < jugador.vida_max:
 			jugador.curar(float(rel.min_cura))
+		if rel.has("amuleto") and not maldiciones.is_empty() and randf() * 100.0 < float(rel.amuleto):
+			var ids: Array = maldiciones.keys()
+			var mid: int = ids[randi() % ids.size()]
+			maldiciones[mid] = int(maldiciones[mid]) - 1
+			if int(maldiciones[mid]) <= 0:
+				maldiciones.erase(mid)
+			hud.aviso("Amuleto de protección: maldición eliminada")
+			_recalcular_reliquias()
 		if rel.has("min_oro"):
 			oro += mini(int(rel.min_oro[1]), int(oro * float(rel.min_oro[0]) / 100.0))
 	if rel.has("snap"):
@@ -2088,6 +2200,41 @@ func _efecto_pocion(id: int) -> void:
 		"proliferativa":
 			for k in int(i1):
 				dar_pocion(_pocion_al_azar())
+		"agua_sagrada":
+			if not maldiciones.is_empty():
+				var ids: Array = maldiciones.keys()
+				var mid: int = ids[randi() % ids.size()]
+				maldiciones.erase(mid)
+				_recalcular_reliquias()
+		"purificadora":
+			maldiciones.clear()
+			jugador.escudo = 0.0
+			_recalcular_reliquias()
+			jugador.vida = 1.0
+		"lagrima":
+			if maldiciones.size() >= int(i1):
+				maldiciones.clear()
+				_recalcular_reliquias()
+		"transformacion":
+			var lr: Array = reliquias.keys().filter(func(r): return not bool(Datos.reliquias[r].get("personaje", false)))
+			if not lr.is_empty():
+				var vieja: int = lr[randi() % lr.size()]
+				var rz := int(Datos.reliquias[vieja].rareza)
+				var otras: Array = Datos.reliquias.keys().filter(func(r): return int(Datos.reliquias[r].rareza) == rz and not reliquias.has(r) and not bool(Datos.reliquias[r].get("personaje", false)) and not bool(Datos.reliquias[r].get("arpon", false)))
+				if not otras.is_empty():
+					var nueva: int = otras[randi() % otras.size()]
+					reliquias.erase(vieja)
+					reliquias[nueva] = 1
+					hud.aviso("%s → %s" % [str(Datos.reliquias[vieja].nombre), str(Datos.reliquias[nueva].nombre)])
+					_recalcular_reliquias()
+		"caos":
+			for k in randi_range(1, int(i1)):
+				ganar_maldicion()
+			for k in randi_range(1, maxi(1, int(p.int2))):
+				mejorar_reliquia_al_azar()
+		"tamano":
+			jugador.scale *= f1
+			jugador.radio *= f1
 	hud.aviso(str(p.nombre))
 
 ## Hechizo al azar de un nivel (para reforjar y reciclar).
@@ -2112,7 +2259,7 @@ func _mercader(_delta: float) -> void:
 	eventos.append(ev)
 	hud.aviso("¡Ha llegado el mercader!")
 
-func abrir_tienda(ev: Node, solo_vender: bool = false) -> void:
+func abrir_tienda(ev: Node, solo_vender: bool = false, solo_pociones: bool = false) -> void:
 	if tienda_abierta:
 		return
 	tienda_abierta = true
@@ -2122,6 +2269,7 @@ func abrir_tienda(ev: Node, solo_vender: bool = false) -> void:
 	t.partida = self
 	t.evento = ev
 	t.solo_vender = solo_vender
+	t.solo_pociones = solo_pociones
 	hud.add_child(t)
 	var musica_antes := Sonido._musica.stream
 	Sonido.musica("BGM_Store")
@@ -2152,6 +2300,7 @@ func _eventos(delta: float) -> void:
 				tipos.append_array(["lenguas", "lenguas"])
 			if Datos.lab("reciclador") > 0 and piso >= 7:
 				tipos.append("reciclador")
+			tipos.append_array(["sintetizador", "refundidor", "bendicion_sangre", "tienda_pociones"])
 			var ev: Node2D = EVENTO.new()
 			ev.partida = self
 			ev.tipo = tipos[randi() % tipos.size()]
@@ -2160,7 +2309,7 @@ func _eventos(delta: float) -> void:
 			eventos.append(ev)
 			if ev.tipo == "visitante":
 				ev.npc = Datos.npcs[randi() % Datos.npcs.size()] if not Datos.npcs.is_empty() else {}
-			hud.aviso({"manantial": "Un manantial apareció", "bayas": "Arbusto de bayas cerca", "caja_fuerte": "Una caja fuerte apareció", "lenguas": "Racimo de lenguas carroñeras cerca", "reciclador": "El Reciclador ha llegado", "visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+			hud.aviso({"sintetizador": "Sintetizador de hechizos cerca", "refundidor": "Refundidor de hechizos cerca", "bendicion_sangre": "Altar de sangre cerca", "tienda_pociones": "Tienda de pociones cerca", "manantial": "Un manantial apareció", "bayas": "Arbusto de bayas cerca", "caja_fuerte": "Una caja fuerte apareció", "lenguas": "Racimo de lenguas carroñeras cerca", "reciclador": "El Reciclador ha llegado", "visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
 	var quedan: Array = []
 	for ev in eventos:
 		if not is_instance_valid(ev):

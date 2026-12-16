@@ -14,6 +14,7 @@ var _renovar: Button
 var _renovaciones := 0
 var _vertical := false
 var solo_vender := false
+var solo_pociones := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -115,6 +116,12 @@ func _lbl(t: String, tam: int, c: Color = Color.WHITE) -> Label:
 
 func _generar() -> void:
 	_items.clear()
+	if solo_pociones:
+		for i in 5:
+			var pp: int = partida._pocion_al_azar()
+			_items.append({"tipo": "pocion", "id": pp, "precio": int(Datos.pociones[pp].precio), "vendido": false})
+		_guardar()
+		return
 	var nivel_max := 1 if partida.minuto() < 7.0 else (2 if partida.minuto() < 17.0 else 3)
 	var usados := {}
 	for i in 3:
@@ -242,15 +249,22 @@ func _tarjeta_compra(it: Dictionary) -> Control:
 		b.disabled = true
 	else:
 		b.text = "Gratis" if int(it.precio) == 0 else "Comprar  %d ●" % int(it.precio)
-		b.disabled = partida.oro < int(it.precio)
+		b.disabled = partida.oro < int(it.precio) and not partida.rel.has("pagare")
+		if partida.oro < int(it.precio) and partida.rel.has("pagare"):
+			b.text += " (Pagaré)"
 		b.pressed.connect(func(): _comprar(it))
 	c[1].add_child(b)
 	return c[0]
 
 func _comprar(it: Dictionary) -> void:
-	if bool(it.vendido) or partida.oro < int(it.precio):
+	if bool(it.vendido) or (partida.oro < int(it.precio) and not partida.rel.has("pagare")):
 		return
-	partida.oro -= int(it.precio)
+	if partida.oro < int(it.precio):
+		# Pagaré: pagas lo que tienes y recibes una maldición
+		partida.oro = 0
+		partida.ganar_maldicion()
+	else:
+		partida.oro -= int(it.precio)
 	it.vendido = true
 	Sonido.efecto("SE_UILevelRewardPickSpell")
 	match str(it.tipo):

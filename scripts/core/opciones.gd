@@ -17,6 +17,7 @@ var v := {
 	"auto_armar": true,
 	"modo_libre": false,
 	"apuntado_manual": false, # segundo joystick (derecha) para apuntar
+	"trampas": true,          # trampas del mapa (0.18)
 	"zona_muerta_mando": 0.2,     # todo desbloqueado (personajes y mapas) para probar
 }
 const ARCHIVO := "user://opciones.json"

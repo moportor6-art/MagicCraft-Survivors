@@ -49,6 +49,7 @@ var _hoja_anim := ""
 var _hoja_fps := 10.0
 var _anims: Dictionary = {}
 var es_segador := false
+var _barra_vida: Line2D
 
 func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void:
 	clave = k
@@ -233,6 +234,15 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 			_altura = 10.0 + sin(_t * 2.5) * 6.0
 	if not _hoja.is_empty():
 		_animar_hoja()
+	if (es_elite or es_jefe) and not es_segador and partida and partida.rel.has("observacion"):
+		if _barra_vida == null:
+			_barra_vida = Line2D.new()
+			_barra_vida.width = 6.0
+			_barra_vida.default_color = Color(1.0, 0.3, 0.35)
+			add_child(_barra_vida)
+		var ancho := 60.0 * clampf(vida / vida_max, 0.0, 1.0)
+		var y := -_tam * Datos.PX * 1.1 - 20.0
+		_barra_vida.points = PackedVector2Array([Vector2(-30, y), Vector2(-30 + ancho, y)])
 	if lento > 0.0:
 		lento -= delta
 		mov *= 0.5

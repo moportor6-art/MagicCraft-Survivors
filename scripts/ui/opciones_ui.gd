@@ -101,6 +101,7 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Modo libre: todos los personajes desbloqueados", "modo_libre"))
 	c.add_child(_check("Apuntado manual: joystick derecho para apuntar (el izquierdo mueve)", "apuntado_manual"))
 	c.add_child(_check("Vibración", "vibracion"))
+	c.add_child(_check("Trampas en el mapa (telarañas, pinchos, pozos, lanzallamas, cintas)", "trampas"))
 	c.add_child(_texto("Mando Bluetooth: stick izquierdo mueve, stick derecho apunta, Start pausa, Y abre las varitas, X cambia de varita, LB/RB beben las pociones 1 y 2, A acepta en los menús."))
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
