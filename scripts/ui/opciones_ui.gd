@@ -105,6 +105,28 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_check("Trampas en el mapa (telarañas, pinchos, pozos, lanzallamas, cintas)", "trampas"))
 	c.add_child(_texto("Mando Bluetooth: stick izquierdo mueve, stick derecho apunta, Start pausa, Y abre las varitas, X cambia de varita, LB/RB beben las pociones 1 y 2, A acepta en los menús."))
+	# 2.1.1
+	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas... como en el original)", "reliquias_visibles"))
+	c.add_child(_texto("Marca del enemigo al que apuntan las varitas"))
+	var marca := OptionButton.new()
+	marca.add_theme_font_size_override("font_size", 22)
+	marca.custom_minimum_size = Vector2(0, 54)
+	var marcas := ["auto", "mira", "cara", "nada"]
+	for x in ["Automática (mira en el móvil, nada en PC)", "Mira", "Carita del puntero (Aspectos)", "Ninguna"]:
+		marca.add_item(x)
+	marca.selected = maxi(0, marcas.find(str(Opciones.v.get("marca_objetivo", "auto"))))
+	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
+	c.add_child(marca)
+	c.add_child(_texto("Tamaño de los hechizos en pantalla"))
+	var tam := OptionButton.new()
+	tam.add_theme_font_size_override("font_size", 22)
+	tam.custom_minimum_size = Vector2(0, 54)
+	var tams := [0.0, 1.0, 1.25, 1.5, 1.8, 2.2]
+	for x in ["Automático (más grandes en el móvil)", "Original (x1)", "x1,25", "x1,5", "x1,8", "x2,2"]:
+		tam.add_item(x)
+	tam.selected = maxi(0, tams.find(float(Opciones.v.get("tam_hechizos", 0.0))))
+	tam.item_selected.connect(func(i): Opciones.poner("tam_hechizos", tams[i]))
+	c.add_child(tam)
 	c.add_child(_texto("Cinemáticas de la historia (se pueden saltar con el botón Saltar o con B)"))
 	var cine := OptionButton.new()
 	cine.add_theme_font_size_override("font_size", 22)

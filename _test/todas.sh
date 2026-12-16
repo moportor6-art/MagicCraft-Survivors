@@ -17,6 +17,7 @@ prueba() {  # nombre, marca esperada, segundos máx., script y argumentos
 	fi
 }
 prueba "Guardado y exportar"            "IGUAL=true" 300 res://_test/guardado.gd
+prueba "Visibilidad (eventos, hechizos, reliquias)" "AUDITORIA OK" 1500 res://_test/auditoria.gd
 prueba "Controles y mando"              "OK" 200 res://_test/controles.gd
 prueba "Reliquias, pociones y tienda"   "OK t=" 300 res://_test/reliquias.gd
 prueba "Maldiciones y dificultades"     "OK" 300 res://_test/maldiciones.gd

@@ -135,6 +135,8 @@ var cl: Node = null   # 1.1: modo clásico por salas
 var _cargada := false
 var objetivo_puntero: Node2D = null   # 1.2: enemigo al que apuntan tus varitas (lleva el puntero)
 var _puntero: Sprite2D
+var _mira: Sprite2D
+var _reliq_vis_t := 0.0
 # 2.0: llaves (recurso del original) y efectos de las reliquias, pociones y maldiciones añadidas
 var llaves := 0
 var _levita_t := 0.0
@@ -291,6 +293,13 @@ func _ready_resto() -> void:
 		_puntero.scale = Vector2.ONE * (0.75 * PX / maxf(_puntero.texture.get_width(), _puntero.texture.get_height()))
 	_puntero.modulate = Color(1, 1, 1, 0.9)
 	_capa_fx.add_child(_puntero)
+	# 2.1.1: en el móvil el objetivo se marca con una mira discreta (la carita del puntero es el cursor del ratón en PC)
+	_mira = Sprite2D.new()
+	_mira.texture = Datos.tex("res://assets/fx/circle_chunkyborder.png")
+	_mira.z_index = 50
+	_mira.visible = false
+	_mira.modulate = Color(1.0, 0.35, 0.3, 0.75)
+	_capa_fx.add_child(_mira)
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
 	Sonido.musica(musica_mapa())
@@ -356,10 +365,22 @@ func _process(delta: float) -> void:
 	_limpiar_proyectiles()
 	if _puntero:
 		var ok: bool = objetivo_puntero != null and is_instance_valid(objetivo_puntero) and objetivo_puntero.vivo
-		_puntero.visible = ok
-		if ok:
+		var marca := Opciones.marca_objetivo()
+		_puntero.visible = ok and marca == "cara"
+		_mira.visible = ok and marca == "mira"
+		if ok and marca == "cara":
 			# el puntero del original es una carita: flota sobre el objetivo
 			_puntero.position = objetivo_puntero.position + Vector2(0, -0.9 * PX + sin(tiempo * 5.0) * 4.0)
+		elif ok and marca == "mira":
+			var r: float = maxf(0.5, float(objetivo_puntero.get("radio"))) * PX * 2.4
+			_mira.position = objetivo_puntero.position + Vector2(0, -r * 0.35)
+			_mira.scale = Vector2.ONE * (r / maxf(1.0, _mira.texture.get_width())) * (1.0 + sin(tiempo * 6.0) * 0.06)
+			_mira.rotation = tiempo * 1.5
+	# 2.1.1: las reliquias se ven puestas en el mago (como en el original)
+	_reliq_vis_t -= delta
+	if _reliq_vis_t <= 0.0:
+		_reliq_vis_t = 0.5
+		jugador.poner_reliquias(reliquias if bool(Opciones.v.get("reliquias_visibles", true)) else {})
 	_balas(delta)
 	_botin(delta)
 	_reliquias_activas(delta)

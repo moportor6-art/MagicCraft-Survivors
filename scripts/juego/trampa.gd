@@ -13,7 +13,8 @@ var _spr: Sprite2D
 var _llamas: Array[Sprite2D] = []
 
 func _ready() -> void:
-	z_index = -1
+	# 2.1.1: antes z_index -1 los dejaba debajo del suelo (invisibles). En la capa de decorado ya quedan bajo los enemigos.
+	z_index = 0
 	_t = randf() * 3.0
 	_dir = Vector2.from_angle(randi() % 4 * PI / 2.0)
 	match tipo:

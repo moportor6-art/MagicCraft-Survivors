@@ -29,6 +29,10 @@ var v := {
 	"apuntado_raton": true,       # apuntar con el ratón (las varitas siguen lanzando solas)
 	"toque_raton": false,         # usar el ratón como dedo (para pantallas táctiles)
 	"ayuda_teclas": true,
+	# 2.1.1
+	"marca_objetivo": "auto",     # auto (mira en el móvil, cara en PC) / mira / cara / nada
+	"tam_hechizos": 0.0,          # 0 = automático (1.5 en el móvil, 1.0 en PC)
+	"reliquias_visibles": true,   # las reliquias se ven puestas en el mago, como en el original
 }
 const RESOLUCIONES := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]
 const ARCHIVO := "user://opciones.json"
@@ -134,6 +138,20 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if es_pc() and ev.is_action_pressed("mc_pantalla"):
 		poner("pantalla", "ventana" if str(v.get("pantalla", "ventana")) != "ventana" else "completa")
 		get_viewport().set_input_as_handled()
+
+## 2.1.1: tamaño de dibujo de los proyectiles (más grandes en el móvil para que se vean)
+func escala_hechizos() -> float:
+	var t := float(v.get("tam_hechizos", 0.0))
+	if t <= 0.0:
+		return 1.0 if es_pc() else 1.5
+	return t
+
+## 2.1.1: cómo se marca el enemigo al que apuntan las varitas
+func marca_objetivo() -> String:
+	var m := str(v.get("marca_objetivo", "auto"))
+	if m == "auto":
+		return "nada" if es_pc() else "mira"
+	return m
 
 func vibrar(ms: int) -> void:
 	if bool(v.vibracion) and OS.get_name() == "Android":

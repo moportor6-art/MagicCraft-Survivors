@@ -193,6 +193,7 @@ func _cachear() -> void:
 	_r_golpe_px = _radio_golpe * Datos.PX
 
 func _crear_visual(esc: float) -> void:
+	esc *= Opciones.escala_hechizos()
 	var mat := Datos.mat_suma
 	if _glow == null:
 		_glow = Sprite2D.new()

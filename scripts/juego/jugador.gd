@@ -76,6 +76,105 @@ func _crear_frames() -> SpriteFrames:
 		sf.set_meta(nombre, Vector2(a.pivot[0], a.pivot[1]))
 	return sf
 
+# ---------------------------------------------------------------- 2.1.1: reliquias puestas en el mago
+## Piezas del esqueleto original (sombreros, coronas, hombreras, capas, botas...) pre-renderizadas como capas
+## detrás y delante del cuerpo, que siguen la animación del mago.
+var _capas: Array = []           # [{"atras": AnimatedSprite2D|null, "delante": ...}]
+var _firma_reliquias := ""
+static var _cache_capas: Dictionary = {}
+static var _aspecto_reliquia: Dictionary = {}
+
+func poner_reliquias(reliquias: Dictionary) -> void:
+	if _aspecto_reliquia.is_empty():
+		var f := FileAccess.open("res://data/reliquias_aspecto.json", FileAccess.READ)
+		if f:
+			var d = JSON.parse_string(f.get_as_text())
+			if d is Dictionary:
+				_aspecto_reliquia = d
+	var carpetas: Array = []
+	for r in reliquias:
+		var c := str(_aspecto_reliquia.get(str(r), ""))
+		if c != "" and not carpetas.has(c):
+			carpetas.append(c)
+	carpetas.sort()
+	var firma := ",".join(carpetas)
+	if firma == _firma_reliquias:
+		return
+	_firma_reliquias = firma
+	for par in _capas:
+		for k in par:
+			if par[k]:
+				par[k].queue_free()
+	_capas.clear()
+	for c in carpetas:
+		var marcos: Dictionary = _frames_capa(c)
+		var par := {}
+		for capa in ["atras", "delante"]:
+			if marcos.has(capa):
+				var a := AnimatedSprite2D.new()
+				a.sprite_frames = marcos[capa]
+				a.centered = false
+				a.scale = _anim.scale
+				_cuerpo.add_child(a)
+				if capa == "atras":
+					_cuerpo.move_child(a, 0)
+				par[capa] = a
+		_capas.append(par)
+	_sincronizar_capas()
+
+func _frames_capa(carpeta: String) -> Dictionary:
+	if _cache_capas.has(carpeta):
+		return _cache_capas[carpeta]
+	var base := "res://assets/reliquias_mago/" + carpeta
+	var meta: Dictionary = Datos._leer(base + "/meta.json")
+	var res := {}
+	for capa in ["atras", "delante"]:
+		var sf := SpriteFrames.new()
+		sf.remove_animation("default")
+		var alguna := false
+		for nombre in meta.get("anims", {}):
+			var m: Dictionary = meta.anims[nombre].get(capa, {})
+			if m.is_empty():
+				continue
+			var t := Datos.tex(base + "/%s_%s.png" % [nombre, capa])
+			if t == null:
+				continue
+			alguna = true
+			sf.add_animation(nombre)
+			sf.set_animation_speed(nombre, float(meta.get("fps", 12)))
+			var cols := int(m.cols)
+			for f in int(m.frames):
+				var at := AtlasTexture.new()
+				at.atlas = t
+				at.region = Rect2((f % cols) * float(m.w), (f / cols) * float(m.h), float(m.w), float(m.h))
+				sf.add_frame(nombre, at)
+			sf.set_meta(nombre, Vector2(m.pivot[0], m.pivot[1]))
+		if alguna:
+			res[capa] = sf
+	_cache_capas[carpeta] = res
+	return res
+
+func _sincronizar_capas() -> void:
+	for par in _capas:
+		for capa in par:
+			var a: AnimatedSprite2D = par[capa]
+			var an := _anim.animation
+			if not a.sprite_frames.has_animation(an):
+				a.visible = false
+				continue
+			a.visible = _anim.visible
+			if a.animation != an:
+				a.animation = an
+			a.frame = mini(_anim.frame, a.sprite_frames.get_frame_count(an) - 1)
+			a.modulate = _anim.modulate
+			a.self_modulate = _anim.self_modulate
+			var piv: Vector2 = a.sprite_frames.get_meta(an)
+			a.position = -piv * a.scale.x
+
+func _process(_d: float) -> void:
+	if not _capas.is_empty():
+		_sincronizar_capas()
+
 func _poner(nombre: String) -> void:
 	if _anim.animation == nombre and _anim.is_playing():
 		return

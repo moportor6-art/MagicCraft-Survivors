@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.1.1 — Arreglos de visibilidad (auditoría)
+
+- **Altares, mercaderes, estatuas y demás eventos se ven otra vez**: estaban dibujados por debajo del suelo (los 17 tipos de evento y las trampas). Seguían funcionando, pero no se veían.
+- **Las reliquias se ven puestas en el mago**, como en el original: 69 reliquias con aspecto (sombreros, coronas, máscaras, hombreras, armaduras, capas, colas, botas...) se dibujan sobre el mago y siguen su animación. Se puede quitar en Opciones > Gráficos.
+- **La "cara" encima de los enemigos** era la marca del enemigo al que apuntan las varitas (usaba la carita del puntero del original). Ahora en el móvil es una mira roja discreta y en PC no sale nada (ya apuntas con el ratón). Se puede elegir en Opciones > Gráficos: automática, mira, carita o ninguna.
+- **Hechizos más grandes en el móvil** (x1,5); el tamaño se elige en Opciones > Gráficos.
+- Faltaba una decoración del mapa (`thick`).
+- Nueva prueba automática de visibilidad: eventos sobre el suelo, todos los hechizos lanzan y hacen daño, y las reliquias se dibujan en el mago.
+
 ## 2.1 — Port a PC (Windows)
 
 - **MagicCraft Survivors para Windows**: el mismo juego, con el mismo progreso y el mismo actualizador por parches que el móvil.

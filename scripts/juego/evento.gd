@@ -25,7 +25,8 @@ var _spr: Sprite2D
 var npc: Dictionary = {}
 
 func _ready() -> void:
-	z_index = -1
+	# 2.1.1: antes z_index -1 los dejaba debajo del suelo (invisibles). En la capa de decorado ya quedan bajo los enemigos.
+	z_index = 0
 	_spr = Sprite2D.new()
 	match tipo:
 		"altar":
