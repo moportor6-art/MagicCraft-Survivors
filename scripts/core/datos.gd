@@ -16,6 +16,8 @@ var maldiciones: Dictionary = {}     # id -> datos (0.14)
 var chica: Array = []                # árbol de Nimiao, la chica monstruo (0.16)
 var historia: Array = []             # 10 capítulos de escenas
 var npcs: Array = []
+var laboratorio: Array = []          # investigaciones (0.17)
+var grupos_reliquias: Array = []
 var modo := "normal"                 # normal / dificil / pesadilla (0.14)
 const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
@@ -77,7 +79,7 @@ func _ready() -> void:
 	if md is Array:
 		for x in md:
 			maldiciones[int(x.id)] = x
-	for par in [["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["npcs", "res://data/npc.json"]]:
+	for par in [["laboratorio", "res://data/laboratorio.json"], ["grupos_reliquias", "res://data/grupos_reliquias.json"], ["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["npcs", "res://data/npc.json"]]:
 		var dd: Variant = _leer(par[1])
 		set(par[0], dd if dd is Array else [])
 	var pj: Variant = _leer("res://data/personajes.json")
@@ -282,7 +284,7 @@ func _cargar_progreso_desde_memoria() -> void:
 	# 0.16: núcleos del caos para Nimiao; quien ya jugaba recibe núcleos por los jefes que derrotó
 	if not progreso.has("nucleos"):
 		progreso["nucleos"] = int(float((progreso.get("stats", {}) as Dictionary).get("jefes_total", 0))) + (10 if (progreso.get("stats", {}) as Dictionary).has("partidas") else 0)
-	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas"]:
+	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas", "lab"]:
 		if not (progreso.get(k) is Array):
 			progreso[k] = []
 	if not progreso.has("diamantes"):
@@ -471,6 +473,46 @@ func limite_veto() -> int:
 
 func vetada(f: Variant) -> bool:
 	return (progreso.vetados as Array).has(int(f)) or (progreso.vetados as Array).has(float(f))
+
+# ---------------------------------------------------------------- laboratorio (0.17)
+func investigado(id: int) -> bool:
+	return (progreso.lab as Array).has(id) or (progreso.lab as Array).has(float(id))
+
+func investigacion(id: int) -> Dictionary:
+	for x in laboratorio:
+		if int(x.id) == id:
+			return x
+	return {}
+
+func puede_investigar(id: int) -> bool:
+	var x := investigacion(id)
+	if x.is_empty() or investigado(id):
+		return false
+	if int(x.previo) > 0 and not investigado(int(x.previo)):
+		return false
+	return int(progreso.diamantes) >= int(x.coste)
+
+func investigar(id: int) -> bool:
+	if not puede_investigar(id):
+		return false
+	progreso.diamantes = int(progreso.diamantes) - int(investigacion(id).coste)
+	progreso.lab.append(id)
+	guardar_progreso()
+	return true
+
+## El mayor valor investigado de un efecto (0 si no hay ninguno).
+func lab(efecto: String) -> int:
+	var v := 0
+	for x in laboratorio:
+		if str(x.efecto) == efecto and investigado(int(x.id)):
+			v = maxi(v, maxi(1, int(x.int1)))
+	return v
+
+func lab_atajo(piso: int) -> bool:
+	for x in laboratorio:
+		if str(x.efecto) == "atajo" and investigado(int(x.id)) and ((x.pisos as Array).has(piso) or (x.pisos as Array).has(float(piso))):
+			return true
+	return false
 
 # ---------------------------------------------------------------- misiones por mapa (0.12)
 func misiones(mapa_n: int) -> Array:

@@ -13,6 +13,7 @@ var _oro: Label
 var _renovar: Button
 var _renovaciones := 0
 var _vertical := false
+var solo_vender := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -98,6 +99,8 @@ func _ready() -> void:
 	else:
 		_generar()
 	Sonido.efecto("SE_RewardShow", -8)
+	if solo_vender:
+		_pestana = "vender"
 	_refrescar()
 
 func _lbl(t: String, tam: int, c: Color = Color.WHITE) -> Label:
@@ -155,7 +158,9 @@ func _guardar() -> void:
 		evento.set_meta("renovaciones", _renovaciones)
 
 func _coste_renovar() -> int:
-	return 3 + 2 * _renovaciones
+	if _renovaciones < Datos.lab("tienda"):
+		return 0
+	return 3 + 2 * (_renovaciones - Datos.lab("tienda"))
 
 func _renovar_tienda() -> void:
 	if partida.oro < _coste_renovar():
@@ -169,7 +174,7 @@ func _renovar_tienda() -> void:
 func _refrescar() -> void:
 	_oro.text = "● %d" % partida.oro
 	_renovar.text = "Renovar surtido (%d ●)" % _coste_renovar()
-	_renovar.visible = _pestana == "comprar"
+	_renovar.visible = _pestana == "comprar" and not solo_vender
 	_renovar.disabled = partida.oro < _coste_renovar()
 	for c in _lista.get_children():
 		c.queue_free()
@@ -288,14 +293,19 @@ func _tarjeta_venta_hechizo(i: int) -> Control:
 			_refrescar())
 	h.add_child(bv)
 	var br := Button.new()
-	br.text = "Reciclar 2 ●"
+	var gratis: bool = partida.reciclajes < Datos.lab("reforja")
+	br.text = "Reciclar gratis" if gratis else "Reciclar 2 ●"
 	br.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	br.custom_minimum_size = Vector2(0, 46)
 	br.add_theme_font_size_override("font_size", 16)
-	br.disabled = partida.oro < 2
+	br.disabled = partida.oro < 2 and not gratis
 	br.pressed.connect(func():
-		if partida.oro >= 2 and i < partida.bolsa.size() and partida.bolsa[i] == id:
-			partida.oro -= 2
+		var g2: bool = partida.reciclajes < Datos.lab("reforja")
+		if (partida.oro >= 2 or g2) and i < partida.bolsa.size() and partida.bolsa[i] == id:
+			if g2:
+				partida.reciclajes += 1
+			else:
+				partida.oro -= 2
 			partida.bolsa[i] = partida.hechizo_al_azar(int(Datos.hechizos[id].level), id)
 			Sonido.efecto("SE_UIClick")
 			_refrescar())

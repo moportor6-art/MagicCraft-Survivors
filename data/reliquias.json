@@ -2258,5 +2258,35 @@
   "nombre": "Túnica de mago",
   "desc": "Radio de efecto de los hechizos int1%.",
   "precio": 23
+ },
+ {
+  "id": 11,
+  "efecto": "botas",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "11",
+  "nombre": "Botas de caballero",
+  "desc": "Inmunidad a las maldiciones que frenan o desvían tu movimiento (Atrofia muscular, Fricción nula, Espacio-tiempo inestable y Reloj antiguo).",
+  "precio": 20
  }
 ]

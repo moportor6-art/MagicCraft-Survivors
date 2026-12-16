@@ -1,0 +1,265 @@
+[
+ {
+  "id": 11,
+  "previo": 0,
+  "efecto": "manantial",
+  "int1": 50,
+  "coste": 8,
+  "nombre": "Sendero secreto",
+  "desc": "Durante la partida pueden aparecer manantiales que restauran el int1% de la vida.",
+  "pisos": []
+ },
+ {
+  "id": 12,
+  "previo": 11,
+  "efecto": "manantial",
+  "int1": 80,
+  "coste": 80,
+  "nombre": "Sendero secreto 2",
+  "desc": "Los manantiales restauran el int1% de la vida.",
+  "pisos": []
+ },
+ {
+  "id": 21,
+  "previo": 0,
+  "efecto": "enciclopedia",
+  "int1": 1,
+  "coste": 24,
+  "nombre": "Enciclopedia",
+  "desc": "El Grimorio muestra la vida, velocidad y descripción completas de todo lo que descubres.",
+  "pisos": []
+ },
+ {
+  "id": 31,
+  "previo": 0,
+  "efecto": "pociones",
+  "int1": 1,
+  "coste": 48,
+  "nombre": "Cinturón de pociones",
+  "desc": "Capacidad de pociones +int1",
+  "pisos": []
+ },
+ {
+  "id": 32,
+  "previo": 31,
+  "efecto": "pociones",
+  "int1": 2,
+  "coste": 144,
+  "nombre": "Cinturón de pociones 2",
+  "desc": "Capacidad de pociones +int1",
+  "pisos": []
+ },
+ {
+  "id": 33,
+  "previo": 32,
+  "efecto": "pociones",
+  "int1": 3,
+  "coste": 448,
+  "nombre": "Cinturón de pociones 3",
+  "desc": "Capacidad de pociones +int1",
+  "pisos": []
+ },
+ {
+  "id": 41,
+  "previo": 0,
+  "efecto": "tienda",
+  "int1": 2,
+  "coste": 16,
+  "nombre": "Actualizador de tienda",
+  "desc": "El mercader renueva su surtido gratis int1 veces por visita.",
+  "pisos": []
+ },
+ {
+  "id": 42,
+  "previo": 41,
+  "efecto": "tienda",
+  "int1": 4,
+  "coste": 56,
+  "nombre": "Actualizador de tienda+",
+  "desc": "Actualizaciones de la tienda ×int1",
+  "pisos": []
+ },
+ {
+  "id": 43,
+  "previo": 42,
+  "efecto": "tienda",
+  "int1": 6,
+  "coste": 192,
+  "nombre": "Actualizador de tienda++",
+  "desc": "Actualizaciones de la tienda ×int1",
+  "pisos": []
+ },
+ {
+  "id": 44,
+  "previo": 43,
+  "efecto": "tienda",
+  "int1": 8,
+  "coste": 576,
+  "nombre": "Actualizador de tienda+++",
+  "desc": "Actualizaciones de la tienda ×int1",
+  "pisos": []
+ },
+ {
+  "id": 51,
+  "previo": 0,
+  "efecto": "reforja",
+  "int1": 8,
+  "coste": 40,
+  "nombre": "Reforjador resistente",
+  "desc": "Reciclar hechizos en el mercader es gratis las primeras int1 veces de cada partida.",
+  "pisos": []
+ },
+ {
+  "id": 52,
+  "previo": 51,
+  "efecto": "reforja",
+  "int1": 15,
+  "coste": 120,
+  "nombre": "Reforjador resistente+",
+  "desc": "Reciclar hechizos en el mercader es gratis las primeras int1 veces de cada partida.",
+  "pisos": []
+ },
+ {
+  "id": 61,
+  "previo": 0,
+  "efecto": "llavero",
+  "int1": 1,
+  "coste": 32,
+  "nombre": "Llavero",
+  "desc": "Empiezas cada partida con int1 cofre(s) (en el original: llaves).",
+  "pisos": []
+ },
+ {
+  "id": 62,
+  "previo": 61,
+  "efecto": "llavero",
+  "int1": 2,
+  "coste": 96,
+  "nombre": "Llavero 2",
+  "desc": "Empiezas cada partida con int1 cofre(s) (en el original: llaves).",
+  "pisos": []
+ },
+ {
+  "id": 63,
+  "previo": 62,
+  "efecto": "llavero",
+  "int1": 3,
+  "coste": 384,
+  "nombre": "Llavero 3",
+  "desc": "Empiezas cada partida con int1 cofre(s) (en el original: llaves).",
+  "pisos": []
+ },
+ {
+  "id": 64,
+  "previo": 0,
+  "efecto": "monitor",
+  "int1": 1,
+  "coste": 16,
+  "nombre": "Monitor de estadísticas de poder de combate",
+  "desc": "El menú de pausa muestra el daño que ha hecho cada hechizo en la partida.",
+  "pisos": []
+ },
+ {
+  "id": 65,
+  "previo": 0,
+  "efecto": "disipar",
+  "int1": 1,
+  "coste": 16,
+  "nombre": "Dispositivo de disipación de invocación",
+  "desc": "Botón en el menú de pausa para devolver todas tus invocaciones.",
+  "pisos": []
+ },
+ {
+  "id": 111,
+  "previo": 0,
+  "efecto": "bayas",
+  "int1": 3,
+  "coste": 24,
+  "nombre": "Bayas silvestres",
+  "desc": "En los pisos 1 y 2 pueden aparecer arbustos de bayas que curan int1 PS al tocarlos.",
+  "pisos": []
+ },
+ {
+  "id": 121,
+  "previo": 0,
+  "efecto": "caja_fuerte",
+  "int1": 3,
+  "coste": 40,
+  "nombre": "Caja fuerte",
+  "desc": "En los pisos 3 y 4 pueden aparecer cajas fuertes con monedas.",
+  "pisos": []
+ },
+ {
+  "id": 131,
+  "previo": 0,
+  "efecto": "lenguas",
+  "int1": 1,
+  "coste": 80,
+  "nombre": "Racimo de lenguas carroñeras",
+  "desc": "En los pisos 5 y 6 pueden aparecer racimos de lenguas carroñeras que dan una poción.",
+  "pisos": []
+ },
+ {
+  "id": 141,
+  "previo": 0,
+  "efecto": "reciclador",
+  "int1": 1,
+  "coste": 160,
+  "nombre": "Reciclador",
+  "desc": "Desde el piso 7 puede aparecer el Reciclador, que compra y recicla tus hechizos.",
+  "pisos": []
+ },
+ {
+  "id": 221,
+  "previo": 0,
+  "efecto": "atajo",
+  "int1": 90,
+  "coste": 80,
+  "nombre": "Atajo (Bosque de las ruinas)",
+  "desc": "Empiezas las partidas de los pisos 1 a 3 con 2 mejoras (en el original: atajo de piso).",
+  "pisos": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "id": 311,
+  "previo": 0,
+  "efecto": "intercambio",
+  "int1": 1,
+  "coste": 80,
+  "nombre": "Intercambiador de recursos",
+  "desc": "Permite cambiar 60 diamantes por 1 núcleo del caos en el laboratorio.",
+  "pisos": []
+ },
+ {
+  "id": 321,
+  "previo": 0,
+  "efecto": "atajo",
+  "int1": 85,
+  "coste": 80,
+  "nombre": "Atajo (Fortaleza eterna)",
+  "desc": "Empiezas las partidas de los pisos 4 a 6 con 2 mejoras (en el original: atajo de piso).",
+  "pisos": [
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": 411,
+  "previo": 0,
+  "efecto": "atajo",
+  "int1": 85,
+  "coste": 80,
+  "nombre": "Atajo (Paso del peregrino)",
+  "desc": "Empiezas las partidas de los pisos 7 a 10 con 2 mejoras (en el original: atajo de piso).",
+  "pisos": [
+   7,
+   8,
+   9,
+   10
+  ]
+ }
+]

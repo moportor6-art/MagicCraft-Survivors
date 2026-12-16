@@ -100,7 +100,13 @@ var _pj_t2 := 0.0
 var _boti_cuenta := 0
 var _segador_t := 0.0
 var resumen_meta: Dictionary = {}
-var fijadas: Array = []   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var fijadas: Array = []
+# 0.17: monitor de daño, grupos de reliquias
+var dano_por_familia: Dictionary = {}
+var _fuente := -1
+var grupos_activos: Array = []
+var _escudo_prev := 0.0
+var reciclajes := 0   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -180,6 +186,10 @@ func _ready() -> void:
 		duracion = 900.0
 	if Datos.modo == "pesadilla" and Datos.partida_a_cargar.is_empty():
 		ganar_maldicion()
+	if Datos.partida_a_cargar.is_empty():
+		cofres_pendientes += Datos.lab("llavero")
+		if Datos.lab_atajo(int(mapa.get("id", 1))):
+			mejoras_pendientes += 2
 	if not Datos.partida_a_cargar.is_empty():
 		cargar_estado(Datos.partida_a_cargar)
 		Datos.partida_a_cargar = {}
@@ -231,7 +241,9 @@ func _process(delta: float) -> void:
 	_varitas(delta)
 	_mover_enemigos(delta)
 	for pr in proyectiles:
+		_fuente = int(pr.p.get("familia", -1)) if pr.p is Dictionary else -1
 		pr.actualizar(delta)
+	_fuente = -1
 	for inv in invocaciones:
 		inv.actualizar(delta)
 	invocaciones = invocaciones.filter(func(x): return is_instance_valid(x) and x.vivo)
@@ -413,6 +425,8 @@ func _spawns(delta: float) -> void:
 			e.set_meta("jefe_m", m)
 			hud.jefe(e)
 			Opciones.vibrar(120)
+			if rel.has("inv_jefe"):
+				jugador.invencible = maxf(jugador.invencible, float(rel.inv_jefe))
 			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 7 and bool(j.get("final", false))) else "BGM_Boss")
 			for esc in j.get("escolta", []):
 				_crear_enemigo(str(esc), _punto_borde(randf() * TAU), 1.0 + minuto() * 0.08, true)
@@ -482,7 +496,12 @@ func _mover_enemigos(delta: float) -> void:
 		if not e.en_el_aire():
 			var r2 := (e.radio + jugador.radio) * PX
 			if e.position.distance_squared_to(jp) < r2 * r2:
-				jugador.recibir(e.dano_contacto)
+				if rel.has("oro_toque") and not e.es_jefe and not e.es_elite and not e.es_segador:
+					for k in int(rel.oro_toque):
+						_soltar("oro", e.position, 1)
+					e.recibir(e.vida + 1.0, Vector2.ZERO, false, false)
+				else:
+					jugador.recibir(e.dano_contacto)
 	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
 
 func enemigo_muerto(e: Enemigo) -> void:
@@ -1220,7 +1239,9 @@ func _recalcular_reliquias() -> void:
 		var mf: float = float(md.float1[0]) + float(md.float1[1]) * (lvm - 1)
 		match str(md.efecto):
 			"enemigo_vel": _sumar("enemigo_vel", m1)
-			"atrofia": _sumar("velocidad", -m1)
+			"atrofia":
+				if not reliquias.has(11):
+					_sumar("velocidad", -m1)
 			"reflujo": rel.vel_proy = float(rel.get("vel_proy", 1.0)) * maxf(0.2, 1.0 - m1 / 100.0)
 			"fragilidad": dano_pct -= m1
 			"letargo": _sumar("letargo", m1)
@@ -1244,7 +1265,9 @@ func _recalcular_reliquias() -> void:
 			"diagonal": rel.diagonal = true
 			"engano": dano_pct += m1 if jugador.vida >= jugador.vida_max else m2
 			"plaga": rel.plaga = true
-			_: rel["m_" + str(md.efecto)] = [m1, m2, mf]
+			_:
+				if not (reliquias.has(11) and str(md.efecto) in ["friccion", "inestable", "reloj"]):
+					rel["m_" + str(md.efecto)] = [m1, m2, mf]
 	dano_pct += float(bendiciones.get("dano", 0.0))
 	vida_extra += float(bendiciones.get("vida", 0.0))
 	_sumar("velocidad", float(bendiciones.get("velocidad", 0.0)))
@@ -1260,6 +1283,22 @@ func _recalcular_reliquias() -> void:
 	rel.dano_mult = 1.0 + dano_pct / 100.0
 	if rel.has("corazon"):
 		rel.dano_mult = float(rel.dano_mult) * float(rel.corazon) / 100.0
+	pociones_max += Datos.lab("pociones")
+	grupos_activos.clear()
+	for g in Datos.grupos_reliquias:
+		var completo := true
+		for it in g.items:
+			if not reliquias.has(int(it)):
+				completo = false
+				break
+		if completo:
+			grupos_activos.append(g)
+			match str(g.efecto):
+				"vida": vida_extra += float(g.int1)
+				"pm": _sumar("pm", float(g.int1))
+				"escudo_extra": rel.escudo_extra = float(g.int1)
+				"invencible": rel.inv_jefe = float(g.int1)
+				"oro_toque": rel.oro_toque = int(g.int1)
 	pociones_max = maxi(1, pociones_max)
 	var vm := float(Datos.b("jugador", "vida", 60)) + vida_extra
 	if rel.has("corazon"):
@@ -1493,6 +1532,7 @@ func rayo(a: Vector2, b: Vector2, color: Color, ancho: float) -> void:
 
 func numero(pos: Vector2, d: float, crit: bool) -> void:
 	dano_total += d
+	dano_por_familia[_fuente] = float(dano_por_familia.get(_fuente, 0.0)) + d
 	if _numeros > 60 or not hud.numeros_activos:
 		return
 	_numeros += 1
@@ -1672,7 +1712,7 @@ func guardar_estado() -> bool:
 		"tiempo": tiempo, "nivel": nivel, "exp": exp, "exp_siguiente": exp_siguiente, "oro": oro, "bajas": bajas, "dano_total": dano_total,
 		"vida": jugador.vida, "escudo": jugador.escudo, "varitas": varitas.map(_varita_a_dic), "guardadas": varitas_guardadas.map(_varita_a_dic),
 		"bolsa": Array(bolsa), "reliquias": rel_g, "pociones": Array(pociones), "bendiciones": bendiciones, "vida_permanente": vida_permanente,
-		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
+		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "reciclajes": reciclajes, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
 		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))}}
 	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
@@ -1704,6 +1744,7 @@ func cargar_estado(d: Dictionary) -> void:
 	bendiciones = d.get("bendiciones", {})
 	vida_permanente = float(d.get("vida_permanente", 0.0))
 	revivir_usados = int(d.get("revivir_usados", 0))
+	reciclajes = int(d.get("reciclajes", 0))
 	maldiciones.clear()
 	for k in d.get("maldiciones", {}):
 		maldiciones[int(k)] = int(d.maldiciones[k])
@@ -1903,6 +1944,9 @@ func _reliquias_al_matar(e: Enemigo) -> void:
 
 func _reliquias_vivas(delta: float) -> void:
 	_sin_dano_t += delta
+	if rel.has("escudo_extra") and jugador.escudo > _escudo_prev + 0.01:
+		jugador.escudo += (jugador.escudo - _escudo_prev) * float(rel.escudo_extra) / 100.0
+	_escudo_prev = jugador.escudo
 	_reliquias_personaje(delta)
 	_maldiciones_vivas(delta)
 	if _rapidez_t > 0.0:
@@ -2068,7 +2112,7 @@ func _mercader(_delta: float) -> void:
 	eventos.append(ev)
 	hud.aviso("¡Ha llegado el mercader!")
 
-func abrir_tienda(ev: Node) -> void:
+func abrir_tienda(ev: Node, solo_vender: bool = false) -> void:
 	if tienda_abierta:
 		return
 	tienda_abierta = true
@@ -2077,6 +2121,7 @@ func abrir_tienda(ev: Node) -> void:
 	var t: Control = preload("res://scripts/ui/tienda.gd").new()
 	t.partida = self
 	t.evento = ev
+	t.solo_vender = solo_vender
 	hud.add_child(t)
 	var musica_antes := Sonido._musica.stream
 	Sonido.musica("BGM_Store")
@@ -2096,6 +2141,17 @@ func _eventos(delta: float) -> void:
 		_evento_t = 65.0
 		if eventos.size() < 3 and _jefe_final == null:
 			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "altar_maldito", "desafio", "desafio", "visitante", "visitante"]
+			var piso := int(mapa.get("id", 1))
+			if Datos.lab("manantial") > 0:
+				tipos.append("manantial")
+			if Datos.lab("bayas") > 0 and piso <= 2:
+				tipos.append_array(["bayas", "bayas"])
+			if Datos.lab("caja_fuerte") > 0 and piso in [3, 4]:
+				tipos.append_array(["caja_fuerte", "caja_fuerte"])
+			if Datos.lab("lenguas") > 0 and piso in [5, 6]:
+				tipos.append_array(["lenguas", "lenguas"])
+			if Datos.lab("reciclador") > 0 and piso >= 7:
+				tipos.append("reciclador")
 			var ev: Node2D = EVENTO.new()
 			ev.partida = self
 			ev.tipo = tipos[randi() % tipos.size()]
@@ -2104,7 +2160,7 @@ func _eventos(delta: float) -> void:
 			eventos.append(ev)
 			if ev.tipo == "visitante":
 				ev.npc = Datos.npcs[randi() % Datos.npcs.size()] if not Datos.npcs.is_empty() else {}
-			hud.aviso({"visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+			hud.aviso({"manantial": "Un manantial apareció", "bayas": "Arbusto de bayas cerca", "caja_fuerte": "Una caja fuerte apareció", "lenguas": "Racimo de lenguas carroñeras cerca", "reciclador": "El Reciclador ha llegado", "visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
 	var quedan: Array = []
 	for ev in eventos:
 		if not is_instance_valid(ev):

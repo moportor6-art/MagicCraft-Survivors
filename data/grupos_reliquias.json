@@ -1,0 +1,66 @@
+[
+ {
+  "id": 1,
+  "efecto": "escudo_extra",
+  "items": [
+   7,
+   8,
+   16,
+   36
+  ],
+  "int1": 20,
+  "nombre": "Conjunto de huesos del alma",
+  "desc": "Ganas un int1% más de escudo."
+ },
+ {
+  "id": 2,
+  "efecto": "vida",
+  "items": [
+   3,
+   17,
+   19,
+   30
+  ],
+  "int1": 100,
+  "nombre": "Conjunto del Árbol guardián",
+  "desc": "PS máx. +int1"
+ },
+ {
+  "id": 3,
+  "efecto": "pm",
+  "items": [
+   22,
+   23,
+   25,
+   29
+  ],
+  "int1": 300,
+  "nombre": "Conjunto de Merlín",
+  "desc": "PM máx. +int1"
+ },
+ {
+  "id": 4,
+  "efecto": "invencible",
+  "items": [
+   11,
+   34,
+   54
+  ],
+  "int1": 8,
+  "nombre": "Conjunto de caballero",
+  "desc": "Al aparecer cada jefe eres invencible durante int1 segundos."
+ },
+ {
+  "id": 5,
+  "efecto": "oro_toque",
+  "items": [
+   14,
+   15,
+   18,
+   43
+  ],
+  "int1": 1,
+  "nombre": "Conjunto de buscador de oro",
+  "desc": "Los enemigos normales que te tocan se convierten en int1 moneda(s) (no élites ni jefes)."
+ }
+]

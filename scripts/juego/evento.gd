@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -39,6 +39,20 @@ func _ready() -> void:
 			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
 		"visitante":
 			_spr.texture = Datos.tex("res://assets/npc/retratos/%d.png" % int(npc.get("id", 101)))
+		"manantial":
+			_spr.texture = Datos.tex("res://assets/fx/glow1.png")
+			_spr.modulate = Color(0.4, 0.8, 1.0, 0.8)
+		"bayas":
+			_spr.texture = Datos.tex("res://assets/iconos/recursos/31.png")
+			_spr.modulate = Color(1.0, 0.6, 0.8)
+		"caja_fuerte":
+			_spr.texture = Datos.tex("res://assets/iconos/recompensa/0.png")
+			_spr.modulate = Color(1.0, 0.9, 0.5)
+		"lenguas":
+			_spr.texture = Datos.icono_pocion(1)
+		"reciclador":
+			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
+			_spr.modulate = Color(0.7, 1.0, 0.8)
 		"altar_maldito":
 			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
 			_spr.modulate = Color(1.0, 0.4, 0.55)
@@ -64,6 +78,11 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"manantial": _lbl.text = "Manantial"
+		"bayas": _lbl.text = "Bayas silvestres"
+		"caja_fuerte": _lbl.text = "Caja fuerte"
+		"lenguas": _lbl.text = "Lenguas carroñeras"
+		"reciclador": _lbl.text = "Reciclador: vende o recicla hechizos"
 		"visitante": _lbl.text = "%s: %s" % [str(npc.get("nombre", "")), str(npc.get("desc_regalo", ""))]
 		"altar_maldito": _lbl.text = "Altar maldito: una maldición por un cofre"
 		"mercader": _lbl.text = "Mercader (se va en %d s)" % ceili(tiempo_desafio)
@@ -94,6 +113,29 @@ func actualizar(delta: float) -> bool:
 				_texto()
 				if tiempo_desafio <= 0.0:
 					_fin("El mercader se ha ido")
+		"manantial":
+			if dentro:
+				partida.jugador.curar(partida.jugador.vida_max * float(Datos.lab("manantial")) / 100.0)
+				_fin("El manantial te restaura")
+		"bayas":
+			if dentro:
+				partida.jugador.curar(float(Datos.lab("bayas")) * 5.0)
+				_fin("¡Bayas!")
+		"caja_fuerte":
+			if dentro:
+				for i in 25:
+					partida._soltar("oro", position + Vector2.from_angle(i * 0.7) * 50.0, 1)
+				_fin("Caja fuerte abierta")
+		"lenguas":
+			if dentro:
+				partida.dar_pocion(partida._pocion_al_azar())
+				_fin("Lenguas carroñeras: una poción")
+		"reciclador":
+			if dentro and not activo:
+				activo = true
+				partida.abrir_tienda(self, true)
+			elif not dentro:
+				activo = false
 		"visitante":
 			if dentro:
 				_regalo_npc()

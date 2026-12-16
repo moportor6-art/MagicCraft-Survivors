@@ -67,7 +67,7 @@ func _ready() -> void:
 	c.add_child(fila)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
-	for par in [["Personajes", "res://scripts/ui/personajes.gd", fila], ["Grimorio y logros", "res://scripts/ui/grimorio.gd", fila], ["Historia", "res://scripts/ui/historia.gd", fila2], ["Nimiao", "res://scripts/ui/chica.gd", fila2]]:
+	for par in [["Personajes", "res://scripts/ui/personajes.gd", fila], ["Grimorio y logros", "res://scripts/ui/grimorio.gd", fila], ["Historia", "res://scripts/ui/historia.gd", fila2], ["Nimiao", "res://scripts/ui/chica.gd", fila2], ["Laboratorio", "res://scripts/ui/laboratorio.gd", fila2]]:
 		var bx := Button.new()
 		bx.text = par[0]
 		bx.size_flags_horizontal = Control.SIZE_EXPAND_FILL

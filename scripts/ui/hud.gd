@@ -708,6 +708,33 @@ func _abrir_pausa() -> void:
 		partida.cerrar_partida(false)
 		get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 	v.get_child(1).call_deferred("grab_focus")
+	if Datos.lab("disipar") > 0 and not partida.invocaciones.is_empty():
+		v.add_child(_boton("Devolver invocaciones", func():
+			for x in partida.invocaciones:
+				if is_instance_valid(x):
+					x.terminar()
+			aviso("Invocaciones devueltas")))
+	if not partida.grupos_activos.is_empty():
+		var tg := _texto(16)
+		tg.text = "Conjuntos: " + ", ".join(partida.grupos_activos.map(func(g): return str(g.nombre)))
+		tg.add_theme_color_override("font_color", Color(0.6, 1.0, 0.7))
+		tg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(tg)
+	if Datos.lab("monitor") > 0 and not partida.dano_por_familia.is_empty():
+		var ks: Array = partida.dano_por_familia.keys()
+		ks.sort_custom(func(a, b): return float(partida.dano_por_familia[a]) > float(partida.dano_por_familia[b]))
+		var lineas: Array = []
+		for k in ks.slice(0, 6):
+			var nom := "Quemadura y otros"
+			if int(k) >= 0 and Datos.familias.has(int(k)):
+				nom = str(Datos.hechizos[Datos.familias[int(k)][0]].nombre)
+			elif int(k) >= 0 and Datos.familias.has(float(k)):
+				nom = str(Datos.hechizos[Datos.familias[float(k)][0]].nombre)
+			lineas.append("%s: %d" % [nom, int(partida.dano_por_familia[k])])
+		var tdm := _texto(15)
+		tdm.text = "Daño por hechizo:\n" + "\n".join(lineas)
+		tdm.add_theme_color_override("font_color", Color(1.0, 0.85, 0.6))
+		v.add_child(tdm)
 	if not partida.maldiciones.is_empty():
 		var lm: Array = []
 		for mid in partida.maldiciones:

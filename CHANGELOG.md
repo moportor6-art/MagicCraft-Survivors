@@ -1,5 +1,27 @@
 # Cambios
 
+## 0.17 — Laboratorio y conjuntos de reliquias (parche)
+
+**Laboratorio** (menú → Laboratorio): **25 investigaciones originales** (`ResearchConfig`), pagadas con diamantes (coste original ×8) y con sus requisitos en cadena:
+- **Sendero secreto** 1 y 2: aparecen **manantiales** que curan el 50 % / 80 %.
+- **Enciclopedia**, **Cinturón de pociones** 1-3 (+1/+2/+3 huecos), **Actualizador de tienda** 1-4 (el mercader renueva gratis 2/4/6/8 veces por visita), **Reforjador resistente** 1-2 (reciclar gratis 8/15 veces por partida).
+- **Llavero** 1-3: empiezas con 1/2/3 cofres (en el original eran llaves).
+- **Monitor de poder de combate**: el menú de pausa muestra el daño de cada hechizo en la partida.
+- **Dispositivo de disipación**: botón para devolver todas tus invocaciones.
+- **Bayas silvestres** (pisos 1-2), **Caja fuerte** (pisos 3-4), **Racimo de lenguas carroñeras** (pisos 5-6) y el **Reciclador** (desde el piso 7): eventos nuevos en esos pisos.
+- **Atajos** de los tres biomas: empiezas esos pisos con 2 mejoras (en el original te saltabas pisos).
+- **Intercambiador de recursos**: 60 ◆ por 1 núcleo del caos.
+
+**5 conjuntos de reliquias originales** (`RelicGroupConfig`): al tener todas sus reliquias se activa su bono (se ven en la pausa):
+- **Huesos del alma** (+20 % de escudo ganado), **Árbol guardián** (+100 de vida), **Merlín** (+300 de PM), **Caballero** (8 s de invencibilidad al aparecer cada jefe) y **Buscador de oro** (los enemigos normales que te tocan se convierten en monedas).
+- Reliquia nueva **Botas de caballero** (necesaria para el Conjunto de caballero): inmunidad a las maldiciones que frenan o desvían tu movimiento.
+
+Los conjuntos de personaje (`SetConfig`) ya llegaron en la 0.11.
+
+**Pruebas**: `_test/laboratorio.gd` activa todas las investigaciones y los 5 conjuntos a la vez; bot de 30 minutos: sin errores.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.16 — NPC, historia y Nimiao (parche)
 
 **Historia** (menú → Historia): **202 escenas originales** (`HardDialogueConfig`) con el retrato y el nombre de quien habla: el héroe, el Espectro de la varita, **Vivian, Nimiao, Lyon, Bella, Grey, Lilian, Gina, Bancho, T8000**, John Watson, Dave, Raven… Repartidas en 10 capítulos; cada capítulo se abre al jugar su piso. Toca para avanzar; se guarda qué escenas has visto.
