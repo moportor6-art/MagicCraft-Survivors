@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.9.2 — Interfaz con el estilo original (contenido de la 0.7, parche)
+
+- **Fuente del juego original (MiSans Medium)** en todo el juego, recortada a los caracteres del español (42 KB en vez de 7,8 MB).
+- **Marcos originales de Magicraft** en toda la interfaz: botones y paneles con los marcos de recompensa y de confirmación del juego, **tarjetas de mejora con el fondo común / raro / épico** según el nivel del hechizo o la rareza de la reliquia, ranuras de hechizo con el aro original (teñido por tipo), huecos de poción, marco de la **barra de jefe** y relleno original de las barras de vida, maná y experiencia.
+- Lo mismo en el editor de varitas, las opciones, la tienda del mercader y la selección de mapa.
+
+**Pendiente / simplificado**: no hay tooltips flotantes como en PC (en móvil la descripción ya sale en cada tarjeta y en el editor); los iconos de estado del HUD siguen siendo los de antes.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.9.1 — Reliquias, pociones, mercader y reciclaje (contenido de la 0.6, parche)
 
 Llega **por el actualizador** (se numera 0.9.1 porque el actualizador solo instala versiones más altas que la 0.9).

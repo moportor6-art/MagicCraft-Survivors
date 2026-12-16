@@ -194,12 +194,7 @@ func _info(it: Dictionary) -> Dictionary:
 
 func _caja(info: Dictionary) -> Array:
 	var p := PanelContainer.new()
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
-	st.set_corner_radius_all(12)
-	st.set_border_width_all(2)
-	st.border_color = info.color
-	st.content_margin_left = 10; st.content_margin_right = 10; st.content_margin_top = 8; st.content_margin_bottom = 8
+	var st := Datos.caja("UISpellRewardBG_Common", 30, 14, Color(1, 1, 1).lerp(info.color, 0.35))
 	p.add_theme_stylebox_override("panel", st)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.custom_minimum_size = Vector2(0, 210)

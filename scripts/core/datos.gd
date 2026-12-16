@@ -56,6 +56,7 @@ func _ready() -> void:
 	var ps: Variant = _leer("res://data/pisos.json")
 	pisos = ps if ps is Array else []
 	_cargar_progreso()
+	aplicar_tema()
 	get_tree().root.size_changed.connect(_orientacion)
 	_orientacion()
 
@@ -112,6 +113,49 @@ func texto_con_valores(texto: String, d: Dictionary, nivel_reliquia: int = 1) ->
 			s = s.left(-2)
 		t = t.replace("PowFloat2&DMG", s).replace("PowInt2&DMG", s).replace(k + "&range", s).replace(k, s)
 	return t
+
+# ---------------------------------------------------------------- tema original (0.7)
+## Caja de interfaz con un sprite original de Magicraft cortado en 9 partes.
+func caja(nombre: String, borde: float = 24.0, contenido: float = 14.0, color: Color = Color.WHITE) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = tex("res://assets/ui/%s.png" % nombre)
+	s.texture_margin_left = borde; s.texture_margin_right = borde
+	s.texture_margin_top = borde; s.texture_margin_bottom = borde
+	s.content_margin_left = contenido; s.content_margin_right = contenido
+	s.content_margin_top = contenido * 0.7; s.content_margin_bottom = contenido * 0.7
+	s.modulate_color = color
+	return s
+
+## Fuente MiSans del juego original y marcos originales para botones, paneles y barras de toda la interfaz.
+func aplicar_tema() -> void:
+	var t := ThemeDB.get_default_theme()
+	var f: Font = load("res://assets/ui/MiSans.ttf") if ResourceLoader.exists("res://assets/ui/MiSans.ttf") else null
+	if f:
+		t.default_font = f
+		ThemeDB.fallback_font = f
+	t.set_stylebox("normal", "Button", caja("UISpellRewardBG_Common", 30, 14))
+	t.set_stylebox("hover", "Button", caja("UISpellRewardBG_Rare", 30, 14))
+	t.set_stylebox("pressed", "Button", caja("UISpellRewardBG_Epic", 30, 14))
+	t.set_stylebox("disabled", "Button", caja("UISpellRewardBG_Common", 30, 14, Color(0.6, 0.6, 0.65, 0.8)))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_stylebox("panel", "PanelContainer", caja("UIMenueConfirmBG", 40, 22))
+	t.set_stylebox("panel", "Panel", caja("UIMenueConfirmBG", 40, 22))
+	t.set_color("font_color", "Button", Color(0.95, 0.92, 1.0))
+	t.set_color("font_hover_color", "Button", Color(1.0, 0.9, 0.6))
+	t.set_color("font_pressed_color", "Button", Color(1.0, 0.8, 0.45))
+	t.set_color("font_outline_color", "Button", Color(0.04, 0.02, 0.08))
+	t.set_constant("outline_size", "Button", 5)
+	t.set_color("font_outline_color", "Label", Color(0.04, 0.02, 0.08))
+
+## Barra (vida, maná, jefe) con el relleno y el marco originales.
+func barra_estilos(fg: Color, bg: Color) -> Array:
+	var f := caja("UI_HPBarWhite", 6, 0, fg)
+	f.draw_center = true
+	var g := caja("UI_HPFrame", 9, 0, Color(1, 1, 1, 1))
+	var fondo := StyleBoxFlat.new()
+	fondo.bg_color = bg
+	fondo.set_corner_radius_all(4)
+	return [f, g, fondo]
 
 # ---------------------------------------------------------------- mapas y dificultad (0.8/0.9)
 func mapa() -> Dictionary:

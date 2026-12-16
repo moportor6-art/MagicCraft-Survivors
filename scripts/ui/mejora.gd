@@ -72,13 +72,20 @@ func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 	var b := Button.new()
 	var ancho := 330.0 if opciones.size() <= 3 else (250.0 if opciones.size() == 4 else 200.0)
 	b.custom_minimum_size = Vector2(620, 150 if opciones.size() <= 3 else 120) if vertical else Vector2(ancho, 360)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
-	st.set_corner_radius_all(14); st.set_border_width_all(3)
 	var info := _info(o)
-	st.border_color = info.color
+	# tarjetas de recompensa originales: común / rara / épica
+	var grado := 0
+	if o.tipo == "hechizo":
+		grado = clampi(int(Datos.hechizos[int(o.id)].level) - 1, 0, 2)
+	elif o.tipo == "reliquia":
+		grado = clampi(int(Datos.reliquias[o.id].rareza) - 1, 0, 2)
+	elif o.tipo == "varita":
+		grado = 1
+	var base := "UIRewardRelicBG_" if o.tipo == "reliquia" else "UIRewardSpellBG_"
+	var nom_g: String = ["Common", "Rare", "Epic"][grado]
+	var st := Datos.caja(base + nom_g, 44, 30) if not vertical else Datos.caja("UISpellRewardBG_" + nom_g, 30, 18)
 	b.add_theme_stylebox_override("normal", st)
-	var sh := st.duplicate(); sh.bg_color = Color(0.2, 0.14, 0.3, 0.98)
+	var sh := st.duplicate(); sh.modulate_color = Color(1.2, 1.15, 1.3)
 	b.add_theme_stylebox_override("hover", sh)
 	b.add_theme_stylebox_override("pressed", sh)
 	var c: BoxContainer = HBoxContainer.new() if vertical else VBoxContainer.new()

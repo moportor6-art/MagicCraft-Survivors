@@ -44,8 +44,7 @@ func _ready() -> void:
 	_caja.add_theme_constant_override("separation", 12)
 	sc.add_child(_caja)
 	var pi := PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.12, 0.08, 0.18, 0.95); st.set_corner_radius_all(10)
-	st.content_margin_left = 10; st.content_margin_right = 10; st.content_margin_top = 6; st.content_margin_bottom = 6
+	var st := Datos.caja("UISpellRewardBG_Common", 30, 12)
 	pi.add_theme_stylebox_override("panel", st)
 	pi.custom_minimum_size = Vector2(0, 96)
 	raiz.add_child(pi)
@@ -107,9 +106,7 @@ func _rehacer() -> void:
 func _tarjeta_varita(vi: int) -> Control:
 	var v: Varita = partida.varitas[vi]
 	var p := PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
-	st.border_color = Color(0.55, 0.42, 0.8); st.set_border_width_all(2); st.set_corner_radius_all(12)
-	st.content_margin_left = 10; st.content_margin_right = 10; st.content_margin_top = 8; st.content_margin_bottom = 8
+	var st := Datos.caja("UISpellRewardBG_Rare", 30, 14)
 	p.add_theme_stylebox_override("panel", st)
 	var c := VBoxContainer.new()
 	c.add_theme_constant_override("separation", 6)
@@ -177,12 +174,9 @@ func _ranura(s: int, ref: Dictionary, bloq: bool, texto: String = "") -> Control
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(_tam, _tam)
 	var h: Dictionary = Datos.hechizos.get(s, {})
-	var st := StyleBoxFlat.new()
-	st.bg_color = {"proyectil": Color(0.22, 0.13, 0.32), "modificador": Color(0.1, 0.22, 0.32), "pasivo": Color(0.28, 0.24, 0.1), "invocacion": Color(0.12, 0.27, 0.15)}.get(str(h.get("tipo", "")), Color(0.08, 0.08, 0.11))
 	var elegido: bool = _sel.get("t", "") == ref.t and int(_sel.get("v", -9)) == int(ref.v) and int(_sel.get("i", -9)) == int(ref.i)
-	st.border_color = Color(1, 0.85, 0.3) if elegido else (Color(0.45, 0.45, 0.5) if bloq else Color(0.55, 0.45, 0.75))
-	st.set_border_width_all(3 if elegido else 2)
-	st.set_corner_radius_all(8)
+	var tinte: Color = {"proyectil": Color(1.0, 0.75, 1.2), "modificador": Color(0.7, 1.0, 1.3), "pasivo": Color(1.3, 1.15, 0.7), "invocacion": Color(0.75, 1.3, 0.8)}.get(str(h.get("tipo", "")), Color(0.85, 0.85, 0.9))
+	var st := Datos.caja("UISpellRewardBG_Epic" if elegido else ("UISlot_Post_Unhover" if bloq else "UISpellRewardBG_Common"), 26, 4, Color.WHITE if elegido else tinte)
 	b.add_theme_stylebox_override("normal", st)
 	b.add_theme_stylebox_override("hover", st)
 	b.add_theme_stylebox_override("pressed", st)

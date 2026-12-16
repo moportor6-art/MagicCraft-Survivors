@@ -174,6 +174,14 @@ func _ready() -> void:
 	_jefe_bar = _barra(Color(0.85, 0.3, 0.9), Color(0.1, 0.05, 0.12, 0.85))
 	_jefe_bar.custom_minimum_size = Vector2(520, 16)
 	_jefe_box.add_child(_jefe_bar)
+	var marco_jefe := TextureRect.new()
+	marco_jefe.texture = Datos.tex("res://assets/ui/UIBossHPFrame_Boss_Mobile.png")
+	marco_jefe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	marco_jefe.stretch_mode = TextureRect.STRETCH_SCALE
+	marco_jefe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	marco_jefe.offset_left = -8; marco_jefe.offset_right = 8; marco_jefe.offset_top = -5; marco_jefe.offset_bottom = 5
+	marco_jefe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_jefe_bar.add_child(marco_jefe)
 	bj.add_child(_jefe_box)
 	# pociones (0.6): toca para beber
 	var bpo := _bloque("pociones", raiz)
@@ -290,9 +298,10 @@ class Flechas extends Control:
 func _barra(fg: Color, bg: Color) -> ProgressBar:
 	var b := ProgressBar.new()
 	b.show_percentage = false
-	var f := StyleBoxFlat.new(); f.bg_color = fg; f.set_corner_radius_all(6)
-	var g := StyleBoxFlat.new(); g.bg_color = bg; g.set_corner_radius_all(6)
-	g.border_color = Color(0, 0, 0, 0.8); g.set_border_width_all(2)
+	var est: Array = Datos.barra_estilos(fg, bg)
+	var f: StyleBox = est[0]
+	var g: StyleBoxFlat = est[2]
+	g.border_color = Color(0.17, 0.13, 0.08, 0.95); g.set_border_width_all(2 if bg.a > 0.0 else 0)
 	b.add_theme_stylebox_override("fill", f)
 	b.add_theme_stylebox_override("background", g)
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -409,6 +418,9 @@ func _refrescar_pociones() -> void:
 	for i in partida.pociones_max:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(64, 64)
+		var sp := Datos.caja("UISlotPotionUnhover", 14, 6)
+		for k in ["normal", "hover", "pressed", "disabled"]:
+			b.add_theme_stylebox_override(k, sp)
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if i < partida.pociones.size():
@@ -485,12 +497,10 @@ func _rehacer_varitas() -> void:
 		slots.alignment = BoxContainer.ALIGNMENT_END
 		for s in v.ranuras:
 			var marco := Panel.new()
-			var st := StyleBoxFlat.new()
 			var h: Dictionary = Datos.hechizos.get(s, {})
 			var tipo := str(h.get("tipo", ""))
-			st.bg_color = {"proyectil": Color(0.2, 0.12, 0.3, 0.9), "modificador": Color(0.1, 0.22, 0.3, 0.9), "pasivo": Color(0.25, 0.22, 0.1, 0.9), "invocacion": Color(0.12, 0.25, 0.14, 0.9)}.get(tipo, Color(0.08, 0.08, 0.1, 0.75))
-			st.border_color = Color(0.6, 0.5, 0.8, 0.8) if s != 0 else Color(0.3, 0.3, 0.35, 0.7)
-			st.set_border_width_all(2); st.set_corner_radius_all(6)
+			var tinte: Color = {"proyectil": Color(1.0, 0.75, 1.2), "modificador": Color(0.7, 1.0, 1.3), "pasivo": Color(1.3, 1.15, 0.7), "invocacion": Color(0.75, 1.3, 0.8)}.get(tipo, Color(0.8, 0.8, 0.85, 0.8))
+			var st := Datos.caja("UISlot_Normal_Unhover", 20, 0, tinte)
 			marco.add_theme_stylebox_override("panel", st)
 			marco.custom_minimum_size = Vector2(tam, tam)
 			marco.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -547,9 +557,7 @@ func _panel_centrado(ancho: float, alto: float) -> PanelContainer:
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	var p := PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.12, 0.08, 0.18, 0.97)
-	st.border_color = Color(0.6, 0.45, 0.85); st.set_border_width_all(3); st.set_corner_radius_all(14)
-	st.content_margin_left = 24; st.content_margin_right = 24; st.content_margin_top = 18; st.content_margin_bottom = 18
+	var st := Datos.caja("UIMenueConfirmBG", 40, 26)
 	p.add_theme_stylebox_override("panel", st)
 	p.set_anchors_preset(Control.PRESET_CENTER)
 	p.custom_minimum_size = Vector2(ancho, alto)

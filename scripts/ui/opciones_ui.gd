@@ -21,9 +21,7 @@ func _ready() -> void:
 	var ancho := minf(760.0, vp.x - 30.0)
 	var alto := minf(600.0, vp.y - 40.0)
 	var panel := PanelContainer.new()
-	var st := StyleBoxFlat.new(); st.bg_color = Color(0.12, 0.08, 0.18, 0.98)
-	st.border_color = Color(0.6, 0.45, 0.85); st.set_border_width_all(3); st.set_corner_radius_all(14)
-	st.content_margin_left = 18; st.content_margin_right = 18; st.content_margin_top = 14; st.content_margin_bottom = 14
+	var st := Datos.caja("UIMenueConfirmBG", 40, 24)
 	panel.add_theme_stylebox_override("panel", st)
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.offset_left = -ancho / 2; panel.offset_right = ancho / 2; panel.offset_top = -alto / 2; panel.offset_bottom = alto / 2
