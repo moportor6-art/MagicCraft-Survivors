@@ -12,6 +12,8 @@ var v := {
 	"sangre": true,
 	"vibracion": true,
 	"buscar_al_iniciar": true,
+	"mostrar_fps": false,
+	"tope_proyectiles": 1000,
 }
 const ARCHIVO := "user://opciones.json"
 

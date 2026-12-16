@@ -22,7 +22,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | **0.0** | **Auditoría** (detalle abajo): cliente Unity **Mono** (código legible con ILSpy), tablas JSON de 343 hechizos, 136 varitas, 127 reliquias, 537 unidades, 61 maldiciones y 34 pociones, textos en español, personajes en Spine 4.2 e inventario en `docs/inventario.md` | ✅ |
 | **0.1** | **Prototipo jugable grande para Android**: extracción de sprites, iconos y audio del primer piso; mago original (Spine 4.2) con sus animaciones; varita automática con ranuras; 30+ hechizos y modificadores reales; enemigos del primer piso; gemas de EXP; mejoras al subir de nivel (hechizo, modificador, ranura, reliquia); oro, élites, jefes en el minuto 10, 20 y 30; partida de 30 min; joystick táctil y primera APK | ✅ |
 | **0.2** | **URGENTE · Actualizador por parches + Opciones + arreglos**: el actualizador de Ragnarok y Animon (parches `.pck` desde la rama `builds`, comprobación SHA-256, vuelta atrás automática si una versión no arranca), aviso de versión nueva en el menú, Opciones con pestañas (gráficos con FPS sin tope, sonido, actualizador), muertes con la sangre y los restos originales (arregla los monstruos que se quedaban congelados), vibración al recibir daño y material de brillo compartido para dibujar en lote | ✅ |
-| **0.3** | **Arquitectura para miles de proyectiles + Editor de HUD**: pooling de proyectiles y enemigos, colisiones por lotes, tope de proyectiles, perfil de rendimiento en móvil (Poco F8 Ultra), balance con el bot; editor de HUD con perfiles horizontal/vertical y preajustes | ⬜ |
+| **0.3** | **Arquitectura para miles de proyectiles + Editor de HUD**: pooling de proyectiles y enemigos, colisiones por lotes, tope de proyectiles, perfil de rendimiento en móvil (Poco F8 Ultra), balance con el bot; editor de HUD con perfiles horizontal/vertical y preajustes | ✅ |
 | **0.4** | **Varitas completas** (detalle abajo): todas las varitas originales con sus ranuras, maná, regeneración, intervalo y recarga; hasta N varitas equipadas a la vez; **editor de varita** en la pausa (arrastrar hechizos entre ranuras y la bolsa); modo **auto-armar** para quien no quiera tocarlo | ⬜ |
 | **0.5** | **Todos los hechizos y modificadores** (detalle abajo): proyectiles, láseres, invocaciones, zonas, gatillos (al impactar, al expirar, con temporizador), multilanzamiento, modificadores de daño, velocidad, rebote, perforación, división y elemento; combos del original con su tope de seguridad | ⬜ |
 | **0.6** | **Reliquias, pociones y objetos**: todas las reliquias originales con sus efectos, pociones, cofres, objetos de un uso, tienda dentro de la partida con el mercader original, venta y reciclaje de hechizos sobrantes | ⬜ |
@@ -118,8 +118,8 @@ También irá en GitHub como hitos e issues. Se publica con `python3 tools/roadm
 | Función | Versión |
 |---|---|
 | Actualizador con parches, huella nativa y vuelta atrás | 0.2 ✅ |
-| Opciones con pestañas (0.2 ✅) y editor de HUD con perfiles y preajustes (0.3) | 0.2 / 0.3 |
-| Pooling y grid espacial | 0.3 |
+| Opciones con pestañas y editor de HUD con perfiles y preajustes | 0.2 ✅ / 0.3 ✅ |
+| Pooling y grid espacial | 0.3 ✅ |
 | Bot de pruebas y simulador de balance | 0.1 ✅ / 0.3 |
 | Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.8 |
 | Segador | 0.8 |

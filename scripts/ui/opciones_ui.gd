@@ -69,7 +69,7 @@ func _boton(s: String, f: Callable) -> Button:
 func _check(s: String, clave: String) -> CheckButton:
 	var c := CheckButton.new()
 	c.text = s
-	c.button_pressed = bool(Opciones.v[clave])
+	c.button_pressed = bool(Opciones.v.get(clave, false))
 	c.add_theme_font_size_override("font_size", 22)
 	c.toggled.connect(func(x): Opciones.poner(clave, x))
 	return c
@@ -100,6 +100,17 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Estelas de hechizos", "estelas"))
 	c.add_child(_check("Sangre y restos", "sangre"))
 	c.add_child(_check("Vibración", "vibracion"))
+	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
+	c.add_child(_texto("Máximo de proyectiles en pantalla"))
+	var tope := OptionButton.new()
+	tope.add_theme_font_size_override("font_size", 22)
+	tope.custom_minimum_size = Vector2(0, 54)
+	var topes := [300, 600, 1000, 2000]
+	for x in topes:
+		tope.add_item("%d" % x)
+	tope.selected = maxi(0, topes.find(int(Opciones.v.get("tope_proyectiles", 1000))))
+	tope.item_selected.connect(func(i): Opciones.poner("tope_proyectiles", topes[i]))
+	c.add_child(tope)
 	return c.get_parent()
 
 func _pestana_sonido() -> Control:
@@ -127,7 +138,7 @@ func _pestana_actualizador() -> Control:
 	_barra.custom_minimum_size = Vector2(0, 20)
 	_barra.visible = false
 	c.add_child(_barra)
-	c.add_child(_boton("Buscar actualización", Actualizador.buscar))
+	c.add_child(_boton("Buscar actualización", _buscar))
 	_bt_descargar = _boton("Descargar e instalar", Actualizador.descargar)
 	_bt_completo = _boton("Descargar el juego completo (APK)", Actualizador.abrir_descarga_completa)
 	_bt_reiniciar = _boton("Reiniciar ahora", Actualizador.reiniciar)
@@ -144,6 +155,13 @@ func _pestana_actualizador() -> Control:
 	if not Actualizador.manifiesto.is_empty():
 		_al_resultado(Actualizador.evaluar(Actualizador.manifiesto))
 	return c.get_parent()
+
+## Si la búsqueda automática del arranque sigue en curso, se cancela antes de buscar otra vez
+## (antes salía "No se pudo conectar (44)": ERR_BUSY).
+func _buscar() -> void:
+	if not Actualizador._descargando:
+		Actualizador._http.cancel_request()
+	Actualizador.buscar()
 
 func _refrescar_version() -> void:
 	var t := "Versión instalada: %s   ·   APK base: %s" % [Actualizador.version_actual, Actualizador.VERSION_APK]

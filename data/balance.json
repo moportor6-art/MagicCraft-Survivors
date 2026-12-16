@@ -12,7 +12,7 @@
    20,
    30
   ],
-  "minuto_elites_desde": 5,
+  "minuto_elites_desde": 6,
   "elite_cada_seg": 80
  },
  "jugador": {
@@ -32,7 +32,7 @@
  },
  "combate": {
   "dano_critico": 200,
-  "tope_proyectiles": 450,
+  "tope_proyectiles": 1000,
   "tope_enemigos": 260,
   "metros_por_velocidad": 1.0,
   "empuje_metros": 0.08
@@ -69,7 +69,7 @@
  },
  "enemigos": {
   "dano_contacto": 4,
-  "dano_contacto_elite": 7,
+  "dano_contacto_elite": 6,
   "dano_contacto_jefe": 10,
   "dano_bala": 3,
   "vida_por_minuto": 0.035,
@@ -213,7 +213,7 @@
    {
     "minuto": 30,
     "tipo": "jefe1",
-    "vida_mult": 9.0,
+    "vida_mult": 7.0,
     "escolta": [
      "gusano",
      "gusano",

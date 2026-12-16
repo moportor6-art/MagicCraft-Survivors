@@ -33,9 +33,32 @@ var _nucleo: Sprite2D
 var _estela: Line2D
 var _color := Color.WHITE
 var _radio_golpe := 0.3
+var _cuadro_estela := false
+var _c := 0            # comportamiento como número (más rápido que comparar textos cada cuadro)
+var _orbita := 0.0
+var _orbita_r := 0.0
+var _giro_seg := 0.0
+var _dps := false
+var _gira_sprite := false
+var _r_golpe_px := 0.0
+const C_NORMAL := 0
+const C_CAER := 1
+const C_AGUJERO := 2
+const C_SERPIENTE := 3
+const C_BUMERAN := 4
+const C_MARIPOSA := 5
+const C_FATUO := 6
 
 func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, padre: Node) -> void:
-	p = par
+	# el nodo puede venir del pool: se deja todo como nuevo
+	p = par.duplicate()
+	vivo = true
+	visible = true
+	rotation = 0.0
+	golpeados.clear()
+	_t = 0.0
+	_tick = 0.0
+	_vuelta = false
 	partida = padre
 	position = desde
 	origen = desde
@@ -59,6 +82,7 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 	if float(p.orbita) > 0:
 		vida = float(p.orbita)
 		_angulo_orbita = dir.angle()
+	_cachear()
 	_crear_visual(esc)
 	match p.comp:
 		"explosion":
@@ -74,18 +98,31 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 			vida = 0.55
 			position = objetivo + Vector2(0, -260 if p.comp == "meteorito" else 0)
 
+func _cachear() -> void:
+	_c = {"meteorito": C_CAER, "frasco": C_CAER, "agujero_negro": C_AGUJERO, "serpiente": C_SERPIENTE,
+		"bumeran": C_BUMERAN, "mariposa": C_MARIPOSA, "fuego_fatuo": C_FATUO}.get(p.comp, C_NORMAL)
+	_orbita = float(p.orbita)
+	_orbita_r = float(p.orbita_radio) * Datos.PX
+	_giro_seg = float(p.f2) if _c == C_FATUO else float(p.giro) * float(p.velocidad)
+	_dps = bool(p.dps)
+	_gira_sprite = p.comp in ["espada", "flecha"]
+	_r_golpe_px = _radio_golpe * Datos.PX
+
 func _crear_visual(esc: float) -> void:
 	var mat := Datos.mat_suma
-	_glow = Sprite2D.new()
+	if _glow == null:
+		_glow = Sprite2D.new()
+		add_child(_glow)
+		_nucleo = Sprite2D.new()
+		add_child(_nucleo)
 	_glow.texture = Datos.tex("res://assets/fx/glow1.png")
 	_glow.material = mat
 	_glow.modulate = Color(_color, 0.85)
 	var g: float = {"bola": 1.0, "agujero_negro": float(p.radio) * 1.1, "fuego_fatuo": 0.9, "mariposa": 0.55}.get(p.comp, 0.75)
 	_glow.scale = Vector2.ONE * g * esc * Datos.PX / 128.0 * 1.6
-	add_child(_glow)
-	_nucleo = Sprite2D.new()
 	_nucleo.texture = Datos.tex("res://assets/fx/flare_fatdot.png")
 	_nucleo.material = mat
+	_nucleo.rotation = 0.0
 	_nucleo.modulate = Color(1, 1, 1, 0.95)
 	_nucleo.scale = Vector2.ONE * (0.32 if p.comp != "bola" else 0.6) * esc * Datos.PX / 128.0 * 1.4
 	if p.comp in ["espada", "flecha", "bumeran"]:
@@ -95,70 +132,71 @@ func _crear_visual(esc: float) -> void:
 		_nucleo.texture = Datos.tex("res://assets/fx/circle93.png")
 		_nucleo.modulate = Color(0.15, 0.0, 0.25, 0.9)
 		_nucleo.scale = Vector2.ONE * float(p.radio) * Datos.PX / 128.0 * 1.2
-	add_child(_nucleo)
-	if p.comp in ["bala", "mariposa", "fuego_fatuo", "serpiente", "espada", "flecha", "triple", "arcoiris", "bumeran", "mecha"] and partida.calidad_estelas:
+	var con_estela: bool = p.comp in ["bala", "mariposa", "fuego_fatuo", "serpiente", "espada", "flecha", "triple", "arcoiris", "bumeran", "mecha"] and partida.calidad_estelas
+	if con_estela and _estela == null:
 		_estela = Line2D.new()
-		_estela.width = 7.0 * esc if p.comp != "serpiente" else 14.0 * esc
-		_estela.default_color = Color(_color, 0.55)
 		_estela.material = mat
 		_estela.top_level = true
-		var grad := Gradient.new()
-		grad.set_color(0, Color(_color, 0.0))
-		grad.set_color(1, Color(_color, 0.7))
-		_estela.gradient = grad
+		_estela.gradient = Gradient.new()
 		add_child(_estela)
+	if _estela:
+		_estela.clear_points()
+		_estela.visible = con_estela
+		_estela.width = 7.0 * esc if p.comp != "serpiente" else 14.0 * esc
+		_estela.gradient.set_color(0, Color(_color, 0.0))
+		_estela.gradient.set_color(1, Color(_color, 0.7))
 
 func actualizar(delta: float) -> void:
 	if not vivo:
 		return
 	_t += delta
 	vida -= delta
-	match p.comp:
-		"meteorito", "frasco":
+	match _c:
+		C_CAER:
 			_caer(delta)
 			return
-		"agujero_negro":
+		C_AGUJERO:
 			position += dir * vel * delta
 			_nucleo.rotation += delta * 5.0
 			_zona_dps(delta, float(p.radio), true)
-		"serpiente":
+		C_SERPIENTE:
 			_buscar(delta, 90.0)
 			position += dir.rotated(sin(_t * 8.0) * 0.6) * vel * delta
 			_zona_dps(delta, _radio_golpe, false)
-		"bumeran":
+		C_BUMERAN:
 			if not _vuelta and _t > float(p.duracion) * 0.4:
 				_vuelta = true
 				golpeados.clear()
 			if _vuelta:
-				var j: Vector2 = partida.pos_jugador()
+				var j: Vector2 = partida.jugador.position
 				dir = dir.lerp((j - position).normalized(), minf(1.0, delta * 8.0)).normalized()
-				if position.distance_to(j) < 24.0:
+				if position.distance_squared_to(j) < 576.0:
 					_morir(false)
 					return
 			position += dir * vel * delta
 			_nucleo.rotation += delta * 18.0
-		"mariposa":
+		C_MARIPOSA:
 			_buscar(delta, 70.0)
-			position += dir.rotated(sin(_t * 10.0 + float(get_index())) * 0.5) * vel * delta
+			position += dir.rotated(sin(_t * 10.0 + float(get_instance_id() % 7)) * 0.5) * vel * delta
 		_:
-			if float(p.orbita) > 0:
-				_angulo_orbita += vel / maxf(1.0, float(p.orbita_radio) * Datos.PX) * delta
-				position = partida.pos_jugador() + Vector2.from_angle(_angulo_orbita) * float(p.orbita_radio) * Datos.PX
+			if _orbita > 0.0:
+				_angulo_orbita += vel / maxf(1.0, _orbita_r) * delta
+				position = partida.jugador.position + Vector2.from_angle(_angulo_orbita) * _orbita_r
 			else:
-				if p.comp == "fuego_fatuo":
-					_buscar(delta, float(p.f2))
-				elif float(p.giro) > 0:
-					_buscar(delta, float(p.giro) * float(p.velocidad))
+				if _giro_seg > 0.0:
+					_buscar(delta, _giro_seg)
 				position += dir * vel * delta
-	if p.comp in ["espada", "flecha", "bumeran"]:
-		rotation = dir.angle() if p.comp != "bumeran" else rotation
-	if not p.dps:
+	if _gira_sprite:
+		rotation = dir.angle()
+	if not _dps:
 		_chocar()
-	if _estela:
-		_estela.add_point(global_position)
-		while _estela.get_point_count() > 7:
-			_estela.remove_point(0)
-	if vida <= 0 and vivo:
+	if _estela != null and _estela.visible:
+		_cuadro_estela = not _cuadro_estela
+		if _cuadro_estela:
+			_estela.add_point(global_position)
+			if _estela.get_point_count() > 5:
+				_estela.remove_point(0)
+	if vida <= 0.0 and vivo:
 		_fin()
 
 func _buscar(delta: float, grados_seg: float) -> void:
@@ -171,7 +209,9 @@ func _buscar(delta: float, grados_seg: float) -> void:
 	dir = dir.rotated(clampf(ang, -maxg, maxg))
 
 func _chocar() -> void:
-	var lista: Array = partida.enemigos_cerca(position, _radio_golpe * Datos.PX + 20.0)
+	var lista: Array = partida.enemigos_cerca(position, _r_golpe_px + 20.0)
+	if lista.is_empty():
+		return
 	for e: Enemigo in lista:
 		if not e.vivo or golpeados.has(e.get_instance_id()):
 			continue
@@ -276,6 +316,8 @@ func _caer(delta: float) -> void:
 			_explotar(objetivo, 1.2)
 			# charco: zona que sigue dañando
 			p.comp = "agujero_negro"
+			_c = C_AGUJERO
+			_dps = true
 			p.f2 = 0.0
 			p.radio = 1.5
 			p.dps = true
@@ -305,5 +347,8 @@ func _morir(destello: bool) -> void:
 	if not vivo:
 		return
 	vivo = false
+	visible = false
+	if _estela:
+		_estela.clear_points()
 	if destello and partida:
 		partida.chispa(position, _color)

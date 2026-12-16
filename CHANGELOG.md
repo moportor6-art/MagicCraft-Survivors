@@ -1,5 +1,33 @@
 # Cambios
 
+## 0.3 — Rendimiento para miles de hechizos + Editor de HUD (parche)
+
+Llega **por el actualizador**: no hace falta reinstalar la APK.
+
+**Funcionalidades**
+- **Editor de HUD** (Pausa → Editar HUD): arrastra los bloques (vida y nivel, tiempo, bajas y monedas, pausa, varitas, barra de jefe), cambia el tamaño de cada uno y elige el **lado del joystick**. Hay un perfil para el teléfono **horizontal** y otro para **vertical**. Preajustes: Predeterminado, Compacto, Grande, Zurdo (varitas a la izquierda y joystick a la derecha) y Mínimo. Se guarda en el teléfono.
+- **Medidor de FPS y contadores** (Opciones → Gráficos → Mostrar FPS): FPS, enemigos y hechizos en pantalla, para medir el rendimiento en el Poco.
+- **Máximo de proyectiles** configurable: 300, 600, 1000 (por defecto) o 2000.
+
+**Rendimiento**
+- **Pooling**: los proyectiles, chispas y números de daño se reutilizan en vez de crearse y borrarse.
+- Separación entre enemigos por celdas y en cuadros alternos, y búsquedas en la rejilla sin crear listas: con 260 enemigos, la lógica del cuadro pasa de ~4,6 ms a ~1,8 ms.
+- Los proyectiles guardan sus datos en variables tipadas al lanzarse en vez de leer diccionarios cada cuadro: con 1000 proyectiles y 260 enemigos, la lógica queda en ~7,8 ms por cuadro (PC de pruebas).
+- Las estelas añaden un punto cada dos cuadros.
+- El bot simula la partida de 30 minutos en ~35 s (antes ~80 s).
+
+**Arreglos**
+- **"No se pudo conectar (44)"** en el actualizador: el juego ya estaba buscando la actualización al abrirse y el botón lanzaba otra búsqueda encima (error ERR_BUSY). Ahora cancela la búsqueda anterior y vuelve a empezar.
+- Trozos de carne más pequeños y menos duraderos; la mancha de sangre, un poco más grande.
+
+**Balance**: el élite hace 6 de daño (antes 7) y aparece desde el minuto 6 (antes 5); el jefe final tiene ×7 de vida (antes ×9).
+
+**Archivos**: `scripts/ui/editor_hud.gd` (nuevo), `scripts/ui/hud.gd`, `scripts/juego/proyectil.gd`, `scripts/juego/partida.gd`, `scripts/ui/opciones_ui.gd`, `scripts/core/opciones.gd`, `_test/estres.gd` (nuevo).
+
+**Pruebas**: estrés con 250 enemigos y lluvia de 1000/2000 proyectiles; bot de 30 minutos (inmortal, normal y experto) sin errores; capturas del editor y del HUD en horizontal y vertical.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.2 — Actualizador por parches (urgente) + arreglos
 
 **Funcionalidades**

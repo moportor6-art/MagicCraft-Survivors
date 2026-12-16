@@ -30,6 +30,10 @@ func _initialize() -> void:
 		p._process(dt)
 		if int(p.tiempo * 30) % 90 == 0:
 			await process_frame
+	if args.has("editor"):
+		p.hud.abrir_editor()
+	if args.has("fps"):
+		root.get_node("Opciones").v["mostrar_fps"] = true
 	for i in 20:
 		await process_frame
 	root.get_viewport().get_texture().get_image().save_png(salida)

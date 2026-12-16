@@ -10,6 +10,9 @@ var hud: Node
 var varitas: Array[Varita] = []
 var enemigos: Array[Enemigo] = []
 var proyectiles: Array[Proyectil] = []
+var _pool_proy: Array[Proyectil] = []
+var _pool_chispas: Array[Sprite2D] = []
+var _pool_numeros: Array[Label] = []
 var balas: Array = []          # balas enemigas: {nodo, vel, vida}
 var botin: Array = []          # {nodo, tipo, valor}
 var reliquias: Dictionary = {} # id -> nivel
@@ -46,6 +49,7 @@ var _capa_fx: Node2D
 var _deco_chunks: Dictionary = {}
 var _suelo: Sprite2D
 var _numeros := 0
+var _cuadro := 0
 var _brasas_t := 0.0
 var entrada_tactil := Vector2.ZERO
 var duracion := 1800.0
@@ -101,6 +105,7 @@ func _process(delta: float) -> void:
 	delta = minf(delta, 0.05)
 	tiempo += delta
 	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
+	_cuadro += 1
 	_rehacer_grid()
 	var entrada := entrada_tactil
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -125,8 +130,6 @@ func _process(delta: float) -> void:
 func _rehacer_grid() -> void:
 	_grid.clear()
 	for e in enemigos:
-		if not is_instance_valid(e):
-			continue
 		var c := Vector2i(floori(e.position.x / CELDA), floori(e.position.y / CELDA))
 		if not _grid.has(c):
 			_grid[c] = []
@@ -140,10 +143,30 @@ func enemigos_cerca(pos: Vector2, r: float) -> Array:
 		for y in range(a.y, b.y + 1):
 			var l: Variant = _grid.get(Vector2i(x, y))
 			if l:
-				for e in l:
-					if is_instance_valid(e) and e.vivo:
-						res.append(e)
+				# la rejilla se rehace al inicio de cada cuadro con enemigos válidos
+				res.append_array(l)
 	return res
+
+## Primer enemigo que toca un círculo (radio en píxeles), sin crear listas: lo usan los proyectiles cada cuadro.
+func choque_en(pos: Vector2, r: float, golpeados: Dictionary) -> Enemigo:
+	var m := r + 60.0
+	var x0 := floori((pos.x - m) / CELDA)
+	var x1 := floori((pos.x + m) / CELDA)
+	var y0 := floori((pos.y - m) / CELDA)
+	var y1 := floori((pos.y + m) / CELDA)
+	for x in range(x0, x1 + 1):
+		for y in range(y0, y1 + 1):
+			var l: Variant = _grid.get(Vector2i(x, y))
+			if l == null:
+				continue
+			for e in l:
+				var rr: float = r + e.radio * PX
+				if e.position.distance_squared_to(pos) > rr * rr or not e.vivo or e._altura > 40.0:
+					continue
+				if golpeados.has(e.get_instance_id()):
+					continue
+				return e
+	return null
 
 func enemigo_mas_cercano(pos: Vector2, r: float, excluir: Dictionary = {}) -> Enemigo:
 	var mejor: Enemigo = null
@@ -278,16 +301,20 @@ func _mover_enemigos(delta: float) -> void:
 		if not is_instance_valid(e) or not e.vivo:
 			continue
 		e.actualizar(delta, jp)
-		# separación entre enemigos (los voladores no empujan)
-		if not e.vuela:
-			for o: Enemigo in enemigos_cerca(e.position, e.radio * PX * 2.0):
-				if o == e or o.vuela:
-					continue
-				var d := e.position - o.position
-				var r := (e.radio + o.radio) * PX * 0.9
-				var l := d.length()
-				if l < r and l > 0.01:
-					e.position += d / l * (r - l) * 0.5
+		# separación entre enemigos (los voladores no empujan); cada enemigo se separa en cuadros alternos
+		if not e.vuela and (e.get_instance_id() + _cuadro) % 2 == 0:
+			var celda: Variant = _grid.get(Vector2i(floori(e.position.x / CELDA), floori(e.position.y / CELDA)))
+			if celda:
+				var r0 := e.radio * PX
+				for o in celda:
+					if o == e or o.vuela:
+						continue
+					var d: Vector2 = e.position - o.position
+					var r: float = (r0 + o.radio * PX) * 0.9
+					var l2 := d.length_squared()
+					if l2 < r * r and l2 > 0.0001:
+						var l := sqrt(l2)
+						e.position += d / l * (r - l)
 		# contacto con el jugador
 		if not e.en_el_aire():
 			var r2 := (e.radio + jugador.radio) * PX
@@ -373,10 +400,13 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 		lanzar.call()
 
 func crear_proyectil(d: Dictionary, desde: Vector2, dir: Vector2, obj: Vector2) -> void:
-	if proyectiles.size() >= int(Datos.b("combate", "tope_proyectiles", 450)):
+	if proyectiles.size() >= int(Opciones.v.get("tope_proyectiles", Datos.b("combate", "tope_proyectiles", 1000))):
 		return
-	var pr := Proyectil.new()
-	_capa_fx.add_child(pr)
+	# pool: se reutilizan los proyectiles terminados en vez de crear y borrar nodos
+	var pr: Proyectil = _pool_proy.pop_back() if not _pool_proy.is_empty() else null
+	if pr == null:
+		pr = Proyectil.new()
+		_capa_fx.add_child(pr)
 	proyectiles.append(pr)
 	pr.iniciar(d, desde, dir, obj, self)
 
@@ -387,7 +417,12 @@ func _limpiar_proyectiles() -> void:
 		if pr.vivo and pr.position.distance_squared_to(jugador.position) < lejos * lejos:
 			vivos.append(pr)
 		else:
-			pr.queue_free()
+			pr.vivo = false
+			pr.visible = false
+			if _pool_proy.size() < 1200:
+				_pool_proy.append(pr)
+			else:
+				pr.queue_free()
 	proyectiles = vivos
 
 # ---------------------------------------------------------------- balas enemigas
@@ -709,7 +744,7 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 	m.texture = Datos.tex("res://assets/fx/sangre/mancha%d.png" % randi_range(1, 4))
 	m.modulate = COLOR_SANGRE
 	m.rotation = randf() * TAU
-	var esc := radio_m * PX * 2.4 / 230.0 * (1.6 if grande else 1.0)
+	var esc := radio_m * PX * 3.0 / 230.0 * (1.6 if grande else 1.0)
 	m.scale = Vector2(esc, esc * 0.75) * 0.4
 	m.position = pos
 	_capa_manchas.add_child(m)
@@ -736,7 +771,7 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 	tc.tween_property(c, "modulate:a", 0.0, 0.35)
 	tc.tween_callback(c.queue_free)
 	# trozos de carne que saltan y se quedan un rato en el suelo
-	for i in mini(restos, 4 if not grande else 8):
+	for i in mini(restos, 3 if not grande else 7):
 		if _restos.size() > int(Datos.b("combate", "tope_restos", 160)):
 			var v: Node2D = _restos.pop_front()
 			if is_instance_valid(v):
@@ -745,34 +780,38 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 		r.texture = Datos.tex("res://assets/fx/restos/carne%d.png" % randi_range(1, 3))
 		r.position = pos + Vector2(0, -radio_m * PX)
 		r.rotation = randf() * TAU
-		r.scale = Vector2.ONE * 0.8
+		r.scale = Vector2.ONE * randf_range(0.38, 0.55) * (1.4 if grande else 1.0)
 		_capa_manchas.add_child(r)
 		_restos.append(r)
 		var destino := pos + Vector2.from_angle(randf() * TAU) * randf_range(14, 52) * (1.5 if grande else 1.0)
 		var tr := r.create_tween()
 		tr.tween_property(r, "position", destino, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tr.parallel().tween_property(r, "rotation", r.rotation + randf_range(-6, 6), 0.35)
-		tr.tween_interval(6.0)
-		tr.tween_property(r, "modulate:a", 0.0, 2.0)
+		tr.tween_interval(3.5)
+		tr.tween_property(r, "modulate:a", 0.0, 1.5)
 		tr.tween_callback(r.queue_free)
 
 # ---------------------------------------------------------------- efectos
 func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:
-	if _capa_fx.get_child_count() > 700:
-		return
-	var s := Sprite2D.new()
-	s.texture = Datos.tex("res://assets/fx/flare04.png")
-	var m := Datos.mat_suma
-	s.material = m
+	var s: Sprite2D = _pool_chispas.pop_back() if not _pool_chispas.is_empty() else null
+	if s == null:
+		if _capa_fx.get_child_count() > 2500:
+			return
+		s = Sprite2D.new()
+		s.texture = Datos.tex("res://assets/fx/flare04.png")
+		s.material = Datos.mat_suma
+		_capa_fx.add_child(s)
+	s.visible = true
 	s.modulate = color
 	s.position = pos
 	s.scale = Vector2.ONE * 0.35 * tam
 	s.rotation = randf() * TAU
-	_capa_fx.add_child(s)
 	var tw := s.create_tween()
 	tw.tween_property(s, "scale", Vector2.ONE * 0.05, 0.22)
 	tw.parallel().tween_property(s, "modulate:a", 0.0, 0.22)
-	tw.tween_callback(s.queue_free)
+	tw.tween_callback(func():
+		s.visible = false
+		_pool_chispas.append(s))
 
 func anillo(pos: Vector2, radio_m: float, color: Color) -> void:
 	var s := Sprite2D.new()
@@ -818,21 +857,26 @@ func numero(pos: Vector2, d: float, crit: bool) -> void:
 	if _numeros > 60 or not hud.numeros_activos:
 		return
 	_numeros += 1
-	var lb := Label.new()
+	var lb: Label = _pool_numeros.pop_back() if not _pool_numeros.is_empty() else null
+	if lb == null:
+		lb = Label.new()
+		lb.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.15))
+		lb.add_theme_constant_override("outline_size", 6)
+		lb.z_index = 50
+		_capa_fx.add_child(lb)
+	lb.visible = true
+	lb.modulate = Color.WHITE
 	lb.text = str(int(round(d)))
 	lb.add_theme_font_size_override("font_size", 26 if crit else 18)
 	lb.add_theme_color_override("font_color", Color(1, 0.85, 0.3) if crit else Color.WHITE)
-	lb.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.15))
-	lb.add_theme_constant_override("outline_size", 6)
 	lb.position = pos + Vector2(randf_range(-14, 6), -10)
-	lb.z_index = 50
-	_capa_fx.add_child(lb)
 	var tw := lb.create_tween()
 	tw.tween_property(lb, "position:y", lb.position.y - 34, 0.5)
 	tw.parallel().tween_property(lb, "modulate:a", 0.0, 0.5).set_delay(0.2)
 	tw.tween_callback(func():
 		_numeros -= 1
-		lb.queue_free())
+		lb.visible = false
+		_pool_numeros.append(lb))
 
 # ---------------------------------------------------------------- final
 func _victoria() -> void:
