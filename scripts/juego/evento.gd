@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -34,9 +34,11 @@ func _ready() -> void:
 		"cofre_maldito":
 			_spr.texture = Datos.tex("res://assets/iconos/recompensa/0.png")
 			_spr.modulate = Color(0.75, 0.45, 1.0)
+		"mercader":
+			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
 	if _spr.texture:
 		var t := _spr.texture
-		_spr.scale = Vector2.ONE * (1.6 * PX / maxf(t.get_width(), t.get_height()))
+		_spr.scale = Vector2.ONE * ((2.2 if tipo == "mercader" else 1.6) * PX / maxf(t.get_width(), t.get_height()))
 		_spr.offset = Vector2(0, -t.get_height() * 0.4)
 		add_child(_spr)
 	_lbl = Label.new()
@@ -47,6 +49,8 @@ func _ready() -> void:
 	_lbl.size = Vector2(260, 30)
 	_lbl.position = Vector2(-130, -2.4 * PX if tipo != "desafio" else -RADIO.desafio * PX - 34)
 	add_child(_lbl)
+	if tipo == "mercader":
+		tiempo_desafio = 120.0
 	_texto()
 
 func coste_estatua() -> int:
@@ -54,6 +58,7 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"mercader": _lbl.text = "Mercader (se va en %d s)" % ceili(tiempo_desafio)
 		"altar": _lbl.text = "Altar: quédate dentro"
 		"estatua": _lbl.text = "Estatua: %d ● por una bendición" % coste_estatua()
 		"cofre_maldito": _lbl.text = "Cofre maldito"
@@ -69,11 +74,23 @@ func actualizar(delta: float) -> bool:
 	_t += delta
 	var dentro: bool = partida.pos_jugador().distance_to(position) < radio_px()
 	match tipo:
+		"mercader":
+			# se abre al entrar; para volver a abrir hay que salir y entrar
+			if dentro and not activo:
+				activo = true
+				partida.abrir_tienda(self)
+			elif not dentro:
+				activo = false
+			if tiempo_desafio > 0.0:
+				tiempo_desafio -= delta
+				_texto()
+				if tiempo_desafio <= 0.0:
+					_fin("El mercader se ha ido")
 		"altar":
 			progreso = clampf(progreso + (delta / 3.0 if dentro else -delta / 6.0), 0.0, 1.0)
 			if progreso >= 1.0:
 				partida.mejoras_pendientes += 1
-				partida.jugador.curar(partida.jugador.vida_max * 0.25)
+				partida.jugador.curar(partida.jugador.vida_max * 0.25 * (1.0 + float(partida.rel.get("tonico", 0.0)) / 100.0))
 				_fin("¡El altar te bendice!")
 		"estatua":
 			if dentro and partida.oro >= coste_estatua():
@@ -110,7 +127,7 @@ func actualizar(delta: float) -> bool:
 						partida._crear_enemigo(str(ros[randi() % ros.size()]), p, 1.0 + partida.minuto() * 0.06, false)
 				if tiempo_desafio <= 0.0:
 					partida.cofres_pendientes += 1
-					for i in 10:
+					for i in int(10.0 * (1.0 + float(partida.rel.get("campana", 0.0)) / 100.0)):
 						partida._soltar("oro", position + Vector2.from_angle(i) * 40.0, 1)
 					_fin("¡Desafío superado!")
 			_texto()

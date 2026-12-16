@@ -26,7 +26,8 @@
   ],
   "icono": "1",
   "nombre": "Hombreras de titán",
-  "desc": "PS totales +int1.\nTamaño corporal ×int2%.\nRetroceso int3%."
+  "desc": "PS totales +int1.\nTamaño corporal ×int2%.\nRetroceso int3%.",
+  "precio": 13
  },
  {
   "id": 3,
@@ -55,7 +56,8 @@
   ],
   "icono": "3",
   "nombre": "Colgante del espíritu del árbol",
-  "desc": "Restaura lentamente PS hasta int1 cuando están por debajo de int1."
+  "desc": "Restaura lentamente PS hasta int1 cuando están por debajo de int1.",
+  "precio": 18
  },
  {
   "id": 5,
@@ -84,7 +86,8 @@
   ],
   "icono": "5",
   "nombre": "Guantes de réplica",
-  "desc": "Una vez lanzado un hechizo, hay una probabilidad del int1% de duplicarlo en una dirección aleatoria."
+  "desc": "Una vez lanzado un hechizo, hay una probabilidad del int1% de duplicarlo en una dirección aleatoria.",
+  "precio": 30
  },
  {
   "id": 6,
@@ -113,7 +116,8 @@
   ],
   "icono": "6",
   "nombre": "Mirada sanguinaria",
-  "desc": "Si tus PS no están al máximo, al derrotar a un enemigo hay una probabilidad del int1% de restaurar int2 PS."
+  "desc": "Si tus PS no están al máximo, al derrotar a un enemigo hay una probabilidad del int1% de restaurar int2 PS.",
+  "precio": 15
  },
  {
   "id": 7,
@@ -142,7 +146,8 @@
   ],
   "icono": "7",
   "nombre": "Arcón óseo espiritual",
-  "desc": "Cuando un enemigo muere, hay una probabilidad del int1% de invocar un alma rastreadora que inflige PowInt2&DMG de DAÑO"
+  "desc": "Cuando un enemigo muere, hay una probabilidad del int1% de invocar un alma rastreadora que inflige PowInt2&DMG de DAÑO",
+  "precio": 11
  },
  {
   "id": 14,
@@ -171,7 +176,8 @@
   ],
   "icono": "14",
   "nombre": "Guantes de buscador",
-  "desc": "Al derrotar a un enemigo, hay una probabilidad del int1% de que suelte monedas."
+  "desc": "Al derrotar a un enemigo, hay una probabilidad del int1% de que suelte monedas.",
+  "precio": 15
  },
  {
   "id": 22,
@@ -200,7 +206,8 @@
   ],
   "icono": "22",
   "nombre": "Sombrero de Merlín",
-  "desc": "PM totales +int1."
+  "desc": "PM totales +int1.",
+  "precio": 11
  },
  {
   "id": 23,
@@ -229,7 +236,8 @@
   ],
   "icono": "23",
   "nombre": "Túnica de Merlín",
-  "desc": "Regeneración de PM +int1/s."
+  "desc": "Regeneración de PM +int1/s.",
+  "precio": 14
  },
  {
   "id": 29,
@@ -258,7 +266,8 @@
   ],
   "icono": "29",
   "nombre": "Botas de Merlín",
-  "desc": "Restaura int1 de PM cada vez que muere un enemigo"
+  "desc": "Restaura int1 de PM cada vez que muere un enemigo",
+  "precio": 10
  },
  {
   "id": 34,
@@ -287,7 +296,8 @@
   ],
   "icono": "34",
   "nombre": "Coraza de caballero",
-  "desc": "Reduce el DAÑO recibido en un int1%."
+  "desc": "Reduce el DAÑO recibido en un int1%.",
+  "precio": 23
  },
  {
   "id": 42,
@@ -316,7 +326,8 @@
   ],
   "icono": "42",
   "nombre": "Trébol de cuatro hojas",
-  "desc": "Hay una probabilidad del int1% de esquivar ataques."
+  "desc": "Hay una probabilidad del int1% de esquivar ataques.",
+  "precio": 15
  },
  {
   "id": 44,
@@ -345,7 +356,8 @@
   ],
   "icono": "44",
   "nombre": "Taladro",
-  "desc": "Ranuras de hechizos de todas las varitas +int1"
+  "desc": "Ranuras de hechizos de todas las varitas +int1",
+  "precio": 50
  },
  {
   "id": 46,
@@ -374,7 +386,8 @@
   ],
   "icono": "46",
   "nombre": "Reloj de arena temporal",
-  "desc": "Cuando mueres, ganas una oportunidad de revivir con el int1% de los PS totales. Desaparece después de usarse."
+  "desc": "Cuando mueres, ganas una oportunidad de revivir con el int1% de los PS totales. Desaparece después de usarse.",
+  "precio": 35
  },
  {
   "id": 47,
@@ -403,7 +416,8 @@
   ],
   "icono": "47",
   "nombre": "Corazón de brasas",
-  "desc": "Los enemigos en un radio de float1&range metros reciben PowFloat2&DMG de daño por segundo."
+  "desc": "Los enemigos en un radio de float1&range metros reciben PowFloat2&DMG de daño por segundo.",
+  "precio": 12
  },
  {
   "id": 48,
@@ -432,7 +446,8 @@
   ],
   "icono": "48",
   "nombre": "Máscara demoníaca",
-  "desc": "Incrementa la probabilidad de CRÍT. de todos los tipos de DAÑO en un int1%."
+  "desc": "Incrementa la probabilidad de CRÍT. de todos los tipos de DAÑO en un int1%.",
+  "precio": 15
  },
  {
   "id": 51,
@@ -461,7 +476,8 @@
   ],
   "icono": "51",
   "nombre": "Colmillos de bestia",
-  "desc": "Aumenta todo el DAÑO infligido en un int1%."
+  "desc": "Aumenta todo el DAÑO infligido en un int1%.",
+  "precio": 14
  },
  {
   "id": 53,
@@ -490,7 +506,8 @@
   ],
   "icono": "53",
   "nombre": "Lente de varita",
-  "desc": "Empuje de los hechizos +int1%."
+  "desc": "Empuje de los hechizos +int1%.",
+  "precio": 12
  },
  {
   "id": 55,
@@ -519,7 +536,8 @@
   ],
   "icono": "55",
   "nombre": "Hoja de la furia",
-  "desc": "Incrementa el DAÑO CRÍT. del 200% a un int1%."
+  "desc": "Incrementa el DAÑO CRÍT. del 200% a un int1%.",
+  "precio": 17
  },
  {
   "id": 56,
@@ -548,7 +566,8 @@
   ],
   "icono": "56",
   "nombre": "Lupa",
-  "desc": "Aumenta el radio de efecto de los hechizos y las reliquias en un int1%."
+  "desc": "Aumenta el radio de efecto de los hechizos y las reliquias en un int1%.",
+  "precio": 15
  },
  {
   "id": 57,
@@ -577,7 +596,8 @@
   ],
   "icono": "57",
   "nombre": "Tentáculos salvajes",
-  "desc": "Velocidad de movimiento +int1%."
+  "desc": "Velocidad de movimiento +int1%.",
+  "precio": 13
  },
  {
   "id": 75,
@@ -606,6 +626,1327 @@
   ],
   "icono": "75",
   "nombre": "Berserker",
-  "desc": "Aumenta todo el DAÑO en un int2% cuando los PS están por debajo del int1%."
+  "desc": "Aumenta todo el DAÑO en un int2% cuando los PS están por debajo del int1%.",
+  "precio": 20
+ },
+ {
+  "id": 2,
+  "efecto": "velocidad",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   15,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "2",
+  "nombre": "Botas de explorador",
+  "desc": "Otorga inmunidad a los efectos de ralentización (excepto la ralentización al lanzar hechizos)\nVelocidad de movimiento +int1%",
+  "precio": 12
+ },
+ {
+  "id": 4,
+  "efecto": "quieto",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   50,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "4",
+  "nombre": "Talismán de concentración",
+  "desc": "Reduce la recarga de los hechizos, los intervalos de lanzamiento y la dispersión hasta un int1% cuando no te mueves.",
+  "precio": 16
+ },
+ {
+  "id": 8,
+  "efecto": "escudo_muerte",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "8",
+  "nombre": "Armadura ósea espiritual",
+  "desc": "Al morir un enemigo, hay una probabilidad del int1% de ganar 1 punto de escudo (máx. 10).",
+  "precio": 13
+ },
+ {
+  "id": 9,
+  "efecto": "corona",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   30,
+   30
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   10,
+   5
+  ],
+  "float2": [
+   0.2,
+   0.1
+  ],
+  "icono": "9",
+  "nombre": "Corona electrificada",
+  "desc": "Al recibir DAÑO, inflige a todos los enemigos un DAÑO equivalente al float1% de sus PS máximos (float2% para jefes) + int1&DMG.",
+  "precio": 12
+ },
+ {
+  "id": 10,
+  "efecto": "cola",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   10,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "10",
+  "nombre": "Cola de hueso demoníaco",
+  "desc": "Cuando muere un enemigo, genera una bala mágica que te sigue y causa DAÑO igual al int1% de los PS máximos del enemigo muerto.",
+  "precio": 17
+ },
+ {
+  "id": 12,
+  "efecto": "duendes",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   3,
+   3
+  ],
+  "int2": [
+   30,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "12",
+  "nombre": "Duendecillo guardián",
+  "desc": "Invocas int1 duendecillo(s) que orbitan a tu alrededor e interceptan las balas enemigas.",
+  "precio": 14
+ },
+ {
+  "id": 15,
+  "efecto": "atuendo",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "15",
+  "nombre": "Atuendo de buscador",
+  "desc": "Si tu salud no está al máximo, recoger monedas restaura tanta salud como monedas recogidas.",
+  "precio": 32
+ },
+ {
+  "id": 16,
+  "efecto": "hombreras_oseas",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   20,
+   0
+  ],
+  "int2": [
+   3,
+   0
+  ],
+  "int3": [
+   1,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "16",
+  "nombre": "Hombreras óseas espirituales",
+  "desc": "Ganas int1 puntos de escudo.\nGanas int3 punto(s) de escudo por cada int2 enemigos derrotados.",
+  "precio": 99
+ },
+ {
+  "id": 17,
+  "efecto": "minuto_escudo",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   3,
+   3
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "17",
+  "nombre": "Hombreras del Árbol guardián",
+  "desc": "Ganas int1 puntos de escudo cada minuto.",
+  "precio": 14
+ },
+ {
+  "id": 18,
+  "efecto": "minuto_oro",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   5,
+   0
+  ],
+  "int2": [
+   12,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "18",
+  "nombre": "Cáliz de buscador",
+  "desc": "Cada minuto ganas monedas equivalentes al int1% de las que tienes, hasta int2.",
+  "precio": 22
+ },
+ {
+  "id": 19,
+  "efecto": "minuto_cura",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   5,
+   4
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "19",
+  "nombre": "Túnica del Árbol guardián",
+  "desc": "Si tus PS no están al máximo, cada minuto restauras int1 PS.",
+  "precio": 13
+ },
+ {
+  "id": 20,
+  "efecto": "segadora",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   1,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "20",
+  "nombre": "Máscara de segadora",
+  "desc": "Hay una probabilidad de un float1% de matar instantáneamente a una unidad no jefe.",
+  "precio": 18
+ },
+ {
+  "id": 21,
+  "efecto": "tobillera",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   70,
+   0
+  ],
+  "int2": [
+   140,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   8,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "21",
+  "nombre": "Tobillera carmesí",
+  "desc": "Reduce la velocidad de movimiento al int1%.\nSi no recibes DAÑO, la velocidad de movimiento aumenta hasta el int2% en float1 seg.",
+  "precio": 17
+ },
+ {
+  "id": 24,
+  "efecto": "opciones_rel",
+  "max": 2,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "24",
+  "nombre": "Pendientes de la fortuna",
+  "desc": "Opciones al elegir mejoras +int1.",
+  "precio": 16
+ },
+ {
+  "id": 25,
+  "efecto": "barba",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   2,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "25",
+  "nombre": "Barba de Merlín",
+  "desc": "Límite de invocaciones propias ×int1.",
+  "precio": 80
+ },
+ {
+  "id": 26,
+  "efecto": "cinturon_cura",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   3,
+   2
+  ],
+  "int2": [
+   2,
+   1
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "26",
+  "nombre": "Cinturón de curación",
+  "desc": "Cada uso de poción incrementa los PS totales en int1 y los PM totales en int2.",
+  "precio": 15
+ },
+ {
+  "id": 27,
+  "efecto": "elixir",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   30,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "27",
+  "nombre": "Elixir infinito",
+  "desc": "Cada uso de poción tiene una probabilidad del int1% de dar otra poción.",
+  "precio": 22
+ },
+ {
+  "id": 30,
+  "efecto": "minuto_escudo",
+  "max": 5,
+  "rareza": 2,
+  "int1": [
+   15,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "30",
+  "nombre": "Diadema del Árbol guardián",
+  "desc": "Ganas int1 de escudo cada minuto.",
+  "precio": 18
+ },
+ {
+  "id": 31,
+  "efecto": "grilletes",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   -1,
+   -1
+  ],
+  "int2": [
+   1,
+   1
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "31",
+  "nombre": "Grilletes mágicos",
+  "desc": "Espacios para equipar varitas int1\nRanuras de hechizos de todas las varitas +int2",
+  "precio": 15
+ },
+ {
+  "id": 33,
+  "efecto": "corazon_demoniaco",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   200,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "33",
+  "nombre": "Corazón demoníaco",
+  "desc": "La vida máxima pasa a 1\nDAÑO final xint1%",
+  "precio": 70
+ },
+ {
+  "id": 35,
+  "efecto": "gota",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   3,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "35",
+  "nombre": "Gota estancada",
+  "desc": "Ralentiza la mayoría de proyectiles enemigos en un rango de float1&range metros.",
+  "precio": 21
+ },
+ {
+  "id": 36,
+  "efecto": "corona_osea",
+  "max": 2,
+  "rareza": 1,
+  "int1": [
+   3,
+   -1
+  ],
+  "int2": [
+   1,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "36",
+  "nombre": "Corona ósea espiritual",
+  "desc": "Ganas int2 de escudo temporal al derrotar int1 enemigos.",
+  "precio": 12
+ },
+ {
+  "id": 38,
+  "efecto": "renovar",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "38",
+  "nombre": "Dado de seis caras",
+  "desc": "Cada vez que eliges una mejora, puedes renovar las opciones int1 veces.",
+  "precio": 17
+ },
+ {
+  "id": 40,
+  "efecto": "tesoro",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "40",
+  "nombre": "Tesoro polvoriento",
+  "desc": "Mejora una reliquia al azar. Si no tienes reliquias que mejorar, recibes una reliquia común.",
+  "precio": 14
+ },
+ {
+  "id": 43,
+  "efecto": "pico",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   3,
+   1
+  ],
+  "int2": [
+   1,
+   1
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "43",
+  "nombre": "Pico de buscador",
+  "desc": "Por cada int1 monedas que tengas, todo el DAÑO +int2%",
+  "precio": 16
+ },
+ {
+  "id": 49,
+  "efecto": "semilla",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   100,
+   0
+  ],
+  "int2": [
+   70,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "49",
+  "nombre": "Semilla de la avaricia",
+  "desc": "Absorbe toda la recuperación de PS. Tras absorber int1 PS, crece y aumenta los PS máximos en int2.",
+  "precio": 17
+ },
+ {
+  "id": 50,
+  "efecto": "cazador",
+  "max": 2,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   2
+  ],
+  "float2": [
+   1.5,
+   1.1
+  ],
+  "icono": "50",
+  "nombre": "Talismán de cazador",
+  "desc": "Aumenta la distancia de visión (la cámara se aleja).",
+  "precio": 11
+ },
+ {
+  "id": 54,
+  "efecto": "yelmo",
+  "max": 2,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   10,
+   -9
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "54",
+  "nombre": "Yelmo de caballero",
+  "desc": "El daño que recibe el jugador de un solo golpe se limita a float1 punto(s).",
+  "precio": 21
+ },
+ {
+  "id": 58,
+  "efecto": "fisico",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   100,
+   0
+  ],
+  "int2": [
+   60,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "58",
+  "nombre": "Físico resistente",
+  "desc": "Incrementa todo el DAÑO infligido en un int1%.\nIncrementa el DAÑO recibido en un int2%.",
+  "precio": 20
+ },
+ {
+  "id": 60,
+  "efecto": "ira",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   3,
+   -1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   1,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "60",
+  "nombre": "Ojo de la ira",
+  "desc": "Por cada int1 PS perdidos, incrementa todo el DAÑO infligido en un float1%.",
+  "precio": 14
+ },
+ {
+  "id": 63,
+  "efecto": "snap",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "63",
+  "nombre": "Guantes finitos",
+  "desc": "Cada 60 segundos, los Guantes Finitos chasquean y matan a la mitad de los enemigos no jefes.",
+  "precio": 20
+ },
+ {
+  "id": 65,
+  "efecto": "infusion",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "65",
+  "nombre": "Sello de mano de infusión",
+  "desc": "Aumenta la eficiencia de carga de la Ranura posterior de todas las varitas en un int1%.",
+  "precio": 14
+ },
+ {
+  "id": 66,
+  "efecto": "marca",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "66",
+  "nombre": "Marca oscura",
+  "desc": "Un objeto aleatorio de la tienda del mercader es gratis.",
+  "precio": 21
+ },
+ {
+  "id": 68,
+  "efecto": "cofre_inf",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   30,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "68",
+  "nombre": "Cofre infinito",
+  "desc": "Cuando abras un cofre, habrá una probabilidad del int1% de generar otro.",
+  "precio": 22
+ },
+ {
+  "id": 71,
+  "efecto": "oido",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   160,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0.8,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "71",
+  "nombre": "Oído agudo",
+  "desc": "Cuando recibas DAÑO, la velocidad de movimiento aumenta de forma instantánea en un int1% y te vuelves invencible durante float1 segundos.",
+  "precio": 15
+ },
+ {
+  "id": 72,
+  "efecto": "multicolor",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   150,
+   50
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "72",
+  "nombre": "Capa multicolor",
+  "desc": "Los hechizos aplican al azar quemadura, congelación o ralentización (int1% de probabilidad).",
+  "precio": 50
+ },
+ {
+  "id": 74,
+  "efecto": "alas",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   30,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "74",
+  "nombre": "Alas invisibles",
+  "desc": "Al recibir daño, +int1% de velocidad de movimiento durante 10 segundos.",
+  "precio": 17
+ },
+ {
+  "id": 78,
+  "efecto": "espejo",
+  "max": 1,
+  "rareza": 3,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "78",
+  "nombre": "Espejo guardacorazón",
+  "desc": "Si tus PS están al máximo, la curación se convierte en escudo",
+  "precio": 98
+ },
+ {
+  "id": 79,
+  "efecto": "bolsa_valor",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   -1,
+   -1
+  ],
+  "int2": [
+   5,
+   5
+  ],
+  "int3": [
+   55,
+   55
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "79",
+  "nombre": "Bolsa de objetos de valor",
+  "desc": "Huecos de pociones int1\nMonedas +int3",
+  "precio": 17
+ },
+ {
+  "id": 81,
+  "efecto": "tonico",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   30,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "81",
+  "nombre": "Potenciador tónico",
+  "desc": "La curación de los altares +int1%.",
+  "precio": 21
+ },
+ {
+  "id": 82,
+  "efecto": "campana",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   30,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "82",
+  "nombre": "Campana de la suerte",
+  "desc": "Las monedas de eventos y desafíos +int1%.",
+  "precio": 23
+ },
+ {
+  "id": 84,
+  "efecto": "cinturon_pociones",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "84",
+  "nombre": "Cinturón de pociones",
+  "desc": "Límite de pociones +int1",
+  "precio": 25
+ },
+ {
+  "id": 901,
+  "efecto": "opciones_hech",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "901",
+  "nombre": "Oreja de conejo de la suerte",
+  "desc": "Opciones al elegir mejoras +int1 (solo hechizos).",
+  "precio": 17
+ },
+ {
+  "id": 902,
+  "efecto": "renovar",
+  "max": 3,
+  "rareza": 2,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "902",
+  "nombre": "Dado de ocho caras",
+  "desc": "Cada vez que eliges una mejora, puedes renovar las opciones int1 veces.",
+  "precio": 33
  }
 ]

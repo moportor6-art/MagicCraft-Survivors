@@ -7,7 +7,8 @@ var familias: Dictionary = {}        # familia -> [ids por nivel]
 var varitas: Dictionary = {}         # id -> datos
 var reliquias: Dictionary = {}       # id -> datos
 var enemigos: Dictionary = {}        # clave -> datos
-var pisos: Array = []                # mapas jugables (0.8): uno por bioma del original
+var pisos: Array = []
+var pociones: Dictionary = {}        # id -> datos (0.6)                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
 var mapa_id := 1
 var estrellas := 1
@@ -48,6 +49,10 @@ func _ready() -> void:
 	for r in _leer("res://data/reliquias.json"):
 		reliquias[int(r.id)] = r
 	enemigos = _leer("res://data/enemigos.json")
+	var pc: Variant = _leer("res://data/pociones.json")
+	if pc is Array:
+		for x in pc:
+			pociones[int(x.id)] = x
 	var ps: Variant = _leer("res://data/pisos.json")
 	pisos = ps if ps is Array else []
 	_cargar_progreso()
@@ -86,6 +91,9 @@ func icono_hechizo(id: int) -> Texture2D:
 func icono_varita(id: int) -> Texture2D:
 	var v: Dictionary = varitas.get(id, {})
 	return tex("res://assets/iconos/varitas/%s.png" % str(int(v.get("icon", id))))
+
+func icono_pocion(id: int) -> Texture2D:
+	return tex("res://assets/iconos/pociones/%d.png" % id)
 
 func icono_reliquia(id: int) -> Texture2D:
 	return tex("res://assets/iconos/reliquias/%d.png" % id)

@@ -1,0 +1,317 @@
+extends Control
+## Tienda del mercader (0.6): comprar hechizos, reliquias, pociones y ranuras con el oro de la partida;
+## vender y reciclar hechizos de la bolsa y varitas guardadas. Sin class_name (se carga con preload).
+
+signal cerrado
+
+var partida: Node
+var evento: Node
+var _items: Array = []         # {tipo, id, precio, vendido}
+var _pestana := "comprar"
+var _lista: GridContainer
+var _oro: Label
+var _renovar: Button
+var _renovaciones := 0
+var _vertical := false
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var vp := get_viewport().get_visible_rect().size
+	_vertical = vp.y > vp.x
+	var fondo := ColorRect.new()
+	fondo.color = Color(0.03, 0.01, 0.07, 0.82)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(fondo)
+	var m := MarginContainer.new()
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for k in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 18)
+	add_child(m)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	m.add_child(v)
+	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 12)
+	v.add_child(cab)
+	var retrato := TextureRect.new()
+	retrato.texture = Datos.tex("res://assets/npc/mercader.png")
+	retrato.custom_minimum_size = Vector2(90, 90)
+	retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cab.add_child(retrato)
+	var tv := VBoxContainer.new()
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(tv)
+	tv.add_child(_lbl("Mercader", 34, Color(1.0, 0.85, 0.45)))
+	tv.add_child(_lbl("«Todo tiene un precio, joven mago.»", 16, Color(0.8, 0.78, 0.9)))
+	_oro = _lbl("", 26, Color(1.0, 0.9, 0.4))
+	_oro.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cab.add_child(_oro)
+	var pest := HBoxContainer.new()
+	pest.add_theme_constant_override("separation", 8)
+	v.add_child(pest)
+	for p in [["comprar", "Comprar"], ["vender", "Vender y reciclar"]]:
+		var b := Button.new()
+		b.text = p[1]
+		b.custom_minimum_size = Vector2(220, 52)
+		b.add_theme_font_size_override("font_size", 20)
+		var clave: String = p[0]
+		b.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			_pestana = clave
+			_refrescar())
+		pest.add_child(b)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	_lista = GridContainer.new()
+	_lista.columns = 2 if _vertical else 4
+	_lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lista.add_theme_constant_override("h_separation", 10)
+	_lista.add_theme_constant_override("v_separation", 10)
+	sc.add_child(_lista)
+	var pie := HBoxContainer.new()
+	pie.add_theme_constant_override("separation", 10)
+	v.add_child(pie)
+	_renovar = Button.new()
+	_renovar.custom_minimum_size = Vector2(260, 64)
+	_renovar.add_theme_font_size_override("font_size", 20)
+	_renovar.pressed.connect(_renovar_tienda)
+	pie.add_child(_renovar)
+	var salir := Button.new()
+	salir.text = "Salir"
+	salir.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	salir.custom_minimum_size = Vector2(0, 64)
+	salir.add_theme_font_size_override("font_size", 26)
+	salir.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		cerrado.emit()
+		queue_free())
+	pie.add_child(salir)
+	# el surtido se guarda en el mercader: al volver a entrar sigue igual
+	if evento and evento.has_meta("surtido"):
+		_items = evento.get_meta("surtido")
+		_renovaciones = int(evento.get_meta("renovaciones", 0))
+	else:
+		_generar()
+	Sonido.efecto("SE_RewardShow", -8)
+	_refrescar()
+
+func _lbl(t: String, tam: int, c: Color = Color.WHITE) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_color", c)
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.02, 0.1))
+	l.add_theme_constant_override("outline_size", 6)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+func _generar() -> void:
+	_items.clear()
+	var nivel_max := 1 if partida.minuto() < 7.0 else (2 if partida.minuto() < 17.0 else 3)
+	var usados := {}
+	for i in 3:
+		var id: int = partida.hechizo_al_azar(randi_range(1, nivel_max))
+		if usados.has(id):
+			id = partida.hechizo_al_azar(randi_range(1, nivel_max))
+		usados[id] = true
+		var h: Dictionary = Datos.hechizos[id]
+		var pr := int(h.get("priceCoin", 0))
+		if pr <= 0:
+			pr = 6 * int(h.level)
+		_items.append({"tipo": "hechizo", "id": id, "precio": pr})
+	var rels: Array = []
+	for r in Datos.reliquias:
+		if int(partida.reliquias.get(r, 0)) < int(Datos.reliquias[r].max):
+			rels.append(r)
+	rels.shuffle()
+	for r in rels.slice(0, 2):
+		_items.append({"tipo": "reliquia", "id": r, "precio": int(Datos.reliquias[r].get("precio", 15))})
+	for i in 2:
+		var pid: int = partida._pocion_al_azar()
+		_items.append({"tipo": "pocion", "id": pid, "precio": int(Datos.pociones[pid].precio)})
+	_items.append({"tipo": "ranura", "id": 0, "precio": 30 + 15 * int(partida.get_meta("ranuras_tienda", 0))})
+	var mult := 0.7 if partida.descuento else 1.0
+	partida.descuento = false
+	for it in _items:
+		it.precio = maxi(1, int(round(float(it.precio) * mult)))
+		it["vendido"] = false
+	if partida.rel.has("marca"):
+		_items[randi() % _items.size()].precio = 0
+	_guardar()
+
+func _guardar() -> void:
+	if evento:
+		evento.set_meta("surtido", _items)
+		evento.set_meta("renovaciones", _renovaciones)
+
+func _coste_renovar() -> int:
+	return 3 + 2 * _renovaciones
+
+func _renovar_tienda() -> void:
+	if partida.oro < _coste_renovar():
+		return
+	partida.oro -= _coste_renovar()
+	_renovaciones += 1
+	Sonido.efecto("SE_UIClick")
+	_generar()
+	_refrescar()
+
+func _refrescar() -> void:
+	_oro.text = "● %d" % partida.oro
+	_renovar.text = "Renovar surtido (%d ●)" % _coste_renovar()
+	_renovar.visible = _pestana == "comprar"
+	_renovar.disabled = partida.oro < _coste_renovar()
+	for c in _lista.get_children():
+		c.queue_free()
+	if _pestana == "comprar":
+		for it in _items:
+			_lista.add_child(_tarjeta_compra(it))
+	else:
+		if partida.bolsa.is_empty() and partida.varitas_guardadas.is_empty():
+			_lista.add_child(_lbl("La bolsa está vacía. Aquí puedes vender o reciclar los hechizos de la bolsa y las varitas guardadas.", 18))
+		for i in partida.bolsa.size():
+			_lista.add_child(_tarjeta_venta_hechizo(i))
+		for i in partida.varitas_guardadas.size():
+			_lista.add_child(_tarjeta_venta_varita(i))
+
+func _info(it: Dictionary) -> Dictionary:
+	match str(it.tipo):
+		"hechizo":
+			var h: Dictionary = Datos.hechizos[int(it.id)]
+			return {"nombre": "%s %s" % [h.nombre, "★".repeat(int(h.level))], "desc": Datos.texto_con_valores(str(h.desc), h), "icono": Datos.icono_hechizo(int(it.id)), "color": Color(0.75, 0.5, 1.0)}
+		"reliquia":
+			var r: Dictionary = Datos.reliquias[int(it.id)]
+			var lv := int(partida.reliquias.get(int(it.id), 0)) + 1
+			return {"nombre": str(r.nombre) + (" Nv.%d" % lv if lv > 1 else ""), "desc": Datos.texto_con_valores(str(r.desc), r, lv), "icono": Datos.icono_reliquia(int(it.id)), "color": Color(1.0, 0.55, 0.45)}
+		"pocion":
+			var p: Dictionary = Datos.pociones[int(it.id)]
+			return {"nombre": str(p.nombre), "desc": Datos.texto_con_valores(str(p.desc), p), "icono": Datos.icono_pocion(int(it.id)), "color": Color(1.0, 0.45, 0.75)}
+	return {"nombre": "Ranura extra", "desc": "Todas tus varitas ganan una ranura.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
+
+func _caja(info: Dictionary) -> Array:
+	var p := PanelContainer.new()
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
+	st.set_corner_radius_all(12)
+	st.set_border_width_all(2)
+	st.border_color = info.color
+	st.content_margin_left = 10; st.content_margin_right = 10; st.content_margin_top = 8; st.content_margin_bottom = 8
+	p.add_theme_stylebox_override("panel", st)
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.custom_minimum_size = Vector2(0, 210)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	p.add_child(v)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	var ic := TextureRect.new()
+	ic.texture = info.icono
+	ic.custom_minimum_size = Vector2(56, 56)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.add_child(ic)
+	var n := _lbl(str(info.nombre), 18, info.color)
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(n)
+	var d := _lbl(str(info.desc), 14, Color(0.85, 0.82, 0.9))
+	d.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	d.custom_minimum_size = Vector2(160, 0)
+	v.add_child(d)
+	return [p, v]
+
+func _tarjeta_compra(it: Dictionary) -> Control:
+	var c := _caja(_info(it))
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(0, 48)
+	b.add_theme_font_size_override("font_size", 20)
+	if bool(it.vendido):
+		b.text = "Vendido"
+		b.disabled = true
+	else:
+		b.text = "Gratis" if int(it.precio) == 0 else "Comprar  %d ●" % int(it.precio)
+		b.disabled = partida.oro < int(it.precio)
+		b.pressed.connect(func(): _comprar(it))
+	c[1].add_child(b)
+	return c[0]
+
+func _comprar(it: Dictionary) -> void:
+	if bool(it.vendido) or partida.oro < int(it.precio):
+		return
+	partida.oro -= int(it.precio)
+	it.vendido = true
+	Sonido.efecto("SE_UILevelRewardPickSpell")
+	match str(it.tipo):
+		"hechizo": partida.guardar_hechizo(int(it.id))
+		"reliquia": partida.ganar_reliquia(int(it.id))
+		"pocion": partida.dar_pocion(int(it.id))
+		"ranura":
+			partida.set_meta("ranuras_tienda", int(partida.get_meta("ranuras_tienda", 0)) + 1)
+			for v in partida.varitas:
+				v.ranuras.append(0)
+				v.bloqueadas.append(false)
+			partida._recalcular_reliquias()
+	_guardar()
+	_refrescar()
+
+func precio_venta(id: int) -> int:
+	var h: Dictionary = Datos.hechizos[id]
+	var pr := int(h.get("priceCoin", 0))
+	if pr <= 0:
+		pr = 6 * int(h.level)
+	return maxi(1, pr / 2)
+
+func _tarjeta_venta_hechizo(i: int) -> Control:
+	var id: int = partida.bolsa[i]
+	var c := _caja(_info({"tipo": "hechizo", "id": id}))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	c[1].add_child(h)
+	var bv := Button.new()
+	bv.text = "Vender +%d ●" % precio_venta(id)
+	bv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bv.custom_minimum_size = Vector2(0, 46)
+	bv.add_theme_font_size_override("font_size", 16)
+	bv.pressed.connect(func():
+		if i < partida.bolsa.size() and partida.bolsa[i] == id:
+			partida.bolsa.remove_at(i)
+			partida.oro += precio_venta(id)
+			Sonido.efecto("SE_PickItem", -4)
+			_refrescar())
+	h.add_child(bv)
+	var br := Button.new()
+	br.text = "Reciclar 2 ●"
+	br.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	br.custom_minimum_size = Vector2(0, 46)
+	br.add_theme_font_size_override("font_size", 16)
+	br.disabled = partida.oro < 2
+	br.pressed.connect(func():
+		if partida.oro >= 2 and i < partida.bolsa.size() and partida.bolsa[i] == id:
+			partida.oro -= 2
+			partida.bolsa[i] = partida.hechizo_al_azar(int(Datos.hechizos[id].level), id)
+			Sonido.efecto("SE_UIClick")
+			_refrescar())
+	h.add_child(br)
+	return c[0]
+
+func _tarjeta_venta_varita(i: int) -> Control:
+	var w = partida.varitas_guardadas[i]
+	var c := _caja({"nombre": str(w.datos.get("nombre", "Varita")), "desc": "Varita guardada. Sus hechizos vuelven a la bolsa.", "icono": Datos.icono_varita(int(w.id)), "color": Color(0.5, 1.0, 0.6)})
+	var b := Button.new()
+	b.text = "Vender +10 ●"
+	b.custom_minimum_size = Vector2(0, 46)
+	b.add_theme_font_size_override("font_size", 18)
+	b.pressed.connect(func():
+		if i < partida.varitas_guardadas.size() and partida.varitas_guardadas[i] == w:
+			for s in w.ranuras + w.secundarias:
+				if int(s) != 0:
+					partida.bolsa.append(int(s))
+			partida.varitas_guardadas.remove_at(i)
+			partida.oro += 10
+			Sonido.efecto("SE_PickItem", -4)
+			_refrescar())
+	c[1].add_child(b)
+	return c[0]

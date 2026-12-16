@@ -20,6 +20,16 @@ var regen_ritmo := 0.0
 var armadura_pct := 0.0
 var absorber: Callable
 var esquiva_pct := 0.0
+# 0.6: escudo y efectos de reliquias/pociones
+var escudo := 0.0
+var dano_recibido_mult := 1.0
+var tope_dano := 0.0          # Yelmo de caballero (0 = sin tope)
+var semilla := 0.0            # Semilla de la avaricia: curación que falta absorber
+var semilla_premio := 0.0
+var espejo := false           # Espejo guardacorazón: curar con la vida llena da escudo
+var petrificado := 0.0
+signal curado(c: float)
+signal revivido
 var _anim: AnimatedSprite2D
 var _cuerpo: Node2D
 var _sombra: Sprite2D
@@ -76,6 +86,15 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 	if muerto:
 		return
 	direccion = entrada.limit_length(1.0)
+	if petrificado > 0.0:
+		# Poción petrificadora: inmune mientras no te muevas
+		petrificado -= delta
+		_anim.self_modulate = Color(0.6, 0.6, 0.65)
+		if direccion.length() > 0.1 or petrificado <= 0.0:
+			petrificado = 0.0
+			_anim.self_modulate = Color.WHITE
+		else:
+			return
 	position += direccion * velocidad * mult_vel * Datos.PX * delta
 	if direccion.length() > 0.1:
 		if absf(direccion.y) > 0.25:
@@ -102,12 +121,23 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 		vida = minf(regen_hasta, vida + regen_ritmo * delta)
 
 func recibir(dano: float) -> void:
-	if muerto or invencible > 0:
+	if muerto or invencible > 0 or petrificado > 0.0:
 		return
 	if esquiva_pct > 0 and randf() * 100.0 < esquiva_pct:
 		invencible = 0.25
 		return
-	dano *= (1.0 - armadura_pct / 100.0)
+	dano *= (1.0 - armadura_pct / 100.0) * dano_recibido_mult
+	if tope_dano > 0.0:
+		dano = minf(dano, tope_dano)
+	if escudo > 0.0:
+		var b := minf(escudo, dano)
+		escudo -= b
+		dano -= b
+		if dano <= 0.0:
+			invencible = 0.3
+			_anim.modulate = Color(0.6, 0.8, 1.3)
+			create_tween().tween_property(_anim, "modulate", Color.WHITE, 0.2)
+			return
 	if absorber.is_valid():
 		dano = absorber.call(dano)
 		if dano <= 0.0:
@@ -123,6 +153,7 @@ func recibir(dano: float) -> void:
 	if vida <= 0:
 		if revivir > 0:
 			revivir -= 1
+			revivido.emit()
 			vida = vida_max * revivir_pct / 100.0
 			invencible = 2.0
 			return
@@ -134,4 +165,19 @@ func recibir(dano: float) -> void:
 		murio.emit()
 
 func curar(c: float) -> void:
+	if c <= 0.0:
+		return
+	if semilla > 0.0:
+		var a := minf(semilla, c)
+		semilla -= a
+		c -= a
+		if semilla <= 0.0:
+			vida_max += semilla_premio
+			vida += semilla_premio
+	if espejo and vida >= vida_max:
+		escudo += c
+		return
+	var antes := vida
 	vida = minf(vida_max, vida + c)
+	if vida > antes:
+		curado.emit(vida - antes)

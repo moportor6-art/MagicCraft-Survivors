@@ -27,10 +27,10 @@ const RADIO_JOY := 90.0
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa"}
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "joystick": "libre"},
+	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "pociones": [0.5, 0.92, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "pociones": [0.2, 0.93, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -175,6 +175,18 @@ func _ready() -> void:
 	_jefe_bar.custom_minimum_size = Vector2(520, 16)
 	_jefe_box.add_child(_jefe_bar)
 	bj.add_child(_jefe_box)
+	# pociones (0.6): toca para beber
+	var bpo := _bloque("pociones", raiz)
+	bpo.custom_minimum_size = Vector2(4 * 70, 66)
+	bpo.mouse_filter = Control.MOUSE_FILTER_PASS
+	_pociones_box = HBoxContainer.new()
+	_pociones_box.add_theme_constant_override("separation", 6)
+	bpo.add_child(_pociones_box)
+	# escudo encima de la barra de vida
+	_escudo_bar = _barra(Color(0.55, 0.75, 1.0, 0.85), Color(0, 0, 0, 0))
+	_escudo_bar.position = Vector2(0, 32)
+	_escudo_bar.size = Vector2(260, 8)
+	be.add_child(_escudo_bar)
 	# minimapa (0.9): enemigos, élites, jefe y eventos alrededor del mago
 	var bm := _bloque("minimapa", raiz)
 	bm.custom_minimum_size = Vector2(150, 150)
@@ -205,6 +217,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func(): call_deferred("aplicar_perfil"))
 	call_deferred("aplicar_perfil")
 
+var _pociones_box: HBoxContainer
+var _escudo_bar: ProgressBar
+var _firma_pociones := ""
 var _minimapa: Control
 var _flechas: Control
 
@@ -312,6 +327,8 @@ func _input(ev: InputEvent) -> void:
 			return
 		if _rect_bloque("pausa").grow(10).has_point(ev.position):
 			return
+		if not partida.pociones.is_empty() and _rect_bloque("pociones").grow(6).has_point(ev.position):
+			return
 		var lado := str(perfil().get("joystick", "libre"))
 		var en_zona := true
 		if lado == "izquierda":
@@ -358,7 +375,11 @@ func _process(delta: float) -> void:
 	var j: Jugador = partida.jugador
 	_vida.max_value = j.vida_max
 	_vida.value = j.vida
-	_vida_txt.text = "%d / %d" % [ceili(j.vida), int(j.vida_max)]
+	_vida_txt.text = ("%d / %d" % [ceili(j.vida), int(j.vida_max)]) + (("  +%d" % ceili(j.escudo)) if j.escudo > 0.5 else "")
+	_escudo_bar.visible = j.escudo > 0.5
+	_escudo_bar.max_value = j.vida_max
+	_escudo_bar.value = minf(j.escudo, j.vida_max)
+	_refrescar_pociones()
 	_exp.max_value = partida.exp_siguiente
 	_exp.value = partida.exp
 	_nivel.text = "Nv. %d" % partida.nivel
@@ -377,6 +398,27 @@ func _process(delta: float) -> void:
 		partida.camara.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _sacudida
 	else:
 		partida.camara.offset = Vector2.ZERO
+
+func _refrescar_pociones() -> void:
+	var f := str(partida.pociones) + str(partida.pociones_max)
+	if f == _firma_pociones:
+		return
+	_firma_pociones = f
+	for c in _pociones_box.get_children():
+		c.queue_free()
+	for i in partida.pociones_max:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(64, 64)
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if i < partida.pociones.size():
+			b.icon = Datos.icono_pocion(partida.pociones[i])
+			var k: int = i
+			b.pressed.connect(func(): partida.usar_pocion(k))
+		else:
+			b.disabled = true
+			b.modulate = Color(1, 1, 1, 0.35)
+		_pociones_box.add_child(b)
 
 var _firma_varitas := ""
 func _refrescar_varitas() -> void:

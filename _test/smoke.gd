@@ -49,6 +49,14 @@ func _initialize() -> void:
 			for c in p.hud.get_children():
 				if not is_instance_valid(c) or c.is_queued_for_deletion():
 					continue
+				if c.has_signal("cerrado"):
+					for it in c._items:
+						if not it.vendido and p.oro >= int(it.precio):
+							c._comprar(it)
+							break
+					c.cerrado.emit()
+					c.queue_free()
+					break
 				if c.has_signal("elegido"):
 					var o: Array = c.opciones
 					var elegida: Dictionary = o[randi() % o.size()]
@@ -78,6 +86,8 @@ func _initialize() -> void:
 			await process_frame
 		if args.has("inmortal"):
 			p.jugador.vida = p.jugador.vida_max
+		if not p.pociones.is_empty() and int(p.tiempo * 30) % 600 == 7:
+			p.usar_pocion(0)
 		p._process(dt)
 		max_e = maxi(max_e, p.enemigos.size())
 		max_p = maxi(max_p, p.proyectiles.size())

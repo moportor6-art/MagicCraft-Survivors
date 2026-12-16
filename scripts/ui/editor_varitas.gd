@@ -275,7 +275,7 @@ func _guardar_varita(vi: int) -> void:
 func _equipar_guardada(gi: int) -> void:
 	var w: Varita = partida.varitas_guardadas[gi]
 	partida.varitas_guardadas.remove_at(gi)
-	if partida.varitas.size() >= int(Datos.b("jugador", "varitas_max", 3)):
+	if partida.varitas.size() >= partida.varitas_max():
 		var sale: Varita = partida.varitas.pop_back()
 		partida.varitas_guardadas.append(sale)
 	partida.varitas.append(w)

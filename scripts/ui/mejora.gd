@@ -6,6 +6,10 @@ signal elegido(opcion: Dictionary)
 var partida: Node
 var opciones: Array = []
 var es_cofre := false
+var _fila: BoxContainer
+var _vertical := false
+var _renovaciones := 0
+var _btn_renovar: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -31,15 +35,43 @@ func _ready() -> void:
 	caja.add_child(t)
 	var fila: BoxContainer = VBoxContainer.new() if vertical else HBoxContainer.new()
 	fila.alignment = BoxContainer.ALIGNMENT_CENTER
-	fila.add_theme_constant_override("separation", 16)
+	fila.add_theme_constant_override("separation", 16 if opciones.size() <= 3 else 10)
 	caja.add_child(fila)
-	for o in opciones:
-		fila.add_child(_tarjeta(o, vertical))
+	_fila = fila
+	_vertical = vertical
+	_poner_tarjetas()
+	# Dado de seis/ocho caras: renovar las opciones
+	_renovaciones = int(partida.rel.get("renovar", 0.0))
+	if _renovaciones > 0:
+		_btn_renovar = Button.new()
+		_btn_renovar.custom_minimum_size = Vector2(260, 60)
+		_btn_renovar.add_theme_font_size_override("font_size", 22)
+		_btn_renovar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_btn_renovar.pressed.connect(_renovar)
+		caja.add_child(_btn_renovar)
+		_btn_renovar.text = "Renovar opciones (%d)" % _renovaciones
 	Sonido.efecto("SE_RewardShow", -4)
+
+func _poner_tarjetas() -> void:
+	for c in _fila.get_children():
+		c.queue_free()
+	for o in opciones:
+		_fila.add_child(_tarjeta(o, _vertical))
+
+func _renovar() -> void:
+	if _renovaciones <= 0:
+		return
+	_renovaciones -= 1
+	Sonido.efecto("SE_UIClick")
+	opciones = partida.generar_opciones(es_cofre)
+	_poner_tarjetas()
+	_btn_renovar.text = "Renovar opciones (%d)" % _renovaciones
+	_btn_renovar.disabled = _renovaciones <= 0
 
 func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(620, 150) if vertical else Vector2(330, 360)
+	var ancho := 330.0 if opciones.size() <= 3 else (250.0 if opciones.size() == 4 else 200.0)
+	b.custom_minimum_size = Vector2(620, 150 if opciones.size() <= 3 else 120) if vertical else Vector2(ancho, 360)
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(0.13, 0.09, 0.2, 0.97)
 	st.set_corner_radius_all(14); st.set_border_width_all(3)
@@ -123,8 +155,11 @@ func _info(o: Dictionary) -> Dictionary:
 			var desc := "Ranuras %d · Maná %d · Recarga %.2f s" % [(w.ranuras as Array).size(), int(w.maxMP), float(w.coolDown)]
 			if str(w.get("desc", "")) != "":
 				desc += "\n" + Datos.texto_con_valores(str(w.desc), w)
-			var accion := "Varita nueva" if partida.varitas.size() < int(Datos.b("jugador", "varitas_max", 2)) else "Cambia tu segunda varita"
+			var accion := "Varita nueva" if partida.varitas.size() < partida.varitas_max() else "Se guarda (cámbiala en el editor)"
 			return {"nombre": str(w.nombre), "tipo": accion, "desc": desc, "icono": Datos.icono_varita(int(o.id)), "color": Color(0.5, 1.0, 0.6)}
+		"pocion":
+			var pc: Dictionary = Datos.pociones.get(int(o.id), {})
+			return {"nombre": str(pc.get("nombre", "Poción")), "tipo": "Poción · úsala desde el HUD", "desc": Datos.texto_con_valores(str(pc.get("desc", "")), pc), "icono": Datos.icono_pocion(int(o.id)), "color": Color(1.0, 0.45, 0.75)}
 		"ranura":
 			return {"nombre": "Ranura extra", "tipo": "Varita", "desc": "Todas tus varitas ganan una ranura para hechizos.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
 	return {"nombre": "Curación", "tipo": "", "desc": "Recupera el 30 % de la vida.", "icono": Datos.tex("res://assets/iconos/recursos/31.png"), "color": Color(1, 0.4, 0.4)}

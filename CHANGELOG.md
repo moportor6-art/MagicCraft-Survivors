@@ -1,5 +1,25 @@
 # Cambios
 
+## 0.9.1 — Reliquias, pociones, mercader y reciclaje (contenido de la 0.6, parche)
+
+Llega **por el actualizador** (se numera 0.9.1 porque el actualizador solo instala versiones más altas que la 0.9).
+
+**Reliquias: de 21 a 65 originales**, con nombre, icono, texto y valores del original y su efecto real. Nuevas: Botas de explorador, Talismán de concentración (lanzas más rápido quieto), Armadura ósea espiritual, Corona electrificada, Cola de hueso demoníaco, Duendecillo guardián (orbitan y paran balas), Atuendo de buscador, Hombreras óseas, Hombreras/Diadema/Túnica del Árbol guardián y Cáliz de buscador (cada minuto, en vez de "al entrar por una puerta"), Máscara de segadora, Tobillera carmesí, Pendientes de la fortuna y Oreja de conejo (más opciones), Barba de Merlín, Cinturón de curación, Elixir infinito, Grilletes mágicos, Corazón demoníaco, Gota estancada, Corona ósea, Dado de seis y de ocho caras (**botón Renovar** en las mejoras), Tesoro polvoriento, Pico de buscador, Semilla de la avaricia, Talismán de cazador (la cámara se aleja), Yelmo de caballero, Físico resistente, Ojo de la ira, Guantes finitos (chasquido cada minuto), Sello de mano de infusión, Marca oscura, Cofre infinito, Oído agudo, Capa multicolor, Alas invisibles, Espejo guardacorazón, Bolsa de objetos de valor, Potenciador tónico, Campana de la suerte y Cinturón de pociones.
+- Las reliquias que se repiten ahora **suman** (antes la última pisaba a la anterior) y el Reloj de arena ya no se recarga al subir de nivel.
+- **Escudo**: barra azul sobre la vida y "+N" en el texto; lo dan reliquias y pociones y se gasta antes que la vida.
+
+**Pociones (24 del original)**: 3 huecos en el HUD (bloque nuevo "Pociones", movible en el editor). Toca una para beberla. Salen de élites (30 %), de jefes (siempre), de cofres y del mercader. Si los huecos están llenos, la nueva se bebe sola. Incluye Sangre de hidra, Protectora, Reforja, Despertar, Midas, Descuento, Invisibilidad, Invencibilidad, Petrificadora, Agilidad, Cristal, Roja y Azul inestables, Riqueza, Reliquia, Sacrificio, Duplicadora, Poder de hechizo, Cofre del tesoro, Emergencia, Conversión, Crítica, Definitiva y Proliferativa.
+
+**Mercader** (minutos 3, 8, 13, 18, 23 y 28; se queda 2 minutos, con flecha y marca en el minimapa): retrato original. Acércate para abrir la tienda:
+- **Comprar**: 3 hechizos, 2 reliquias, 2 pociones y una ranura extra, con los precios originales. **Renovar surtido** (3 monedas, luego más caro).
+- **Vender y reciclar**: vende hechizos de la bolsa (mitad de su precio) y varitas guardadas (10 monedas; sus hechizos vuelven a la bolsa), o **recicla** un hechizo por otro al azar del mismo nivel (2 monedas).
+
+**Sin efecto en un survivor** (no se añaden): las reliquias de puertas, llaves, maldiciones permanentes, muros, salas especiales, vuelo, invisibilidad por no atacar, las de personajes y las de arpón; y las pociones de llaves, puertas, maldiciones y tamaño.
+
+**Pruebas**: `_test/reliquias.gd` da las 64 reliquias a la vez, bebe las 24 pociones y compra, vende y recicla en la tienda: sin errores. Bot de 30 minutos que compra en el mercader y bebe pociones: sin errores.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.9 — Enemigos, jefes y mapas originales (0.8 + 0.9, parche)
 
 Llega **por el actualizador**.

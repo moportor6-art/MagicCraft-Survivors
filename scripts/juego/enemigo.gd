@@ -515,6 +515,18 @@ func en_el_aire() -> bool:
 func recibir(d: float, dir: Vector2, critico: bool, mostrar: bool = true) -> void:
 	if not vivo or es_segador:
 		return
+	if partida and not es_jefe and dir != Vector2.ZERO:
+		var r: Dictionary = partida.rel
+		# Máscara de segadora: muerte instantánea; Capa multicolor: efecto elemental al azar
+		if r.has("segadora") and randf() * 100.0 < float(r.segadora):
+			d = maxf(d, vida)
+		if r.has("multicolor") and randf() * 100.0 < float(r.multicolor):
+			match randi() % 3:
+				0:
+					quemadura = 2.0
+					quemadura_dps = maxf(quemadura_dps, d * 0.3)
+				1: congelado = maxf(congelado, 0.8)
+				_: lento = maxf(lento, 2.0)
 	vida -= d
 	_golpe = 0.08
 	if dir != Vector2.ZERO and not es_jefe:

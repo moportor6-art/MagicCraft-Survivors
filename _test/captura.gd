@@ -49,6 +49,18 @@ func _initialize() -> void:
 		p._process(dt)
 		if int(p.tiempo * 30) % 90 == 0:
 			await process_frame
+	if args.has("pociones"):
+		for i in [1, 13, 29]:
+			p.dar_pocion(i)
+		p.jugador.vida_max = 80.0
+		p.jugador.vida = 50.0
+		p.jugador.escudo = 20.0
+		for i in 20: await process_frame
+	if args.has("tienda"):
+		p.oro = 90
+		p.bolsa.append_array([10011, 10141])
+		p.abrir_tienda(null)
+		for i in 6: await process_frame
 	if args.has("varitas"):
 		p.bolsa.append_array([10021, 30061, 10141])
 		var w = load("res://scripts/juego/varita.gd").new(1028)
