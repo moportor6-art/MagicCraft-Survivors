@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.10 — Audio y efectos originales (parche)
+
+**Música y ambiente**
+- Música original de cada capítulo en su mapa (Capítulos 1 a 5), música de jefe, **música de jefe final del capítulo 5** en los mapas 4 y 5, música del Segador (BGM_BossHide) y **música de la tienda** mientras compras al mercader.
+- **Sonido ambiente original de cada bioma** (Ambient_T3/T5/T6/T8) en bucle bajo la música; se apaga en el menú y sigue el volumen de la música.
+
+**Efectos visuales originales**
+- **Impactos animados del original por elemento**: cada hechizo, según su color, usa la animación de golpe de fuego, hielo, rayo, veneno, arcano o vacío (`10011_Hit_*`).
+- **Explosiones animadas originales** (`FallExplosion` en 8 colores) en los hechizos con área, en la muerte de élites y jefes y en la lluvia de golpes de los jefes.
+- Animación original de curación al beber una poción.
+- Con un tope de 70 efectos a la vez para no bajar los FPS en el móvil (prueba de estrés: 1,95 ms por cuadro de mediana).
+
+**Sonidos originales nuevos (25)**: pociones (soltar y beber), monedas, tienda (renovar), dados (renovar mejoras), Guantes finitos (chasquido), Reloj de arena (revivir), teletransporte, aviso de lluvia, portal de invocación y rugido de fase de los jefes, explosiones de muerte de élites y jefes, y la llegada del Segador.
+
+**Simplificado**: los hechizos en vuelo siguen usando brillos propios (en el original son sistemas de partículas de Unity, que no se pueden convertir tal cual); lo original son los impactos y las explosiones.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.9.2 — Interfaz con el estilo original (contenido de la 0.7, parche)
 
 - **Fuente del juego original (MiSans Medium)** en todo el juego, recortada a los caracteres del español (42 KB en vez de 7,8 MB).

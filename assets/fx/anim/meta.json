@@ -1,0 +1,116 @@
+{
+ "Hit_Fire": {
+  "frames": 13,
+  "cols": 8,
+  "w": 82,
+  "h": 93
+ },
+ "Hit_Frozen": {
+  "frames": 8,
+  "cols": 8,
+  "w": 91,
+  "h": 89
+ },
+ "Hit_Monster": {
+  "frames": 8,
+  "cols": 8,
+  "w": 117,
+  "h": 79
+ },
+ "Hit_Mucus": {
+  "frames": 8,
+  "cols": 8,
+  "w": 54,
+  "h": 106
+ },
+ "Hit_Player": {
+  "frames": 8,
+  "cols": 8,
+  "w": 99,
+  "h": 118
+ },
+ "Hit_Thunder": {
+  "frames": 8,
+  "cols": 8,
+  "w": 101,
+  "h": 91
+ },
+ "Hit_Venom": {
+  "frames": 8,
+  "cols": 8,
+  "w": 84,
+  "h": 118
+ },
+ "Hit_Void": {
+  "frames": 8,
+  "cols": 8,
+  "w": 91,
+  "h": 76
+ },
+ "FallExplosion_Blue": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 155
+ },
+ "FallExplosion_Cyan": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 119
+ },
+ "FallExplosion_Green": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 139
+ },
+ "FallExplosion_Orange": {
+  "frames": 21,
+  "cols": 8,
+  "w": 148,
+  "h": 160
+ },
+ "FallExplosion_Purple": {
+  "frames": 21,
+  "cols": 8,
+  "w": 156,
+  "h": 160
+ },
+ "FallExplosion_Red": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 155
+ },
+ "FallExplosion_Void": {
+  "frames": 22,
+  "cols": 8,
+  "w": 160,
+  "h": 160
+ },
+ "FallExplosion_Yellow": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 160
+ },
+ "Explosion": {
+  "frames": 21,
+  "cols": 8,
+  "w": 160,
+  "h": 160
+ },
+ "Recover": {
+  "frames": 37,
+  "cols": 8,
+  "w": 87,
+  "h": 113
+ },
+ "Trigger": {
+  "frames": 16,
+  "cols": 8,
+  "w": 131,
+  "h": 160
+ }
+}

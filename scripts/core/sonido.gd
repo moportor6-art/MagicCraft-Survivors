@@ -3,6 +3,7 @@ extends Node
 
 var _voces: Array[AudioStreamPlayer] = []
 var _musica: AudioStreamPlayer
+var _ambiente: AudioStreamPlayer
 var _cache: Dictionary = {}
 var _ultimo: Dictionary = {}
 var volumen_efectos := 0.0
@@ -19,6 +20,8 @@ func _ready() -> void:
 		_voces.append(p)
 	_musica = AudioStreamPlayer.new()
 	add_child(_musica)
+	_ambiente = AudioStreamPlayer.new()
+	add_child(_ambiente)
 
 func _stream(nombre: String) -> AudioStream:
 	if _cache.has(nombre):
@@ -56,9 +59,29 @@ func musica(nombre: String) -> void:
 	_musica.volume_db = volumen_musica
 	_musica.play()
 
+## Sonido ambiente original del bioma (bucle bajo la música). Vacío = sin ambiente.
+func ambiente(nombre: String) -> void:
+	if _ambiente == null:
+		return
+	var s := _stream(nombre) if nombre != "" else null
+	if s == null:
+		_ambiente.stop()
+		return
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = true
+	if _ambiente.stream == s and _ambiente.playing:
+		return
+	_ambiente.stream = s
+	_ambiente.volume_db = volumen_musica - 6.0
+	_ambiente.play()
+
 func ajustar_musica() -> void:
 	if _musica:
 		_musica.volume_db = volumen_musica
+	if _ambiente:
+		_ambiente.volume_db = volumen_musica - 6.0
 
 func parar_musica() -> void:
 	_musica.stop()
+	if _ambiente:
+		_ambiente.stop()

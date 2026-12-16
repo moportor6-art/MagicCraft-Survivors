@@ -426,7 +426,7 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 		e.quemadura = float(p.quemar_seg)
 		e.quemadura_dps = float(p.dano) * float(p.quemar) / 100.0
 	Sonido.efecto(str(p.sonido_impacto), -10, 0.06)
-	partida.chispa(e.position + Vector2(0, -e.radio * Datos.PX), _color)
+	partida.impacto(e.position + Vector2(0, -e.radio * Datos.PX), _color)
 
 func _zona_dps(delta: float, radio_m: float, atrae: bool) -> void:
 	_tick -= delta
@@ -446,6 +446,7 @@ func _zona_dps(delta: float, radio_m: float, atrae: bool) -> void:
 
 func _explotar(en: Vector2, radio_m: float) -> void:
 	partida.anillo(en, radio_m, _color)
+	partida.explosion(en, radio_m, _color)
 	Sonido.efecto(str(p.sonido_impacto), -6, 0.05)
 	for e: Enemigo in partida.enemigos_cerca(en, radio_m * Datos.PX + 40.0):
 		if e.vivo and e.position.distance_to(en) <= radio_m * Datos.PX + e.radio * Datos.PX:

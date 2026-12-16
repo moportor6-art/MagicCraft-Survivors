@@ -118,7 +118,9 @@ func _ready() -> void:
 	_capa_mundo.add_child(jugador)
 	jugador.murio.connect(_derrota)
 	jugador.absorber = _barrera
-	jugador.revivido.connect(func(): revivir_usados += 1)
+	jugador.revivido.connect(func():
+		revivir_usados += 1
+		Sonido.efecto("SE_Relic_Resurgence"))
 	jugador.danado.connect(func(_d):
 		_al_recibir_dano()
 		for v in varitas:
@@ -138,6 +140,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
 	Sonido.musica(musica_mapa())
+	Sonido.ambiente(str(mapa.get("ambiente", "")))
 
 func musica_mapa() -> String:
 	return str(mapa.get("musica", "BGM_Chapter1"))
@@ -361,6 +364,7 @@ func _spawns(delta: float) -> void:
 	if segador == null and _jefe_final != null and tiempo >= duracion + 120.0:
 		segador = _crear_enemigo("segador", _punto_borde(randf() * TAU), 1.0, false)
 		hud.aviso("¡Llega el Segador! Mata al jefe ya")
+		Sonido.efecto("SE_Boss10_Angry")
 		Sonido.musica("BGM_BossHide")
 
 func tipo_elite() -> String:
@@ -432,6 +436,9 @@ func enemigo_muerto(e: Enemigo) -> void:
 		_soltar("cofre", e.position, 1)
 		for i in 6:
 			_soltar("oro", e.position + Vector2.from_angle(i) * 30, 1)
+	if e.es_jefe or e.es_elite:
+		explosion(e.position, 2.5 if e.es_jefe else 1.4, Color(1.0, 0.4, 0.2))
+		Sonido.efecto("SE_Boss13Explosion_Big_01" if e.es_jefe else "SE_Boss13Explosion_Small_01", -4)
 	if e.es_jefe:
 		hud.jefe(null)
 		Sonido.musica(musica_mapa())
@@ -809,7 +816,7 @@ func _recoger(b: Dictionary) -> void:
 				Sonido.efecto("SE_LevelProgressBar", -2)
 		"oro":
 			oro += int(b.valor)
-			Sonido.efecto("SE_PickItem", -10, 0.03)
+			Sonido.efecto("SE_ItemPick_Coin", -10, 0.05)
 			if rel.has("atuendo") and jugador.vida < jugador.vida_max:
 				jugador.curar(float(b.valor))
 		"pocion":
@@ -1184,6 +1191,66 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 		tr.tween_callback(r.queue_free)
 
 # ---------------------------------------------------------------- efectos
+# ---------------------------------------------------------------- efectos originales (0.10)
+var _fx_meta: Dictionary = {}
+var _pool_anim: Array[Sprite2D] = []
+var _anim_activas := 0
+
+## Elemento según el color del hechizo: elige el impacto original (fuego, hielo, rayo, veneno, limo, vacío o arcano).
+func _elemento(c: Color) -> String:
+	if c.s < 0.25:
+		return "Void" if c.v < 0.45 else "Player"
+	var h := c.h * 360.0
+	if h < 40.0 or h >= 330.0:
+		return "Fire"
+	if h < 70.0:
+		return "Thunder"
+	if h < 160.0:
+		return "Venom"
+	if h < 250.0:
+		return "Frozen"
+	return "Player"
+
+const COLOR_EXPLOSION := {"Fire": "Orange", "Thunder": "Yellow", "Venom": "Green", "Frozen": "Cyan", "Player": "Purple", "Void": "Void"}
+
+## Reproduce una animación original (hoja de assets/fx/anim) en el mundo.
+func efecto_anim(nombre: String, pos: Vector2, tam_px: float, rot: float = 0.0) -> bool:
+	if _fx_meta.is_empty():
+		_fx_meta = Datos._leer("res://assets/fx/anim/meta.json")
+	var m: Dictionary = _fx_meta.get(nombre, {})
+	if m.is_empty() or _anim_activas > int(Datos.b("combate", "tope_efectos", 70)):
+		return false
+	var s: Sprite2D = _pool_anim.pop_back() if not _pool_anim.is_empty() else null
+	if s == null:
+		s = Sprite2D.new()
+		s.material = Datos.mat_suma
+		_capa_fx.add_child(s)
+	_anim_activas += 1
+	s.texture = Datos.tex("res://assets/fx/anim/%s.png" % nombre)
+	s.hframes = int(m.cols)
+	s.vframes = int(ceili(float(m.frames) / float(m.cols)))
+	s.frame = 0
+	s.visible = true
+	s.modulate = Color.WHITE
+	s.position = pos
+	s.rotation = rot
+	s.scale = Vector2.ONE * tam_px / maxf(float(m.w), float(m.h))
+	var n := int(m.frames)
+	var tw := s.create_tween()
+	tw.tween_property(s, "frame", n - 1, n / 30.0).from(0)
+	tw.tween_callback(func():
+		_anim_activas -= 1
+		s.visible = false
+		_pool_anim.append(s))
+	return true
+
+func impacto(pos: Vector2, color: Color, tam: float = 1.0) -> void:
+	if not efecto_anim("Hit_" + _elemento(color), pos, 70.0 * tam, randf() * TAU):
+		chispa(pos, color, tam)
+
+func explosion(pos: Vector2, radio_m: float, color: Color) -> void:
+	efecto_anim("FallExplosion_" + str(COLOR_EXPLOSION.get(_elemento(color), "Purple")), pos, radio_m * PX * 2.4)
+
 func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:
 	var s: Sprite2D = _pool_chispas.pop_back() if not _pool_chispas.is_empty() else null
 	if s == null:
@@ -1404,6 +1471,7 @@ func _reliquias_vivas(delta: float) -> void:
 			for e in l.slice(0, l.size() / 2):
 				e.recibir(e.vida + 1.0, Vector2.ZERO, false, false)
 			hud.aviso("¡Chasquido!")
+			Sonido.efecto("SE_Relic_FiniteGlove_Snap")
 			hud.sacudir(8.0)
 	# duendecillos guardianes: orbitan y borran las balas que tocan
 	var n := int(rel.get("duendes", 0))
@@ -1432,11 +1500,13 @@ func dar_pocion(id: int) -> void:
 		_efecto_pocion(id)
 		return
 	pociones.append(id)
-	Sonido.efecto("SE_PickItem", -6)
+	Sonido.efecto("SE_ItemDrop_Potion", -4)
 
 func usar_pocion(i: int) -> void:
 	if i < 0 or i >= pociones.size() or en_pausa or terminada:
 		return
+	Sonido.efecto("SE_PotionUseFinish", -2)
+	efecto_anim("Recover", jugador.position + Vector2(0, -30), 150.0)
 	var id := pociones[i]
 	pociones.remove_at(i)
 	_efecto_pocion(id)
@@ -1537,7 +1607,12 @@ func abrir_tienda(ev: Node) -> void:
 	t.partida = self
 	t.evento = ev
 	hud.add_child(t)
+	var musica_antes := Sonido._musica.stream
+	Sonido.musica("BGM_Store")
 	t.cerrado.connect(func():
+		if musica_antes:
+			Sonido._musica.stream = musica_antes
+			Sonido._musica.play()
 		tienda_abierta = false
 		en_pausa = false
 		_recalcular_reliquias())

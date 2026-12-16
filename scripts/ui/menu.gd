@@ -64,6 +64,7 @@ func _ready() -> void:
 	v.modulate = Color(1, 1, 1, 0.7)
 	c.add_child(v)
 	Sonido.musica("BGM_MainMenu")
+	Sonido.ambiente("")
 	Actualizador.confirmar_arranque()
 	if Actualizador.aviso_arranque != "":
 		_mostrar_aviso(Actualizador.aviso_arranque)

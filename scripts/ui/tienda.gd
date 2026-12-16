@@ -156,7 +156,7 @@ func _renovar_tienda() -> void:
 		return
 	partida.oro -= _coste_renovar()
 	_renovaciones += 1
-	Sonido.efecto("SE_UIClick")
+	Sonido.efecto("SE_StoreRefresh")
 	_generar()
 	_refrescar()
 

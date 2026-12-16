@@ -402,6 +402,7 @@ func _ia_fases(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vect
 		_spr.modulate = Color(1.0, 0.82 - fase * 0.12, 0.82 - fase * 0.15)
 		if partida:
 			partida.hud.aviso("¡Fase %d!" % (fase + 1))
+			Sonido.efecto("SE_Elite10_Roar1")
 			partida.hud.sacudir(10.0)
 			partida.onda_jefe(position, 3.0, 12 + fase * 6, dano_contacto * 0.6)
 	var rapidez := 1.0 + fase * 0.25
@@ -449,6 +450,7 @@ func _empezar_patron(objetivo: Vector2) -> void:
 			Sonido.efecto("SE_Boss1_Land", -4, 0.2)
 			partida.onda_jefe(position, 2.0, 14 + fase * 6, dano_contacto * 0.5)
 		"lluvia":
+			Sonido.efecto("SE_Boss13_Stage3AttackWarning", -4)
 			for i in 5 + fase * 3:
 				var p := objetivo + Vector2.from_angle(randf() * TAU) * randf_range(0.0, 4.0) * Datos.PX
 				if i == 0:
@@ -456,6 +458,7 @@ func _empezar_patron(objetivo: Vector2) -> void:
 				partida.anillo(p, 1.3, Color(1.0, 0.3, 0.3))
 				_lluvia.append({"pos": p, "t": 0.9 + i * 0.08})
 		"invocar":
+			Sonido.efecto("SE_Boss5_Portal", -4)
 			var ros: Array = Datos.mapa().get("roster", [])
 			for i in 3 + fase:
 				if ros.is_empty():
@@ -464,6 +467,7 @@ func _empezar_patron(objetivo: Vector2) -> void:
 				partida._crear_enemigo(k, position + Vector2.from_angle(randf() * TAU) * 2.0 * Datos.PX, 1.0 + partida.minuto() * 0.05, false)
 			partida.anillo(position, 2.5, Color(0.7, 0.4, 1.0))
 		"teleporte":
+			Sonido.efecto("SE_Boss15Teleport", -2)
 			var tw := create_tween()
 			tw.tween_property(_spr, "modulate:a", 0.0, 0.25)
 			tw.tween_callback(func():
@@ -504,7 +508,8 @@ func _lluvia_tick(delta: float) -> void:
 	for l in _lluvia:
 		l.t -= delta
 		if l.t <= 0:
-			partida.chispa(l.pos, Color(1.0, 0.45, 0.3), 2.5)
+			partida.explosion(l.pos, 1.3, Color(1.0, 0.35, 0.2))
+			Sonido.efecto("SE_Spell1012Explosion", -8, 0.08)
 			if (l.pos as Vector2).distance_to(partida.pos_jugador()) < 1.3 * Datos.PX:
 				partida.jugador.recibir(dano_contacto * 0.6)
 	_lluvia = _lluvia.filter(func(x): return x.t > 0)

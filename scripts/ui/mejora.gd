@@ -62,7 +62,7 @@ func _renovar() -> void:
 	if _renovaciones <= 0:
 		return
 	_renovaciones -= 1
-	Sonido.efecto("SE_UIClick")
+	Sonido.efecto("SE_Relic_Reroll")
 	opciones = partida.generar_opciones(es_cofre)
 	_poner_tarjetas()
 	_btn_renovar.text = "Renovar opciones (%d)" % _renovaciones
