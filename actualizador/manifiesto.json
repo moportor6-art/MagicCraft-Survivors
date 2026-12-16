@@ -1,13 +1,13 @@
 {
- "version": "0.10",
+ "version": "0.11",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Audio y efectos originales: música y ambiente por bioma, impactos y explosiones animadas, 25 sonidos",
+ "notas": "Personajes (12 conjuntos con aspecto, varita y reliquia), diamantes, mejoras, logros y Grimorio",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.10.pck",
-  "tam": 26347584,
-  "sha256": "74084d7e3820cc05e0423b4db709be2a27042c284232828f994f7b2e371b5763"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.11.pck",
+  "tam": 46372768,
+  "sha256": "0870b42749d8aecfc1ffe336c7c5e335a86f151b2370aef7139c0db927e64075"
  },
  "apk": {
   "version": "0.2",
