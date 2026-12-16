@@ -7,6 +7,8 @@ func _initialize() -> void:
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
 	await process_frame
 	for a in args:
+		if a.begins_with("modo="):
+			root.get_node("Datos").modo = a.substr(5)
 		if a.begins_with("pj="):
 			root.get_node("Datos").personaje_id = int(a.substr(3))
 		if a.begins_with("mapa="):
@@ -66,6 +68,9 @@ func _initialize() -> void:
 		p._process(dt)
 		if int(p.tiempo * 30) % 90 == 0:
 			await process_frame
+	if args.has("ceguera"):
+		p.ganar_maldicion(22)
+		p.ganar_maldicion(4)
 	if args.has("pociones"):
 		for i in [1, 13, 29]:
 			p.dar_pocion(i)

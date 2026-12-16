@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su a
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**versión actual: 0.13** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**versión actual: 0.14** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.

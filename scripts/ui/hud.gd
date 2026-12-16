@@ -26,6 +26,17 @@ var _apu_dedo := -1
 var _apu_origen := Vector2.ZERO
 var _btn_cambiar: Button
 
+var _oculto := false
+
+## Maldición "Desconcierto": oculta la vida y los recursos.
+func ocultar_estado(si: bool) -> void:
+	if si == _oculto:
+		return
+	_oculto = si
+	for k in ["estado", "datos"]:
+		if bloques.has(k):
+			bloques[k].visible = not si
+
 func apuntando() -> bool:
 	return _apu_dedo != -1
 var _sacudida := 0.0
@@ -693,6 +704,15 @@ func _abrir_pausa() -> void:
 		partida.cerrar_partida(false)
 		get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 	v.get_child(1).call_deferred("grab_focus")
+	if not partida.maldiciones.is_empty():
+		var lm: Array = []
+		for mid in partida.maldiciones:
+			lm.append("%s%s" % [str(Datos.maldiciones[mid].nombre), (" ×%d" % int(partida.maldiciones[mid])) if int(partida.maldiciones[mid]) > 1 else ""])
+		var tm := _texto(16)
+		tm.text = "Maldiciones: " + ", ".join(lm)
+		tm.add_theme_color_override("font_color", Color(1.0, 0.5, 0.6))
+		tm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(tm)
 
 func final(victoria: bool) -> void:
 	_soltar_joy()

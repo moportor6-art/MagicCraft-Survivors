@@ -110,8 +110,8 @@ func recalcular(rel: Dictionary) -> void:
 			"nairu": pasivos[c] = [float(h.float2), int(h.int1), float(h.damage)]
 			"ashir": pasivos[c] = float(h.damage)
 			"rompe_mov", "rompe_quieto", "rompe_tiempo", "rompe_lanzar": pasivos[c] = float(h.float1)
-	mp_max = (float(datos.get("maxMP", 50)) + extra_pm) * (1.0 + extra_pct / 100.0) * float(glob.get("pm_max", 1.0)) + float(rel.get("pm", 0))
-	mp_regen = (float(datos.get("mpRecovery", 10)) + extra_regen + float(rel.get("pm_regen", 0)) + float(glob.get("regen_suma", 0.0))) * regen_mult
+	mp_max = ((float(datos.get("maxMP", 50)) + extra_pm) * (1.0 + extra_pct / 100.0) * float(glob.get("pm_max", 1.0)) + float(rel.get("pm", 0))) * (1.0 + float(rel.get("pm_pct", 0.0)) / 100.0)
+	mp_regen = (float(datos.get("mpRecovery", 10)) + extra_regen + float(rel.get("pm_regen", 0)) + float(glob.get("regen_suma", 0.0))) * regen_mult * maxf(0.1, 1.0 + float(rel.get("pm_regen_pct", 0.0)) / 100.0)
 	if pasivos.has("transformador"):
 		pasivos["carga_extra"] = mp_regen * float(pasivos.transformador)
 		mp_regen = 0.0
@@ -407,7 +407,7 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 	var dano_pct := 100.0
 	var p := {
 		"hechizo": int(h.id), "familia": int(h.familia), "comp": str(h.comportamiento),
-		"velocidad": float(h.speed), "duracion": float(h.duration), "radio": float(h.radius),
+		"velocidad": float(h.speed) * float(rel.get("vel_proy", 1.0)), "duracion": float(h.duration), "radio": float(h.radius),
 		"empuje": float(h.knockback), "cantidad": int(h.shootCount), "abanico": float(h.angle),
 		"critico": float(h.criticalChance) + float(datos.get("criticalChance", 0)) + float(rel.get("critico", 0)),
 		"penetracion": 0, "rebotes": 0, "giro": 0.0, "orbita": 0.0, "orbita_radio": 0.0,

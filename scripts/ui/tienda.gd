@@ -135,6 +135,11 @@ func _generar() -> void:
 		var pid: int = partida._pocion_al_azar()
 		_items.append({"tipo": "pocion", "id": pid, "precio": int(Datos.pociones[pid].precio)})
 	_items.append({"tipo": "ranura", "id": 0, "precio": 30 + 15 * int(partida.get_meta("ranuras_tienda", 0))})
+	for i in int(partida.rel.get("tienda_menos", 0.0)):
+		if _items.size() > 2:
+			_items.remove_at(randi() % _items.size())
+	if not partida.maldiciones.is_empty():
+		_items.append({"tipo": "purificar", "id": 0, "precio": 25})
 	var mult := 0.7 if partida.descuento else 1.0
 	partida.descuento = false
 	for it in _items:
@@ -191,6 +196,9 @@ func _info(it: Dictionary) -> Dictionary:
 		"pocion":
 			var p: Dictionary = Datos.pociones[int(it.id)]
 			return {"nombre": str(p.nombre), "desc": Datos.texto_con_valores(str(p.desc), p), "icono": Datos.icono_pocion(int(it.id)), "color": Color(1.0, 0.45, 0.75)}
+	if str(it.tipo) == "purificar":
+		var ultima: int = partida.maldiciones.keys()[partida.maldiciones.size() - 1] if not partida.maldiciones.is_empty() else 0
+		return {"nombre": "Purificar maldición", "desc": ("Quita: " + str(Datos.maldiciones[ultima].nombre)) if ultima else "No tienes maldiciones.", "icono": Datos.icono_maldicion(ultima) if ultima else Datos.tex("res://assets/fx/glow1.png"), "color": Color(0.6, 1.0, 0.85)}
 	return {"nombre": "Ranura extra", "desc": "Todas tus varitas ganan una ranura.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
 
 func _caja(info: Dictionary) -> Array:
@@ -244,6 +252,7 @@ func _comprar(it: Dictionary) -> void:
 		"hechizo": partida.guardar_hechizo(int(it.id))
 		"reliquia": partida.ganar_reliquia(int(it.id))
 		"pocion": partida.dar_pocion(int(it.id))
+		"purificar": partida.purificar()
 		"ranura":
 			partida.set_meta("ranuras_tienda", int(partida.get_meta("ranuras_tienda", 0)) + 1)
 			for v in partida.varitas:

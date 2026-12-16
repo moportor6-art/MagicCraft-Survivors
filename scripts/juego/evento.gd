@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -36,6 +36,9 @@ func _ready() -> void:
 			_spr.modulate = Color(0.75, 0.45, 1.0)
 		"mercader":
 			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
+		"altar_maldito":
+			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
+			_spr.modulate = Color(1.0, 0.4, 0.55)
 	if _spr.texture:
 		var t := _spr.texture
 		_spr.scale = Vector2.ONE * ((2.2 if tipo == "mercader" else 1.6) * PX / maxf(t.get_width(), t.get_height()))
@@ -58,6 +61,7 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"altar_maldito": _lbl.text = "Altar maldito: una maldición por un cofre"
 		"mercader": _lbl.text = "Mercader (se va en %d s)" % ceili(tiempo_desafio)
 		"altar": _lbl.text = "Altar: quédate dentro"
 		"estatua": _lbl.text = "Estatua: %d ● por una bendición" % coste_estatua()
@@ -86,6 +90,11 @@ func actualizar(delta: float) -> bool:
 				_texto()
 				if tiempo_desafio <= 0.0:
 					_fin("El mercader se ha ido")
+		"altar_maldito":
+			if dentro:
+				partida.ganar_maldicion()
+				partida.cofres_pendientes += 1
+				_fin("Aceptas la maldición")
 		"altar":
 			progreso = clampf(progreso + (delta / 3.0 if dentro else -delta / 6.0), 0.0, 1.0)
 			if progreso >= 1.0:
@@ -104,8 +113,9 @@ func actualizar(delta: float) -> bool:
 				for i in 3:
 					partida._crear_enemigo(partida.tipo_elite(), position + Vector2.from_angle(TAU * i / 3.0) * 4.0 * PX, 1.0 + partida.minuto() * 0.1, true)
 				partida.cofres_pendientes += 2
-				partida.maldicion_t = 60.0
-				_fin("¡Maldición! Más enemigos durante 60 s")
+				partida.maldicion_t = 30.0
+				partida.ganar_maldicion()
+				_fin("¡Cofre maldito!")
 		"desafio":
 			if not activo and dentro:
 				activo = true

@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.14 — Maldiciones y dificultades originales (parche)
+
+**45 maldiciones originales** (`CurseConfig`), con su icono, nombre y texto, que se acumulan durante la partida:
+Recursos caducados, Secuaces sedientos de sangre, Espíritus vengativos, Desliz frenético, Espacio-tiempo inestable, Daño perpetuo, Rigidez, Atrofia muscular, Reflujo ácido, Fragilidad, Letargo, Proliferación salvaje, Moneda corroída, Centro de gravedad adelantado, Ceguera nocturna, Impaciencia, Supresión mágica, Lanzamiento ineficiente, Profanamiento, Sangre furiosa, Desconcierto, Mochila menguante, Alergia a pociones, Persecución explosiva, Desvanecimiento, Flaqueza, Reloj antiguo, Debilidad, Tienda letárgica, Miopía, Desaliño, **Caracol incansable**, Vieja herida, Impulso inverso, Vulnerabilidad, Compresión, Rencor hacia la riqueza, Rebelión, Complicado, Fricción nula, Marcha del mismo lado, Cofre mímico, Engaño, Plaga y No puedo contenerme.
+- Se consiguen en los **cofres malditos** (ahora dan una maldición además de los 2 cofres) y en el evento nuevo **Altar maldito** (aceptas una maldición a cambio de un cofre).
+- Se quitan con **Purificar maldición** en el mercader (25 monedas).
+- Las tienes a la vista en el menú de pausa.
+- Fuera (dependen de puertas, salas, llaves o textos): Puerta de niebla, Trampas mejoradas, Diamantes de baja pureza, Timidez, Puerta de espinas, Cerraduras complejas, Bolsa desgastada, Afasia, Grilletes, Apuesta sombría, Disipación mágica, Degeneración neural, Monstruo escurridizo y Olvidé la llave.
+
+**Modos Difícil y Pesadilla del original** (pantalla de mapa, además de las ★):
+- **Difícil**: casi todos los enemigos se cambian por su **versión reforzada original** (`MultiDifficultyConfig`: arte, vida y velocidad propios; 80 variantes), élites y jefes +25 % de vida y ×1,5 diamantes.
+- **Pesadilla**: versiones de pesadilla, élites y jefes +60 %, empiezas con una maldición y ×2 diamantes.
+
+**Pruebas**: `_test/maldiciones.gd` pone las 45 maldiciones a la vez en Pesadilla durante 4 minutos y las purifica todas; bot de 30 minutos en Difícil: sin errores.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.13 — Controles avanzados en Android (parche)
 
 - **Apuntado manual** (Opciones → Gráficos → "Apuntado manual"): la mitad izquierda de la pantalla mueve y la derecha es un **segundo joystick para apuntar**. Mientras lo mantienes, todas las varitas disparan al enemigo más cercano dentro de un cono hacia donde apuntas; al soltarlo vuelven a apuntar solas.

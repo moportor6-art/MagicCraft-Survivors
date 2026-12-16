@@ -11,7 +11,10 @@ var pisos: Array = []
 var pociones: Dictionary = {}        # id -> datos (0.6)
 var personajes: Array = []           # conjuntos del original (0.11)
 var logros: Array = []
-var personaje_id := 1                # mapas jugables (0.8): uno por bioma del original
+var personaje_id := 1
+var maldiciones: Dictionary = {}     # id -> datos (0.14)
+var modo := "normal"                 # normal / dificil / pesadilla (0.14)
+const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
 var mapa_id := 1
 var estrellas := 1
@@ -67,6 +70,10 @@ func _ready() -> void:
 	if pc is Array:
 		for x in pc:
 			pociones[int(x.id)] = x
+	var md: Variant = _leer("res://data/maldiciones.json")
+	if md is Array:
+		for x in md:
+			maldiciones[int(x.id)] = x
 	var pj: Variant = _leer("res://data/personajes.json")
 	personajes = pj if pj is Array else []
 	var lg: Variant = _leer("res://data/logros.json")
@@ -110,6 +117,9 @@ func icono_hechizo(id: int) -> Texture2D:
 func icono_varita(id: int) -> Texture2D:
 	var v: Dictionary = varitas.get(id, {})
 	return tex("res://assets/iconos/varitas/%s.png" % str(int(v.get("icon", id))))
+
+func icono_maldicion(id: int) -> Texture2D:
+	return tex("res://assets/iconos/maldiciones/%d.png" % id)
 
 func icono_pocion(id: int) -> Texture2D:
 	return tex("res://assets/iconos/pociones/%d.png" % id)
@@ -256,6 +266,7 @@ func _cargar_progreso_desde_memoria() -> void:
 	if not progreso.has("diamantes"):
 		progreso["diamantes"] = 0
 	personaje_id = int(progreso.get("ultimo_personaje", 1))
+	modo = str(progreso.get("ultimo_modo", "normal"))
 	if not pj_desbloqueado(personaje_id):
 		personaje_id = 1
 	mapa_id = int(progreso.get("ultimo_mapa", 1))
@@ -265,6 +276,7 @@ func guardar_progreso() -> void:
 	progreso["ultimo_mapa"] = mapa_id
 	progreso["ultimas_estrellas"] = estrellas
 	progreso["ultimo_personaje"] = personaje_id
+	progreso["ultimo_modo"] = modo
 	# respaldo automático del guardado anterior
 	if FileAccess.file_exists(ARCHIVO_PROGRESO):
 		DirAccess.copy_absolute(ARCHIVO_PROGRESO, ARCHIVO_PROGRESO + ".bak")

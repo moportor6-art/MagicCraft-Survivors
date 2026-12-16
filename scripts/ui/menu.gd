@@ -57,6 +57,7 @@ func _ready() -> void:
 				Datos.estrellas = int(dd.estrellas)
 				Datos.personaje_id = int(dd.personaje)
 				Datos.desafios = dd.get("desafios", {})
+				Datos.modo = str(dd.get("modo", "normal"))
 				Datos.partida_a_cargar = dd
 				DirAccess.remove_absolute(Datos.ruta_partida())
 				get_tree().change_scene_to_file("res://escenas/partida.tscn"))

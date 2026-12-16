@@ -16,6 +16,7 @@ var _desc: Label
 var _fondo: TextureRect
 var _pj: Label
 var _misiones: Label
+var _modos: Array[Button] = []
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -124,6 +125,24 @@ func _ready() -> void:
 		_dif.append(bd)
 	_desc = _lbl("", 18)
 	v.add_child(_desc)
+	v.add_child(_lbl("Modo del original", 24))
+	var hm := HBoxContainer.new()
+	hm.alignment = BoxContainer.ALIGNMENT_CENTER
+	hm.add_theme_constant_override("separation", 8)
+	v.add_child(hm)
+	for mk in ["normal", "dificil", "pesadilla"]:
+		var bm := Button.new()
+		bm.text = str(Datos.MODOS[mk][0])
+		bm.toggle_mode = true
+		bm.custom_minimum_size = Vector2(170, 56)
+		bm.add_theme_font_size_override("font_size", 20)
+		var clave: String = mk
+		bm.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			Datos.modo = clave
+			_refrescar())
+		hm.add_child(bm)
+		_modos.append(bm)
 	v.add_child(_lbl("Desafíos (+25 % de diamantes cada uno)", 24))
 	var fd := HFlowContainer.new()
 	fd.add_theme_constant_override("h_separation", 8)
@@ -196,6 +215,10 @@ func _refrescar() -> void:
 	for i in _dif.size():
 		_dif[i].button_pressed = i + 1 == Datos.estrellas
 	_desc.text = DESC_DIF[clampi(Datos.estrellas, 1, 5) - 1]
+	var mks := ["normal", "dificil", "pesadilla"]
+	for i in _modos.size():
+		_modos[i].button_pressed = mks[i] == Datos.modo
+	_desc.text += "\n" + {"normal": "Normal: enemigos del original.", "dificil": "Difícil: casi todos los enemigos son su versión reforzada; élites y jefes +25 % de vida; ×1,5 diamantes.", "pesadilla": "Pesadilla: versiones de pesadilla, élites y jefes +60 %, empiezas con una maldición; ×2 diamantes."}[Datos.modo]
 	var lm: Array = []
 	for mi in Datos.misiones(Datos.mapa_id):
 		lm.append("%s %s (+%d ◆)" % ["✓" if Datos.mision_hecha(str(mi.id)) else "·", str(mi.texto), int(mi.premio)])

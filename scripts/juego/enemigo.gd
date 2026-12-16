@@ -75,7 +75,11 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	radio = _tam * 0.38
 	dano_contacto = float(Datos.b("enemigos", "dano_contacto_jefe" if es_jefe else ("dano_contacto_elite" if es_elite else "dano_contacto"), 5)) * Datos.dif("dano")
 	if es_segador:
-		dano_contacto = 9999.0
+		dano_contacto = 9999.0 if k != "caracol" else 12.0
+	if es_elite or es_jefe:
+		vida_max *= float(Datos.MODOS.get(Datos.modo, [0, 1.0])[1])
+	if partida and partida.rel.has("sangre_furiosa"):
+		set_meta("regen", float(partida.rel.sangre_furiosa))
 	if d.has("hoja"):
 		_cargar_hoja(str(d.hoja))
 	else:
@@ -193,6 +197,10 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 	var dist := hacia.length()
 	var dir := hacia / maxf(dist, 0.001)
 	var v := velocidad * Datos.PX
+	if partida and partida.rel.has("enemigo_vel"):
+		v *= 1.0 + float(partida.rel.enemigo_vel) / 100.0
+	if has_meta("regen") and vida < vida_max:
+		vida = minf(vida_max, vida + float(get_meta("regen")) * delta)
 	var mov := Vector2.ZERO
 	match ia:
 		"caminar", "rapido":
@@ -217,8 +225,9 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 		"jefe_fases":
 			mov = _ia_fases(delta, dir, dist, v, objetivo)
 		"segador":
-			# acelera sin parar y atraviesa todo
-			velocidad += delta * 0.08
+			# acelera sin parar y atraviesa todo (el caracol de la maldición no)
+			if clave != "caracol":
+				velocidad += delta * 0.08
 			mov = dir * v
 			_spr.rotation = sin(_t * 3.0) * 0.15
 			_altura = 10.0 + sin(_t * 2.5) * 6.0
@@ -524,6 +533,8 @@ func recibir(d: float, dir: Vector2, critico: bool, mostrar: bool = true) -> voi
 	if partida and not es_jefe and dir != Vector2.ZERO:
 		var r: Dictionary = partida.rel
 		# Máscara de segadora: muerte instantánea; Capa multicolor: efecto elemental al azar
+		if r.has("complicado"):
+			d *= maxf(0.1, 1.0 - float(r.complicado) / 100.0)
 		if r.has("segadora") and randf() * 100.0 < float(r.segadora):
 			d = maxf(d, vida)
 		if r.has("multicolor") and randf() * 100.0 < float(r.multicolor):

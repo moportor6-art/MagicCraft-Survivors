@@ -1,0 +1,902 @@
+[
+ {
+  "id": 1,
+  "efecto": "caducar",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   10,
+   0
+  ],
+  "nombre": "Recursos caducados",
+  "desc": "Los recursos desaparecerán si no se recogen en float1 seg."
+ },
+ {
+  "id": 4,
+  "efecto": "enemigo_vel",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Secuaces sedientos de sangre",
+  "desc": "La velocidad de los enemigos aumenta en un int1%."
+ },
+ {
+  "id": 5,
+  "efecto": "espiritus",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   6,
+   6
+  ],
+  "nombre": "Espíritus vengativos",
+  "desc": "Cuando un enemigo muere, hay un int1% de probabilidad de que salga un espíritu que te persigue durante float1 seg."
+ },
+ {
+  "id": 6,
+  "efecto": "desliz",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Desliz frenético",
+  "desc": "Pierdes int1 moneda(s) al recibir DAÑO."
+ },
+ {
+  "id": 7,
+  "efecto": "inestable",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Espacio-tiempo inestable",
+  "desc": "Cuando recibas DAÑO, serás teletransportado a una posición aleatoria."
+ },
+ {
+  "id": 8,
+  "efecto": "perpetuo",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Daño perpetuo",
+  "desc": "Cuando recibas DAÑO, hay un int1% de probabilidades de que también se reduzcan tus PS totales."
+ },
+ {
+  "id": 9,
+  "efecto": "rigidez",
+  "max": 10,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   1
+  ],
+  "nombre": "Rigidez",
+  "desc": "Incapaz de atacar en float1 seg. tras recibir DAÑO."
+ },
+ {
+  "id": 11,
+  "efecto": "atrofia",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   12,
+   8
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Atrofia muscular",
+  "desc": "Velocidad de movimiento -int1%."
+ },
+ {
+  "id": 13,
+  "efecto": "reflujo",
+  "max": 9,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Reflujo ácido",
+  "desc": "La velocidad de los proyectiles de hechizos se reduce en un int1%."
+ },
+ {
+  "id": 14,
+  "efecto": "fragilidad",
+  "max": 9,
+  "rareza": 1,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Fragilidad",
+  "desc": "Se reduce todo el DAÑO infligido en un int1%."
+ },
+ {
+  "id": 15,
+  "efecto": "letargo",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Letargo",
+  "desc": "Incrementa el intervalo de lanzamiento de hechizos y de la recarga de las varitas en un int1%."
+ },
+ {
+  "id": 19,
+  "efecto": "proliferacion",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Proliferación salvaje",
+  "desc": "Hay un int1% de probabilidades de encontrar el doble de enemigos, excluyendo jefes."
+ },
+ {
+  "id": 20,
+  "efecto": "corroida",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   50,
+   50
+  ],
+  "int2": [
+   1,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Moneda corroída",
+  "desc": "Hay un int1% de probabilidades de recibir int2 de DAÑO cuando recoges monedas o diamantes."
+ },
+ {
+  "id": 21,
+  "efecto": "empuje_inv",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Centro de gravedad adelantado",
+  "desc": "El empuje de los hechizos se invierte."
+ },
+ {
+  "id": 22,
+  "efecto": "ceguera",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Ceguera nocturna",
+  "desc": "Tu campo de visión se oscurece."
+ },
+ {
+  "id": 23,
+  "efecto": "impaciencia",
+  "max": 6,
+  "rareza": 1,
+  "int1": [
+   15,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Impaciencia",
+  "desc": "La regeneración de PM se reduce en un int1%."
+ },
+ {
+  "id": 24,
+  "efecto": "supresion",
+  "max": 9,
+  "rareza": 1,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Supresión mágica",
+  "desc": "Se reducen los PM totales en un int1%."
+ },
+ {
+  "id": 25,
+  "efecto": "ineficiente",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   115,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Lanzamiento ineficiente",
+  "desc": "Coste de PM ×int1%."
+ },
+ {
+  "id": 27,
+  "efecto": "profanamiento",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Profanamiento",
+  "desc": "Reliquias a escoger: -int1."
+ },
+ {
+  "id": 28,
+  "efecto": "sangre_furiosa",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   5,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Sangre furiosa",
+  "desc": "Regeneración de PS de enemigos: +int1."
+ },
+ {
+  "id": 29,
+  "efecto": "desconcierto",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Desconcierto",
+  "desc": "No ves tu vida ni tus recursos en el HUD."
+ },
+ {
+  "id": 35,
+  "efecto": "mochila",
+  "max": 7,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Mochila menguante",
+  "desc": "Huecos de pociones: -int1."
+ },
+ {
+  "id": 36,
+  "efecto": "alergia",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   4,
+   4
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Alergia a pociones",
+  "desc": "Reduce los PS en int1 cada vez que se utiliza una poción."
+ },
+ {
+  "id": 37,
+  "efecto": "bombas",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   80,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   15,
+   40
+  ],
+  "nombre": "Persecución explosiva",
+  "desc": "Cada 15 segundos cae una bomba cerca de ti."
+ },
+ {
+  "id": 38,
+  "efecto": "desvanecimiento",
+  "max": 5,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Desvanecimiento",
+  "desc": "Elimina una reliquia de forma aleatoria. La maldición se disipa después."
+ },
+ {
+  "id": 39,
+  "efecto": "flaqueza",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Flaqueza",
+  "desc": "PS totales: -int1"
+ },
+ {
+  "id": 41,
+  "efecto": "reloj",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   3,
+   0
+  ],
+  "nombre": "Reloj antiguo",
+  "desc": "Cada 10 segundos vuelves a donde estabas hace float1 seg."
+ },
+ {
+  "id": 43,
+  "efecto": "debilidad",
+  "max": 10,
+  "rareza": 1,
+  "int1": [
+   -10,
+   -10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Debilidad",
+  "desc": "Probabilidad de CRÍT. de todo tipo de DAÑO: int1%."
+ },
+ {
+  "id": 44,
+  "efecto": "tienda_letargica",
+  "max": 3,
+  "rareza": 1,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Tienda letárgica",
+  "desc": "Objetos disponibles en tiendas: -int1."
+ },
+ {
+  "id": 45,
+  "efecto": "miopia",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Miopía",
+  "desc": "Dispersión: +int1."
+ },
+ {
+  "id": 46,
+  "efecto": "desalino",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   2,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Desaliño",
+  "desc": "Límite de invocaciones ÷int1."
+ },
+ {
+  "id": 47,
+  "efecto": "caracol",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Caracol incansable",
+  "desc": "Un lentísimo caracol te perseguirá eternamente y no puede ser asesinado."
+ },
+ {
+  "id": 48,
+  "efecto": "vieja_herida",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Vieja herida",
+  "desc": "Esta maldición no tiene efecto, pero recibes int1 de daño al eliminarla."
+ },
+ {
+  "id": 49,
+  "efecto": "empuje_inv",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Impulso inverso",
+  "desc": "Retroceso invertido de los hechizos."
+ },
+ {
+  "id": 50,
+  "efecto": "vulnerabilidad",
+  "max": 5,
+  "rareza": 2,
+  "int1": [
+   20,
+   15
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Vulnerabilidad",
+  "desc": "Incrementa el DAÑO recibido en un int1%."
+ },
+ {
+  "id": 51,
+  "efecto": "compresion",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   15,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Compresión",
+  "desc": "Disminuye el radio de efecto de hechizos y reliquias en un int1%."
+ },
+ {
+  "id": 52,
+  "efecto": "rencor",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   10,
+   0
+  ],
+  "int2": [
+   1,
+   1
+  ],
+  "float1": [
+   50,
+   0
+  ],
+  "nombre": "Rencor hacia la riqueza",
+  "desc": "Por cada int1 monedas que tengas, el daño recibido se incrementa en un int2% hasta un float1%."
+ },
+ {
+  "id": 53,
+  "efecto": "rebelion",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Rebelión",
+  "desc": "Lanzamiento de hechizos invertido."
+ },
+ {
+  "id": 54,
+  "efecto": "complicado",
+  "max": 5,
+  "rareza": 1,
+  "int1": [
+   10,
+   10
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Complicado",
+  "desc": "Reduce el daño que reciben los enemigos en un int1%."
+ },
+ {
+  "id": 56,
+  "efecto": "friccion",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0.15,
+   0
+  ],
+  "nombre": "Fricción nula",
+  "desc": "No puedes detenerte y siempre te mueves a una velocidad baja."
+ },
+ {
+  "id": 57,
+  "efecto": "diagonal",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Marcha del mismo lado",
+  "desc": "Solo puedes lanzar hechizos en cuatro direcciones diagonales."
+ },
+ {
+  "id": 59,
+  "efecto": "mimico",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0.25,
+   0
+  ],
+  "nombre": "Cofre mímico",
+  "desc": "¡Los cofres tienen una probabilidad de abrir sus fauces!"
+ },
+ {
+  "id": 60,
+  "efecto": "engano",
+  "max": 1,
+  "rareza": 1,
+  "int1": [
+   20,
+   20
+  ],
+  "int2": [
+   -30,
+   -30
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Engaño",
+  "desc": "Todo el daño +int1% con PS al máximo.\nTodo el daño int2% si los PS no están al máximo."
+ },
+ {
+  "id": 62,
+  "efecto": "plaga",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "Plaga",
+  "desc": "Las invocaciones aparecen con solo int1 PS"
+ },
+ {
+  "id": 63,
+  "efecto": "no_contenerme",
+  "max": 1,
+  "rareza": 2,
+  "int1": [
+   1,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "nombre": "No puedo contenerme",
+  "desc": "Reduce en int1 las opciones de recompensa de hechizo"
+ }
+]

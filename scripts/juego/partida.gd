@@ -100,6 +100,14 @@ var _pj_t2 := 0.0
 var _boti_cuenta := 0
 var _segador_t := 0.0
 var resumen_meta: Dictionary = {}
+# 0.14: maldiciones (id -> acumulaciones)
+var maldiciones: Dictionary = {}
+var _rigidez_t := 0.0
+var _bomba_t := 15.0
+var _reloj_t := 10.0
+var _hist_pos: Array = []
+var _ultima_dir := Vector2.RIGHT
+var _ceguera: ColorRect
 var _cerrada := false
 
 func _ready() -> void:
@@ -168,6 +176,8 @@ func _ready() -> void:
 	add_child(hud)
 	if Datos.desafios.get("contrarreloj", false):
 		duracion = 900.0
+	if Datos.modo == "pesadilla" and Datos.partida_a_cargar.is_empty():
+		ganar_maldicion()
 	if not Datos.partida_a_cargar.is_empty():
 		cargar_estado(Datos.partida_a_cargar)
 		Datos.partida_a_cargar = {}
@@ -209,6 +219,8 @@ func _process(delta: float) -> void:
 	elif not Input.get_connected_joypads().is_empty() and hud and not hud.apuntando():
 		apuntado_manual = Vector2.ZERO
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if rel.has("m_friccion") and entrada == Vector2.ZERO and kb == Vector2.ZERO:
+		entrada = _ultima_dir * 0.35
 	if kb.length() > 0.1:
 		entrada = kb
 	jugador.mover(delta, entrada, mult_velocidad())
@@ -377,7 +389,9 @@ func _spawns(delta: float) -> void:
 					break
 			if elegido == "":
 				elegido = tipos.keys()[0]
-			_crear_enemigo(elegido, _punto_borde(ang + randf_range(-0.4, 0.4)), 1.0, false)
+			_crear_enemigo(variante(elegido), _punto_borde(ang + randf_range(-0.4, 0.4)), 1.0, false)
+			if rel.has("m_proliferacion") and randf() * 100.0 < float(rel.m_proliferacion[0]):
+				_crear_enemigo(variante(elegido), _punto_borde(ang + randf_range(-0.4, 0.4)), 1.0, false)
 	var desde := float(Datos.b("partida", "minuto_elites_desde", 5))
 	if minuto() >= desde:
 		_elite_t -= delta
@@ -418,6 +432,15 @@ func tipo_elite() -> String:
 	if l.is_empty():
 		return str(Datos.b("enemigos", "elite_tipo", "gusano"))
 	return str(l[randi() % l.size()])
+
+## Modo Difícil / Pesadilla: los enemigos normales se cambian por su versión reforzada del original.
+func variante(k: String) -> String:
+	if Datos.modo == "normal":
+		return k
+	var nk := k + "_" + Datos.modo
+	if Datos.enemigos.has(nk) and randf() < float(Datos.enemigos[nk].get("prob", 0.8)):
+		return nk
+	return k
 
 func _punto_borde(ang: float) -> Vector2:
 	var s := get_viewport_rect().size / camara.zoom
@@ -527,7 +550,9 @@ func _varitas(delta: float) -> void:
 				var cono := _objetivo_cono(apuntado_manual, alcance)
 				if cono != null:
 					obj = cono
-		var dv := delta
+		var dv := delta / (1.0 + float(rel.get("letargo", 0.0)) / 100.0)
+		if _rigidez_t > 0.0:
+			dv = 0.0
 		if rel.has("quieto"):
 			dv *= 1.0 + float(rel.quieto) / 100.0 * clampf(_quieto_t / 1.5, 0.0, 1.0)
 		if despertar_t > 0.0:
@@ -693,8 +718,12 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 		desde = obj.position - (obj.position - desde).normalized() * 0.9 * PX
 	var apunta := obj.position + Vector2(0, -obj.radio * PX)
 	var base := (apunta - desde).angle()
-	if d.get("invertir", false):
+	if d.get("invertir", false) or rel.has("rebelion"):
 		base += PI
+	if rel.has("diagonal"):
+		base = (floorf(base / (PI / 2.0)) + 0.5) * (PI / 2.0)
+	if rel.has("dispersion"):
+		base += deg_to_rad(randf_range(-0.5, 0.5) * float(rel.dispersion))
 	var n := int(d.cantidad)
 	var abanico := float(d.abanico)
 	var disp := float(d.angulo_extra) + float(Datos.b("varita", "dispersion_base", 4.0))
@@ -723,10 +752,11 @@ func _invocar(d: Dictionary) -> void:
 	Sonido.efecto(str(d.sonido), -6, 0.1)
 	# máximo 3 por tipo de invocación (se va la más antigua) y 12 en total
 	var mult_inv := maxi(1, int(rel.get("inv_mult", 1)))
+	var div_inv := float(rel.get("inv_div", 1.0))
 	var mismas := invocaciones.filter(func(x): return x.p.familia == d.familia)
-	if mismas.size() >= 3 * mult_inv:
+	if mismas.size() >= ceili(3.0 * mult_inv / div_inv):
 		mismas[0].terminar()
-	if invocaciones.size() >= 12 * mult_inv:
+	if invocaciones.size() >= ceili(12.0 * mult_inv / div_inv):
 		invocaciones[0].terminar()
 	for k in maxi(1, int(d.cantidad)) if d.comp == "inv_pilar" else 1:
 		var inv: Node2D = INVOCACION.new()
@@ -895,6 +925,8 @@ func _recoger(b: Dictionary) -> void:
 				Sonido.efecto("SE_LevelProgressBar", -2)
 		"oro":
 			oro += int(b.valor)
+			if rel.has("m_corroida") and randf() * 100.0 < float(rel.m_corroida[0]):
+				jugador.recibir(float(rel.m_corroida[1]))
 			Sonido.efecto("SE_ItemPick_Coin", -10, 0.05)
 			if rel.has("atuendo") and jugador.vida < jugador.vida_max:
 				jugador.curar(float(b.valor))
@@ -914,6 +946,9 @@ func _abrir_mejora() -> void:
 		cofres_pendientes -= 1
 		if rel.has("pj_buzo"):
 			dar_pocion(_pocion_al_azar())
+		if rel.has("m_mimico") and randf() < float(rel.m_mimico[2]):
+			_crear_enemigo(tipo_elite(), jugador.position + Vector2.from_angle(randf() * TAU) * 3.0 * PX, 1.0 + minuto() * 0.1, true)
+			hud.aviso("¡El cofre era un mímico!")
 		if rel.has("cofre_inf") and randf() * 100.0 < float(rel.cofre_inf):
 			cofres_pendientes += 1
 			hud.aviso("¡Cofre infinito!")
@@ -1168,6 +1203,39 @@ func _recalcular_reliquias() -> void:
 			"tunica":
 				_sumar("area", i1)
 				rel.a_distancia = true
+	for mid in maldiciones:
+		var md: Dictionary = Datos.maldiciones[mid]
+		var lvm := int(maldiciones[mid])
+		var m1: float = float(md.int1[0]) + float(md.int1[1]) * (lvm - 1)
+		var m2: float = float(md.int2[0]) + float(md.int2[1]) * (lvm - 1)
+		var mf: float = float(md.float1[0]) + float(md.float1[1]) * (lvm - 1)
+		match str(md.efecto):
+			"enemigo_vel": _sumar("enemigo_vel", m1)
+			"atrofia": _sumar("velocidad", -m1)
+			"reflujo": rel.vel_proy = float(rel.get("vel_proy", 1.0)) * maxf(0.2, 1.0 - m1 / 100.0)
+			"fragilidad": dano_pct -= m1
+			"letargo": _sumar("letargo", m1)
+			"impaciencia": _sumar("pm_regen_pct", -m1)
+			"supresion": _sumar("pm_pct", -m1)
+			"ineficiente": rel.coste_pm = float(rel.get("coste_pm", 1.0)) * m1 / 100.0
+			"empuje_inv": rel.empuje_mult = -absf(float(rel.empuje_mult))
+			"profanamiento", "no_contenerme": _sumar("opciones", -m1)
+			"sangre_furiosa": rel.sangre_furiosa = m1
+			"mochila": pociones_max -= int(m1)
+			"flaqueza": vida_extra -= m1
+			"debilidad": _sumar("critico", m1)
+			"tienda_letargica": _sumar("tienda_menos", m1)
+			"miopia": _sumar("dispersion", m1)
+			"desalino": rel.inv_div = maxf(1.0, m1)
+			"vulnerabilidad": jugador.dano_recibido_mult *= 1.0 + m1 / 100.0
+			"compresion": _sumar("area", -m1)
+			"rencor": jugador.dano_recibido_mult *= 1.0 + minf(mf, floorf(oro / maxf(1.0, m1)) * m2) / 100.0
+			"rebelion": rel.rebelion = true
+			"complicado": _sumar("complicado", m1)
+			"diagonal": rel.diagonal = true
+			"engano": dano_pct += m1 if jugador.vida >= jugador.vida_max else m2
+			"plaga": rel.plaga = true
+			_: rel["m_" + str(md.efecto)] = [m1, m2, mf]
 	dano_pct += float(bendiciones.get("dano", 0.0))
 	vida_extra += float(bendiciones.get("vida", 0.0))
 	_sumar("velocidad", float(bendiciones.get("velocidad", 0.0)))
@@ -1209,6 +1277,12 @@ func _sumar(k: String, v: float) -> void:
 ## Reliquias que dependen del oro o de la vida perdida: se recalculan solo cuando cambia el tramo.
 func _calc_firma_dinamica() -> String:
 	var f := ""
+	for mid in maldiciones:
+		var ef := str(Datos.maldiciones[mid].efecto)
+		if ef == "rencor":
+			f += "r" + str(floori(oro / 10.0))
+		elif ef == "engano":
+			f += "e" + str(jugador.vida >= jugador.vida_max)
 	if rel.has("pico"):
 		f += str(floori(oro / maxf(1.0, float(rel.pico[0]))))
 	if rel.has("ira"):
@@ -1453,6 +1527,109 @@ func _derrota() -> void:
 	Sonido.parar_musica()
 	hud.final(false)
 
+# ---------------------------------------------------------------- maldiciones (0.14)
+func maldicion_al_azar() -> int:
+	var l: Array = []
+	for id in Datos.maldiciones:
+		if int(maldiciones.get(id, 0)) < int(Datos.maldiciones[id].max):
+			l.append(id)
+	return int(l[randi() % l.size()]) if not l.is_empty() else 0
+
+func ganar_maldicion(id: int = 0) -> void:
+	if id == 0:
+		id = maldicion_al_azar()
+	if id == 0:
+		return
+	var md: Dictionary = Datos.maldiciones[id]
+	if str(md.efecto) == "desvanecimiento":
+		var l: Array = reliquias.keys().filter(func(r): return not bool(Datos.reliquias[r].get("personaje", false)))
+		if not l.is_empty():
+			var r: int = l[randi() % l.size()]
+			reliquias.erase(r)
+			hud.aviso("Maldición: pierdes %s" % str(Datos.reliquias[r].nombre))
+		_recalcular_reliquias()
+		return
+	maldiciones[id] = int(maldiciones.get(id, 0)) + 1
+	if hud:
+		hud.aviso("Maldición: " + str(md.nombre))
+	Sonido.efecto("SE_UICurseFlyFinish", -2)
+	if str(md.efecto) == "caracol" and not is_instance_valid(get_meta("caracol", null)):
+		set_meta("caracol", _crear_enemigo("caracol", jugador.position + Vector2(12.0 * PX, 0), 1.0, false))
+	_recalcular_reliquias()
+
+## Quita una maldición (la más reciente). Vieja herida duele al quitarla.
+func purificar() -> bool:
+	if maldiciones.is_empty():
+		return false
+	var id: int = maldiciones.keys()[maldiciones.size() - 1]
+	var md: Dictionary = Datos.maldiciones[id]
+	if str(md.efecto) == "vieja_herida":
+		jugador.recibir(float(md.int1[0]) + float(md.int1[1]) * (int(maldiciones[id]) - 1))
+	maldiciones[id] = int(maldiciones[id]) - 1
+	if int(maldiciones[id]) <= 0:
+		maldiciones.erase(id)
+	if str(md.efecto) == "caracol" and not maldiciones.has(id):
+		var c = get_meta("caracol", null)
+		if is_instance_valid(c):
+			c.queue_free()
+			enemigos.erase(c)
+	hud.aviso("Purificada: " + str(md.nombre))
+	_recalcular_reliquias()
+	return true
+
+func _maldiciones_al_recibir() -> void:
+	if rel.has("m_desliz"):
+		oro = maxi(0, oro - int(rel.m_desliz[0]))
+	if rel.has("m_inestable"):
+		jugador.position += Vector2.from_angle(randf() * TAU) * randf_range(3.0, 6.0) * PX
+	if rel.has("m_perpetuo") and randf() * 100.0 < float(rel.m_perpetuo[0]):
+		vida_permanente -= 1.0
+		_recalcular_reliquias()
+	if rel.has("m_rigidez"):
+		_rigidez_t = float(rel.m_rigidez[2])
+
+func _maldiciones_vivas(delta: float) -> void:
+	if _rigidez_t > 0.0:
+		_rigidez_t -= delta
+	if entrada_tactil != Vector2.ZERO:
+		_ultima_dir = entrada_tactil.normalized()
+	if rel.has("m_bombas"):
+		_bomba_t -= delta
+		if _bomba_t <= 0.0:
+			_bomba_t = 15.0
+			var p := jugador.position + Vector2.from_angle(randf() * TAU) * randf_range(1.0, 3.0) * PX
+			anillo(p, 1.6, Color(1.0, 0.3, 0.2))
+			Sonido.efecto("SE_Monster3_ExplosionBefore", -6)
+			get_tree().create_timer(1.2).timeout.connect(func():
+				explosion(p, 1.6, Color(1.0, 0.4, 0.2))
+				Sonido.efecto("SE_Monster3_Explosion", -6)
+				if jugador.position.distance_to(p) < 1.6 * PX:
+					jugador.recibir(8.0))
+	if rel.has("m_reloj"):
+		_hist_pos.append([tiempo, jugador.position])
+		while not _hist_pos.is_empty() and tiempo - float(_hist_pos[0][0]) > float(rel.m_reloj[2]) + 0.1:
+			_hist_pos.pop_front()
+		_reloj_t -= delta
+		if _reloj_t <= 0.0 and not _hist_pos.is_empty():
+			_reloj_t = 10.0
+			jugador.position = _hist_pos[0][1]
+			efecto_anim("Hit_Void", jugador.position, 90.0)
+	if rel.has("m_ceguera") and _ceguera == null:
+		_ceguera = ColorRect.new()
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item; void fragment(){ vec2 d = UV - vec2(0.5); d.x *= SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x; COLOR = vec4(0.0, 0.0, 0.02, smoothstep(0.18, 0.42, length(d)) * 0.93); }"
+		var mat := ShaderMaterial.new()
+		mat.shader = sh
+		_ceguera.material = mat
+		_ceguera.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ceguera.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		hud.add_child(_ceguera)
+		hud.move_child(_ceguera, 0)
+	elif not rel.has("m_ceguera") and _ceguera != null:
+		_ceguera.queue_free()
+		_ceguera = null
+	hud.ocultar_estado(rel.has("m_desconcierto"))
+
 # ---------------------------------------------------------------- guardar a mitad de partida (0.12)
 func _varita_a_dic(v: Varita) -> Dictionary:
 	return {"id": v.id, "ranuras": Array(v.ranuras), "secundarias": Array(v.secundarias), "bloqueadas": Array(v.bloqueadas),
@@ -1485,7 +1662,7 @@ func guardar_estado() -> bool:
 		"tiempo": tiempo, "nivel": nivel, "exp": exp, "exp_siguiente": exp_siguiente, "oro": oro, "bajas": bajas, "dano_total": dano_total,
 		"vida": jugador.vida, "escudo": jugador.escudo, "varitas": varitas.map(_varita_a_dic), "guardadas": varitas_guardadas.map(_varita_a_dic),
 		"bolsa": Array(bolsa), "reliquias": rel_g, "pociones": Array(pociones), "bendiciones": bendiciones, "vida_permanente": vida_permanente,
-		"revivir_usados": revivir_usados, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
+		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
 		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))}}
 	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
@@ -1517,6 +1694,9 @@ func cargar_estado(d: Dictionary) -> void:
 	bendiciones = d.get("bendiciones", {})
 	vida_permanente = float(d.get("vida_permanente", 0.0))
 	revivir_usados = int(d.get("revivir_usados", 0))
+	maldiciones.clear()
+	for k in d.get("maldiciones", {}):
+		maldiciones[int(k)] = int(d.maldiciones[k])
 	_jefes_hechos.clear()
 	for m in d.get("jefes_hechos", []):
 		_jefes_hechos[float(m)] = true
@@ -1539,7 +1719,7 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 	if _cerrada:
 		return resumen_meta
 	_cerrada = true
-	var n_des := Datos.desafios.values().count(true)
+	var n_des := Datos.desafios.values().count(true) + (2 if Datos.modo == "dificil" else (4 if Datos.modo == "pesadilla" else 0))
 	var dia := int(round((tiempo / 60.0 * 1.5 + bajas / 150.0 + jefes_muertos * 8.0 + (25.0 if victoria else 0.0)) * Datos.dif("premio") * (0.6 + 0.4 * float(mapa.get("id", 1)) / 2.0) * (1.0 + 0.25 * n_des)))
 	if FileAccess.file_exists(Datos.ruta_partida()):
 		DirAccess.remove_absolute(Datos.ruta_partida())
@@ -1661,6 +1841,7 @@ func mejorar_reliquia_al_azar() -> void:
 
 func _al_recibir_dano() -> void:
 	_sin_dano_t = 0.0
+	_maldiciones_al_recibir()
 	if rel.has("corona"):
 		var c: Array = rel.corona
 		for e in enemigos:
@@ -1678,6 +1859,13 @@ func _al_recibir_dano() -> void:
 
 func _reliquias_al_matar(e: Enemigo) -> void:
 	_cuenta_muertes += 1
+	if rel.has("m_espiritus") and not e.es_jefe and e.clave != "ojo" and randf() * 100.0 < float(rel.m_espiritus[0]):
+		var g := _crear_enemigo("ojo", e.position, 0.5, false)
+		if g:
+			g.modulate = Color(0.7, 0.85, 1.0, 0.7)
+			get_tree().create_timer(maxf(2.0, float(rel.m_espiritus[2]))).timeout.connect(func():
+				if is_instance_valid(g) and g.vivo:
+					g.morir())
 	_vistos.enemigos[e.clave] = true
 	if e.es_jefe:
 		jefes_muertos += 1
@@ -1702,6 +1890,7 @@ func _reliquias_al_matar(e: Enemigo) -> void:
 func _reliquias_vivas(delta: float) -> void:
 	_sin_dano_t += delta
 	_reliquias_personaje(delta)
+	_maldiciones_vivas(delta)
 	if _rapidez_t > 0.0:
 		_rapidez_t -= delta
 		if _rapidez_t <= 0.0:
@@ -1772,6 +1961,8 @@ func usar_pocion(i: int) -> void:
 	var id := pociones[i]
 	pociones.remove_at(i)
 	pociones_bebidas += 1
+	if rel.has("m_alergia"):
+		jugador.vida = maxf(1.0, jugador.vida - float(rel.m_alergia[0]))
 	_vistos.pociones[id] = true
 	_efecto_pocion(id)
 	if rel.has("pj_boti"):
@@ -1890,14 +2081,14 @@ func _eventos(delta: float) -> void:
 	if _evento_t <= 0.0:
 		_evento_t = 65.0
 		if eventos.size() < 3 and _jefe_final == null:
-			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "desafio", "desafio"]
+			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "altar_maldito", "desafio", "desafio"]
 			var ev: Node2D = EVENTO.new()
 			ev.partida = self
 			ev.tipo = tipos[randi() % tipos.size()]
 			ev.position = jugador.position + Vector2.from_angle(randf() * TAU) * randf_range(10.0, 15.0) * PX
 			_capa_deco.add_child(ev)
 			eventos.append(ev)
-			hud.aviso({"altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+			hud.aviso({"altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
 	var quedan: Array = []
 	for ev in eventos:
 		if not is_instance_valid(ev):
