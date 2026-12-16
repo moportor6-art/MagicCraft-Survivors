@@ -1,13 +1,13 @@
 {
- "version": "2.1",
+ "version": "2.1.1",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Port a PC (Windows): teclado y ratón, opciones de PC, HUD de PC y progreso compartido con el móvil",
+ "notas": "Arreglos de visibilidad: eventos, reliquias en el mago, marca de objetivo, hechizos más grandes",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.pck",
-  "tam": 71185312,
-  "sha256": "a53659e277449e0d29b41ce038c75d4654f7557c9d5c96e7818b2704b3481db7"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.1.pck",
+  "tam": 88368672,
+  "sha256": "6bef9ff533349aafccf43f98a008b24a811ce875a2de916b176fec4d89e47235"
  },
  "apk": {
   "version": "0.2",
