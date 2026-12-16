@@ -1,13 +1,13 @@
 {
- "version": "0.9.2",
+ "version": "0.10",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Interfaz con fuente y marcos originales de Magicraft",
+ "notas": "Audio y efectos originales: música y ambiente por bioma, impactos y explosiones animadas, 25 sonidos",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.9.2.pck",
-  "tam": 23926096,
-  "sha256": "2035e90a7efc6562d1dc8dec7a8dc6ea0660b921d646f146c290c4f7ec27c531"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.10.pck",
+  "tam": 26347584,
+  "sha256": "74084d7e3820cc05e0423b4db709be2a27042c284232828f994f7b2e371b5763"
  },
  "apk": {
   "version": "0.2",
