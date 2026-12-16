@@ -19,6 +19,15 @@ var _joy_base: Control
 var _joy_punta: Control
 var _joy_dedo := -1
 var _joy_origen := Vector2.ZERO
+# 0.13: joystick de apuntado (derecha) y botón de cambio rápido de varita
+var _apu_base: Control
+var _apu_punta: Control
+var _apu_dedo := -1
+var _apu_origen := Vector2.ZERO
+var _btn_cambiar: Button
+
+func apuntando() -> bool:
+	return _apu_dedo != -1
 var _sacudida := 0.0
 var _pausa: Control
 var _reliq_box: HBoxContainer
@@ -27,10 +36,10 @@ const RADIO_JOY := 90.0
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones"}
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "pociones": [0.5, 0.92, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "pociones": [0.2, 0.93, 1.0], "joystick": "libre"},
+	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.32, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.7, 0.86, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "minimapa": [0.12, 0.17, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.82, 0.8, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -183,6 +192,17 @@ func _ready() -> void:
 	marco_jefe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_jefe_bar.add_child(marco_jefe)
 	bj.add_child(_jefe_box)
+	# cambio rápido de varita (0.13)
+	var bcv := _bloque("cambiar", raiz)
+	bcv.custom_minimum_size = Vector2(150, 56)
+	bcv.mouse_filter = Control.MOUSE_FILTER_PASS
+	_btn_cambiar = Button.new()
+	_btn_cambiar.text = "Cambiar varita"
+	_btn_cambiar.custom_minimum_size = Vector2(150, 56)
+	_btn_cambiar.add_theme_font_size_override("font_size", 16)
+	_btn_cambiar.focus_mode = Control.FOCUS_NONE
+	_btn_cambiar.pressed.connect(func(): partida.rotar_varitas())
+	bcv.add_child(_btn_cambiar)
 	# pociones (0.6): toca para beber
 	var bpo := _bloque("pociones", raiz)
 	bpo.custom_minimum_size = Vector2(4 * 70, 66)
@@ -222,6 +242,12 @@ func _ready() -> void:
 	_joy_punta.visible = false
 	raiz.add_child(_joy_base)
 	raiz.add_child(_joy_punta)
+	_apu_base = _circulo(RADIO_JOY * 2, Color(1.0, 0.6, 0.5, 0.12))
+	_apu_punta = _circulo(64, Color(1.0, 0.55, 0.45, 0.55))
+	_apu_base.visible = false
+	_apu_punta.visible = false
+	raiz.add_child(_apu_base)
+	raiz.add_child(_apu_punta)
 	get_viewport().size_changed.connect(func(): call_deferred("aplicar_perfil"))
 	call_deferred("aplicar_perfil")
 
@@ -338,10 +364,30 @@ func _input(ev: InputEvent) -> void:
 			return
 		if not partida.pociones.is_empty() and _rect_bloque("pociones").grow(6).has_point(ev.position):
 			return
+		if _btn_cambiar.visible and _rect_bloque("cambiar").grow(6).has_point(ev.position):
+			return
+		var manual := bool(Opciones.v.get("apuntado_manual", false))
+		if manual and ev.position.x > ancho * 0.5 and (_apu_dedo == -1 or ev.index == _apu_dedo):
+			if ev.pressed and _apu_dedo == -1:
+				_apu_dedo = ev.index
+				_apu_origen = ev.position
+				_apu_base.visible = true
+				_apu_punta.visible = true
+				_apu_base.position = _apu_origen - _apu_base.size / 2
+				_mover_apu(ev.position)
+				return
+			elif not ev.pressed and ev.index == _apu_dedo:
+				_soltar_apu()
+				return
+		if not ev.pressed and ev.index == _apu_dedo:
+			_soltar_apu()
+			return
 		var lado := str(perfil().get("joystick", "libre"))
+		if manual:
+			lado = "izquierda"
 		var en_zona := true
 		if lado == "izquierda":
-			en_zona = ev.position.x < ancho * 0.6
+			en_zona = ev.position.x < ancho * (0.5 if manual else 0.6)
 		elif lado == "derecha":
 			en_zona = ev.position.x > ancho * 0.4
 		if ev.pressed and _joy_dedo == -1 and en_zona:
@@ -355,6 +401,42 @@ func _input(ev: InputEvent) -> void:
 			_soltar_joy()
 	elif ev is InputEventScreenDrag and ev.index == _joy_dedo:
 		_mover_joy(ev.position)
+	elif ev is InputEventScreenDrag and ev.index == _apu_dedo:
+		_mover_apu(ev.position)
+
+func _mover_apu(p: Vector2) -> void:
+	var d := p - _apu_origen
+	if d.length() > RADIO_JOY:
+		_apu_origen += d - d.normalized() * RADIO_JOY
+		_apu_base.position = _apu_origen - _apu_base.size / 2
+		d = p - _apu_origen
+	_apu_punta.position = _apu_origen + d - _apu_punta.size / 2
+	partida.apuntado_manual = d.normalized() if d.length() > RADIO_JOY * 0.2 else Vector2.ZERO
+
+func _soltar_apu() -> void:
+	_apu_dedo = -1
+	_apu_base.visible = false
+	_apu_punta.visible = false
+	partida.apuntado_manual = Vector2.ZERO
+
+## Mando Bluetooth: botones (los sticks se leen en la partida).
+func _unhandled_input(ev: InputEvent) -> void:
+	if partida == null or not (ev is InputEventJoypadButton) or not ev.pressed:
+		return
+	match ev.button_index:
+		JOY_BUTTON_START:
+			if not partida.en_pausa:
+				_abrir_pausa()
+		JOY_BUTTON_Y:
+			if not partida.en_pausa and editor == null:
+				abrir_editor_varitas()
+		JOY_BUTTON_X:
+			if not partida.en_pausa:
+				partida.rotar_varitas()
+		JOY_BUTTON_LEFT_SHOULDER:
+			partida.usar_pocion(0)
+		JOY_BUTTON_RIGHT_SHOULDER:
+			partida.usar_pocion(1)
 
 func _rect_bloque(k: String) -> Rect2:
 	var b: Control = bloques[k]
@@ -372,6 +454,8 @@ func _mover_joy(p: Vector2) -> void:
 	partida.entrada_tactil = v if v.length() > 0.15 else Vector2.ZERO
 
 func _soltar_joy() -> void:
+	if _apu_dedo != -1:
+		_soltar_apu()
 	_joy_dedo = -1
 	_joy_base.visible = false
 	_joy_punta.visible = false
@@ -389,6 +473,7 @@ func _process(delta: float) -> void:
 	_escudo_bar.max_value = j.vida_max
 	_escudo_bar.value = minf(j.escudo, j.vida_max)
 	_refrescar_pociones()
+	_btn_cambiar.visible = partida.varitas.size() > 1
 	_exp.max_value = partida.exp_siguiente
 	_exp.value = partida.exp
 	_nivel.text = "Nv. %d" % partida.nivel
@@ -607,6 +692,7 @@ func _abrir_pausa() -> void:
 	v.add_child(_boton("Abandonar partida", func():
 		partida.cerrar_partida(false)
 		get_tree().change_scene_to_file("res://escenas/menu.tscn")))
+	v.get_child(1).call_deferred("grab_focus")
 
 func final(victoria: bool) -> void:
 	_soltar_joy()
@@ -639,6 +725,7 @@ func final(victoria: bool) -> void:
 			v.add_child(ln)
 	v.add_child(_boton("Jugar otra vez", func(): get_tree().change_scene_to_file("res://escenas/partida.tscn")))
 	v.add_child(_boton("Menú", func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")))
+	v.get_child(v.get_child_count() - 2).call_deferred("grab_focus")
 
 func abrir_editor() -> void:
 	partida.en_pausa = true

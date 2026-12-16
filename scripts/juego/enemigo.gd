@@ -404,6 +404,7 @@ func _ia_fases(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vect
 			partida.hud.aviso("¡Fase %d!" % (fase + 1))
 			Sonido.efecto("SE_Elite10_Roar1")
 			partida.hud.sacudir(10.0)
+			Opciones.vibrar(80)
 			partida.onda_jefe(position, 3.0, 12 + fase * 6, dano_contacto * 0.6)
 	var rapidez := 1.0 + fase * 0.25
 	_estado_t -= delta * rapidez

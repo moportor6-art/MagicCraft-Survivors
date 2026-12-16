@@ -37,6 +37,7 @@ func _ready() -> void:
 	var b := Button.new()
 	b.text = "Jugar"
 	b.custom_minimum_size = Vector2(0, 84)
+	b.call_deferred("grab_focus")
 	b.add_theme_font_size_override("font_size", 32)
 	b.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")

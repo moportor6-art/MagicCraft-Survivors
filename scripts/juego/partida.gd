@@ -59,6 +59,7 @@ var _numeros := 0
 var _cuadro := 0
 var _brasas_t := 0.0
 var entrada_tactil := Vector2.ZERO
+var apuntado_manual := Vector2.ZERO   # 0.13: joystick derecho o stick derecho del mando
 var duracion := 1800.0
 # 0.8/0.9: mapa elegido, eventos, bendiciones y el Segador
 var mapa: Dictionary = {}
@@ -197,6 +198,16 @@ func _process(delta: float) -> void:
 	_cuadro += 1
 	_rehacer_grid()
 	var entrada := entrada_tactil
+	# mando: stick izquierdo mueve, stick derecho apunta
+	var zm := float(Opciones.v.get("zona_muerta_mando", 0.2))
+	var mi := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
+	if mi.length() > zm:
+		entrada = mi.limit_length(1.0)
+	var md := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if md.length() > zm:
+		apuntado_manual = md.normalized()
+	elif not Input.get_connected_joypads().is_empty() and hud and not hud.apuntando():
+		apuntado_manual = Vector2.ZERO
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if kb.length() > 0.1:
 		entrada = kb
@@ -385,6 +396,7 @@ func _spawns(delta: float) -> void:
 			e.es_final = bool(j.get("final", false))
 			e.set_meta("jefe_m", m)
 			hud.jefe(e)
+			Opciones.vibrar(120)
 			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 4 and bool(j.get("final", false))) else "BGM_Boss")
 			for esc in j.get("escolta", []):
 				_crear_enemigo(str(esc), _punto_borde(randf() * TAU), 1.0 + minuto() * 0.08, true)
@@ -511,6 +523,10 @@ func _varitas(delta: float) -> void:
 		var obj := cercano
 		if cercano != null and v.apuntado != "cercano":
 			obj = _objetivo(v.apuntado, alcance, cercano)
+			if apuntado_manual != Vector2.ZERO:
+				var cono := _objetivo_cono(apuntado_manual, alcance)
+				if cono != null:
+					obj = cono
 		var dv := delta
 		if rel.has("quieto"):
 			dv *= 1.0 + float(rel.quieto) / 100.0 * clampf(_quieto_t / 1.5, 0.0, 1.0)
@@ -574,6 +590,35 @@ func _pasivos_tiempo(v: Varita, delta: float) -> void:
 				crear_proyectil(q, jugador.position, Vector2.from_angle(randf() * TAU), jugador.position)
 	else:
 		v.gastado = 0.0
+
+## Apuntado manual: el enemigo más cercano dentro de un cono hacia donde apunta el joystick.
+func _objetivo_cono(dir: Vector2, alcance: float) -> Enemigo:
+	var mejor: Enemigo = null
+	var mejor_d := INF
+	for e: Enemigo in enemigos_cerca(jugador.position, alcance):
+		if not e.vivo:
+			continue
+		var r := e.position - jugador.position
+		var dist := r.length()
+		if dist > alcance or dist < 1.0:
+			continue
+		var alin := dir.dot(r / dist)
+		if alin < 0.8:
+			continue
+		var puntaje := dist * (2.0 - alin)
+		if puntaje < mejor_d:
+			mejor_d = puntaje
+			mejor = e
+	return mejor
+
+## Cambio rápido: la siguiente varita pasa a ser la primera.
+func rotar_varitas() -> void:
+	if varitas.size() < 2:
+		return
+	varitas.push_back(varitas.pop_front())
+	Sonido.efecto("SE_UISwitch", -6)
+	hud.aviso(str(varitas[0].datos.get("nombre", "Varita")))
+	_recalcular_reliquias()
 
 ## Objetivo según el modo de apuntado de la varita.
 func _objetivo(modo: String, alcance: float, cercano: Enemigo) -> Enemigo:

@@ -171,6 +171,7 @@ func _ready() -> void:
 		Datos.guardar_progreso()
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	hb.add_child(ir)
+	ir.call_deferred("grab_focus")
 	_refrescar()
 
 func _suelo(tema: String) -> Texture2D:

@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.13 — Controles avanzados en Android (parche)
+
+- **Apuntado manual** (Opciones → Gráficos → "Apuntado manual"): la mitad izquierda de la pantalla mueve y la derecha es un **segundo joystick para apuntar**. Mientras lo mantienes, todas las varitas disparan al enemigo más cercano dentro de un cono hacia donde apuntas; al soltarlo vuelven a apuntar solas.
+- **Cambio rápido de varita**: botón **Cambiar varita** en el HUD (sale con 2 o más varitas, movible en el editor de HUD) que pasa la siguiente varita al primer puesto.
+- **Mando Bluetooth**: stick izquierdo mueve, **stick derecho apunta**, **Start** pausa, **Y** abre las varitas, **X** cambia de varita, **LB / RB** beben las pociones 1 y 2, y **A / cruceta** navegan y aceptan en los menús (mejoras, pausa, tienda, mapa, fin de partida).
+- **Vibración** también al aparecer un jefe y en cada cambio de fase, con interruptor en Opciones.
+- Los botones de pociones ya estaban desde la 0.9.1.
+
+**Pruebas**: `_test/controles.gd` (apuntado por cono, cambio de varita y botones del mando simulados) y bot de 15 minutos: sin errores.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.12 — Guardado, desafíos y misiones (parche)
 
 **Guardado**

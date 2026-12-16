@@ -57,6 +57,8 @@ func _poner_tarjetas() -> void:
 		c.queue_free()
 	for o in opciones:
 		_fila.add_child(_tarjeta(o, _vertical))
+	if _fila.get_child_count() > 0:
+		_fila.get_child(_fila.get_child_count() - opciones.size()).call_deferred("grab_focus")
 
 func _renovar() -> void:
 	if _renovaciones <= 0:

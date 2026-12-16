@@ -90,6 +90,7 @@ func _ready() -> void:
 		cerrado.emit()
 		queue_free())
 	pie.add_child(salir)
+	salir.call_deferred("grab_focus")
 	# el surtido se guarda en el mercader: al volver a entrar sigue igual
 	if evento and evento.has_meta("surtido"):
 		_items = evento.get_meta("surtido")
