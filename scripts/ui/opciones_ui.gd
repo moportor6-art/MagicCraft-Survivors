@@ -45,6 +45,8 @@ func _ready() -> void:
 	tabs.add_child(_pestana_sonido())
 	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
+	if Opciones.es_pc():
+		tabs.add_child(_pestana_pc())
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
 		tabs.current_tab = 3
 
@@ -128,12 +130,48 @@ func _pestana_graficos() -> Control:
 	var tope := OptionButton.new()
 	tope.add_theme_font_size_override("font_size", 22)
 	tope.custom_minimum_size = Vector2(0, 54)
-	var topes := [300, 600, 1000, 2000]
+	var topes := [300, 600, 1000, 2000] + ([4000] if Opciones.es_pc() else [])
 	for x in topes:
 		tope.add_item("%d" % x)
 	tope.selected = maxi(0, topes.find(int(Opciones.v.get("tope_proyectiles", 1000))))
 	tope.item_selected.connect(func(i): Opciones.poner("tope_proyectiles", topes[i]))
 	c.add_child(tope)
+	return c.get_parent()
+
+## 2.1: opciones de PC: pantalla, resolución, sincronía vertical, escala de la interfaz y ratón.
+func _pestana_pc() -> Control:
+	var c := _caja("PC")
+	c.add_child(_texto("Pantalla"))
+	var pm := OptionButton.new()
+	pm.add_theme_font_size_override("font_size", 22)
+	pm.custom_minimum_size = Vector2(0, 54)
+	var modos := ["ventana", "completa", "sin_bordes"]
+	for x in ["En ventana", "Pantalla completa", "Ventana sin bordes"]:
+		pm.add_item(x)
+	pm.selected = maxi(0, modos.find(str(Opciones.v.get("pantalla", "ventana"))))
+	pm.item_selected.connect(func(i): Opciones.poner("pantalla", modos[i]))
+	c.add_child(pm)
+	c.add_child(_texto("Resolución de la ventana"))
+	var rs := OptionButton.new()
+	rs.add_theme_font_size_override("font_size", 22)
+	rs.custom_minimum_size = Vector2(0, 54)
+	for x in Opciones.RESOLUCIONES:
+		rs.add_item(x)
+	rs.selected = maxi(0, Opciones.RESOLUCIONES.find(str(Opciones.v.get("resolucion", "1600x900"))))
+	rs.item_selected.connect(func(i): Opciones.poner("resolucion", Opciones.RESOLUCIONES[i]))
+	c.add_child(rs)
+	c.add_child(_check("Sincronía vertical (VSync)", "vsync"))
+	c.add_child(_texto("Escala de la interfaz"))
+	var es := HSlider.new()
+	es.min_value = 0.6; es.max_value = 2.0; es.step = 0.05
+	es.value = float(Opciones.v.get("escala_ui", 1.0))
+	es.custom_minimum_size = Vector2(0, 44)
+	es.value_changed.connect(func(x): Opciones.poner("escala_ui", x))
+	c.add_child(es)
+	c.add_child(_check("Apuntar con el ratón (las varitas siguen lanzando solas)", "apuntado_raton"))
+	c.add_child(_check("Usar el ratón como dedo (joystick táctil, para portátiles con pantalla táctil)", "toque_raton"))
+	c.add_child(_check("Mostrar los controles al empezar la partida", "ayuda_teclas"))
+	c.add_child(_texto("Teclado: WASD o flechas para moverte, ratón para apuntar, rueda o Q para cambiar de varita, Tab o E para el editor de varitas, 1-3 para las pociones, Esc para pausar y F11 para la pantalla completa. El mando funciona igual que en el móvil."))
 	return c.get_parent()
 
 func _pestana_sonido() -> Control:
@@ -152,6 +190,25 @@ func _pestana_sonido() -> Control:
 ## 0.12: tres ranuras de progreso, respaldo automático y exportar/importar con el portapapeles.
 func _pestana_guardado() -> Control:
 	var c := _caja("Guardado")
+	if Opciones.es_pc():
+		var ruta := OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS).path_join("MagicCraftSurvivors_progreso.txt")
+		var inf := _texto("Pasar el progreso entre el móvil y el PC: exporta en uno (portapapeles o archivo) e importa en el otro.\nArchivo: " + ruta)
+		inf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		c.add_child(inf)
+		c.add_child(_boton("Exportar a archivo", func():
+			var f := FileAccess.open(ruta, FileAccess.WRITE)
+			if f:
+				f.store_string(Datos.exportar_progreso())
+				f.close()
+				inf.text = "Progreso guardado en " + ruta
+			else:
+				inf.text = "No se pudo escribir en " + ruta))
+		c.add_child(_boton("Importar desde archivo", func():
+			if not FileAccess.file_exists(ruta):
+				inf.text = "No existe " + ruta
+				return
+			var txt := FileAccess.open(ruta, FileAccess.READ).get_as_text()
+			inf.text = "Progreso importado." if Datos.importar_progreso(txt.strip_edges()) else "El archivo no tiene un progreso válido."))
 	var info := _texto("")
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var botones: Array[Button] = []

@@ -47,6 +47,7 @@ def manifiesto(version, base, nativo, parche, notas):
         "version": version, "base_apk": base, "nativo": nativo,
         "fecha": datetime.date.today().isoformat(), "notas": notas, "parche": parche,
         "apk": {"version": base, "url": REPO_RAW + "apk/MagicCraft-Survivors-%s.apk" % base},
+        "windows": {"url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"},
     }
 
 

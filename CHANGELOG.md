@@ -1,5 +1,26 @@
 # Cambios
 
+## 2.1 — Port a PC (Windows)
+
+- **MagicCraft Survivors para Windows**: el mismo juego, con el mismo progreso y el mismo actualizador por parches que el móvil.
+  - Descarga en la rama `builds`, carpeta `pc/`: el ZIP con el `.exe` y el archivo `.pck`, que van juntos en la misma carpeta.
+- **Teclado y ratón**:
+  - WASD o flechas para moverte; apuntas con el ratón (las varitas siguen lanzando solas).
+  - Rueda o Q para cambiar de varita, Tab o E para el editor de varitas, 1-3 para las pociones, Esc para pausar y F11 para la pantalla completa.
+  - Clic en el panel de varitas para editarlas. Al empezar una partida sale una chuleta con los controles.
+- **Cursor del original**: el ratón usa el puntero que elijas en Aspectos (las caritas del juego).
+- **Mando**: funciona igual que en el móvil.
+- **Opciones → PC**:
+  - En ventana, pantalla completa o ventana sin bordes, con resolución de 1280x720 a 3840x2160.
+  - Sincronía vertical, escala de la interfaz y apuntado con ratón (se puede quitar).
+  - «Ratón como dedo», para portátiles con pantalla táctil.
+  - Tope de proyectiles de hasta 4000.
+- **HUD de PC**: tiene su propio perfil del editor de HUD, aparte del horizontal y el vertical del móvil.
+- **Pasar el progreso entre Android y PC**:
+  - Ya se podía con exportar/importar por el portapapeles.
+  - En PC, además, se puede exportar e importar a un archivo en Documentos.
+- **El móvil no cambia**: todo lo de PC solo se activa en el ordenador.
+
 ## 2.0 — Juego completo en Android (incluye la 1.2)
 
 La 1.2 y la 2.0 salen juntas en este parche.

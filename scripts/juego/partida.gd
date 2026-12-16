@@ -141,7 +141,8 @@ var _levita_t := 0.0
 var _timidez_t := 0.0
 var _disparo_t := 0.0
 var _apuesta_herido := false
-var _pandora_t := 60.0   # 1.0: tiempo de pelea de cada jefe (se debilita si se alarga)   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var _pandora_t := 60.0
+var _raton_t := 0.0        # 2.1: el ratón se movió hace poco (apuntado con el ratón en PC)   # 1.0: tiempo de pelea de cada jefe (se debilita si se alarga)   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -281,6 +282,7 @@ func _ready_resto() -> void:
 			cambiar_tema()
 	if Datos.partida_a_cargar.is_empty() and not _cargada:
 		call_deferred("_cines_inicio")
+	hud.ayuda_teclas()
 	_puntero = Sprite2D.new()
 	_puntero.texture = Datos.textura_puntero()
 	_puntero.z_index = 50
@@ -327,6 +329,13 @@ func _process(delta: float) -> void:
 		apuntado_manual = md.normalized()
 	elif not Input.get_connected_joypads().is_empty() and hud and not hud.apuntando():
 		apuntado_manual = Vector2.ZERO
+	# 2.1: en PC apuntas con el ratón (al moverlo o con el clic izquierdo pulsado)
+	if Opciones.es_pc() and bool(Opciones.v.get("apuntado_raton", true)) and DisplayServer.get_name() != "headless":
+		_raton_t = maxf(0.0, _raton_t - delta)
+		if _raton_t > 0.0 or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			var dm := get_global_mouse_position() - jugador.position
+			if dm.length() > 8.0:
+				apuntado_manual = dm.normalized()
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if rel.has("m_friccion") and entrada == Vector2.ZERO and kb == Vector2.ZERO:
 		entrada = _ultima_dir * 0.35
@@ -376,6 +385,10 @@ func _process(delta: float) -> void:
 			_dano_hist.pop_front()
 	if (mejoras_pendientes > 0 or cofres_pendientes > 0) and not _en_cine:
 		_abrir_mejora()
+
+func _input(ev: InputEvent) -> void:
+	if ev is InputEventMouseMotion:
+		_raton_t = 2.5
 
 func _rehacer_grid() -> void:
 	_grid.clear()

@@ -178,5 +178,6 @@ func _tarjeta_puntero(p: Dictionary) -> Control:
 		Sonido.efecto("SE_UIClick")
 		Datos.progreso["puntero"] = id
 		Datos.guardar_progreso()
+		Opciones.poner_cursor()
 		_refrescar())
 	return b

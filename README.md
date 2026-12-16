@@ -1,15 +1,21 @@
 # MagicCraft Survivors
 
-Fangame **sin fines de lucro** de *Magicraft* (Wave Game / bilibili) en formato *survivor*: tus varitas lanzan solas la cadena de hechizos que armas, como en el original. Hecho en **Godot 4.3** para **Android**; el port a PC llega al final del desarrollo.
+Fangame **sin fines de lucro** de *Magicraft* (Wave Game / bilibili) en formato *survivor*: tus varitas lanzan solas la cadena de hechizos que armas, como en el original. Hecho en **Godot 4.3** para **Android** y **Windows**.
 
 Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su arte pertenecen a sus autores. Este repositorio no incluye los archivos del cliente original; solo el código, las herramientas y los recursos ya convertidos que el juego usa.
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**versión actual: 2.0** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**versión actual: 2.1** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+
+## Descargas
+- **Android**: [APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk). Después, el juego se pone al día solo desde **Opciones → Actualizador**.
+- **Windows**: carpeta [`pc/` de la rama builds](https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc). Baja `MagicCraft-Survivors-PC.zip` y `MagicCraftSurvivors.pck`, descomprime el ZIP y pon el `.pck` en la misma carpeta que el `.exe`. Se actualiza igual que el móvil.
+- El progreso se pasa entre el móvil y el PC con **Opciones → Guardado → Exportar / Importar**.
 
 ## Cómo se juega
-- Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
+- Móvil: mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
+- PC: WASD o flechas para moverte, el ratón para apuntar, rueda o Q para cambiar de varita, Tab o E para el editor de varitas, 1-3 para las pociones, Esc para pausar y F11 para la pantalla completa. El mando funciona en los dos.
 - Tu varita lanza sola la cadena de hechizos de sus ranuras, de izquierda a derecha, hacia el enemigo más cercano.
 - Al subir de nivel eliges un hechizo, un modificador, una ranura o una reliquia. Los élites y jefes sueltan cofres con varitas nuevas.
 - Toca el panel de varitas para abrir el editor y armar tus cadenas a mano.

@@ -62,9 +62,11 @@ func orientacion() -> String:
 
 func perfil() -> Dictionary:
 	var o := orientacion()
-	if not perfiles.has(o):
-		perfiles[o] = POR_DEFECTO[o].duplicate(true)
-	return perfiles[o]
+	# 2.1: en PC (pantalla horizontal) hay un perfil propio que se edita igual con el editor de HUD
+	var clave := "pc" if Opciones.es_pc() and o == "horizontal" else o
+	if not perfiles.has(clave):
+		perfiles[clave] = POR_DEFECTO[o].duplicate(true)
+	return perfiles[clave]
 
 func _cargar_perfiles() -> void:
 	perfiles = {}
@@ -432,7 +434,35 @@ func _soltar_apu() -> void:
 
 ## Mando Bluetooth: botones (los sticks se leen en la partida).
 func _unhandled_input(ev: InputEvent) -> void:
-	if partida == null or not (ev is InputEventJoypadButton) or not ev.pressed:
+	if partida == null:
+		return
+	# 2.1: teclado de PC
+	if ev is InputEventKey and ev.pressed and not ev.echo:
+		if ev.is_action_pressed("mc_pausa") and not partida.en_pausa and editor == null:
+			_abrir_pausa()
+			get_viewport().set_input_as_handled()
+		elif ev.is_action_pressed("mc_varitas") and not partida.en_pausa and editor == null:
+			abrir_editor_varitas()
+			get_viewport().set_input_as_handled()
+		elif ev.is_action_pressed("mc_cambiar") and not partida.en_pausa:
+			partida.rotar_varitas()
+		elif ev.is_action_pressed("mc_pocion1"):
+			partida.usar_pocion(0)
+		elif ev.is_action_pressed("mc_pocion2"):
+			partida.usar_pocion(1)
+		elif ev.is_action_pressed("mc_pocion3"):
+			partida.usar_pocion(2)
+		return
+	# rueda del ratón: cambiar de varita; clic en el panel de varitas: editor
+	if ev is InputEventMouseButton and ev.pressed and not partida.en_pausa and editor == null:
+		if ev.button_index == MOUSE_BUTTON_WHEEL_UP or ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			partida.rotar_varitas()
+		elif ev.button_index == MOUSE_BUTTON_LEFT and _rect_bloque("varitas").has_point(ev.position):
+			abrir_editor_varitas()
+		elif ev.button_index == MOUSE_BUTTON_LEFT and _rect_bloque("pociones").has_point(ev.position):
+			pass
+		return
+	if not (ev is InputEventJoypadButton) or not ev.pressed:
 		return
 	match ev.button_index:
 		JOY_BUTTON_START:
@@ -649,6 +679,26 @@ func fundido() -> void:
 	var tw := r.create_tween()
 	tw.tween_property(r, "color:a", 0.0, 0.35)
 	tw.tween_callback(r.queue_free)
+
+## 2.1: chuleta de controles de PC que se desvanece sola.
+func ayuda_teclas() -> void:
+	if not Opciones.es_pc() or not bool(Opciones.v.get("ayuda_teclas", true)):
+		return
+	var l := Label.new()
+	l.text = "WASD / flechas: moverte  ·  Ratón: apuntar  ·  Rueda o Q: cambiar varita\nTab o E: varitas  ·  1-3: pociones  ·  Esc: pausa  ·  F11: pantalla completa"
+	l.add_theme_font_size_override("font_size", 17)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	l.add_theme_constant_override("outline_size", 6)
+	l.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	l.offset_top = -230; l.offset_bottom = -170
+	l.offset_left = -420; l.offset_right = 420
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(l)
+	var tw := l.create_tween()
+	tw.tween_interval(14.0)
+	tw.tween_property(l, "modulate:a", 0.0, 1.5)
+	tw.tween_callback(l.queue_free)
 
 func aviso(t: String) -> void:
 	_aviso.text = t
