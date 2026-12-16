@@ -1,13 +1,13 @@
 {
- "version": "0.15",
+ "version": "0.15.1",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Los jefes originales con nombre y arte, y 10 pisos",
+ "notas": "Arreglo: élites de los pisos 9 y 10",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.15.pck",
-  "tam": 52000976,
-  "sha256": "c14b7b484421f93d5f257c8f04fcd7f6f56c0f41378c1445acb86bf65548f0e0"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.15.1.pck",
+  "tam": 52000944,
+  "sha256": "998c2960f8eac11aef60e9695f3bc2973bdc01f8aef6e93b778abefec12b7f07"
  },
  "apk": {
   "version": "0.2",
