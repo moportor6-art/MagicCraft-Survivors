@@ -1,13 +1,13 @@
 {
- "version": "0.18",
+ "version": "0.19",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Reliquias, puntas de arpón, pociones, Estandartes, Prototipo, máquinas y trampas",
+ "notas": "Modo Sin Fin: oleadas del original, jefes, reliquias modificadas, récord y ranking",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.18.pck",
-  "tam": 54460448,
-  "sha256": "85dba231e2d496ab75274a1b6fcf5123569c0484612a3e8be38b5145de5a6440"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.19.pck",
+  "tam": 54505600,
+  "sha256": "a41e19b4d50e9571efecdb3e5d22e9eb29b7da1ecff979b1ce24260c9c7cff52"
  },
  "apk": {
   "version": "0.2",
