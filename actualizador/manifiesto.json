@@ -1,13 +1,13 @@
 {
- "version": "2.1.1",
+ "version": "2.1.2",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Arreglos de visibilidad: eventos, reliquias en el mago, marca de objetivo, hechizos más grandes",
+ "notas": "HUD por piezas: nivel, vida, reliquias, FPS, bajas, monedas y llaves se mueven por separado. La ventana de Opciones ya cabe en el móvil.",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.1.pck",
-  "tam": 88368672,
-  "sha256": "6bef9ff533349aafccf43f98a008b24a811ce875a2de916b176fec4d89e47235"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.2.pck",
+  "tam": 88370768,
+  "sha256": "815315e5c6fcea59c9d5de0c7db12ac7eafb97eddaeab4e63e0751da100caf96"
  },
  "apk": {
   "version": "0.2",
