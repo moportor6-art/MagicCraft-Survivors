@@ -1,13 +1,13 @@
 {
- "version": "0.14",
+ "version": "0.15",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "45 maldiciones originales y modos Difícil y Pesadilla con las variantes de enemigos",
+ "notas": "Los jefes originales con nombre y arte, y 10 pisos",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.14.pck",
-  "tam": 47389264,
-  "sha256": "a511a1d9ae9056c448b76cdbb4184ceb930e7131a35f8abba2352eadff27c5df"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.15.pck",
+  "tam": 52000976,
+  "sha256": "c14b7b484421f93d5f257c8f04fcd7f6f56c0f41378c1445acb86bf65548f0e0"
  },
  "apk": {
   "version": "0.2",
