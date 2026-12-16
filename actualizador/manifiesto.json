@@ -1,16 +1,19 @@
 {
- "version": "2.0",
+ "version": "2.1",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Juego completo en Android (incluye la 1.2): colaboraciones, temporadas, jefes mecánicos, llaves y todo lo que faltaba del original",
+ "notas": "Port a PC (Windows): teclado y ratón, opciones de PC, HUD de PC y progreso compartido con el móvil",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.0.pck",
-  "tam": 71177344,
-  "sha256": "e5f5ab3be0c2de18e32601eca34ab3f23798141d880e30504a23b40456d8f1af"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.pck",
+  "tam": 71185312,
+  "sha256": "a53659e277449e0d29b41ce038c75d4654f7557c9d5c96e7818b2704b3481db7"
  },
  "apk": {
   "version": "0.2",
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk"
+ },
+ "windows": {
+  "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  }
 }
