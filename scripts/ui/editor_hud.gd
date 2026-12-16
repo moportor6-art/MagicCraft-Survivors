@@ -117,6 +117,7 @@ func _refrescar() -> void:
 		var b: Control = hud.bloques[k]
 		var t: Vector2 = hud.tam_bloque(k) * b.scale
 		var m: Panel = _marcos[k]
+		m.visible = b.visible or k == "jefe"
 		m.position = b.position - Vector2(4, 4)
 		m.size = t + Vector2(8, 8)
 		(m.get_theme_stylebox("panel") as StyleBoxFlat).border_color = Color(1.0, 0.85, 0.3) if k == _sel else Color(0.8, 0.65, 1.0, 0.9)
@@ -155,7 +156,7 @@ func _aplicar_preajuste(n: String) -> void:
 					base[k][2] = 1.25
 		"Zurdo":
 			# varitas a la izquierda y joystick a la derecha
-			for k in ["varitas", "nivel", "estado", "reliquias", "datos", "monedas", "llaves"]:
+			for k in ["varitas", "varita2", "varita3", "varita4", "varita5", "cambiar", "nivel", "estado", "reliquias", "datos", "monedas", "llaves"]:
 				base[k][0] = 1.0 - float(base[k][0])
 			base["joystick"] = "derecha"
 		"Mínimo":
@@ -181,7 +182,7 @@ func _gui_input(ev: InputEvent) -> void:
 		return
 	if pulsado:
 		for k in _marcos:
-			if (_marcos[k] as Panel).get_global_rect().has_point(pos):
+			if (_marcos[k] as Panel).visible and (_marcos[k] as Panel).get_global_rect().has_point(pos):
 				_seleccionar(k)
 				_arrastre = dedo
 				_ultimo = pos

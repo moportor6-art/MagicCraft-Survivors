@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.1.3 — Cada varita en su propio bloque del HUD
+
+- **Las varitas se colocan por separado en el editor de HUD**: Varita 1, Varita 2, Varita 3 (y 4 y 5 si alguna reliquia da más ranuras de varita) son recuadros propios, cada uno con su posición y su tamaño.
+- Los recuadros de varitas que aún no tienes salen vacíos en el editor para poder colocarlos antes.
+- Las ranuras se pegan al borde de la pantalla más cercano: si mueves una varita a la izquierda, sus ranuras empiezan por la izquierda.
+- Todas las varitas tienen el mismo ancho, para que se vean parejas.
+- Por defecto se apilan abajo a la derecha con la **Varita 1 abajo del todo**; el botón «Cambiar varita» pasa junto a las pociones para no taparlas.
+- Los HUD guardados: las varitas vuelven a su sitio por defecto (conservando su tamaño) porque cambió lo que contiene cada bloque; lo demás no se toca.
+- Tocar cualquier varita sigue abriendo el editor de varitas.
+- La prueba del HUD ahora también comprueba 3 varitas: que no se pisan con nada y que mover una no mueve las demás.
+
 ## 2.1.2 — HUD por piezas sueltas y Opciones que caben en el móvil
 
 - **El editor de HUD ya separa cada valor**: antes "Vida y nivel" movía juntos el nivel, la barra de vida, las reliquias y los FPS, y "Bajas y monedas" movía juntas las bajas, las monedas y las llaves. Ahora cada uno es un recuadro propio: **Nivel, Vida, Reliquias, FPS, Bajas, Monedas y Llaves**, cada uno con su posición y su tamaño.

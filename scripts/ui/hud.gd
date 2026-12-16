@@ -12,7 +12,9 @@ var _tiempo: Label
 var _bajas: Label
 var _monedas: Label
 var _llaves: Label
-var _varitas_box: VBoxContainer
+## 2.1.3: cada varita va en su propio bloque del editor de HUD (la 5.ª y siguientes comparten el último).
+const BLOQUES_VARITA := ["varitas", "varita2", "varita3", "varita4", "varita5"]
+var _cajas_varita: Array[VBoxContainer] = []
 var _jefe_box: Control
 var _jefe_bar: ProgressBar
 var _jefe: Enemigo = null
@@ -50,10 +52,10 @@ const RADIO_JOY := 90.0
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
 ## 2.1.2: "estado" y "datos" se separan en piezas sueltas (nivel, vida, reliquias, FPS, bajas, monedas, llaves).
-const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
+const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varita 1", "varita2": "Varita 2", "varita3": "Varita 3", "varita4": "Varita 4", "varita5": "Varita 5", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
 const POR_DEFECTO := {
-	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.7, 0.86, 1.0], "joystick": "libre"},
-	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.82, 0.8, 1.0], "joystick": "libre"},
+	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.99, 0.917, 1.0], "varita2": [0.99, 0.753, 1.0], "varita3": [0.99, 0.589, 1.0], "varita4": [0.99, 0.425, 1.0], "varita5": [0.99, 0.261, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.33, 0.92, 1.0], "joystick": "libre"},
+	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.99, 0.965, 1.0], "varita2": [0.99, 0.897, 1.0], "varita3": [0.99, 0.829, 1.0], "varita4": [0.99, 0.761, 1.0], "varita5": [0.99, 0.693, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.2, 0.885, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -97,6 +99,22 @@ func _cargar_perfiles() -> void:
 					if d is Array and is_equal_approx(float(d[0]), viejos[o2][k][0]) and is_equal_approx(float(d[1]), viejos[o2][k][1]):
 						d[0] = POR_DEFECTO[o2][k][0]; d[1] = POR_DEFECTO[o2][k][1]
 		perfiles["v212"] = true
+	# 2.1.3: "varitas" pasa a ser solo la primera varita; el botón de cambiar varita deja sitio a la pila
+	if not perfiles.has("v213"):
+		var cambiar_viejo := {"horizontal": [0.7, 0.86], "vertical": [0.82, 0.8]}
+		for clave in ["horizontal", "vertical", "pc"]:
+			if perfiles.has(clave) and perfiles[clave] is Dictionary:
+				var o3 := "vertical" if clave == "vertical" else "horizontal"
+				var esc := 1.0
+				if perfiles[clave].get("varitas") is Array:
+					esc = float(perfiles[clave]["varitas"][2])
+				for k in BLOQUES_VARITA:
+					perfiles[clave][k] = POR_DEFECTO[o3][k].duplicate()
+					perfiles[clave][k][2] = esc
+				var d = perfiles[clave].get("cambiar")
+				if d is Array and is_equal_approx(float(d[0]), cambiar_viejo[o3][0]) and is_equal_approx(float(d[1]), cambiar_viejo[o3][1]):
+					d[0] = POR_DEFECTO[o3]["cambiar"][0]; d[1] = POR_DEFECTO[o3]["cambiar"][1]
+		perfiles["v213"] = true
 	for clave in ["horizontal", "vertical", "pc"]:
 		var o := "vertical" if clave == "vertical" else "horizontal"
 		if not perfiles.has(clave):
@@ -122,8 +140,11 @@ func tam_bloque(k: String) -> Vector2:
 
 ## Coloca cada bloque según el perfil (centro en fracción de pantalla + escala), sin salirse de la pantalla.
 func aplicar_perfil() -> void:
+	if not is_inside_tree():
+		return
 	var vp := get_viewport().get_visible_rect().size
 	var pf := perfil()
+	_varitas_visibles()
 	# reliquias: 10 por fila en horizontal y 8 en vertical
 	if bloques.has("reliquias"):
 		var ancho := (8 if orientacion() == "vertical" else 10) * FILA_RELIQ
@@ -142,6 +163,41 @@ func aplicar_perfil() -> void:
 		pos.x = clampf(pos.x, 4.0, maxf(4.0, vp.x - t.x - 4.0))
 		pos.y = clampf(pos.y, 14.0, maxf(14.0, vp.y - t.y - 4.0))
 		b.position = pos
+	_alinear_varitas()
+
+## Un bloque de varita se ve si tiene varita, o en el editor si cabe una varita más ahí.
+func _varitas_visibles() -> void:
+	if _cajas_varita.is_empty():
+		return
+	var maximo: int = partida.varitas_max() if partida else 3
+	for i in BLOQUES_VARITA.size():
+		var caja := _cajas_varita[i]
+		var con := caja.get_child_count() > 0
+		bloques[BLOQUES_VARITA[i]].visible = con or (editor != null and i < maxi(maximo, 3))
+		# vacío en el editor: un recuadro del tamaño de una varita para poder colocarlo
+		var tam := _tam_icono()
+		caja.custom_minimum_size.y = 0.0 if con else tam * 2 + 30
+
+## Las ranuras se pegan al borde de la pantalla más cercano (derecha o izquierda).
+func _alinear_varitas() -> void:
+	var mitad := get_viewport().get_visible_rect().size.x / 2.0
+	for i in _cajas_varita.size():
+		var b: Control = bloques[BLOQUES_VARITA[i]]
+		var al := BoxContainer.ALIGNMENT_END if b.position.x + tam_bloque(BLOQUES_VARITA[i]).x * b.scale.x / 2.0 > mitad else BoxContainer.ALIGNMENT_BEGIN
+		for fila in _cajas_varita[i].get_children():
+			for c in fila.get_children():
+				if c is HBoxContainer:
+					(c as HBoxContainer).alignment = al
+
+func _tam_icono() -> float:
+	var vp := get_viewport().get_visible_rect().size
+	return 44.0 if vp.x > vp.y else 38.0
+
+func toca_varitas(p: Vector2) -> bool:
+	for k in BLOQUES_VARITA:
+		if bloques.has(k) and bloques[k].visible and _rect_bloque(k).has_point(p):
+			return true
+	return false
 
 const FILA_RELIQ := 36.0
 const RELIQ_POR_FILA := 10
@@ -216,11 +272,13 @@ func _ready() -> void:
 	bpz.add_child(bp)
 	bpz.mouse_filter = Control.MOUSE_FILTER_PASS
 	# varitas
-	var bv := _bloque("varitas", raiz)
-	_varitas_box = VBoxContainer.new()
-	_varitas_box.alignment = BoxContainer.ALIGNMENT_END
-	_varitas_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bv.add_child(_varitas_box)
+	for k in BLOQUES_VARITA:
+		var bv := _bloque(k, raiz)
+		var caja := VBoxContainer.new()
+		caja.add_theme_constant_override("separation", 8)
+		caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bv.add_child(caja)
+		_cajas_varita.append(caja)
 	# jefe
 	var bj := _bloque("jefe", raiz)
 	bj.custom_minimum_size = Vector2(520, 44)
@@ -415,7 +473,7 @@ func _input(ev: InputEvent) -> void:
 	var ancho := get_viewport().get_visible_rect().size.x
 	if ev is InputEventScreenTouch:
 		# tocar el panel de varitas abre el editor de varitas; el botón de pausa no mueve al mago
-		if ev.pressed and _rect_bloque("varitas").has_point(ev.position) and _joy_dedo == -1:
+		if ev.pressed and toca_varitas(ev.position) and _joy_dedo == -1:
 			abrir_editor_varitas()
 			return
 		if _rect_bloque("pausa").grow(10).has_point(ev.position):
@@ -502,7 +560,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed and not partida.en_pausa and editor == null:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP or ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			partida.rotar_varitas()
-		elif ev.button_index == MOUSE_BUTTON_LEFT and _rect_bloque("varitas").has_point(ev.position):
+		elif ev.button_index == MOUSE_BUTTON_LEFT and toca_varitas(ev.position):
 			abrir_editor_varitas()
 		elif ev.button_index == MOUSE_BUTTON_LEFT and _rect_bloque("pociones").has_point(ev.position):
 			pass
@@ -625,9 +683,11 @@ func _refrescar_varitas() -> void:
 		_rehacer_varitas()
 	for i in partida.varitas.size():
 		var v: Varita = partida.varitas[i]
-		if i >= _varitas_box.get_child_count():
+		var n := mini(i, _cajas_varita.size() - 1)
+		var caja := _cajas_varita[n]
+		if i - n >= caja.get_child_count():
 			break
-		var fila := _varitas_box.get_child(i)
+		var fila := caja.get_child(i - n)
 		var mp: ProgressBar = fila.get_node("mp")
 		mp.max_value = v.mp_max
 		mp.value = v.mp
@@ -643,9 +703,10 @@ func _refrescar_varitas() -> void:
 			cg.value = minf(v.carga, v.carga_max)
 
 func _rehacer_varitas() -> void:
-	for c in _varitas_box.get_children():
-		_varitas_box.remove_child(c)
-		c.queue_free()
+	for caja in _cajas_varita:
+		for c in caja.get_children():
+			caja.remove_child(c)
+			c.queue_free()
 	for c in _reliq_box.get_children():
 		c.queue_free()
 	for r in partida.reliquias:
@@ -655,8 +716,9 @@ func _rehacer_varitas() -> void:
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_reliq_box.add_child(tr)
-	var tam := 44.0 if get_viewport().get_visible_rect().size.x > get_viewport().get_visible_rect().size.y else 38.0
-	for v: Varita in partida.varitas:
+	var tam := _tam_icono()
+	for iv in partida.varitas.size():
+		var v: Varita = partida.varitas[iv]
 		var fila := VBoxContainer.new()
 		fila.add_theme_constant_override("separation", 3)
 		fila.alignment = BoxContainer.ALIGNMENT_END
@@ -714,7 +776,15 @@ func _rehacer_varitas() -> void:
 			cg.name = "carga"
 			cg.custom_minimum_size = Vector2(0, 6)
 			fila.add_child(cg)
-		_varitas_box.add_child(fila)
+		_cajas_varita[mini(iv, _cajas_varita.size() - 1)].add_child(fila)
+	# todas las varitas con el mismo ancho, para que el editor las muestre parejas
+	var ancho := 0.0
+	for caja in _cajas_varita:
+		for f in caja.get_children():
+			ancho = maxf(ancho, (f as Control).get_combined_minimum_size().x)
+	for caja in _cajas_varita:
+		caja.custom_minimum_size.x = maxf(ancho, tam * 6)
+		caja.size.x = caja.custom_minimum_size.x
 	call_deferred("aplicar_perfil")
 
 # ---------------------------------------------------------------- avisos
@@ -914,7 +984,8 @@ func abrir_editor() -> void:
 	add_child(editor)
 	editor.tree_exited.connect(func():
 		editor = null
-		partida.en_pausa = false)
+		partida.en_pausa = false
+		aplicar_perfil())
 
 func abrir_editor_varitas() -> void:
 	if partida.en_pausa or partida.terminada:
