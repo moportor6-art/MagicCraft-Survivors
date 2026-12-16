@@ -1,13 +1,13 @@
 {
- "version": "0.17",
+ "version": "0.18",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Laboratorio con 25 investigaciones y 5 conjuntos de reliquias",
+ "notas": "Reliquias, puntas de arpón, pociones, Estandartes, Prototipo, máquinas y trampas",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.17.pck",
-  "tam": 53554672,
-  "sha256": "42a1a829b950ef17777828ebd463bb07fd6f9c86b5e7ad8344d4274bd3d2e684"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.18.pck",
+  "tam": 54460448,
+  "sha256": "85dba231e2d496ab75274a1b6fcf5123569c0484612a3e8be38b5145de5a6440"
  },
  "apk": {
   "version": "0.2",
