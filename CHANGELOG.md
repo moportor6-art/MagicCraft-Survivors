@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.5 — Todos los hechizos y modificadores (parche)
+
+**Funcionalidades**
+- **114 familias de hechizos del original con sus 3 niveles** (292 entradas de `SpellConfig`; antes 34). Con nombre, descripción y valores originales en español:
+  - **33 proyectiles**. Nuevos: Absorción de maná (recupera el PM al golpear), Rayo desintegrador, Chorro de alta presión y Aliento de dragón abrasador (**lanzamiento continuo** desde el mago), Mina trampa, Nova arcana (lanza disparos sola), Impulso relámpago (invencible mientras dura), Adava Keravda (mejora con las muertes), Moneda encantada (gasta tus monedas como daño y las suelta otra vez), Espada Rompemagia (tajo que **borra balas enemigas**), Burbuja de agua condensada (crece y daña más cada segundo), Flecha estelar brillante, Supernova, Errante dimensional (gasta todo el PM) y Arpón.
+  - **7 invocaciones**: Pop, Cráneo de Cthulhu (aura de daño), Mano de Cthulhu (persigue), Pilar de luz (3 pilares que lanzan rayos), Grimorio autómata, Genio y Nido explosivo (bichos que explotan). Máximo 3 de cada tipo y 12 en total.
+  - **50 modificadores**. Nuevos: Dispersión sobrecargada, Cristal de limo (ralentiza), Cristal de veneno, Cadena de rayos, Suspensión, Cristal de trueno, Modo ahorro de energía, Cubo mímico, Atracción intensa, Aluvión de explosiones, Autorrastreo, Teletransportación final, Órbita libre, Caída, Refracción, Sobrecarga, Expansión mágica, Conjuro inverso, **Ascenso mágico** (sube de nivel los hechizos de ambos lados), Distorsión temporal, Cristal del colapso, Teletransporte intermedio y los de invocación (Parásito, Suero de trol, Cordón umbilical, Invocación fusionada, Explosión de cadáver, Esencia del alma, Indomabilidad, Enlace de alma).
+  - **Gatillos de izquierda y derecha**: **Dueto** (al terminar el hechizo izquierdo lanza el derecho y hereda daño), **Fuegos artificiales deslumbrantes** (lo libera varias veces al terminar), **Eco** (lo lanza al golpear), **Enredo** (el derecho orbita alrededor del izquierdo) y **Cadena** (el derecho cuesta menos maná).
+  - **24 pasivos**. Nuevos: Espíritu guardián, Recarga forzada, Piedra de capacidad expandida, Runa de resonancia, Dispersión uniforme, **Barrera arcana** (el maná bloquea daño y lo devuelve), Martillo rúnico, Núcleo prismático, **Piedras rompelímites** (convierten el hueco de su derecha en una **ranura secundaria** de movimiento, inmovilidad, tiempo o lanzamiento), Espada voladora de Bi'an, Enredadera mágica, Conjuro a distancia, Transformador de maná, Arpón y las **piedras rúnicas** de Ashir, Parati y Nairu.
+- **Sonido de disparo e impacto original** para los 80 hechizos que lo tienen.
+- Los hechizos de cualquier tipo salen al subir de nivel; las invocaciones tienen su propio color en ranuras y tarjetas.
+
+**Sin efecto en un survivor** (se dejan sin función por ahora): Modo carga, Prototipo de hechizo y el modo de ocupar dos ranuras (`slotCost`).
+
+**Pruebas**: `_test/hechizos.gd` prueba cada una de las 114 familias (nivel 3) en una varita con enemigos delante: todas hacen daño y ninguna da error. Bot de 30 minutos sin errores.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.4 — Varitas completas + editor de varita (parche)
 
 Llega **por el actualizador**.

@@ -178,7 +178,7 @@ func _ranura(s: int, ref: Dictionary, bloq: bool, texto: String = "") -> Control
 	b.custom_minimum_size = Vector2(_tam, _tam)
 	var h: Dictionary = Datos.hechizos.get(s, {})
 	var st := StyleBoxFlat.new()
-	st.bg_color = {"proyectil": Color(0.22, 0.13, 0.32), "modificador": Color(0.1, 0.22, 0.32), "pasivo": Color(0.28, 0.24, 0.1)}.get(str(h.get("tipo", "")), Color(0.08, 0.08, 0.11))
+	st.bg_color = {"proyectil": Color(0.22, 0.13, 0.32), "modificador": Color(0.1, 0.22, 0.32), "pasivo": Color(0.28, 0.24, 0.1), "invocacion": Color(0.12, 0.27, 0.15)}.get(str(h.get("tipo", "")), Color(0.08, 0.08, 0.11))
 	var elegido: bool = _sel.get("t", "") == ref.t and int(_sel.get("v", -9)) == int(ref.v) and int(_sel.get("i", -9)) == int(ref.i)
 	st.border_color = Color(1, 0.85, 0.3) if elegido else (Color(0.45, 0.45, 0.5) if bloq else Color(0.55, 0.45, 0.75))
 	st.set_border_width_all(3 if elegido else 2)

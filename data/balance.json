@@ -51,7 +51,7 @@
   "nivel3_desde_min": 17,
   "peso_proyectil": 4,
   "peso_modificador": 4,
-  "peso_pasivo": 1,
+  "peso_pasivo": 1.5,
   "peso_ranura": 2,
   "peso_reliquia": 3,
   "probabilidad_reliquia_rareza": [
@@ -59,7 +59,8 @@
    70,
    25,
    5
-  ]
+  ],
+  "peso_invocacion": 2
  },
  "oro": {
   "probabilidad_moneda": 0.08,

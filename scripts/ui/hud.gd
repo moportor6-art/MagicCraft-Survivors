@@ -365,7 +365,7 @@ func _rehacer_varitas() -> void:
 			var st := StyleBoxFlat.new()
 			var h: Dictionary = Datos.hechizos.get(s, {})
 			var tipo := str(h.get("tipo", ""))
-			st.bg_color = {"proyectil": Color(0.2, 0.12, 0.3, 0.9), "modificador": Color(0.1, 0.22, 0.3, 0.9), "pasivo": Color(0.25, 0.22, 0.1, 0.9)}.get(tipo, Color(0.08, 0.08, 0.1, 0.75))
+			st.bg_color = {"proyectil": Color(0.2, 0.12, 0.3, 0.9), "modificador": Color(0.1, 0.22, 0.3, 0.9), "pasivo": Color(0.25, 0.22, 0.1, 0.9), "invocacion": Color(0.12, 0.25, 0.14, 0.9)}.get(tipo, Color(0.08, 0.08, 0.1, 0.75))
 			st.border_color = Color(0.6, 0.5, 0.8, 0.8) if s != 0 else Color(0.3, 0.3, 0.35, 0.7)
 			st.set_border_width_all(2); st.set_corner_radius_all(6)
 			marco.add_theme_stylebox_override("panel", st)

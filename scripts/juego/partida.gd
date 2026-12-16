@@ -9,6 +9,7 @@ var camara: Camera2D
 var hud: Node
 var varitas: Array[Varita] = []
 var varitas_guardadas: Array[Varita] = []
+var invocaciones: Array = []
 var bolsa: Array[int] = []          # hechizos sin colocar
 var _pos_antes := Vector2.ZERO
 var enemigos: Array[Enemigo] = []
@@ -44,8 +45,8 @@ var _jefes_hechos: Dictionary = {}
 var _jefe_final: Enemigo = null
 var _capa_suelo: Node2D
 var _capa_manchas: Node2D
-var _manchas: Array[Node2D] = []
-var _restos: Array[Node2D] = []
+var _manchas: Array = []
+var _restos: Array = []
 var _capa_deco: Node2D
 var _capa_mundo: Node2D
 var _capa_fx: Node2D
@@ -76,6 +77,7 @@ func _ready() -> void:
 	jugador = Jugador.new()
 	_capa_mundo.add_child(jugador)
 	jugador.murio.connect(_derrota)
+	jugador.absorber = _barrera
 	jugador.danado.connect(func(_d):
 		for v in varitas:
 			v.evento(8)
@@ -123,6 +125,9 @@ func _process(delta: float) -> void:
 	_mover_enemigos(delta)
 	for pr in proyectiles:
 		pr.actualizar(delta)
+	for inv in invocaciones:
+		inv.actualizar(delta)
+	invocaciones = invocaciones.filter(func(x): return is_instance_valid(x) and x.vivo)
 	_limpiar_proyectiles()
 	_balas(delta)
 	_botin(delta)
@@ -386,6 +391,61 @@ func _varitas(delta: float) -> void:
 		var disparos := v.actualizar(delta, obj != null and not jugador.muerto, rel)
 		for d in disparos:
 			_lanzar(d, obj)
+		if not disparos.is_empty() and obj != null:
+			_pasivos_al_lanzar(v, obj)
+		_pasivos_tiempo(v, delta)
+
+## Pasivos que se disparan cuando la varita lanza (Espada voladora de Bi'an, Arpón, Runa de resonancia, Nairu).
+func _pasivos_al_lanzar(v: Varita, obj: Enemigo) -> void:
+	var desde := jugador.position + Vector2(0, -0.6 * PX)
+	if v.pasivos.has("espadas_bian"):
+		var n := clampi(int(v.mp_max / maxf(1.0, float(v.pasivos.espadas_bian[0]))), 1, 6)
+		for k in n:
+			var q := {"hechizo": 40191, "familia": 4019, "comp": "espada", "velocidad": 30.0, "duracion": 0.45, "radio": 0.0,
+				"empuje": 3.0, "cantidad": 1, "abanico": 0.0, "critico": 20.0, "penetracion": 2, "rebotes": 0, "giro": 0.0,
+				"orbita": 0.0, "orbita_radio": 0.0, "separar": 0, "separar_pct": 0.0, "congelar": 0.0, "quemar": 0.0, "quemar_seg": 0.0,
+				"dps": false, "intervalo_dps": 0.25, "escala": 0.8, "f1": 0.0, "f2": 0.0, "f3": 0.0, "i1": 0, "i2": 0, "i3": 0,
+				"sonido": "", "sonido_impacto": "", "dano": float(v.pasivos.espadas_bian[1]) * float(rel.get("dano_mult", 1.0)), "varita": v}
+			var a := (obj.position - desde).angle() + deg_to_rad(-20.0 + 40.0 * k / maxf(1.0, n - 1.0))
+			crear_proyectil(q, desde, Vector2.from_angle(a), obj.position)
+	if v.pasivos.has("arpon_pasivo"):
+		var q2 := varitas[0]._parametros(Datos.hechizos[10301] if Datos.hechizos.has(10301) else Datos.hechizos[10011], [], rel)
+		q2.dano = float(v.pasivos.arpon_pasivo) * float(rel.get("dano_mult", 1.0))
+		q2["varita"] = v
+		crear_proyectil(q2, desde, (obj.position - desde).normalized(), obj.position)
+	for o in varitas:
+		if o != v and o.pasivos.has("resonancia") and randf() * 100.0 < float(o.pasivos.resonancia) * 0.3:
+			o.espera = 0.0
+
+## Pasivos que actúan con el tiempo (Piedra rúnica de Parati y de Nairu).
+func _pasivos_tiempo(v: Varita, delta: float) -> void:
+	if v.pasivos.has("parati"):
+		var pr: Array = v.pasivos.parati
+		v.parati_t += delta
+		if v.parati_t >= float(pr[0]):
+			v.parati_t = 0.0
+			v.parati_cargas = mini(int(pr[1]), v.parati_cargas + 1)
+		if v.parati_cargas > 0:
+			var e := enemigo_mas_cercano(jugador.position, 2.5 * PX)
+			if e:
+				for o: Enemigo in enemigos_cerca(jugador.position, 2.5 * PX):
+					if o.vivo and o.position.distance_to(jugador.position) < 2.5 * PX:
+						o.recibir(float(pr[2]) * v.parati_cargas * float(rel.get("dano_mult", 1.0)), (o.position - jugador.position).normalized() * 200.0, false)
+				anillo(jugador.position, 2.5, Color(1.0, 0.85, 0.4))
+				v.parati_cargas = 0
+	if v.pasivos.has("nairu"):
+		var nr: Array = v.pasivos.nairu
+		while v.gastado >= float(nr[0]):
+			v.gastado -= float(nr[0])
+			for k in int(nr[1]):
+				var q := varitas[0]._parametros(Datos.hechizos[10011], [], rel)
+				q.dano = float(nr[2]) * float(rel.get("dano_mult", 1.0))
+				q.giro = 360.0
+				q.duracion = 2.0
+				q["varita"] = v
+				crear_proyectil(q, jugador.position, Vector2.from_angle(randf() * TAU), jugador.position)
+	else:
+		v.gastado = 0.0
 
 ## Objetivo según el modo de apuntado de la varita.
 func _objetivo(modo: String, alcance: float, cercano: Enemigo) -> Enemigo:
@@ -442,6 +502,8 @@ func _recalcular_glob() -> Dictionary:
 			16: g.velocidad += f1
 			18: g["bateria"] = v
 			30: g.carga_sec += f1
+		if v.pasivos.has("martillo"):
+			g.velocidad += float(v.pasivos.martillo)
 	for v in varitas:
 		v.glob = g
 	return g
@@ -449,7 +511,12 @@ func _recalcular_glob() -> Dictionary:
 func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 	if obj == null:
 		return
+	if d.get("invocacion", false):
+		_invocar(d)
+		return
 	var desde := jugador.position + Vector2(0, -0.6 * PX)
+	if d.get("a_distancia", false):
+		desde = obj.position - (obj.position - desde).normalized() * 0.9 * PX
 	var apunta := obj.position + Vector2(0, -obj.radio * PX)
 	var base := (apunta - desde).angle()
 	if d.get("invertir", false):
@@ -465,7 +532,8 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 			var a := base
 			if n > 1:
 				a += deg_to_rad(-abanico * 0.5 + abanico * i / float(n - 1))
-			a += deg_to_rad(randf_range(-disp, disp) * 0.5)
+			if not d.get("uniforme", false):
+				a += deg_to_rad(randf_range(-disp, disp) * 0.5)
 			crear_proyectil(d, desde, Vector2.from_angle(a), apunta)
 			if d.get("cuatro_direcciones", false):
 				for k in [1, 2, 3]:
@@ -476,6 +544,20 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 		get_tree().create_timer(float(d.retraso), false).timeout.connect(lanzar)
 	else:
 		lanzar.call()
+
+func _invocar(d: Dictionary) -> void:
+	Sonido.efecto(str(d.sonido), -6, 0.1)
+	# máximo 3 por tipo de invocación (se va la más antigua) y 12 en total
+	var mismas := invocaciones.filter(func(x): return x.p.familia == d.familia)
+	if mismas.size() >= 3:
+		mismas[0].terminar()
+	if invocaciones.size() >= 12:
+		invocaciones[0].terminar()
+	for k in maxi(1, int(d.cantidad)) if d.comp == "inv_pilar" else 1:
+		var inv := Invocacion.new()
+		_capa_mundo.add_child(inv)
+		inv.iniciar(d.duplicate(), jugador.position + Vector2.from_angle(randf() * TAU) * 60.0, self)
+		invocaciones.append(inv)
 
 func crear_proyectil(d: Dictionary, desde: Vector2, dir: Vector2, obj: Vector2) -> void:
 	if proyectiles.size() >= int(Opciones.v.get("tope_proyectiles", Datos.b("combate", "tope_proyectiles", 1000))):
@@ -519,6 +601,27 @@ func bala_enemiga(desde: Vector2, dir: Vector2, vel_m: float) -> void:
 	s.position = desde
 	_capa_fx.add_child(s)
 	balas.append({"n": s, "v": dir.normalized() * vel_m * PX, "t": 5.0})
+
+## Barrera arcana: la varita gasta maná para bloquear daño y luego devuelve el golpe.
+func _barrera(dano: float) -> float:
+	for v in varitas:
+		if v.pasivos.has("barrera") and v.mp > 1.0:
+			var coste := float(v.pasivos.barrera) / 10.0
+			var bloquea := minf(dano, v.mp / maxf(0.1, coste))
+			v.mp -= bloquea * coste
+			for o: Enemigo in enemigos_cerca(jugador.position, 2.0 * PX):
+				if o.vivo:
+					o.recibir(bloquea * 3.0, (o.position - jugador.position).normalized() * 150.0, false)
+			anillo(jugador.position, 1.6, Color(0.5, 0.7, 1.0))
+			dano -= bloquea
+			if dano <= 0.0:
+				return 0.0
+	return dano
+
+func borrar_balas(centro: Vector2, r: float) -> void:
+	for b in balas:
+		if b.n.position.distance_to(centro) < r:
+			b.t = 0.0
 
 func onda_jefe(pos: Vector2, radio_m: float, n: int, dano: float) -> void:
 	anillo(pos, radio_m, Color(1.0, 0.6, 0.4))
@@ -856,7 +959,7 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 	tw.tween_callback(m.queue_free)
 	_manchas.append(m)
 	while _manchas.size() > int(Datos.b("combate", "tope_manchas", 90)):
-		var v: Node2D = _manchas.pop_front()
+		var v = _manchas.pop_front()
 		if is_instance_valid(v):
 			v.queue_free()
 	# chorro en el momento de morir
@@ -874,7 +977,7 @@ func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
 	# trozos de carne que saltan y se quedan un rato en el suelo
 	for i in mini(restos, 3 if not grande else 7):
 		if _restos.size() > int(Datos.b("combate", "tope_restos", 160)):
-			var v: Node2D = _restos.pop_front()
+			var v = _restos.pop_front()
 			if is_instance_valid(v):
 				v.queue_free()
 		var r := Sprite2D.new()

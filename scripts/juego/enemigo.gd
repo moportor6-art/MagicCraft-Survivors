@@ -17,6 +17,7 @@ var vuela := false
 var dano_contacto := 5.0
 var vivo := true
 var congelado := 0.0
+var lento := 0.0
 var quemadura := 0.0
 var quemadura_dps := 0.0
 var empuje := Vector2.ZERO
@@ -147,6 +148,10 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 			mov = _ia_elite(delta, dir, v)
 		"jefe_salto":
 			mov = _ia_jefe(delta, dir, dist, v, objetivo)
+	if lento > 0.0:
+		lento -= delta
+		mov *= 0.5
+		_spr.self_modulate = Color(0.7, 1.0, 0.6)
 	position += mov * delta + empuje * delta
 	empuje = empuje.move_toward(Vector2.ZERO, 14.0 * Datos.PX * delta)
 	if absf(mov.x) > 1.0 and ia != "rodar":

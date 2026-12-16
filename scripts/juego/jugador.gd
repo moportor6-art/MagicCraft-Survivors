@@ -18,6 +18,7 @@ var revivir_pct := 50.0
 var regen_hasta := 0.0    # Colgante del espíritu del árbol
 var regen_ritmo := 0.0
 var armadura_pct := 0.0
+var absorber: Callable
 var esquiva_pct := 0.0
 var _anim: AnimatedSprite2D
 var _cuerpo: Node2D
@@ -107,6 +108,11 @@ func recibir(dano: float) -> void:
 		invencible = 0.25
 		return
 	dano *= (1.0 - armadura_pct / 100.0)
+	if absorber.is_valid():
+		dano = absorber.call(dano)
+		if dano <= 0.0:
+			invencible = 0.3
+			return
 	vida -= dano
 	invencible = float(Datos.b("jugador", "invencible_seg", 0.6))
 	danado.emit(dano)

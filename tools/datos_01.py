@@ -8,10 +8,22 @@ TS={x["id"]:x for x in L("TextConfig_Spell")}; TW={x["id"]:x for x in L("TextCon
 es=lambda T,i: limpio((T.get(i) or {}).get("spanish_spain") or (T.get(i) or {}).get("english"))
 # --- hechizos del 0.1 (todos sus niveles)
 PROY={1001:"bala",1002:"bola",1003:"mariposa",1004:"laser",1006:"fuego_fatuo",1007:"agujero_negro",1008:"explosion",1010:"serpiente",
-      1013:"meteorito",1014:"arcoiris",1018:"tormenta",1022:"bumeran",1023:"espada",1028:"flecha",1031:"triple",1032:"bomba",1033:"frasco",1005:"mecha"}
+      1013:"meteorito",1014:"arcoiris",1018:"tormenta",1022:"bumeran",1023:"espada",1028:"flecha",1031:"triple",1032:"bomba",1033:"frasco",1005:"mecha",
+      1009:"absorcion",1011:"rayo_continuo",1012:"mina",1015:"nova",1016:"impulso",1017:"adava",1019:"chorro",1020:"moneda",1021:"rompemagia",
+      1024:"burbuja",1025:"aliento",1026:"flecha_estelar",1027:"supernova",1029:"errante",1030:"arpon",
+      2001:"inv_pop",2002:"inv_craneo",2003:"inv_mano",2004:"inv_pilar",2005:"inv_grimorio",2006:"inv_genio",2007:"inv_nido"}
 MODS={3001:"salva",3002:"multiple",3006:"penetracion",3009:"orbita",3010:"rastreo",3011:"autonav",3012:"rebote",3013:"separacion",
-      3102:"potenciador",3103:"duracion",3105:"preciso",3106:"acelerador",3107:"rango",3014:"glacial",3111:"llama"}
-PAS={4002:"reserva",4003:"serenidad"}
+      3102:"potenciador",3103:"duracion",3105:"preciso",3106:"acelerador",3107:"rango",3014:"glacial",3111:"llama",
+      3003:"dispersion",3004:"limo",3005:"veneno",3007:"cadena_rayos",3008:"suspension",3015:"parasito",3101:"trueno",3104:"ahorro",
+      3108:"suero",3109:"mimico",3110:"cordon",3112:"atraccion",3113:"aluvion",3114:"autorrastreo",3115:"fusion",3116:"teleporte_final",
+      3117:"orbita_libre",3118:"explosion_cadaver",3119:"caida",3120:"esencia",3121:"refraccion",3122:"indomable",3123:"sobrecarga",
+      3124:"expansion",3125:"inverso",3126:"ascenso",3127:"enlace",3128:"distorsion",3129:"colapso",3130:"teleporte_medio",
+      3201:"dueto",3202:"fuegos",3203:"cadena",3204:"enredo",3205:"eco"}
+PAS={4002:"reserva",4003:"serenidad",4004:"modo_carga",4005:"espiritu",4006:"recarga_forzada",4007:"capacidad",4008:"resonancia",
+     4010:"aumento_area",4011:"uniforme",4012:"barrera",4013:"martillo",4014:"prisma",4015:"rompe_mov",4016:"rompe_quieto",4017:"rompe_tiempo",
+     4018:"rompe_lanzar",4019:"espadas_bian",4021:"enredadera",4022:"a_distancia",4023:"transformador",4024:"arpon_pasivo",4025:"ashir",
+     4026:"parati",4027:"nairu"}
+U0={u["id"]:u for u in L("UnitConfig")}
 H=[]
 for s in L("SpellConfig"):
     a=s["abilityType"]; fam=s["id"]//10
@@ -19,9 +31,12 @@ for s in L("SpellConfig"):
     if not tipo or fam not in PROY and fam not in MODS and fam not in PAS: continue
     if s["level"]<1: continue
     d={k:s[k] for k in ["id","level","icon","mpCost","damage","speed","duration","knockback","radius","angle","shootCount","criticalChance",
-       "shootIntervalAddSubRevise","coolDownAddSubRevise","float1","float2","float3","int1","int2","int3","isDPS","DPSDamageInterval","priceCoin"]}
+       "shootIntervalAddSubRevise","coolDownAddSubRevise","float1","float2","float3","int1","int2","int3","isDPS","DPSDamageInterval","priceCoin","slotCost","useType"]}
     d["familia"]=fam; d["tipo"]=tipo; d["comportamiento"]=(PROY.get(a) or MODS.get(a) or PAS.get(a))
     d["nombre"]=es(TS,7000000+s["id"]) or es(TS,7000000+fam*10+1); d["desc"]=es(TS,7100000+s["id"]) or es(TS,7100000+fam*10+1)
+    if d["tipo"]=="proyectil" and str(d["comportamiento"]).startswith("inv_"):
+        u=U0.get(int(s["int1"]) if s["int1"]>70000 else 0) or {}
+        d["tipo"]="invocacion"; d["vida_inv"]=u.get("maxHP",60); d["vel_inv"]=u.get("moveSpeed",3.0)
     d["sonido"]="SE_Spell%dShoot"%(a) if a in PROY else ""
     d["sonido_impacto"]="SE_Spell%dHit"%(a) if a in PROY else ""
     H.append(d)

@@ -94,7 +94,7 @@ func _info(o: Dictionary) -> Dictionary:
 		"hechizo":
 			var h: Dictionary = Datos.hechizos[int(o.id)]
 			var nom := "%s %s" % [h.nombre, "★".repeat(int(h.level))]
-			var tipo: String = {"proyectil": "Hechizo", "modificador": "Modificador", "pasivo": "Pasivo"}.get(str(h.tipo), "")
+			var tipo: String = {"proyectil": "Hechizo", "modificador": "Modificador", "pasivo": "Pasivo", "invocacion": "Invocación"}.get(str(h.tipo), "")
 			var mejora := false
 			var hueco := false
 			for v in partida.varitas:
@@ -110,9 +110,9 @@ func _info(o: Dictionary) -> Dictionary:
 			elif not hueco or not bool(Opciones.v.get("auto_armar", true)):
 				tipo += " · irá a la bolsa"
 			var desc := Datos.texto_con_valores(str(h.desc), h)
-			if str(h.tipo) == "proyectil":
+			if str(h.tipo) in ["proyectil", "invocacion"]:
 				desc = ("Daño %d · Maná %d" % [int(h.damage), int(h.mpCost)]) + ("\n" + desc if desc != "" else "")
-			var col: Color = {"proyectil": Color(0.75, 0.5, 1.0), "modificador": Color(0.4, 0.8, 1.0), "pasivo": Color(1.0, 0.8, 0.4)}.get(str(h.tipo), Color.WHITE)
+			var col: Color = {"proyectil": Color(0.75, 0.5, 1.0), "modificador": Color(0.4, 0.8, 1.0), "pasivo": Color(1.0, 0.8, 0.4), "invocacion": Color(0.5, 1.0, 0.55)}.get(str(h.tipo), Color.WHITE)
 			return {"nombre": nom, "tipo": tipo, "desc": desc, "icono": Datos.icono_hechizo(int(o.id)), "color": col}
 		"reliquia":
 			var r: Dictionary = Datos.reliquias[o.id]
