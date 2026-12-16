@@ -65,7 +65,9 @@ func _ready() -> void:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	c.add_child(fila)
-	for par in [["Personajes", "res://scripts/ui/personajes.gd"], ["Grimorio y logros", "res://scripts/ui/grimorio.gd"]]:
+	var fila2 := HBoxContainer.new()
+	fila2.add_theme_constant_override("separation", 8)
+	for par in [["Personajes", "res://scripts/ui/personajes.gd", fila], ["Grimorio y logros", "res://scripts/ui/grimorio.gd", fila], ["Historia", "res://scripts/ui/historia.gd", fila2], ["Nimiao", "res://scripts/ui/chica.gd", fila2]]:
 		var bx := Button.new()
 		bx.text = par[0]
 		bx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -77,7 +79,8 @@ func _ready() -> void:
 			var pant: Control = load(ruta).new()
 			add_child(pant)
 			pant.cerrado.connect(_refrescar_dia))
-		fila.add_child(bx)
+		(par[2] as HBoxContainer).add_child(bx)
+	c.add_child(fila2)
 	_dia = Label.new()
 	_dia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dia.add_theme_font_size_override("font_size", 20)
@@ -119,7 +122,7 @@ var _dia: Label
 
 func _refrescar_dia() -> void:
 	Datos.revisar_desbloqueos()
-	_dia.text = "◆ %d diamantes · %s (Nv.%d)" % [int(Datos.progreso.diamantes), str(Datos.personaje().get("nombre", "")), Datos.nivel_pj(Datos.personaje_id)]
+	_dia.text = "◆ %d diamantes · %d núcleos · %s (Nv.%d)" % [int(Datos.progreso.diamantes), int(Datos.progreso.get("nucleos", 0)), str(Datos.personaje().get("nombre", "")), Datos.nivel_pj(Datos.personaje_id)]
 
 func _mostrar_aviso(t: String) -> void:
 	_aviso.text = t

@@ -1,5 +1,21 @@
 # Cambios
 
+## 0.16 — NPC, historia y Nimiao (parche)
+
+**Historia** (menú → Historia): **202 escenas originales** (`HardDialogueConfig`) con el retrato y el nombre de quien habla: el héroe, el Espectro de la varita, **Vivian, Nimiao, Lyon, Bella, Grey, Lilian, Gina, Bancho, T8000**, John Watson, Dave, Raven… Repartidas en 10 capítulos; cada capítulo se abre al jugar su piso. Toca para avanzar; se guarda qué escenas has visto.
+
+**Nimiao, la chica monstruo** (menú → Nimiao), el árbol de activación original (`ActivateGirlConfig`):
+- Se paga con **núcleos del caos**: ganas 1 por cada jefe derrotado y 1 más por ganar el piso. Si ya jugabas, recibes de golpe tantos núcleos como jefes llevas derrotados, más 10.
+- **12 paquetes de hechizos** (39 familias en total: elementales, suministros, activadores, carga, invocador, utilidad, piedras rompelímites, mar de estrellas, paranormales…). **Como en el original, los hechizos de un paquete no salen en las mejoras hasta que lo activas.**
+- **Paquete de reliquias** (Oreja de conejo y Dado de ocho caras), **Preferencia de hechizos** y **Preferencia+** (+1 opción cada una), **Bloqueo de hechizos** (botón **Fijar** en las cartas: la carta vuelve a salir en la siguiente elección) y **Sentido de chica monstruo** ×3 (vetar 2 hechizos más cada uno, en la pestaña **Vetar hechizos**).
+- 4 capas: la 2.ª pide 3 activaciones, la 3.ª seis y la 4.ª nueve.
+
+**NPC visitantes**: durante la partida puede aparecer uno de los 9 NPC con su retrato. Al acercarte te dice una frase suya de la historia y te da su regalo: Vivian cura, Nimiao da un núcleo, Lyon una poción, Bella una reliquia, Grey 30 monedas, Lilian una mejora, Gina 30 de escudo, Bancho un cofre y T8000 +10 % de daño.
+
+**Compañeros**: en el original son las invocaciones (Teammate 3 a 6), que ya están desde la 0.5.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.15.1 — Arreglo (parche)
 
 - Pisos 9 y 10: el élite que salía cada ~80 s era la Rafflesia como jefe completo (el original usa la misma unidad para las dos cosas). Ahora salen sus élites normales y los pisos se pueden terminar.

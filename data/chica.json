@@ -1,0 +1,266 @@
+[
+ {
+  "id": 1,
+  "previo": 0,
+  "capa": 0,
+  "coste": 1,
+  "tipo": "hechizos",
+  "familias": [
+   1019,
+   3101,
+   3111
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de hechizos elementales",
+  "desc": ""
+ },
+ {
+  "id": 2,
+  "previo": 0,
+  "capa": 0,
+  "coste": 1,
+  "tipo": "hechizos",
+  "familias": [
+   1021,
+   1022,
+   4007
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de suministros",
+  "desc": ""
+ },
+ {
+  "id": 3,
+  "previo": 0,
+  "capa": 0,
+  "coste": 1,
+  "tipo": "hechizos",
+  "familias": [
+   3201,
+   3202,
+   3203,
+   3205
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de hechizos activadores",
+  "desc": ""
+ },
+ {
+  "id": 4,
+  "previo": 0,
+  "capa": 1,
+  "coste": 3,
+  "tipo": "hechizos",
+  "familias": [
+   1024,
+   1025,
+   1026
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de hechizos de carga",
+  "desc": ""
+ },
+ {
+  "id": 5,
+  "previo": 0,
+  "capa": 1,
+  "coste": 4,
+  "tipo": "hechizos",
+  "familias": [
+   3115,
+   3118,
+   3120,
+   3122
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de maestro invocador",
+  "desc": ""
+ },
+ {
+  "id": 6,
+  "previo": 0,
+  "capa": 1,
+  "coste": 3,
+  "tipo": "hechizos",
+  "familias": [
+   1023,
+   3121,
+   4012
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de inspiración",
+  "desc": ""
+ },
+ {
+  "id": 7,
+  "previo": 0,
+  "capa": 2,
+  "coste": 7,
+  "tipo": "hechizos",
+  "familias": [
+   3119,
+   4013,
+   4014
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de hechizos de utilidad",
+  "desc": ""
+ },
+ {
+  "id": 8,
+  "previo": 0,
+  "capa": 2,
+  "coste": 7,
+  "tipo": "hechizos",
+  "familias": [
+   2006,
+   3123,
+   3127
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de invocación avanzada",
+  "desc": ""
+ },
+ {
+  "id": 9,
+  "previo": 0,
+  "capa": 2,
+  "coste": 7,
+  "tipo": "hechizos",
+  "familias": [
+   4015,
+   4016,
+   4017,
+   4018
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de piedras rompelímites",
+  "desc": ""
+ },
+ {
+  "id": 10,
+  "previo": 0,
+  "capa": 3,
+  "coste": 13,
+  "tipo": "hechizos",
+  "familias": [
+   1027,
+   3129,
+   3204
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de vestigios del mar de estrellas",
+  "desc": ""
+ },
+ {
+  "id": 11,
+  "previo": 0,
+  "capa": 3,
+  "coste": 13,
+  "tipo": "hechizos",
+  "familias": [
+   3126,
+   4010,
+   4021
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de aprovechamiento",
+  "desc": ""
+ },
+ {
+  "id": 12,
+  "previo": 0,
+  "capa": 3,
+  "coste": 13,
+  "tipo": "hechizos",
+  "familias": [
+   1029,
+   2007,
+   4023
+  ],
+  "reliquias": [],
+  "nombre": "Paquete de hechizos paranormales",
+  "desc": ""
+ },
+ {
+  "id": 101,
+  "previo": 0,
+  "capa": 0,
+  "coste": 1,
+  "tipo": "opcion",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Preferencia de hechizos",
+  "desc": "Al recoger un hechizo, puedes elegir entre 3 opciones."
+ },
+ {
+  "id": 102,
+  "previo": 101,
+  "capa": 1,
+  "coste": 2,
+  "tipo": "reliquias",
+  "familias": [],
+  "reliquias": [
+   901,
+   902,
+   903
+  ],
+  "nombre": "Paquete de reliquias",
+  "desc": ""
+ },
+ {
+  "id": 103,
+  "previo": 102,
+  "capa": 2,
+  "coste": 6,
+  "tipo": "bloquear",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Bloqueo de hechizos",
+  "desc": "Al seleccionar hechizos, puedes bloquear algunos hasta la siguiente selección."
+ },
+ {
+  "id": 104,
+  "previo": 103,
+  "capa": 3,
+  "coste": 13,
+  "tipo": "opcion",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Preferencia de hechizos+",
+  "desc": "Al recoger un hechizo, puedes elegir entre 4 opciones."
+ },
+ {
+  "id": 201,
+  "previo": 0,
+  "capa": 1,
+  "coste": 0,
+  "tipo": "vetar",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Sentido de chica monstruo",
+  "desc": "Límite de desactivación de hechizos +int1, desactivaciones gratuitas +int2"
+ },
+ {
+  "id": 202,
+  "previo": 0,
+  "capa": 2,
+  "coste": 0,
+  "tipo": "vetar",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Sentido de chica monstruo+",
+  "desc": "Límite de desactivación de hechizos +int1, desactivaciones gratuitas +int2"
+ },
+ {
+  "id": 203,
+  "previo": 0,
+  "capa": 3,
+  "coste": 0,
+  "tipo": "vetar",
+  "familias": [],
+  "reliquias": [],
+  "nombre": "Sentido de chica monstruo++",
+  "desc": "Límite de desactivación de hechizos +int1, desactivaciones gratuitas +int2"
+ }
+]

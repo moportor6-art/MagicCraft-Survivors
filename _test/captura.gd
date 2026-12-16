@@ -15,7 +15,7 @@ func _initialize() -> void:
 			root.get_node("Datos").mapa_id = int(a.substr(5))
 		if a.begins_with("jefe="):
 			root.get_node("Datos").set_meta("jefe_prueba", a.substr(5))
-	for pant in ["personajes", "grimorio"]:
+	for pant in ["personajes", "grimorio", "chica", "historia"]:
 		if args.has(pant):
 			var mm: Node = load("res://escenas/menu.tscn").instantiate()
 			root.add_child(mm)
@@ -25,6 +25,8 @@ func _initialize() -> void:
 			if pant == "grimorio":
 				x._cat = "enemigos"
 				x._refrescar()
+			if pant == "historia":
+				x._abrir(root.get_node("Datos").historia[0].escenas)
 			for i in 6:
 				await process_frame
 			root.get_viewport().get_texture().get_image().save_png(salida)
@@ -68,6 +70,14 @@ func _initialize() -> void:
 		p._process(dt)
 		if int(p.tiempo * 30) % 90 == 0:
 			await process_frame
+	if args.has("visitante"):
+		var ev = load("res://scripts/juego/evento.gd").new()
+		ev.partida = p
+		ev.tipo = "visitante"
+		ev.npc = root.get_node("Datos").npcs[2]
+		ev.position = p.jugador.position + Vector2(200, 0)
+		p._capa_deco.add_child(ev)
+		p.eventos.append(ev)
 	if args.has("ceguera"):
 		p.ganar_maldicion(22)
 		p.ganar_maldicion(4)

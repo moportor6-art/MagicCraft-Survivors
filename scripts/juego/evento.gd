@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -22,6 +22,7 @@ var _hecho := false
 var _t := 0.0
 var _lbl: Label
 var _spr: Sprite2D
+var npc: Dictionary = {}
 
 func _ready() -> void:
 	z_index = -1
@@ -36,12 +37,14 @@ func _ready() -> void:
 			_spr.modulate = Color(0.75, 0.45, 1.0)
 		"mercader":
 			_spr.texture = Datos.tex("res://assets/npc/mercader.png")
+		"visitante":
+			_spr.texture = Datos.tex("res://assets/npc/retratos/%d.png" % int(npc.get("id", 101)))
 		"altar_maldito":
 			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
 			_spr.modulate = Color(1.0, 0.4, 0.55)
 	if _spr.texture:
 		var t := _spr.texture
-		_spr.scale = Vector2.ONE * ((2.2 if tipo == "mercader" else 1.6) * PX / maxf(t.get_width(), t.get_height()))
+		_spr.scale = Vector2.ONE * ((2.2 if tipo in ["mercader", "visitante"] else 1.6) * PX / maxf(t.get_width(), t.get_height()))
 		_spr.offset = Vector2(0, -t.get_height() * 0.4)
 		add_child(_spr)
 	_lbl = Label.new()
@@ -61,6 +64,7 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"visitante": _lbl.text = "%s: %s" % [str(npc.get("nombre", "")), str(npc.get("desc_regalo", ""))]
 		"altar_maldito": _lbl.text = "Altar maldito: una maldición por un cofre"
 		"mercader": _lbl.text = "Mercader (se va en %d s)" % ceili(tiempo_desafio)
 		"altar": _lbl.text = "Altar: quédate dentro"
@@ -90,6 +94,11 @@ func actualizar(delta: float) -> bool:
 				_texto()
 				if tiempo_desafio <= 0.0:
 					_fin("El mercader se ha ido")
+		"visitante":
+			if dentro:
+				_regalo_npc()
+				var fr: Array = npc.get("frases", [])
+				_fin("%s: «%s»" % [str(npc.get("nombre", "")), str(fr[randi() % fr.size()]) if not fr.is_empty() else "..."])
 		"altar_maldito":
 			if dentro:
 				partida.ganar_maldicion()
@@ -143,6 +152,20 @@ func actualizar(delta: float) -> bool:
 			_texto()
 	queue_redraw()
 	return not _hecho
+
+func _regalo_npc() -> void:
+	var j: Node = partida.jugador
+	match str(npc.get("regalo", "")):
+		"cura": j.curar(j.vida_max)
+		"nucleo":
+			Datos.progreso.nucleos = int(Datos.progreso.get("nucleos", 0)) + 1
+		"pocion": partida.dar_pocion(partida._pocion_al_azar())
+		"reliquia": partida.mejorar_reliquia_al_azar()
+		"oro": partida.oro += 30
+		"nivel": partida.mejoras_pendientes += 1
+		"escudo": j.escudo += 30.0
+		"cofre": partida.cofres_pendientes += 1
+		"dano": partida.bendecir("dano", 10.0)
 
 func _fin(msg: String) -> void:
 	_hecho = true

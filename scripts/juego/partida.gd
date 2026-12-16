@@ -100,6 +100,7 @@ var _pj_t2 := 0.0
 var _boti_cuenta := 0
 var _segador_t := 0.0
 var resumen_meta: Dictionary = {}
+var fijadas: Array = []   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -978,6 +979,8 @@ func generar_opciones(cofre: bool) -> Array:
 		if v.huecos() > 0:
 			hay_hueco = true
 	for f in Datos.familias:
+		if Datos.familia_bloqueada(f) or Datos.vetada(f):
+			continue
 		var ids: Array = Datos.familias[f]
 		var actual := 0
 		for v in varitas:
@@ -1011,7 +1014,7 @@ func generar_opciones(cofre: bool) -> Array:
 	for r in Datos.reliquias:
 		var d: Dictionary = Datos.reliquias[r]
 		var lv := int(reliquias.get(r, 0))
-		if lv >= int(d.max) or bool(d.get("personaje", false)) or Datos.desafios.get("sin_reliquias", false):
+		if lv >= int(d.max) or bool(d.get("personaje", false)) or Datos.desafios.get("sin_reliquias", false) or Datos.reliquia_bloqueada(int(r)):
 			continue
 		var pr: Array = m.probabilidad_reliquia_rareza
 		var rz := clampi(int(d.rareza), 0, pr.size() - 1)
@@ -1030,7 +1033,11 @@ func generar_opciones(cofre: bool) -> Array:
 		for i in 2:
 			pool.append({"tipo": "pocion", "id": _pocion_al_azar(), "peso": 2.0})
 	var res: Array = []
-	var n := int(m.opciones) + int(rel.get("opciones", 0.0))
+	# cartas fijadas en la elección anterior (Bloqueo de hechizos de Nimiao)
+	for o in fijadas:
+		res.append(o)
+	fijadas.clear()
+	var n := maxi(2, int(m.opciones) + int(rel.get("opciones", 0.0)) + Datos.opciones_chica())
 	while res.size() < n and not pool.is_empty():
 		var total := 0.0
 		for o in pool:
@@ -1047,6 +1054,7 @@ func generar_opciones(cofre: bool) -> Array:
 	return res
 
 func aplicar_opcion(o: Dictionary) -> void:
+	fijadas.erase(o)
 	Sonido.efecto("SE_UILevelRewardPickSpell")
 	match o.tipo:
 		"hechizo":
@@ -1743,8 +1751,12 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 	for c in _vistos:
 		for id in _vistos[c]:
 			Datos.ver(c, id)
+	var nuc := jefes_muertos + (1 if victoria else 0)
+	Datos.progreso.nucleos = int(Datos.progreso.get("nucleos", 0)) + nuc
 	var nuevos: Array = Datos.revisar_misiones(int(mapa.get("id", 1)), victoria, bajas, pociones_bebidas)
 	nuevos.append_array(Datos.revisar_desbloqueos())
+	if nuc > 0:
+		nuevos.push_front("+%d núcleos del caos (para Nimiao)" % nuc)
 	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
 	return resumen_meta
 
@@ -2083,14 +2095,16 @@ func _eventos(delta: float) -> void:
 	if _evento_t <= 0.0:
 		_evento_t = 65.0
 		if eventos.size() < 3 and _jefe_final == null:
-			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "altar_maldito", "desafio", "desafio"]
+			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "altar_maldito", "desafio", "desafio", "visitante", "visitante"]
 			var ev: Node2D = EVENTO.new()
 			ev.partida = self
 			ev.tipo = tipos[randi() % tipos.size()]
 			ev.position = jugador.position + Vector2.from_angle(randf() * TAU) * randf_range(10.0, 15.0) * PX
 			_capa_deco.add_child(ev)
 			eventos.append(ev)
-			hud.aviso({"altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+			if ev.tipo == "visitante":
+				ev.npc = Datos.npcs[randi() % Datos.npcs.size()] if not Datos.npcs.is_empty() else {}
+			hud.aviso({"visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
 	var quedan: Array = []
 	for ev in eventos:
 		if not is_instance_valid(ev):

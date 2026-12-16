@@ -128,6 +128,24 @@ func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(d)
 	b.pressed.connect(func(): elegido.emit(o))
+	# Bloqueo de hechizos (Nimiao): fijar una carta para que vuelva a salir en la próxima elección
+	if Datos.puede_fijar() and str(o.tipo) in ["hechizo", "reliquia", "varita"]:
+		var fj := Button.new()
+		fj.toggle_mode = true
+		fj.button_pressed = partida.fijadas.has(o)
+		fj.text = "Fijada" if fj.button_pressed else "Fijar"
+		fj.custom_minimum_size = Vector2(96, 40)
+		fj.add_theme_font_size_override("font_size", 15)
+		fj.focus_mode = Control.FOCUS_NONE
+		fj.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		fj.offset_left = -104; fj.offset_right = -8; fj.offset_top = 8; fj.offset_bottom = 48
+		fj.toggled.connect(func(on: bool):
+			partida.fijadas.erase(o)
+			if on:
+				partida.fijadas.clear()
+				partida.fijadas.append(o)
+			fj.text = "Fijada" if on else "Fijar")
+		b.add_child(fj)
 	return b
 
 func _info(o: Dictionary) -> Dictionary:

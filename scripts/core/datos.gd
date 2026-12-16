@@ -13,6 +13,9 @@ var personajes: Array = []           # conjuntos del original (0.11)
 var logros: Array = []
 var personaje_id := 1
 var maldiciones: Dictionary = {}     # id -> datos (0.14)
+var chica: Array = []                # árbol de Nimiao, la chica monstruo (0.16)
+var historia: Array = []             # 10 capítulos de escenas
+var npcs: Array = []
 var modo := "normal"                 # normal / dificil / pesadilla (0.14)
 const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
@@ -74,6 +77,9 @@ func _ready() -> void:
 	if md is Array:
 		for x in md:
 			maldiciones[int(x.id)] = x
+	for par in [["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["npcs", "res://data/npc.json"]]:
+		var dd: Variant = _leer(par[1])
+		set(par[0], dd if dd is Array else [])
 	var pj: Variant = _leer("res://data/personajes.json")
 	personajes = pj if pj is Array else []
 	var lg: Variant = _leer("res://data/logros.json")
@@ -273,7 +279,10 @@ func _cargar_progreso_desde_memoria() -> void:
 	for k in ["pj", "stats", "vistos"]:
 		if not (progreso.get(k) is Dictionary):
 			progreso[k] = {}
-	for k in ["logros", "jugados", "misiones"]:
+	# 0.16: núcleos del caos para Nimiao; quien ya jugaba recibe núcleos por los jefes que derrotó
+	if not progreso.has("nucleos"):
+		progreso["nucleos"] = int(float((progreso.get("stats", {}) as Dictionary).get("jefes_total", 0))) + (10 if (progreso.get("stats", {}) as Dictionary).has("partidas") else 0)
+	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas"]:
 		if not (progreso.get(k) is Array):
 			progreso[k] = []
 	if not progreso.has("diamantes"):
@@ -388,6 +397,80 @@ func revisar_desbloqueos() -> Array:
 			nuevos.append("Logro: %s (+%d ◆)" % [str(l.nombre), int(l.premio)])
 	guardar_progreso()
 	return nuevos
+
+# ---------------------------------------------------------------- Nimiao, la chica monstruo (0.16)
+func nodo_chica(id: int) -> Dictionary:
+	for n in chica:
+		if int(n.id) == id:
+			return n
+	return {}
+
+func chica_activo(id: int) -> bool:
+	return opciones_libre() or (progreso.chica as Array).has(id) or (progreso.chica as Array).has(float(id))
+
+## Capas: la 1 pide 3 activaciones, la 2 seis y la 3 nueve.
+func capa_abierta(capa: int) -> bool:
+	return (progreso.chica as Array).size() >= 3 * capa or opciones_libre()
+
+func puede_activar(id: int) -> bool:
+	var n := nodo_chica(id)
+	if n.is_empty() or chica_activo(id) or not capa_abierta(int(n.capa)):
+		return false
+	if int(n.previo) > 0 and not chica_activo(int(n.previo)):
+		return false
+	return int(progreso.nucleos) >= int(n.coste)
+
+func activar_chica(id: int) -> bool:
+	if not puede_activar(id):
+		return false
+	progreso.nucleos = int(progreso.nucleos) - int(nodo_chica(id).coste)
+	progreso.chica.append(id)
+	guardar_progreso()
+	return true
+
+var _bloqueadas_cache: Dictionary = {}
+var _firma_chica := ""
+
+## Familias de hechizos que no salen hasta activar su paquete con Nimiao.
+func familia_bloqueada(f: Variant) -> bool:
+	var firma := str(progreso.chica) + str(opciones_libre())
+	if firma != _firma_chica:
+		_firma_chica = firma
+		_bloqueadas_cache.clear()
+		for n in chica:
+			if str(n.tipo) == "hechizos" and not chica_activo(int(n.id)):
+				for fam in n.familias:
+					_bloqueadas_cache[int(fam)] = true
+	return _bloqueadas_cache.has(int(f))
+
+func reliquia_bloqueada(id: int) -> bool:
+	for n in chica:
+		if str(n.tipo) == "reliquias" and (n.reliquias as Array).has(id) and not chica_activo(int(n.id)):
+			return true
+	return false
+
+func opciones_chica() -> int:
+	var x := 0
+	for n in chica:
+		if str(n.tipo) == "opcion" and chica_activo(int(n.id)):
+			x += 1
+	return x
+
+func puede_fijar() -> bool:
+	for n in chica:
+		if str(n.tipo) == "bloquear" and chica_activo(int(n.id)):
+			return true
+	return false
+
+func limite_veto() -> int:
+	var x := 0
+	for n in chica:
+		if str(n.tipo) == "vetar" and chica_activo(int(n.id)):
+			x += 2
+	return x
+
+func vetada(f: Variant) -> bool:
+	return (progreso.vetados as Array).has(int(f)) or (progreso.vetados as Array).has(float(f))
 
 # ---------------------------------------------------------------- misiones por mapa (0.12)
 func misiones(mapa_n: int) -> Array:
