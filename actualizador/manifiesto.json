@@ -1,13 +1,13 @@
 {
- "version": "0.16",
+ "version": "0.17",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Historia con 202 escenas, Nimiao y sus núcleos del caos, NPC visitantes",
+ "notas": "Laboratorio con 25 investigaciones y 5 conjuntos de reliquias",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.16.pck",
-  "tam": 53537312,
-  "sha256": "64a663322923564b2f369c2b57fc4e8328c415ebc4a64dae40e5e90e075b81fa"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.17.pck",
+  "tam": 53554672,
+  "sha256": "42a1a829b950ef17777828ebd463bb07fd6f9c86b5e7ad8344d4274bd3d2e684"
  },
  "apk": {
   "version": "0.2",
