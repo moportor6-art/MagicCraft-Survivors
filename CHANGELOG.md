@@ -1,5 +1,31 @@
 # Cambios
 
+## 0.4 — Varitas completas + editor de varita (parche)
+
+Llega **por el actualizador**.
+
+**Funcionalidades**
+- **Editor de varitas**: toca el panel de varitas (abajo a la derecha) o Pausa → Varitas y hechizos. Toca un hechizo y después otra ranura o la bolsa para **moverlo o intercambiarlo** entre ranuras, entre varitas y con la bolsa. Cada varita muestra su maná, regeneración, intervalo, recarga y cuántos hechizos lanza a la vez, su habilidad especial y una **vista previa de la cadena** (qué lanza en cada disparo y cuánto maná cuesta).
+- **Bolsa de hechizos**: los hechizos que no caben se guardan ahí en vez de perderse. Botón para colocarlos automáticamente.
+- **Auto-armar** (activable en el editor): si está apagado, todo lo nuevo va a la bolsa y tú lo colocas.
+- **Apuntado por varita**: al más cercano, al más fuerte, al grupo más denso o hacia donde caminas.
+- **107 varitas originales** de los pisos 1, 2, 4, 6 y 8. En los cofres salen según el minuto: piso 1 hasta el minuto 8, piso 2 hasta el 16, piso 4 hasta el 24 y pisos 6 y 8 después.
+- **Hasta 3 varitas equipadas** a la vez, más las **varitas guardadas** para cambiarlas en el editor.
+- **Ranuras bloqueadas** del original: traen un hechizo fijo que no se puede mover.
+- **Ranuras secundarias** del original: se cargan con su gatillo (al matar, al moverte, al golpear, quieto, al lanzar, golpes de 45+, críticos, al recibir daño o con el tiempo) y se disparan solas al llenarse, sin gastar maná. En el HUD, una barra verde muestra la carga.
+- **Habilidades especiales** de las varitas: consumo de maná, maná máximo, radio y regeneración para todas las varitas (Microcosmos, Reliquia sagrada de expansión, Testigo de Grandes Hazañas, Fuente de Confluencia...); velocidad al llevarla; efectos aleatorios de congelación, quemadura o ralentización (Cetro tricolor, Ramillete radiante, Caleidoscopio); recarga instantánea (Varita ondulante); más daño con hechizos baratos (Varita energizante); hechizos al revés (Naturaleza desafiante); cuatro direcciones (Báculo cuádruple); cristales y monedas al matar; regeneración al estar quieto; maná completo periódico; varita batería (Orbe energizante); hechizos aleatorios en cada recarga (Bolsa del brujo, Bastón del coleccionista) y más carga de ranuras secundarias. Las que no aplican a un survivor (retroceso, vuelo, varita larga, curar invocaciones) lo indican en el editor.
+- Si las varitas están llenas, los hechizos nuevos salen menos y la tarjeta avisa "irá a la bolsa"; la **ranura extra** aparece más.
+
+**Arreglos**
+- **El mago mira hacia donde camina** (antes miraba al revés).
+- **Joystick en toda la pantalla**: ya funciona en cualquier lado, no solo en la izquierda (salvo sobre el botón de pausa y el panel de varitas). En el editor de HUD se puede fijar a la izquierda o a la derecha.
+
+**Archivos**: `scripts/ui/editor_varitas.gd` (nuevo), `scripts/juego/varita.gd`, `scripts/juego/partida.gd`, `scripts/juego/proyectil.gd`, `scripts/juego/jugador.gd`, `scripts/ui/hud.gd`, `scripts/ui/editor_hud.gd`, `scripts/ui/mejora.gd`, `data/varitas.json`, `assets/iconos/gatillos/`.
+
+**Pruebas**: bot de 30 minutos que además abre el editor cada 2 minutos y mueve hechizos al azar; capturas del editor en horizontal y vertical; parche probado sobre la APK 0.2.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.3 — Rendimiento para miles de hechizos + Editor de HUD (parche)
 
 Llega **por el actualizador**: no hace falta reinstalar la APK.

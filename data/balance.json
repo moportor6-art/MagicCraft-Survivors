@@ -22,7 +22,7 @@
   "radio_recogida": 2.4,
   "radio_cuerpo": 0.35,
   "escala_sprite": 0.45,
-  "varitas_max": 2
+  "varitas_max": 3
  },
  "varita": {
   "alcance_apuntado": 9.5,

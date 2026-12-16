@@ -8,6 +8,9 @@ var jugador: Jugador
 var camara: Camera2D
 var hud: Node
 var varitas: Array[Varita] = []
+var varitas_guardadas: Array[Varita] = []
+var bolsa: Array[int] = []          # hechizos sin colocar
+var _pos_antes := Vector2.ZERO
 var enemigos: Array[Enemigo] = []
 var proyectiles: Array[Proyectil] = []
 var _pool_proy: Array[Proyectil] = []
@@ -74,6 +77,8 @@ func _ready() -> void:
 	_capa_mundo.add_child(jugador)
 	jugador.murio.connect(_derrota)
 	jugador.danado.connect(func(_d):
+		for v in varitas:
+			v.evento(8)
 		Opciones.vibrar(40)
 		if hud: hud.sacudir())
 	camara = Camera2D.new()
@@ -111,7 +116,7 @@ func _process(delta: float) -> void:
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if kb.length() > 0.1:
 		entrada = kb
-	jugador.mover(delta, entrada, 1.0 + float(rel.get("velocidad", 0)) / 100.0)
+	jugador.mover(delta, entrada, 1.0 + (float(rel.get("velocidad", 0)) + float(varitas[0].glob.get("velocidad", 0.0))) / 100.0)
 	_actualizar_suelo()
 	_spawns(delta)
 	_varitas(delta)
@@ -367,11 +372,79 @@ func enemigo_muerto(e: Enemigo) -> void:
 # ---------------------------------------------------------------- varitas y hechizos
 func _varitas(delta: float) -> void:
 	var alcance := float(Datos.b("varita", "alcance_apuntado", 9.5)) * PX
-	var obj := enemigo_mas_cercano(jugador.position, alcance)
+	var movido := jugador.position.distance_to(_pos_antes) / PX
+	_pos_antes = jugador.position
+	var quieto := movido < 0.01
+	var cercano := enemigo_mas_cercano(jugador.position, alcance)
 	for v in varitas:
+		v.quieto = quieto
+		if movido > 0.0:
+			v.evento(2, movido)
+		var obj := cercano
+		if cercano != null and v.apuntado != "cercano":
+			obj = _objetivo(v.apuntado, alcance, cercano)
 		var disparos := v.actualizar(delta, obj != null and not jugador.muerto, rel)
 		for d in disparos:
 			_lanzar(d, obj)
+
+## Objetivo según el modo de apuntado de la varita.
+func _objetivo(modo: String, alcance: float, cercano: Enemigo) -> Enemigo:
+	match modo:
+		"fuerte":
+			var mejor: Enemigo = cercano
+			for e: Enemigo in enemigos_cerca(jugador.position, alcance):
+				if e.vivo and e.position.distance_to(jugador.position) < alcance and e.vida > mejor.vida:
+					mejor = e
+			return mejor
+		"denso":
+			var mejor: Enemigo = cercano
+			var n_mejor := 0
+			var lista := enemigos_cerca(jugador.position, alcance)
+			for k in mini(lista.size(), 24):
+				var e: Enemigo = lista[randi() % lista.size()]
+				if not e.vivo or e.position.distance_to(jugador.position) > alcance:
+					continue
+				var n := 0
+				for o: Enemigo in enemigos_cerca(e.position, 1.6 * PX):
+					if o.position.distance_squared_to(e.position) < 10500.0:
+						n += 1
+				if n > n_mejor:
+					n_mejor = n
+					mejor = e
+			return mejor
+		"marcha":
+			if jugador.direccion.length() > 0.2:
+				var mejor: Enemigo = null
+				var mejor_cos := 0.5
+				for e: Enemigo in enemigos_cerca(jugador.position, alcance):
+					if not e.vivo:
+						continue
+					var dv := e.position - jugador.position
+					if dv.length() > alcance:
+						continue
+					var c := dv.normalized().dot(jugador.direccion.normalized())
+					if c > mejor_cos:
+						mejor_cos = c
+						mejor = e
+				return mejor if mejor != null else cercano
+	return cercano
+
+## Efectos de varita que afectan a todas (Microcosmos, Reliquia sagrada, Testigo, Fuente, Orbe energizante...).
+func _recalcular_glob() -> Dictionary:
+	var g := {"coste_pm": 1.0, "pm_max": 1.0, "radio": 0.0, "regen_suma": 0.0, "velocidad": 0.0, "carga_sec": 0.0}
+	for v in varitas:
+		var f1 := v.f("float1")
+		match v.habilidad:
+			12: g.coste_pm *= f1 / 100.0
+			13: g.pm_max *= f1 / 100.0
+			14: g.radio += f1
+			15: g.regen_suma += f1
+			16: g.velocidad += f1
+			18: g["bateria"] = v
+			30: g.carga_sec += f1
+	for v in varitas:
+		v.glob = g
+	return g
 
 func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 	if obj == null:
@@ -379,6 +452,8 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 	var desde := jugador.position + Vector2(0, -0.6 * PX)
 	var apunta := obj.position + Vector2(0, -obj.radio * PX)
 	var base := (apunta - desde).angle()
+	if d.get("invertir", false):
+		base += PI
 	var n := int(d.cantidad)
 	var abanico := float(d.abanico)
 	var disp := float(d.angulo_extra) + float(Datos.b("varita", "dispersion_base", 4.0))
@@ -392,6 +467,9 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 				a += deg_to_rad(-abanico * 0.5 + abanico * i / float(n - 1))
 			a += deg_to_rad(randf_range(-disp, disp) * 0.5)
 			crear_proyectil(d, desde, Vector2.from_angle(a), apunta)
+			if d.get("cuatro_direcciones", false):
+				for k in [1, 2, 3]:
+					crear_proyectil(d, desde, Vector2.from_angle(a + PI * 0.5 * k), desde + Vector2.from_angle(a + PI * 0.5 * k) * 300.0)
 		if rel.get("replica", 0) > 0 and randf() * 100.0 < float(rel.replica):
 			crear_proyectil(d, desde, Vector2.from_angle(randf() * TAU), apunta)
 	if float(d.get("retraso", 0.0)) > 0:
@@ -574,13 +652,14 @@ func generar_opciones(cofre: bool) -> Array:
 		var actual := 0
 		for v in varitas:
 			actual = maxi(actual, v.tiene_familia(f))
+		for b in bolsa:
+			if int(Datos.hechizos[b].familia) == int(f):
+				actual = maxi(actual, int(Datos.hechizos[b].level))
 		var lvl := randi_range(1, nivel_max)
 		if actual > 0:
 			if actual >= 3:
 				continue
 			lvl = actual + 1
-		elif not hay_hueco:
-			continue
 		var id := 0
 		for i in ids:
 			if int(Datos.hechizos[i].level) == lvl:
@@ -591,10 +670,12 @@ func generar_opciones(cofre: bool) -> Array:
 		var peso := float(m.get("peso_" + tipo, 1))
 		if actual > 0:
 			peso *= 0.8
+		elif not hay_hueco:
+			peso *= 0.3  # iría a la bolsa: sale menos para no llenar de opciones inútiles
 		pool.append({"tipo": "hechizo", "id": id, "peso": peso})
 	var ranmax := int(Datos.b("varita", "ranuras_max", 12))
 	if varitas[0].ranuras.size() < ranmax:
-		pool.append({"tipo": "ranura", "peso": float(m.peso_ranura) * (3.0 if not hay_hueco else 1.0)})
+		pool.append({"tipo": "ranura", "peso": float(m.peso_ranura) * (5.0 if not hay_hueco else 1.0)})
 	for r in Datos.reliquias:
 		var d: Dictionary = Datos.reliquias[r]
 		var lv := int(reliquias.get(r, 0))
@@ -605,8 +686,10 @@ func generar_opciones(cofre: bool) -> Array:
 		pool.append({"tipo": "reliquia", "id": r, "peso": float(m.peso_reliquia) * float(pr[rz]) / 40.0 * (2.5 if cofre else 1.0)})
 	if cofre:
 		var vs: Array = []
+		var piso := 1 if minuto() < 8 else (2 if minuto() < 16 else (4 if minuto() < 24 else 6))
 		for w in Datos.varitas:
-			if int(Datos.varitas[w].dropStage) == (1 if minuto() < 15 else 2):
+			var ds := int(Datos.varitas[w].dropStage)
+			if ds == piso or (piso == 6 and ds == 8):
 				vs.append(w)
 		vs.shuffle()
 		for w in vs.slice(0, 2):
@@ -632,28 +715,42 @@ func aplicar_opcion(o: Dictionary) -> void:
 	Sonido.efecto("SE_UILevelRewardPickSpell")
 	match o.tipo:
 		"hechizo":
-			for v in varitas:
-				if v.colocar(int(o.id)):
-					break
+			guardar_hechizo(int(o.id))
 		"ranura":
 			for v in varitas:
 				v.ranuras.append(0)
+				v.bloqueadas.append(false)
 		"reliquia":
 			reliquias[o.id] = int(reliquias.get(o.id, 0)) + 1
 		"varita":
 			var nueva := Varita.new(int(o.id))
-			if varitas.size() < int(Datos.b("jugador", "varitas_max", 2)):
+			if varitas.size() < int(Datos.b("jugador", "varitas_max", 3)):
 				varitas.append(nueva)
 			else:
-				# cambia la segunda varita y conserva sus hechizos en la nueva si caben
-				var vieja: Varita = varitas[1]
-				for s in vieja.ranuras:
-					if s != 0:
-						nueva.colocar(s)
-				varitas[1] = nueva
+				varitas_guardadas.append(nueva)
+				hud.aviso("Varita guardada: cámbiala en el editor de varitas")
 		"curar":
 			jugador.curar(jugador.vida_max * 0.3)
 	_recalcular_reliquias()
+
+## Hechizo nuevo: mejora de nivel donde esté (varita o bolsa); si no, se coloca solo (auto-armar) o va a la bolsa.
+func guardar_hechizo(s: int) -> void:
+	var h: Dictionary = Datos.hechizos[s]
+	for i in bolsa.size():
+		var o: Dictionary = Datos.hechizos[bolsa[i]]
+		if int(o.familia) == int(h.familia) and int(o.level) < int(h.level):
+			bolsa[i] = s
+			return
+	var auto := bool(Opciones.v.get("auto_armar", true))
+	for v in varitas:
+		if v.tiene_familia(int(h.familia)) > 0 and v.colocar(s):
+			return
+	if auto:
+		for v in varitas:
+			if v.colocar(s):
+				return
+	bolsa.append(s)
+	hud.aviso("A la bolsa: toca tus varitas para colocarlo" if not auto else "Varitas llenas: el hechizo va a la bolsa")
 
 func _recalcular_reliquias() -> void:
 	rel = {"dano_mult": 1.0, "empuje_mult": 1.0}
@@ -713,10 +810,14 @@ func _recalcular_reliquias() -> void:
 	if reliquias.has(44):
 		var d44: Dictionary = Datos.reliquias[44]
 		extra = int(d44.int1[0]) + int(d44.int1[1]) * (int(reliquias[44]) - 1)
-	for v in varitas:
+	_recalcular_glob()
+	for v in varitas + varitas_guardadas:
 		var base := (v.datos.get("ranuras", []) as Array).size()
-		while v.ranuras.size() < base + extra + v.get_meta("ranuras_compradas", 0):
+		var objetivo := base + extra + int(v.get_meta("ranuras_compradas", 0))
+		while v.ranuras.size() < objetivo:
 			v.ranuras.append(0)
+			v.bloqueadas.append(false)
+		v.set_meta("ranuras_compradas", v.ranuras.size() - base - extra)
 		v.recalcular(rel)
 
 func _reliquias_activas(delta: float) -> void:

@@ -245,6 +245,21 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 	if crit:
 		dano *= float(partida.dano_critico) / 100.0
 	e.recibir(dano, d * float(p.empuje) * Datos.PX * float(Datos.b("combate", "empuje_metros", 0.08)) * 10.0, crit)
+	var v: Varita = p.get("varita", null)
+	if v != null:
+		v.evento(3)
+		if crit:
+			v.evento(7)
+		if dano >= 45.0:
+			v.evento(6)
+		if not e.vivo:
+			v.evento(1)
+			if randf() * 100.0 < float(p.get("prob_cristal", 0.0)):
+				partida._soltar("exp", e.position + Vector2(10, 0), float(Datos.b("experiencia", "gema_grande", 5)))
+			if randf() * 100.0 < float(p.get("prob_moneda", 0.0)):
+				partida._soltar("oro", e.position + Vector2(-10, 0), 1)
+	if p.has("lento") and not e.es_jefe:
+		e.congelado = maxf(e.congelado, 0.25)
 	if float(p.congelar) > 0 and not e.es_jefe:
 		e.congelado = maxf(e.congelado, float(p.congelar))
 	if float(p.quemar) > 0:

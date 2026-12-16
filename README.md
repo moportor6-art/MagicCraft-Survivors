@@ -6,12 +6,13 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de Magicraft y su a
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md)
 
-**Versión actual: 0.3** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.4** (parche sobre la APK 0.2) · [Descargar APK](https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-0.2.apk) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve al mago con el joystick (toca en la parte izquierda de la pantalla). Funciona con el teléfono horizontal o vertical.
 - Tu varita lanza sola la cadena de hechizos de sus ranuras, de izquierda a derecha, hacia el enemigo más cercano.
 - Al subir de nivel eliges un hechizo, un modificador, una ranura o una reliquia. Los élites y jefes sueltan cofres con varitas nuevas.
+- Toca el panel de varitas para abrir el editor y armar tus cadenas a mano.
 - Sobrevive 30 minutos y derrota al jefe final del piso.
 
 ## Estructura

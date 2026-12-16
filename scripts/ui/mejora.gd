@@ -96,11 +96,19 @@ func _info(o: Dictionary) -> Dictionary:
 			var nom := "%s %s" % [h.nombre, "★".repeat(int(h.level))]
 			var tipo: String = {"proyectil": "Hechizo", "modificador": "Modificador", "pasivo": "Pasivo"}.get(str(h.tipo), "")
 			var mejora := false
+			var hueco := false
 			for v in partida.varitas:
 				if v.tiene_familia(int(h.familia)) > 0:
 					mejora = true
+				if v.huecos() > 0:
+					hueco = true
+			for b in partida.bolsa:
+				if int(Datos.hechizos[b].familia) == int(h.familia):
+					mejora = true
 			if mejora:
 				tipo += " · mejora de nivel"
+			elif not hueco or not bool(Opciones.v.get("auto_armar", true)):
+				tipo += " · irá a la bolsa"
 			var desc := Datos.texto_con_valores(str(h.desc), h)
 			if str(h.tipo) == "proyectil":
 				desc = ("Daño %d · Maná %d" % [int(h.damage), int(h.mpCost)]) + ("\n" + desc if desc != "" else "")

@@ -120,7 +120,7 @@ func _refrescar() -> void:
 		m.position = b.position - Vector2(4, 4)
 		m.size = t + Vector2(8, 8)
 		(m.get_theme_stylebox("panel") as StyleBoxFlat).border_color = Color(1.0, 0.85, 0.3) if k == _sel else Color(0.8, 0.65, 1.0, 0.9)
-	_bt_joy.text = "Joystick: %s" % str(hud.perfil().get("joystick", "izquierda"))
+	_bt_joy.text = "Joystick: %s" % {"libre": "toda la pantalla", "izquierda": "izquierda", "derecha": "derecha"}.get(str(hud.perfil().get("joystick", "libre")), "toda la pantalla")
 
 func _seleccionar(k: String) -> void:
 	_sel = k
@@ -137,7 +137,8 @@ func _al_escala(x: float) -> void:
 
 func _cambiar_joystick() -> void:
 	var pf: Dictionary = hud.perfil()
-	pf["joystick"] = "derecha" if str(pf.get("joystick", "izquierda")) == "izquierda" else "izquierda"
+	var orden := ["libre", "izquierda", "derecha"]
+	pf["joystick"] = orden[(orden.find(str(pf.get("joystick", "libre"))) + 1) % orden.size()]
 	_refrescar()
 
 func _aplicar_preajuste(n: String) -> void:

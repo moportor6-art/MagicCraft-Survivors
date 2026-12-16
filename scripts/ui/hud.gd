@@ -29,8 +29,8 @@ const RADIO_JOY := 90.0
 const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y monedas", "pausa": "Pausa", "varitas": "Varitas", "jefe": "Barra de jefe"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "joystick": "izquierda"},
-	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "joystick": "izquierda"},
+	"horizontal": {"estado": [0.12, 0.095, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.87, 0.87, 1.0], "jefe": [0.5, 0.14, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.22, 0.05, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.74, 0.025, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.78, 0.935, 1.0], "jefe": [0.5, 0.085, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -52,6 +52,12 @@ func _cargar_perfiles() -> void:
 		var d = JSON.parse_string(FileAccess.open(ARCHIVO_HUD, FileAccess.READ).get_as_text())
 		if d is Dictionary:
 			perfiles = d
+	# 0.4: el joystick pasa a funcionar en toda la pantalla también en perfiles ya guardados
+	if not perfiles.has("v04"):
+		for o in POR_DEFECTO:
+			if perfiles.has(o):
+				perfiles[o]["joystick"] = "libre"
+		perfiles["v04"] = true
 	for o in POR_DEFECTO:
 		if not perfiles.has(o):
 			perfiles[o] = POR_DEFECTO[o].duplicate(true)
@@ -219,7 +225,18 @@ func _input(ev: InputEvent) -> void:
 		return
 	var ancho := get_viewport().get_visible_rect().size.x
 	if ev is InputEventScreenTouch:
-		var en_zona: bool = ev.position.x < ancho * 0.6 if str(perfil().get("joystick", "izquierda")) == "izquierda" else ev.position.x > ancho * 0.4
+		# tocar el panel de varitas abre el editor de varitas; el botón de pausa no mueve al mago
+		if ev.pressed and _rect_bloque("varitas").has_point(ev.position) and _joy_dedo == -1:
+			abrir_editor_varitas()
+			return
+		if _rect_bloque("pausa").grow(10).has_point(ev.position):
+			return
+		var lado := str(perfil().get("joystick", "libre"))
+		var en_zona := true
+		if lado == "izquierda":
+			en_zona = ev.position.x < ancho * 0.6
+		elif lado == "derecha":
+			en_zona = ev.position.x > ancho * 0.4
 		if ev.pressed and _joy_dedo == -1 and en_zona:
 			_joy_dedo = ev.index
 			_joy_origen = ev.position
@@ -231,6 +248,10 @@ func _input(ev: InputEvent) -> void:
 			_soltar_joy()
 	elif ev is InputEventScreenDrag and ev.index == _joy_dedo:
 		_mover_joy(ev.position)
+
+func _rect_bloque(k: String) -> Rect2:
+	var b: Control = bloques[k]
+	return Rect2(b.position, tam_bloque(k) * b.scale)
 
 func _mover_joy(p: Vector2) -> void:
 	var d := p - _joy_origen
@@ -280,7 +301,7 @@ var _firma_varitas := ""
 func _refrescar_varitas() -> void:
 	var firma := ""
 	for v: Varita in partida.varitas:
-		firma += str(v.id) + str(v.ranuras)
+		firma += str(v.id) + str(v.ranuras) + str(v.secundarias)
 	for r in partida.reliquias:
 		firma += "r%d:%d" % [r, partida.reliquias[r]]
 	if firma != _firma_varitas:
@@ -288,6 +309,8 @@ func _refrescar_varitas() -> void:
 		_rehacer_varitas()
 	for i in partida.varitas.size():
 		var v: Varita = partida.varitas[i]
+		if i >= _varitas_box.get_child_count():
+			break
 		var fila := _varitas_box.get_child(i)
 		var mp: ProgressBar = fila.get_node("mp")
 		mp.max_value = v.mp_max
@@ -298,9 +321,14 @@ func _refrescar_varitas() -> void:
 			c.modulate = Color(1, 1, 1, 1) if (k == v.indice and not v.recargando) else Color(0.75, 0.75, 0.8, 0.85)
 		var rec: ProgressBar = fila.get_node("recarga")
 		rec.value = v.progreso_recarga if v.recargando else 1.0
+		var cg: ProgressBar = fila.get_node_or_null("carga")
+		if cg:
+			cg.max_value = v.carga_max
+			cg.value = minf(v.carga, v.carga_max)
 
 func _rehacer_varitas() -> void:
 	for c in _varitas_box.get_children():
+		_varitas_box.remove_child(c)
 		c.queue_free()
 	for c in _reliq_box.get_children():
 		c.queue_free()
@@ -367,6 +395,11 @@ func _rehacer_varitas() -> void:
 		rec.max_value = 1.0
 		rec.custom_minimum_size = Vector2(0, 5)
 		fila.add_child(rec)
+		if v.carga_max > 0.0:
+			var cg := _barra(Color(0.4, 1.0, 0.6), Color(0.05, 0.12, 0.08, 0.8))
+			cg.name = "carga"
+			cg.custom_minimum_size = Vector2(0, 6)
+			fila.add_child(cg)
 		_varitas_box.add_child(fila)
 	call_deferred("aplicar_perfil")
 
@@ -417,7 +450,7 @@ func _abrir_pausa() -> void:
 	partida.en_pausa = true
 	_soltar_joy()
 	Sonido.efecto("SE_UIOpen")
-	var p := _panel_centrado(440, 430)
+	var p := _panel_centrado(440, 500)
 	_pausa = p.get_parent()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -430,6 +463,10 @@ func _abrir_pausa() -> void:
 	v.add_child(_boton("Opciones", func():
 		var o := preload("res://scripts/ui/opciones_ui.gd").new()
 		add_child(o)))
+	v.add_child(_boton("Varitas y hechizos", func():
+		_pausa.queue_free()
+		partida.en_pausa = false
+		abrir_editor_varitas()))
 	v.add_child(_boton("Editar HUD", func():
 		_pausa.queue_free()
 		abrir_editor()))
@@ -461,4 +498,16 @@ func abrir_editor() -> void:
 	add_child(editor)
 	editor.tree_exited.connect(func():
 		editor = null
+		partida.en_pausa = false)
+
+func abrir_editor_varitas() -> void:
+	if partida.en_pausa or partida.terminada:
+		return
+	_soltar_joy()
+	partida.en_pausa = true
+	var ed := preload("res://scripts/ui/editor_varitas.gd").new()
+	ed.partida = partida
+	add_child(ed)
+	ed.tree_exited.connect(func():
+		_firma_varitas = ""
 		partida.en_pausa = false)

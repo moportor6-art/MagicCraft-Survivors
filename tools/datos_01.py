@@ -28,9 +28,15 @@ for s in L("SpellConfig"):
 # --- varitas que caen en los pisos 1 y 2 + la inicial
 V=[]
 for w in L("WandConfig"):
-    if w["dropStage"] not in (1,2,101): continue
-    v={k:w[k] for k in ["id","icon","dropStage","shootInterval","coolDown","angle","maxMP","mpRecovery","shootCount","criticalChance","damageCorrection","costCorrection","priceCoin"]}
+    if w["dropStage"] not in (1,2,4,6,8,101): continue
+    v={k:w[k] for k in ["id","icon","dropStage","shootInterval","coolDown","angle","maxMP","mpRecovery","shootCount","criticalChance","damageCorrection","costCorrection","priceCoin",
+       "int1","int2","int3","float1","float2","float3","PostSlotTriggerChargeRatio"]}
     v["ranuras"]=[(x or {}).get("id",0) for x in w["normalSlots"]]
+    v["secundarias"]=[(x or {}).get("id",0) for x in w["postSlots"]]
+    v["bloqueadas"]=list(w["normalSlotIsLock"] or [])
+    v["secundarias_bloqueadas"]=list(w["postSlotIsLock"] or [])
+    v["gatillo"]=int(str(w["postSlotTriggerType"]) or 0)
+    v["habilidad"]=int(str(w["specialAbility"]) or 0)
     v["nombre"]=es(TW,5000000+w["id"]) or "Varita %d"%w["id"]; v["desc"]=es(TW,5100000+w["id"])
     V.append(v)
 # --- reliquias de estadísticas

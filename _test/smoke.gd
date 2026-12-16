@@ -41,12 +41,30 @@ func _initialize() -> void:
 				if c.has_signal("elegido"):
 					var o: Array = c.opciones
 					var elegida: Dictionary = o[randi() % o.size()]
+					var hueco := false
+					for v in p.varitas:
+						if v.huecos() > 0:
+							hueco = true
 					for x in o:
-						if x.tipo == "varita" or x.tipo == "hechizo" or (x.tipo == "ranura" and elegida.tipo == "reliquia"):
+						if x.tipo == "varita" or (x.tipo == "hechizo" and hueco) or (x.tipo == "ranura" and not hueco) or (x.tipo == "ranura" and elegida.tipo == "reliquia"):
 							elegida = x
 							break
 					c.elegido.emit(elegida)
 					break
+		# cada 2 minutos: abre el editor de varitas, mueve hechizos al azar y coloca la bolsa
+		if int(p.tiempo * 30) % 3600 == 1800 and not p.en_pausa:
+			p.hud.abrir_editor_varitas()
+			await process_frame
+			var ed: Node = p.hud.get_child(p.hud.get_child_count() - 1)
+			for k in 6:
+				var v: int = randi() % p.varitas.size()
+				var ra: Dictionary = {"t": "r", "v": v, "i": randi() % p.varitas[v].ranuras.size()}
+				var rb: Dictionary = {"t": "b", "v": -1, "i": p.bolsa.size()} if randf() < 0.3 else {"t": "r", "v": v, "i": randi() % p.varitas[v].ranuras.size()}
+				ed._tocar(ra, ed._valor(ra), p.varitas[v].bloqueada(ra.i))
+				ed._tocar(rb, ed._valor(rb), false)
+			ed._auto_colocar()
+			ed._cerrar()
+			await process_frame
 		if args.has("inmortal"):
 			p.jugador.vida = p.jugador.vida_max
 		p._process(dt)

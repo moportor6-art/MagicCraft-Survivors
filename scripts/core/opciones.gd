@@ -14,6 +14,7 @@ var v := {
 	"buscar_al_iniciar": true,
 	"mostrar_fps": false,
 	"tope_proyectiles": 1000,
+	"auto_armar": true,
 }
 const ARCHIVO := "user://opciones.json"
 

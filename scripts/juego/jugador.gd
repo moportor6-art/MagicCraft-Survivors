@@ -80,7 +80,8 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 		if absf(direccion.y) > 0.25:
 			mirando_arriba = direccion.y < 0
 		if absf(direccion.x) > 0.1:
-			_cuerpo.scale.x = -1.0 if direccion.x > 0 else 1.0
+			# el sprite original mira a la derecha: se voltea al ir a la izquierda
+			_cuerpo.scale.x = -1.0 if direccion.x < 0 else 1.0
 		_poner("GroundWalkUp" if mirando_arriba else "GroundWalkDown")
 		_anim.speed_scale = clampf(direccion.length() * mult_vel, 0.6, 1.6)
 		_paso -= delta

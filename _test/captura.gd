@@ -30,6 +30,15 @@ func _initialize() -> void:
 		p._process(dt)
 		if int(p.tiempo * 30) % 90 == 0:
 			await process_frame
+	if args.has("varitas"):
+		p.bolsa.append_array([10021, 30061, 10141])
+		var w = load("res://scripts/juego/varita.gd").new(1028)
+		p.varitas.append(w)
+		p._recalcular_reliquias()
+		p.hud.abrir_editor_varitas()
+		await process_frame
+		var ed = p.hud.get_child(p.hud.get_child_count() - 1)
+		ed._tocar({"t": "b", "v": -1, "i": 0}, 10021, false)
 	if args.has("editor"):
 		p.hud.abrir_editor()
 	if args.has("fps"):

@@ -2,10 +2,25 @@ class_name Varita
 extends RefCounted
 ## Varita de Magicraft: ranuras que se leen de izquierda a derecha, maná, intervalo y recarga.
 ## Los modificadores afectan a todos los proyectiles que vienen después en el mismo lanzamiento.
+## Ranuras secundarias: se cargan con su gatillo (matar, moverse, golpear...) y se disparan solas al llenarse.
+## Habilidad especial: la del original (WandAbility), las que tienen sentido en un survivor.
+
+const GATILLOS := {
+	1: ["Al matar", "deathcharge"], 2: ["Al moverte", "movecharge"], 3: ["Al golpear", "spellhitcharge"],
+	4: ["Quieto", "standcharge"], 5: ["Al lanzar", "castspellcharge"], 6: ["Golpe fuerte (45+)", "highdamage"],
+	7: ["Crítico", "criticalhit"], 8: ["Al recibir daño", "takedamage"], 9: ["Con el tiempo", "timecharge"],
+}
+const APUNTADOS := ["cercano", "fuerte", "denso", "marcha"]
+const NOMBRE_APUNTADO := {"cercano": "Al más cercano", "fuerte": "Al más fuerte", "denso": "Al grupo", "marcha": "Hacia donde caminas"}
+## Habilidades del original que no tienen efecto en este survivor (retroceso, vuelo, varita larga, curar invocaciones...)
+const HABILIDADES_SIN_EFECTO := [2, 3, 8, 9, 10, 17, 24, 25, 26]
 
 var id := 0
 var datos: Dictionary = {}
 var ranuras: Array[int] = []
+var secundarias: Array[int] = []
+var bloqueadas: Array[bool] = []
+var sec_bloqueadas: Array[bool] = []
 var mp := 0.0
 var mp_max := 50.0
 var mp_regen := 10.0
@@ -15,17 +30,44 @@ var recargando := false
 var progreso_recarga := 0.0   # 0..1 para el HUD
 var _recarga_total := 0.0
 var contadores: Dictionary = {}  # familia -> lanzamientos (Flecha de Bing, Bomba estelar)
+var gatillo := 0
+var ratio_gatillo := 0.0
+var carga := 0.0
+var carga_max := 0.0
+var habilidad := 0
+var apuntado := "cercano"
+var _t_habilidad := 0.0
+var quieto := false
+var glob: Dictionary = {}   # efectos de "todas las varitas" que reparte la partida
 
 func _init(id_varita: int) -> void:
 	id = id_varita
 	datos = Datos.varitas.get(id, {})
 	for s in datos.get("ranuras", []):
 		ranuras.append(int(s))
+	for s in datos.get("secundarias", []):
+		secundarias.append(int(s) if Datos.hechizos.has(int(s)) else 0)
+	for b in datos.get("bloqueadas", []):
+		bloqueadas.append(bool(b))
+	for b in datos.get("secundarias_bloqueadas", []):
+		sec_bloqueadas.append(bool(b))
+	gatillo = int(datos.get("gatillo", 0))
+	ratio_gatillo = float(datos.get("PostSlotTriggerChargeRatio", 0))
+	habilidad = int(datos.get("habilidad", 0))
+	if habilidad in [19, 20]:
+		_aleatorizar()
 	recalcular({})
 	mp = mp_max
 
 func nombre() -> String:
 	return str(datos.get("nombre", "Varita"))
+
+func f(k: String) -> float:
+	return float(datos.get(k, 0.0))
+
+func bloqueada(i: int, secundaria: bool = false) -> bool:
+	var l: Array[bool] = sec_bloqueadas if secundaria else bloqueadas
+	return i < l.size() and l[i]
 
 func recalcular(rel: Dictionary) -> void:
 	var extra_pct := 0.0
@@ -35,12 +77,30 @@ func recalcular(rel: Dictionary) -> void:
 		match str(h.get("comportamiento", "")):
 			"reserva": extra_pct += float(h.float1)
 			"serenidad": extra_regen += float(h.float1)
-	mp_max = float(datos.get("maxMP", 50)) * (1.0 + extra_pct / 100.0) + float(rel.get("pm", 0))
-	mp_regen = float(datos.get("mpRecovery", 10)) + extra_regen + float(rel.get("pm_regen", 0))
+	mp_max = float(datos.get("maxMP", 50)) * (1.0 + extra_pct / 100.0) * float(glob.get("pm_max", 1.0)) + float(rel.get("pm", 0))
+	mp_regen = float(datos.get("mpRecovery", 10)) + extra_regen + float(rel.get("pm_regen", 0)) + float(glob.get("regen_suma", 0.0))
+	if habilidad == 11:
+		mp_regen *= f("float1") / 100.0
+	if habilidad == 31:
+		mp_regen = 0.0
 	mp = minf(mp, mp_max)
+	_calcular_carga_max()
+
+func _calcular_carga_max() -> void:
+	carga_max = 0.0
+	for s in secundarias:
+		carga_max += float(Datos.hechizos.get(s, {}).get("mpCost", 0))
+	carga_max *= float(datos.get("costCorrection", 100)) / 100.0
+	if carga_max <= 0.0 and secundarias.any(func(x): return x != 0):
+		carga_max = 10.0
+	carga = minf(carga, maxf(carga_max, 0.0))
 
 func huecos() -> int:
-	return ranuras.count(0)
+	var n := 0
+	for i in ranuras.size():
+		if ranuras[i] == 0 and not bloqueada(i):
+			n += 1
+	return n
 
 func _tiempo_recarga() -> float:
 	var t := float(datos.get("coolDown", 0.5))
@@ -48,38 +108,60 @@ func _tiempo_recarga() -> float:
 		t += float(Datos.hechizos.get(s, {}).get("coolDownAddSubRevise", 0.0))
 	return maxf(0.08, t)
 
+## Suma carga a las ranuras secundarias si el evento es su gatillo.
+func evento(tipo: int, cantidad: float = 1.0) -> void:
+	if gatillo != tipo or carga_max <= 0.0:
+		return
+	carga += ratio_gatillo * cantidad * (1.0 + float(glob.get("carga_sec", 0.0)) / 100.0)
+
 ## Avanza el tiempo. Si toca lanzar y hay objetivo, devuelve la lista de disparos a crear.
 func actualizar(delta: float, hay_objetivo: bool, rel: Dictionary) -> Array:
-	mp = minf(mp_max, mp + mp_regen * delta)
+	var regen := mp_regen
+	if habilidad == 28 and quieto:
+		regen *= f("float1") / 100.0
+	mp = minf(mp_max, mp + regen * delta)
+	if habilidad == 31:
+		_t_habilidad += delta
+		if _t_habilidad >= maxf(1.0, f("float1")):
+			_t_habilidad = 0.0
+			mp = mp_max
+	if gatillo == 9:
+		evento(9, delta)
+	if gatillo == 4 and quieto:
+		evento(4, delta)
+	var disparos: Array = []
+	if carga_max > 0.0 and carga >= carga_max and hay_objetivo:
+		carga -= carga_max
+		disparos.append_array(_lanzar_secundarias(rel))
 	if espera > 0.0:
 		espera -= delta
 		if recargando:
 			progreso_recarga = clampf(1.0 - espera / maxf(_recarga_total, 0.001), 0.0, 1.0)
 		if espera > 0.0:
-			return []
+			return disparos
 	if recargando:
 		recargando = false
 		progreso_recarga = 1.0
+		if habilidad in [19, 20]:
+			_aleatorizar()
 	if not hay_objetivo:
-		return []
-	return _lanzar(rel)
+		return disparos
+	disparos.append_array(_lanzar(rel))
+	return disparos
 
-func _lanzar(rel: Dictionary) -> Array:
-	var n := ranuras.size()
-	if n == 0:
-		return []
-	var por_sacar := int(datos.get("shootCount", 1))
-	var i := indice
+## Lee una lista de ranuras desde i y saca hasta "por_sacar" proyectiles con sus modificadores.
+func _sacar(lista: Array[int], i: int, por_sacar: int) -> Dictionary:
+	var n := lista.size()
 	var mods: Array = []
 	var copias := 0
 	var salva_extra := 0
 	var salva_coste := 100.0
 	var salva_angulo := 0.0
 	var grupo: Array = []
-	var intervalo := float(datos.get("shootInterval", 0.2))
+	var intervalo := 0.0
 	var coste := 0.0
 	while por_sacar > 0 and i < n:
-		var s: int = ranuras[i]
+		var s: int = lista[i]
 		i += 1
 		if s == 0:
 			continue
@@ -101,19 +183,34 @@ func _lanzar(rel: Dictionary) -> Array:
 				_:
 					mods.append(h)
 			continue
-		# proyectil
 		grupo.append({"h": h, "mods": mods.duplicate(), "copias": copias})
 		copias = 0
 		por_sacar -= 1
-	# coste: los hechizos extra de una salva cuestan float1 %
 	if salva_extra > 0 and grupo.size() > 1:
 		var base := coste / grupo.size()
 		coste += base * (salva_coste / 100.0 - 1.0) * mini(salva_extra, grupo.size() - 1)
-	coste *= float(datos.get("costCorrection", 100)) / 100.0 * float(rel.get("coste_pm", 1.0))
-	if grupo.size() > 0 and mp < minf(coste, mp_max):
-		return []  # espera a tener maná, sin avanzar
+	return {"grupo": grupo, "i": i, "coste": coste, "intervalo": intervalo, "salva_angulo": salva_angulo}
+
+func coste_pm_mult(rel: Dictionary) -> float:
+	return float(datos.get("costCorrection", 100)) / 100.0 * float(rel.get("coste_pm", 1.0)) * float(glob.get("coste_pm", 1.0))
+
+func _lanzar(rel: Dictionary) -> Array:
+	var n := ranuras.size()
+	if n == 0:
+		return []
+	var r := _sacar(ranuras, indice, int(datos.get("shootCount", 1)))
+	var coste := float(r.coste) * coste_pm_mult(rel)
+	if (r.grupo as Array).size() > 0 and mp < minf(coste, mp_max):
+		# Orbe energizante (Battery): otra varita puede prestar su maná
+		var prestamo: Varita = glob.get("bateria", null)
+		if prestamo != null and prestamo != self and prestamo.mp >= coste - mp:
+			prestamo.mp -= coste - mp
+			mp = coste
+		else:
+			return []
 	mp = maxf(0.0, mp - coste)
-	indice = i
+	indice = int(r.i)
+	var intervalo := float(datos.get("shootInterval", 0.2)) + float(r.intervalo)
 	if indice >= n:
 		indice = 0
 		recargando = true
@@ -122,24 +219,72 @@ func _lanzar(rel: Dictionary) -> Array:
 		progreso_recarga = 0.0
 	else:
 		espera = maxf(0.03, intervalo)
+	if habilidad == 5 and randf() * 100.0 < f("float1"):
+		# Varita ondulante: recarga al instante y maná lleno
+		espera = 0.03
+		mp = mp_max
+	return _crear_disparos(r, rel)
+
+func _lanzar_secundarias(rel: Dictionary) -> Array:
+	var r := _sacar(secundarias, 0, 999)
+	return _crear_disparos(r, rel)
+
+func _crear_disparos(r: Dictionary, rel: Dictionary) -> Array:
 	var disparos: Array = []
-	for g in grupo:
+	for g in r.grupo:
+		evento(5)
 		var p := _parametros(g.h, g.mods, rel)
-		p["angulo_extra"] = salva_angulo + float(datos.get("angle", 0))
+		p["angulo_extra"] = float(r.salva_angulo) + float(datos.get("angle", 0))
 		_bonus_por_contador(g.h, p)
+		_aplicar_habilidad(p, g.h)
 		for c in 1 + int(g.copias):
 			var q := p.duplicate()
 			q["retraso"] = c * 0.06
 			disparos.append(q)
 	return disparos
 
+func _aplicar_habilidad(p: Dictionary, h: Dictionary) -> void:
+	p["varita"] = self
+	match habilidad:
+		1, 21, 22:
+			# Cetro tricolor / Ramillete radiante / Caleidoscopio: efecto aleatorio
+			var fuerte := habilidad == 22
+			match randi() % 3:
+				0: p.congelar = maxf(float(p.congelar), 1.2 if fuerte else 0.6)
+				1:
+					p.quemar = maxf(float(p.quemar), 60.0 if fuerte else 30.0)
+					p.quemar_seg = maxf(float(p.quemar_seg), 3.0)
+				2: p["lento"] = 2.5 if fuerte else 1.5
+		4:
+			if float(p.orbita_radio) > 0:
+				p.orbita_radio = float(p.orbita_radio) * randf_range(0.5, 1.8)
+		6: p["invertir"] = true
+		7:
+			if float(h.get("mpCost", 0)) < f("int1"):
+				p.dano = float(p.dano) * (1.0 + f("float1") / 100.0)
+		23: p["prob_cristal"] = f("float1")
+		27: p["prob_moneda"] = f("float1")
+		29: p["cuatro_direcciones"] = true
+
+func _aleatorizar() -> void:
+	# Bolsa del brujo / Bastón del coleccionista: hechizos aleatorios en cada recarga
+	var ids: Array = []
+	for k in Datos.hechizos:
+		var h: Dictionary = Datos.hechizos[k]
+		if habilidad == 19 and int(h.level) != 1:
+			continue
+		ids.append(k)
+	for i in ranuras.size():
+		if not bloqueada(i):
+			ranuras[i] = ids[randi() % ids.size()] if randf() < 0.85 else 0
+
 func _bonus_por_contador(h: Dictionary, p: Dictionary) -> void:
-	var f := int(h.familia)
+	var fam := int(h.familia)
 	match str(h.comportamiento):
 		"flecha", "bomba":
-			contadores[f] = int(contadores.get(f, 0)) + 1
-			if contadores[f] > int(h.int1):
-				contadores[f] = 0
+			contadores[fam] = int(contadores.get(fam, 0)) + 1
+			if contadores[fam] > int(h.int1):
+				contadores[fam] = 0
 				p["cantidad"] = int(p.cantidad) + int(h.int2)
 				if str(h.comportamiento) == "flecha":
 					p["dano"] = float(p.dano) * 2.0
@@ -165,7 +310,7 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 		"bola": p.penetracion = 4
 		"espada": p.penetracion = 2
 		"laser", "serpiente", "agujero_negro", "explosion", "tormenta", "meteorito", "frasco": p.penetracion = 999
-	var radio_pct := 100.0 + float(rel.get("area", 0))
+	var radio_pct := 100.0 + float(rel.get("area", 0)) + float(glob.get("radio", 0.0))
 	for m in mods:
 		match str(m.comportamiento):
 			"penetracion": p.penetracion += int(m.int1)
@@ -206,54 +351,86 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 ## Coloca un hechizo nuevo en la varita como lo haría un jugador ("auto-armar").
 func colocar(s: int) -> bool:
 	var h: Dictionary = Datos.hechizos.get(s, {})
-	# mejora de nivel: misma familia, nivel menor
-	for i in ranuras.size():
-		var o: Dictionary = Datos.hechizos.get(ranuras[i], {})
-		if not o.is_empty() and int(o.familia) == int(h.familia) and int(o.level) < int(h.level):
-			ranuras[i] = s
-			return true
+	# mejora de nivel: misma familia, nivel menor (en ranuras normales o secundarias)
+	for lista in [ranuras, secundarias]:
+		for i in lista.size():
+			var o: Dictionary = Datos.hechizos.get(lista[i], {})
+			if not o.is_empty() and int(o.familia) == int(h.familia) and int(o.level) < int(h.level):
+				lista[i] = s
+				_calcular_carga_max()
+				return true
 	if huecos() == 0:
+		# si hay ranuras secundarias libres, el hechizo va ahí
+		for i in secundarias.size():
+			if secundarias[i] == 0 and not bloqueada(i, true):
+				secundarias[i] = s
+				_calcular_carga_max()
+				return true
 		return false
 	var tipo := str(h.get("tipo", ""))
 	if tipo == "modificador":
-		# justo antes del primer proyectil que no tenga ya un modificador delante
 		for i in ranuras.size():
 			var o: Dictionary = Datos.hechizos.get(ranuras[i], {})
 			if str(o.get("tipo", "")) == "proyectil":
-				var antes := ranuras[i - 1] if i > 0 else -1
-				var oa: Dictionary = Datos.hechizos.get(antes, {})
+				var oa: Dictionary = Datos.hechizos.get(ranuras[i - 1] if i > 0 else -1, {})
 				if str(oa.get("tipo", "")) != "modificador":
-					_insertar(i, s)
-					return true
-		_insertar(0, s)
-		return true
-	# proyectiles y pasivos: primer hueco libre, empezando por el final
-	for i in range(ranuras.size() - 1, -1, -1):
-		if ranuras[i] == 0:
+					if _insertar(i, s):
+						return true
+		return _poner_en_hueco(s, false)
+	return _poner_en_hueco(s, true)
+
+func _poner_en_hueco(s: int, desde_final: bool) -> bool:
+	var orden: Array = range(ranuras.size() - 1, -1, -1) if desde_final else range(ranuras.size())
+	for i in orden:
+		if ranuras[i] == 0 and not bloqueada(i):
 			ranuras[i] = s
 			return true
 	return false
 
-func _insertar(pos: int, s: int) -> void:
-	# mueve a la derecha hasta el hueco libre más cercano
+func _insertar(pos: int, s: int) -> bool:
+	# hueco libre a la derecha (sin cruzar ranuras bloqueadas): todo se corre un lugar
 	var hueco := -1
 	for j in range(pos, ranuras.size()):
+		if bloqueada(j):
+			break
 		if ranuras[j] == 0:
 			hueco = j
 			break
 	if hueco == -1:
-		for j in range(pos - 1, -1, -1):
-			if ranuras[j] == 0:
-				ranuras.remove_at(j)
-				ranuras.insert(pos - 1, s)
-				return
-		return
-	ranuras.remove_at(hueco)
-	ranuras.insert(pos, s)
+		return false
+	for j in range(hueco, pos, -1):
+		ranuras[j] = ranuras[j - 1]
+	ranuras[pos] = s
+	return true
 
-func tiene_familia(f: int) -> int:
-	for s in ranuras:
-		var h: Dictionary = Datos.hechizos.get(s, {})
-		if not h.is_empty() and int(h.familia) == f:
-			return int(h.level)
+func tiene_familia(fam: int) -> int:
+	for lista in [ranuras, secundarias]:
+		for s in lista:
+			var h: Dictionary = Datos.hechizos.get(s, {})
+			if not h.is_empty() and int(h.familia) == fam:
+				return int(h.level)
 	return 0
+
+## Texto para el editor: lanzamientos de la cadena con su coste.
+func vista_previa(rel: Dictionary) -> String:
+	var lineas: Array = []
+	var i := 0
+	var guard := 0
+	while i < ranuras.size() and guard < 20:
+		guard += 1
+		var r := _sacar(ranuras, i, int(datos.get("shootCount", 1)))
+		if (r.grupo as Array).is_empty():
+			break
+		var nombres: Array = []
+		for g in r.grupo:
+			var t := str(g.h.nombre)
+			if not (g.mods as Array).is_empty():
+				t += " (+%d mod.)" % (g.mods as Array).size()
+			if int(g.copias) > 0:
+				t += " ×%d" % (1 + int(g.copias))
+			nombres.append(t)
+		lineas.append("%d. %s · %d PM" % [lineas.size() + 1, ", ".join(nombres), roundi(float(r.coste) * coste_pm_mult(rel))])
+		i = int(r.i)
+	if lineas.is_empty():
+		return "Sin hechizos de ataque: la varita no lanzará nada."
+	return "\n".join(lineas)
