@@ -13,7 +13,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Araña",
+  "desc": "Arañas afectadas por la energía de los Dioses antiguos que se encuentran normalmente en el bosque. Son mucho más grandes que las del mundo del protagonista."
  },
  "arana_roja": {
   "id": 100102,
@@ -29,7 +31,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Araña de ojos rojos",
+  "desc": "Arañas rojas mutadas capaces de lanzar balas de magia roja por su único ojo."
  },
  "limo_agua": {
   "id": 100401,
@@ -45,7 +49,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Limo",
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo."
  },
  "limo_moco": {
   "id": 100402,
@@ -61,7 +67,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Limo mucoso",
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan mucosidad en el suelo."
  },
  "limo_fuego": {
   "id": 100411,
@@ -77,7 +85,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Limo grande",
+  "desc": "Individuos grandes entre los limos. Se reproducen escupiendo individuos más pequeños."
  },
  "bolita": {
   "id": 100501,
@@ -92,7 +102,9 @@
   "sonidos_muerte": [
    "SE_Dead_Flesh"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Mosca carnívora",
+  "desc": "Criaturas parásitas tímidas que buscan refugio cerca de otros seres vivos."
  },
  "bolita_b": {
   "id": 100502,
@@ -107,7 +119,9 @@
   "sonidos_muerte": [
    "SE_Dead_Flesh"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Mosca carnívora malévola",
+  "desc": "Una mosca carnívora con una gran boca que puede escupir balas mágicas para protegerse a sí misma y a su huésped."
  },
  "seta": {
   "id": 100801,
@@ -123,7 +137,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Hongo infeccioso",
+  "desc": "Cazadores fúngicos mutantes. Atraen a sus compañeros de una manera especial."
  },
  "seta_roja": {
   "id": 100803,
@@ -139,7 +155,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Hongo mutante",
+  "desc": "Aberraciones entre los hongos infecciosos que prefieren cazar disparando balas mágicas."
  },
  "esfera_morada": {
   "id": 101001,
@@ -155,7 +173,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Orbe recolector",
+  "desc": "Criaturas reptantes en la base de la cadena alimentaria. Se alimentan mientras excretan la magia de su comida en el entorno circundante."
  },
  "esfera_amarilla": {
   "id": 101002,
@@ -171,7 +191,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Orbe recolector mucoso",
+  "desc": "Un orbe recolector que ha ingerido cristales de limo. Escupe balas mágicas con atributos de limo y deja limo en el suelo."
  },
  "piedra": {
   "id": 101601,
@@ -186,7 +208,9 @@
   "sonidos_muerte": [
    "SE_Dead_Rock"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Roca aturdidora",
+  "desc": "Una criatura de piedra capaz de distorsionar las leyes de la física. Al ser atacada, invierte la fuerza de retroceso que recibe."
  },
  "calamar": {
   "id": 102301,
@@ -202,7 +226,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Pulpo de mariposas sangrientas",
+  "desc": "La etapa juvenil de un pulpo de mariposas sangrientas que flota en busca de terrenos ricos en maná para echar raíces."
  },
  "ojo": {
   "id": 102001,
@@ -234,7 +260,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Gusano errante",
+  "desc": "Un gusano gigante muy agresivo que realiza rápidos ataques de embestida."
  },
  "jefe1": {
   "id": 500101,
@@ -250,7 +278,9 @@
    "SE_Dead_Flesh",
    "SE_Dead_Flesh2"
   ],
-  "efecto_muerte": "EF_Dead_Blood"
+  "efecto_muerte": "EF_Dead_Blood",
+  "nombre": "Acumulación de restos",
+  "desc": "Un enorme orbe carnoso que puede cargar con fuerza."
  },
  "u300501": {
   "id": 300501,
@@ -268,7 +298,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Ojo furioso",
+  "desc": "Un ojo que rebota sin parar. Cuidado con la bola rodante rastreadora que escupe."
  },
  "u101801": {
   "id": 101801,
@@ -285,7 +317,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.16,
-  "icono": true
+  "icono": true,
+  "nombre": "Serpiente con rostro",
+  "desc": "Criaturas parecidas a serpientes con aterradoras caras humanas. Es mejor no molestarlas mientras descansan."
  },
  "u102101": {
   "id": 102101,
@@ -302,7 +336,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.18,
-  "icono": true
+  "icono": true,
+  "nombre": "Espectro",
+  "desc": "Una criatura formada por almas humanas que alberga simplemente odio hacia los vivos."
  },
  "u101802": {
   "id": 101802,
@@ -319,7 +355,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.26,
-  "icono": true
+  "icono": true,
+  "nombre": "Cara de serpiente cornuda",
+  "desc": "Serpientes con cara a las que les crecen cuernos. Famosas por su vitalidad y resistencia."
  },
  "u102102": {
   "id": 102102,
@@ -336,7 +374,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.24,
-  "icono": true
+  "icono": true,
+  "nombre": "Espectro brillante",
+  "desc": "Fantasmas poderosos capaces de teletransportarse."
  },
  "u101902": {
   "id": 101902,
@@ -354,7 +394,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Aglomeración maligna láser",
+  "desc": "Agrupaciones malignas capaces de emitir láseres. Son criaturas muy resistentes."
  },
  "u101502": {
   "id": 101502,
@@ -371,7 +413,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.21,
-  "icono": true
+  "icono": true,
+  "nombre": "Bola saltarina de larvas chupasangre",
+  "desc": "Un orbe carnoso a punto de estallar. Su interior es un nido para larvas chupasangre."
  },
  "u100601": {
   "id": 100601,
@@ -388,7 +432,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.19,
-  "icono": true
+  "icono": true,
+  "nombre": "Larva chupasangre",
+  "desc": "Criatura malvada y codiciosa que se alimenta de los cadáveres de su propia especie."
  },
  "u101302": {
   "id": 101302,
@@ -405,7 +451,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.17,
-  "icono": true
+  "icono": true,
+  "nombre": "Interceptor",
+  "desc": "Un bloqueador de caminos mágico capaz de dejar una fila de balas mágicas flotantes al rebotar."
  },
  "u101501": {
   "id": 101501,
@@ -422,7 +470,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.21,
-  "icono": true
+  "icono": true,
+  "nombre": "Bola saltarina",
+  "desc": "Un orbe carnoso a punto de estallar. Es mejor no situarse en su misma línea horizontal o vertical."
  },
  "u105601": {
   "id": 105601,
@@ -440,7 +490,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.23,
-  "icono": true
+  "icono": true,
+  "nombre": "Soldado esqueleto",
+  "desc": "Restos esqueléticos de soldados de la Fortaleza Eterna. Cuando reciben mucho daño, entran en un estado de falsa muerte y se irán recuperando lentamente a menos que se les detenga."
  },
  "u101301": {
   "id": 101301,
@@ -457,7 +509,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.17,
-  "icono": true
+  "icono": true,
+  "nombre": "Bloqueador de caminos",
+  "desc": "Una criatura mágica que rueda por las paredes del castillo rebotando ocasionalmente al otro lado de la pared."
  },
  "u101702": {
   "id": 101702,
@@ -475,7 +529,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.21,
-  "icono": true
+  "icono": true,
+  "nombre": "Escarabajo de concha rebotador",
+  "desc": "Escarabajo de caparazón duro evolucionado que puede reflejar la mayoría de los hechizos que recibe."
  },
  "u300302": {
   "id": 300302,
@@ -493,7 +549,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Impostor tipo 2",
+  "desc": "Una criatura que imita los movimientos del oponente en sentido contrario y se vuelve invisible tras recibir cierta cantidad de daño."
  },
  "u300301": {
   "id": 300301,
@@ -511,7 +569,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Impostor",
+  "desc": "Imita los movimientos del oponente y se vuelve invisible después de recibir cierta cantidad de daño."
  },
  "u102702": {
   "id": 102702,
@@ -529,7 +589,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.23,
-  "icono": true
+  "icono": true,
+  "nombre": "Murciélago aullador macho",
+  "desc": "El espécimen macho del murciélago aullador. Es más grande y con gritos aún más penetrantes."
  },
  "u103701": {
   "id": 103701,
@@ -547,7 +609,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Bestia cornuda",
+  "desc": "Bestias que corren descontroladas a lo largo del borde del Vacío. Un golpe de sus enormes cuernos no será agradable."
  },
  "u102401": {
   "id": 102401,
@@ -564,7 +628,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.11,
-  "icono": true
+  "icono": true,
+  "nombre": "Desgarrador",
+  "desc": "Una criatura con una gran fisura. Se mueven en grupos a lo largo del borde del Vacío."
  },
  "u102701": {
   "id": 102701,
@@ -582,7 +648,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.14,
-  "icono": true
+  "icono": true,
+  "nombre": "Murciélago aullador",
+  "desc": "Una criatura voladora que vive en el Vacío capaz de emitir gritos mágicos."
  },
  "u102402": {
   "id": 102402,
@@ -599,7 +667,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.21,
-  "icono": true
+  "icono": true,
+  "nombre": "Desgarrador grande",
+  "desc": "Grandes desgarradores que pueden disparar más balas mágicas a la vez."
  },
  "u103801": {
   "id": 103801,
@@ -617,7 +687,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.19,
-  "icono": true
+  "icono": true,
+  "nombre": "Rueda voladora viviente",
+  "desc": "Un monstruo de carne con forma de rueda capaz de lanzar anillos de energía giratorios."
  },
  "u102403": {
   "id": 102403,
@@ -634,7 +706,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.26,
-  "icono": true
+  "icono": true,
+  "nombre": "Desgarrador eterno",
+  "desc": "Desgarradores extragrandes que pueden disparar una enorme cantidad de balas mágicas a la vez."
  },
  "u102501": {
   "id": 102501,
@@ -652,7 +726,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.14,
-  "icono": true
+  "icono": true,
+  "nombre": "Ojo sangriento",
+  "desc": "Criaturas flotando en el Vacío con órganos similares a ojos capaces de disparar balas de energía concentrada."
  },
  "u105001": {
   "id": 105001,
@@ -670,7 +746,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.26,
-  "icono": true
+  "icono": true,
+  "nombre": "Medusa psíquica",
+  "desc": "Un monstruo parecido a una medusa que se desliza sin esfuerzo por el aire y libera anillos de burbujas psíquicas."
  },
  "u103001": {
   "id": 103001,
@@ -688,7 +766,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.16,
-  "icono": true
+  "icono": true,
+  "nombre": "Carcelero encadenado",
+  "desc": "Una criatura mágica capaz de crear ilusiones para confundir a los objetivos. Todas las ilusiones están unidas por cadenas mágicas."
  },
  "u102801": {
   "id": 102801,
@@ -706,7 +786,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Deambulador",
+  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos reunidos. Si no se elimina rápidamente, pronto arrasará todo a su paso."
  },
  "u103102": {
   "id": 103102,
@@ -724,7 +806,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.23,
-  "icono": true
+  "icono": true,
+  "nombre": "Arrastre abisal",
+  "desc": "Criaturas que viven en el abismo y extienden sus tentáculos para arrastrar a sus presas hasta las profundidades. Mantén la calma al caer en el abismo para evitar caídas posteriores."
  },
  "u300701": {
   "id": 300701,
@@ -742,7 +826,9 @@
   ],
   "efecto_muerte": "EF_Dead_Elite7",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Diablillo del Vacío",
+  "desc": "Una criatura capaz de atravesar libremente el límite del Vacío, escupiendo bolas del Vacío que contaminan el suelo."
  },
  "u300401": {
   "id": 300401,
@@ -760,7 +846,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Incubador",
+  "desc": "Una criatura mágica gigantesca que genera descendencia constantemente."
  },
  "u104401": {
   "id": 104401,
@@ -777,7 +865,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Criatura del Vacío",
+  "desc": "Una criatura compuesta de energía del Vacío capaz de sumergirse en él cuando nadie la observa."
  },
  "u104201": {
   "id": 104201,
@@ -795,7 +885,9 @@
   ],
   "efecto_muerte": "",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Intestino bicéfalo",
+  "desc": "Una criatura peculiar con dos cabezas. No está claro qué cabeza es la que come."
  },
  "u105401": {
   "id": 105401,
@@ -813,7 +905,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Araña primigenia",
+  "desc": "Una criatura arácnida que habita en calaveras antiguas capaz de lanzar bolas láser con efecto retardado."
  },
  "u104402": {
   "id": 104402,
@@ -830,7 +924,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Arquero del Vacío",
+  "desc": "Una criatura avanzada del Vacío capaz de realizar ataques a distancia bajo el refugio de su forma del Vacío."
  },
  "u103601": {
   "id": 103601,
@@ -848,7 +944,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Avispa punzante",
+  "desc": "Una criatura voladora rápida capaz de disparar balas mágicas con púas."
  },
  "u105201": {
   "id": 105201,
@@ -866,7 +964,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.23,
-  "icono": true
+  "icono": true,
+  "nombre": "Perseguidor decapitado",
+  "desc": "Una especie humanoide que vive en el abismo capaz de acercarse a los oponentes con saltos y lanzar un ataque cortante."
  },
  "u105402": {
   "id": 105402,
@@ -884,7 +984,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Araña Primigenia distorsionada",
+  "desc": "Una criatura arácnida que habita en calaveras antiguas capaz de lanzar bolas láser con efecto retardado."
  },
  "u103602": {
   "id": 103602,
@@ -902,7 +1004,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Avispa punzante furiosa",
+  "desc": "Una avispa grande con aguijón que dispara una gran cantidad de balas mágicas con púas."
  },
  "u104202": {
   "id": 104202,
@@ -920,7 +1024,9 @@
   ],
   "efecto_muerte": "",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Intestino bicéfalo sacudetierra",
+  "desc": "Un intestino bicéfalo enorme que hace temblar la tierra mientras se mueve."
  },
  "u105202": {
   "id": 105202,
@@ -938,7 +1044,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Perseguidor decapitado enfurecido",
+  "desc": "El grupo más feroz entre los perseguidores sin cabeza. Es capaz de realizar cortes continuos mientras saltan."
  },
  "u104403": {
   "id": 104403,
@@ -955,7 +1063,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Señor del Vacío",
+  "desc": "Una criatura del Vacío de primera clase que domina diferentes ataques de balas mágicas retorcidas."
  },
  "u104301": {
   "id": 104301,
@@ -973,7 +1083,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.22,
-  "icono": true
+  "icono": true,
+  "nombre": "Absorbedor de maná",
+  "desc": "Una criatura que se alimenta de las mentes de seres inteligentes, el archienemigo de los magos."
  },
  "u300801": {
   "id": 300801,
@@ -990,7 +1102,9 @@
   ],
   "efecto_muerte": "EF_Dead_Boss3Stage2",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Ojo que todo lo ve",
+  "desc": "Una criatura de otro mundo capaz de atacar con cadenas mágicas. Atacar los nodos de las cadenas permite deshacer el bloqueo."
  },
  "u300901": {
   "id": 300901,
@@ -1007,7 +1121,9 @@
   ],
   "efecto_muerte": "EF_Dead_Ghost",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Centauro esquelético",
+  "desc": "Una criatura esquelética gigante capaz de lanzar rápidos cortes y alterar el campo de batalla a través de diversos medios."
  },
  "u104002": {
   "id": 104002,
@@ -1025,7 +1141,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Ciempiés colilargo grande",
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una cantidad muy grande de balas mágicas."
  },
  "u103301": {
   "id": 103301,
@@ -1042,7 +1160,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.25,
-  "icono": true
+  "icono": true,
+  "nombre": "Corazón de carne y sangre",
+  "desc": "Lo único que hace esta criatura parecida a un corazón es emitir constantemente vitalidad a su alrededor. En el Vacío, la vida ha sido distorsionada en tales formas."
  },
  "u102802": {
   "id": 102802,
@@ -1060,7 +1180,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3,
-  "icono": true
+  "icono": true,
+  "nombre": "Deambulador mutante",
+  "desc": "Una criatura gigantesca formada por una masa de pequeños individuos mutados. Si no se elimina rápidamente, pronto lo inundarán todo."
  },
  "u105002": {
   "id": 105002,
@@ -1078,7 +1200,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.27,
-  "icono": true
+  "icono": true,
+  "nombre": "Medusa psíquica grande",
+  "desc": "Una medusa psíquica grande capaz de liberar múltiples olas de burbujas psíquicas."
  },
  "u301101": {
   "id": 301101,
@@ -1096,7 +1220,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Rafflesia",
+  "desc": "Monstruos gigantes antiguos inmóviles conocidos por sus ataques de amplio alcance."
  },
  "u300601": {
   "id": 300601,
@@ -1114,7 +1240,9 @@
   ],
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 2.2,
-  "icono": true
+  "icono": true,
+  "nombre": "Maestro de la mente",
+  "desc": "Esta criatura mágica alienígena es capaz de capturar las balas de los oponentes y usarlas."
  },
  "j_ojo": {
   "id": 300302,
@@ -1136,7 +1264,9 @@
    "abanico",
    "espiral"
   ],
-  "icono": true
+  "icono": true,
+  "nombre": "Impostor tipo 2",
+  "desc": "Una criatura que imita los movimientos del oponente en sentido contrario y se vuelve invisible tras recibir cierta cantidad de daño."
  },
  "j_sombra": {
   "id": 300701,
@@ -1158,7 +1288,9 @@
    "abanico",
    "invocar"
   ],
-  "icono": true
+  "icono": true,
+  "nombre": "Diablillo del Vacío",
+  "desc": "Una criatura capaz de atravesar libremente el límite del Vacío, escupiendo bolas del Vacío que contaminan el suelo."
  },
  "j_gusano": {
   "id": 500401,
@@ -1184,7 +1316,9 @@
   "anims": {
    "idle": "Body_Idle",
    "ataque": "Body_Beat"
-  }
+  },
+  "nombre": "El Indescriptible",
+  "desc": "Una criatura maligna a la que le crecen tentáculos por todo su cuerpo."
  },
  "j_mago": {
   "id": 501501,
@@ -1211,7 +1345,9 @@
    "idle": "Idle",
    "mover": "Move",
    "ataque": "Attack_1"
-  }
+  },
+  "nombre": "Mago maldito",
+  "desc": "Un gran mago versado en toda clase de hechizos y capaz de adaptarse con flexibilidad a cualquier combate. En vida juró proteger a la gente; incluso después de que su cuerpo pereciera y su alma fuera retorcida, aquella determinación no se ha desvanecido."
  },
  "j_buzo": {
   "id": 501301,
@@ -1237,7 +1373,9 @@
   "anims": {
    "idle": "idle",
    "ataque": "bump_1"
-  }
+  },
+  "nombre": "John Watson",
+  "desc": "Se dice que es un ex Navy SEAL y líder de la facción militante Sea Blue que opera en la Fosa Azul."
  },
  "j_coral": {
   "id": 301201,
@@ -1258,7 +1396,9 @@
    "abanico",
    "embestida",
    "anillo"
-  ]
+  ],
+  "nombre": "Bestia corrupta Baddy",
+  "desc": "Una bestia guardiana gigante domesticada por el Mago corrupto Sabur. La corrupción de los Dioses Antiguos la volvió aún más feroz."
  },
  "j_abismo": {
   "id": 301001,
@@ -1280,7 +1420,9 @@
    "invocar",
    "lluvia",
    "teleporte"
-  ]
+  ],
+  "nombre": "Alas pálidas",
+  "desc": "Monstruos voladores antiguos que sobresalen en combate aéreo."
  },
  "segador": {
   "id": 509901,
@@ -1297,6 +1439,8 @@
   ],
   "efecto_muerte": "",
   "tam": 2.4,
-  "icono": true
+  "icono": true,
+  "nombre": "El Segador",
+  "desc": "Su forma de atacar, extremadamente rastrera, hace sufrir a los jugadores."
  }
 }

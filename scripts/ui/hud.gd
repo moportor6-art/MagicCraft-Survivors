@@ -601,13 +601,15 @@ func _abrir_pausa() -> void:
 	v.add_child(_boton("Editar HUD", func():
 		_pausa.queue_free()
 		abrir_editor()))
-	v.add_child(_boton("Abandonar partida", func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")))
+	v.add_child(_boton("Abandonar partida", func():
+		partida.cerrar_partida(false)
+		get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 
 func final(victoria: bool) -> void:
 	_soltar_joy()
-	var p := _panel_centrado(520, 470)
+	var p := _panel_centrado(560, 620)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
+	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	var t := _texto(40)
 	t.text = ("¡%s superado!" % str(partida.mapa.get("nombre", "Piso"))) if victoria else "Has caído"
@@ -619,6 +621,19 @@ func final(victoria: bool) -> void:
 	s.text = "%s  %s\n" % [str(partida.mapa.get("nombre", "")), "★".repeat(Datos.estrellas)] + "Tiempo: %02d:%02d\nNivel: %d\nEnemigos derrotados: %d\nDaño total: %d\nMonedas: %d" % [tt / 60, tt % 60, partida.nivel, partida.bajas, int(partida.dano_total), partida.oro]
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(s)
+	var rm: Dictionary = partida.resumen_meta
+	if not rm.is_empty():
+		var dm := _texto(24)
+		dm.text = "+%d ◆ diamantes" % int(rm.diamantes)
+		dm.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
+		dm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(dm)
+		for n in (rm.nuevos as Array).slice(0, 5):
+			var ln := _texto(17)
+			ln.text = str(n)
+			ln.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+			ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			v.add_child(ln)
 	v.add_child(_boton("Jugar otra vez", func(): get_tree().change_scene_to_file("res://escenas/partida.tscn")))
 	v.add_child(_boton("Menú", func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 

@@ -177,7 +177,7 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 		empuje = Vector2.ZERO
 	if quemadura > 0:
 		quemadura -= delta
-		recibir(quemadura_dps * delta, Vector2.ZERO, false, false)
+		recibir(quemadura_dps * delta * (float(partida.rel.get("quem_mult", 1.0)) if partida else 1.0), Vector2.ZERO, false, false)
 		if not vivo:
 			return
 	if _golpe > 0:

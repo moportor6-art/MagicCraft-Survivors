@@ -1,0 +1,233 @@
+[
+ {
+  "id": 1,
+  "nombre": "Inicial",
+  "crossover": "",
+  "varitas": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "reliquia": 0,
+  "costes": [
+   50,
+   100,
+   150
+  ],
+  "desbloqueo": {
+   "tipo": "libre"
+  }
+ },
+ {
+  "id": 2,
+  "nombre": "Conjunto de mago",
+  "crossover": "",
+  "varitas": [
+   21,
+   21,
+   21
+  ],
+  "reliquia": 41,
+  "costes": [
+   90,
+   180
+  ],
+  "desbloqueo": {
+   "tipo": "libre"
+  }
+ },
+ {
+  "id": 3,
+  "nombre": "Conjunto de invocador",
+  "crossover": "",
+  "varitas": [
+   31,
+   31,
+   31
+  ],
+  "reliquia": 936,
+  "costes": [
+   100,
+   200
+  ],
+  "desbloqueo": {
+   "tipo": "ganar_mapa",
+   "n": 2,
+   "texto": "Gana el mapa 2 (Cripta de huesos)"
+  }
+ },
+ {
+  "id": 4,
+  "nombre": "Conjunto de carrera veloz",
+  "crossover": "",
+  "varitas": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "reliquia": 0,
+  "costes": [
+   100,
+   200,
+   300
+  ],
+  "desbloqueo": {
+   "tipo": "jugar_mapa",
+   "n": 4,
+   "texto": "Juega el mapa 4 (Templo de las runas)"
+  }
+ },
+ {
+  "id": 5,
+  "nombre": "Conjunto del alma",
+  "crossover": "",
+  "varitas": [
+   51,
+   51,
+   51
+  ],
+  "reliquia": 931,
+  "costes": [
+   60,
+   120
+  ],
+  "desbloqueo": {
+   "tipo": "varitas",
+   "n": 3,
+   "texto": "Ten 3 varitas equipadas a la vez"
+  }
+ },
+ {
+  "id": 6,
+  "nombre": "Conjunto de mago de combate cuerpo a cuerpo",
+  "crossover": "",
+  "varitas": [
+   61,
+   61,
+   61
+  ],
+  "reliquia": 932,
+  "costes": [
+   80,
+   160
+  ],
+  "desbloqueo": {
+   "tipo": "bajas_total",
+   "n": 3000,
+   "texto": "Derrota a 3000 enemigos en total"
+  }
+ },
+ {
+  "id": 7,
+  "nombre": "Conjunto de Bi'an",
+  "crossover": "Crossover de \"Warm Snow\"",
+  "varitas": [
+   71,
+   71,
+   71
+  ],
+  "reliquia": 933,
+  "costes": [
+   50,
+   100
+  ],
+  "desbloqueo": {
+   "tipo": "jefes_total",
+   "n": 10,
+   "texto": "Derrota a 10 jefes en total"
+  }
+ },
+ {
+  "id": 8,
+  "nombre": "Conjunto de Reaper",
+  "crossover": "Crossover de \"Backpack Battles\"",
+  "varitas": [
+   81,
+   81
+  ],
+  "reliquia": 934,
+  "costes": [
+   100
+  ],
+  "desbloqueo": {
+   "tipo": "bajas_partida",
+   "n": 1500,
+   "texto": "Derrota a 1500 enemigos en una sola partida"
+  }
+ },
+ {
+  "id": 9,
+  "nombre": "Conjunto de Bing",
+  "crossover": "Crossover de \"Bing in Wonderland\"",
+  "varitas": [
+   91,
+   91
+  ],
+  "reliquia": 935,
+  "costes": [
+   100
+  ],
+  "desbloqueo": {
+   "tipo": "personajes",
+   "n": 6,
+   "texto": "Desbloquea 6 personajes"
+  }
+ },
+ {
+  "id": 10,
+  "nombre": "Conjunto de boticario",
+  "crossover": "",
+  "varitas": [
+   101,
+   101,
+   101
+  ],
+  "reliquia": 937,
+  "costes": [
+   100,
+   200
+  ],
+  "desbloqueo": {
+   "tipo": "pociones_total",
+   "n": 200,
+   "texto": "Bebe 200 pociones en total"
+  }
+ },
+ {
+  "id": 11,
+  "nombre": "Conjunto de Dave",
+  "crossover": "Crossover de \"Dave the Diver\"",
+  "varitas": [
+   121,
+   121
+  ],
+  "reliquia": 938,
+  "costes": [
+   100
+  ],
+  "desbloqueo": {
+   "tipo": "ganar_estrellas",
+   "n": 3,
+   "texto": "Gana cualquier mapa con ★★★ o más"
+  }
+ },
+ {
+  "id": 12,
+  "nombre": "Conjunto de mago rúnico",
+  "crossover": "Crossover de \"Lost Castle 2\"",
+  "varitas": [
+   131
+  ],
+  "reliquia": 939,
+  "costes": [
+   0
+  ],
+  "desbloqueo": {
+   "tipo": "reliquias_total",
+   "n": 350,
+   "texto": "Consigue 350 reliquias en total"
+  }
+ }
+]

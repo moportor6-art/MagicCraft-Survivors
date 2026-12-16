@@ -57,12 +57,13 @@ func _ready() -> void:
 	_poner("GroundIdleDown")
 
 func _crear_frames() -> SpriteFrames:
-	var meta: Dictionary = Datos._leer("res://assets/mago/meta.json")
+	var carpeta := Datos.carpeta_personaje()
+	var meta: Dictionary = Datos._leer(carpeta + "/meta.json")
 	var sf := SpriteFrames.new()
 	sf.remove_animation("default")
 	for nombre in meta.anims:
 		var a: Dictionary = meta.anims[nombre]
-		var t := Datos.tex("res://assets/mago/%s.png" % nombre)
+		var t := Datos.tex(carpeta + "/%s.png" % nombre)
 		sf.add_animation(nombre)
 		sf.set_animation_speed(nombre, float(meta.fps))
 		sf.set_animation_loop(nombre, nombre != "Dead")

@@ -15,6 +15,7 @@ var v := {
 	"mostrar_fps": false,
 	"tope_proyectiles": 1000,
 	"auto_armar": true,
+	"modo_libre": false,     # todo desbloqueado (personajes y mapas) para probar
 }
 const ARCHIVO := "user://opciones.json"
 

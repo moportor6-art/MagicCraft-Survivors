@@ -9,6 +9,8 @@ func _initialize() -> void:
 		seg = float(args[0])
 	await process_frame
 	for a in args:
+		if a.begins_with("pj="):
+			root.get_node("Datos").personaje_id = int(a.substr(3))
 		if a.begins_with("mapa="):
 			root.get_node("Datos").mapa_id = int(a.substr(5))
 		if a.begins_with("estrellas="):

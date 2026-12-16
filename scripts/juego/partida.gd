@@ -88,6 +88,18 @@ var _cuenta_muertes := 0
 var _duendes: Array[Sprite2D] = []
 var _mercader_minutos := [3.0, 8.0, 13.0, 18.0, 23.0, 28.0]
 var tienda_abierta := false
+# 0.11: personaje, estadísticas y Grimorio
+var personaje: Dictionary = {}
+var jefes_muertos := 0
+var pociones_bebidas := 0
+var reliquias_ganadas := 0
+var _vistos: Dictionary = {"hechizos": {}, "varitas": {}, "reliquias": {}, "pociones": {}, "enemigos": {}}
+var _pj_t := 0.0
+var _pj_t2 := 0.0
+var _boti_cuenta := 0
+var _segador_t := 0.0
+var resumen_meta: Dictionary = {}
+var _cerrada := false
 
 func _ready() -> void:
 	randomize()
@@ -131,8 +143,24 @@ func _ready() -> void:
 	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = 9.0
 	jugador.add_child(camara)
-	varitas.append(Varita.new(int(Datos.b("varita", "varita_inicial", 1))))
+	# personaje (conjunto del original): su varita según el nivel y su reliquia
+	personaje = Datos.personaje()
+	var nv := Datos.nivel_pj(int(personaje.get("id", 1)))
+	var lista_v: Array = personaje.get("varitas", [])
+	var vid := int(lista_v[mini(nv, lista_v.size()) - 1]) if not lista_v.is_empty() else int(Datos.b("varita", "varita_inicial", 1))
+	if not Datos.varitas.has(vid):
+		vid = int(Datos.b("varita", "varita_inicial", 1))
+	varitas.append(Varita.new(vid))
+	if not Datos.progreso.jugados.has(int(mapa.get("id", 1))):
+		Datos.progreso.jugados.append(int(mapa.get("id", 1)))
+	Datos.sumar_stat("partidas_empezadas", 1)
 	exp_siguiente = float(Datos.b("experiencia", "base", 6))
+	var rid := int(personaje.get("reliquia", 0))
+	if rid > 0 and Datos.reliquias.has(rid):
+		reliquias[rid] = mini(nv, int(Datos.reliquias[rid].max))
+		if str(Datos.reliquias[rid].efecto) == "pj_runico":
+			for i in 2:
+				mejorar_reliquia_al_azar()
 	_recalcular_reliquias()
 	hud = preload("res://scripts/ui/hud.gd").new()
 	hud.partida = self
@@ -610,7 +638,7 @@ func _lanzar(d: Dictionary, obj: Enemigo) -> void:
 		_invocar(d)
 		return
 	var desde := jugador.position + Vector2(0, -0.6 * PX)
-	if d.get("a_distancia", false):
+	if d.get("a_distancia", false) or rel.has("a_distancia"):
 		desde = obj.position - (obj.position - desde).normalized() * 0.9 * PX
 	var apunta := obj.position + Vector2(0, -obj.radio * PX)
 	var base := (apunta - desde).angle()
@@ -833,6 +861,8 @@ func _abrir_mejora() -> void:
 	var cofre := cofres_pendientes > 0
 	if cofre:
 		cofres_pendientes -= 1
+		if rel.has("pj_buzo"):
+			dar_pocion(_pocion_al_azar())
 		if rel.has("cofre_inf") and randf() * 100.0 < float(rel.cofre_inf):
 			cofres_pendientes += 1
 			hud.aviso("¡Cofre infinito!")
@@ -892,7 +922,7 @@ func generar_opciones(cofre: bool) -> Array:
 	for r in Datos.reliquias:
 		var d: Dictionary = Datos.reliquias[r]
 		var lv := int(reliquias.get(r, 0))
-		if lv >= int(d.max):
+		if lv >= int(d.max) or bool(d.get("personaje", false)):
 			continue
 		var pr: Array = m.probabilidad_reliquia_rareza
 		var rz := clampi(int(d.rareza), 0, pr.size() - 1)
@@ -1071,6 +1101,20 @@ func _recalcular_reliquias() -> void:
 			"tonico": _sumar("tonico", i1)
 			"campana": _sumar("campana", i1)
 			"cinturon_pociones": pociones_max += int(i1)
+			# ---- 0.11: reliquias de personaje
+			"pj_espejo": _sumar("varitas_mod", i1)
+			"pj_espadachin": rel.pj_espadachin = maxf(0.5, f1)
+			"pj_bian": rel.pj_bian = lv
+			"pj_segadora": rel.quem_mult = maxf(1.0, f1)
+			"pj_forma": rel.pj_forma = [i1, i2, f1, maxf(1.0, f2)]
+			"pj_druida": rel.pj_druida = [i1, f1]
+			"pj_boticario":
+				pociones_max += int(i1)
+				rel.pj_boti = [maxf(1.0, i2), i3]
+			"pj_buzo": rel.pj_buzo = true
+			"tunica":
+				_sumar("area", i1)
+				rel.a_distancia = true
 	dano_pct += float(bendiciones.get("dano", 0.0))
 	vida_extra += float(bendiciones.get("vida", 0.0))
 	_sumar("velocidad", float(bendiciones.get("velocidad", 0.0)))
@@ -1343,6 +1387,7 @@ func _victoria() -> void:
 		return
 	terminada = true
 	Datos.registrar_victoria()
+	cerrar_partida(true)
 	Sonido.efecto("SE_RewardShow")
 	hud.final(true)
 
@@ -1351,8 +1396,75 @@ func _derrota() -> void:
 		return
 	await get_tree().create_timer(1.6).timeout
 	terminada = true
+	cerrar_partida(false)
 	Sonido.parar_musica()
 	hud.final(false)
+
+# ---------------------------------------------------------------- meta-progresión (0.11)
+## Diamantes, estadísticas, Grimorio y logros al terminar (ganando, perdiendo o abandonando).
+func cerrar_partida(victoria: bool) -> Dictionary:
+	if _cerrada:
+		return resumen_meta
+	_cerrada = true
+	var dia := int(round((tiempo / 60.0 * 1.5 + bajas / 150.0 + jefes_muertos * 8.0 + (25.0 if victoria else 0.0)) * Datos.dif("premio") * (0.6 + 0.4 * float(mapa.get("id", 1)) / 2.0)))
+	Datos.progreso.diamantes = int(Datos.progreso.diamantes) + dia
+	Datos.sumar_stat("partidas", 1)
+	Datos.sumar_stat("bajas_total", bajas)
+	Datos.sumar_stat("jefes_total", jefes_muertos)
+	Datos.sumar_stat("pociones_total", pociones_bebidas)
+	Datos.sumar_stat("reliquias_total", reliquias_ganadas)
+	Datos.max_stat("bajas_partida", bajas)
+	Datos.max_stat("nivel_partida", nivel)
+	for v in varitas + varitas_guardadas:
+		_vistos.varitas[v.id] = true
+		for s in v.ranuras + v.secundarias:
+			if int(s) != 0 and Datos.hechizos.has(int(s)):
+				_vistos.hechizos[str(Datos.hechizos[int(s)].familia)] = true
+	for s in bolsa:
+		_vistos.hechizos[str(Datos.hechizos[s].familia)] = true
+	for c in _vistos:
+		for id in _vistos[c]:
+			Datos.ver(c, id)
+	resumen_meta = {"diamantes": dia, "nuevos": Datos.revisar_desbloqueos()}
+	return resumen_meta
+
+func _reliquias_personaje(delta: float) -> void:
+	Datos.max_stat("varitas", varitas.size())
+	Datos.max_stat("oro_partida", oro)
+	if segador != null and is_instance_valid(segador):
+		_segador_t += delta
+		if _segador_t >= 30.0:
+			Datos.max_stat("segador", 1)
+	_pj_t += delta
+	_pj_t2 += delta
+	if rel.has("pj_espadachin") and _pj_t >= float(rel.pj_espadachin):
+		_pj_t = 0.0
+		varitas[0].mp = varitas[0].mp_max
+	if rel.has("pj_bian") and _pj_t2 >= 5.0:
+		_pj_t2 = 0.0
+		var d := 25.0 * float(rel.pj_bian) * float(rel.dano_mult)
+		for e in enemigos_cerca(jugador.position, 3.0 * PX):
+			if e.vivo:
+				e.recibir(d, (e.position - jugador.position).normalized(), false)
+		efecto_anim("Hit_Void", jugador.position + Vector2(0, -20), 3.0 * PX * 2.0)
+		Sonido.efecto("SE_Spell1012Explosion", -10)
+	if rel.has("pj_forma"):
+		var f: Array = rel.pj_forma
+		if _pj_t >= float(f[3]):
+			_pj_t = 0.0
+			for e in enemigos_cerca(jugador.position, float(f[2]) * PX):
+				if e.vivo:
+					e.recibir(e.vida_max * float(f[1] if e.es_jefe else f[0]) / 100.0, (e.position - jugador.position).normalized(), false)
+			explosion(jugador.position, float(f[2]), Color(1.0, 0.6, 0.3))
+			hud.sacudir(6.0)
+	if rel.has("pj_druida"):
+		var dr: Array = rel.pj_druida
+		for e in enemigos_cerca(jugador.position, float(dr[1]) * PX):
+			if e.vivo and not e.es_segador:
+				e.lento = maxf(e.lento, 0.25)
+		if _pj_t >= 1.0:
+			_pj_t = 0.0
+			jugador.curar(1.0)
 
 # ---------------------------------------------------------------- reliquias en vivo (0.6)
 func varitas_max() -> int:
@@ -1370,6 +1482,8 @@ func mult_velocidad() -> float:
 ## Una reliquia nueva o de más nivel, con sus efectos de una sola vez.
 func ganar_reliquia(id: int) -> void:
 	var d: Dictionary = Datos.reliquias[id]
+	reliquias_ganadas += 1
+	_vistos.reliquias[id] = true
 	reliquias[id] = int(reliquias.get(id, 0)) + 1
 	var lv := int(reliquias[id])
 	var i1: float = float(d.int1[0]) + float(d.int1[1]) * (lv - 1)
@@ -1387,7 +1501,7 @@ func ganar_reliquia(id: int) -> void:
 func mejorar_reliquia_al_azar() -> void:
 	var l: Array = []
 	for r in reliquias:
-		if int(reliquias[r]) < int(Datos.reliquias[r].max) and str(Datos.reliquias[r].efecto) != "tesoro":
+		if int(reliquias[r]) < int(Datos.reliquias[r].max) and str(Datos.reliquias[r].efecto) != "tesoro" and not bool(Datos.reliquias[r].get("personaje", false)):
 			l.append(r)
 	if l.is_empty():
 		var comunes: Array = []
@@ -1398,11 +1512,11 @@ func mejorar_reliquia_al_azar() -> void:
 			return
 		var nueva: int = comunes[randi() % comunes.size()]
 		reliquias[nueva] = 1
-		hud.aviso("Reliquia nueva: " + str(Datos.reliquias[nueva].nombre))
+		if hud: hud.aviso("Reliquia nueva: " + str(Datos.reliquias[nueva].nombre))
 	else:
 		var r: int = l[randi() % l.size()]
 		reliquias[r] = int(reliquias[r]) + 1
-		hud.aviso("%s sube a Nv.%d" % [str(Datos.reliquias[r].nombre), int(reliquias[r])])
+		if hud: hud.aviso("%s sube a Nv.%d" % [str(Datos.reliquias[r].nombre), int(reliquias[r])])
 	_recalcular_reliquias()
 
 func _al_recibir_dano() -> void:
@@ -1424,6 +1538,13 @@ func _al_recibir_dano() -> void:
 
 func _reliquias_al_matar(e: Enemigo) -> void:
 	_cuenta_muertes += 1
+	_vistos.enemigos[e.clave] = true
+	if e.es_jefe:
+		jefes_muertos += 1
+	if (e.es_jefe or e.es_elite) and rel.has("pj_boti"):
+		_boti_cuenta += 1
+		if _boti_cuenta % int(rel.pj_boti[0]) == 0:
+			dar_pocion(_pocion_al_azar())
 	if rel.has("escudo_muerte") and jugador.escudo < 10.0 and randf() * 100.0 < float(rel.escudo_muerte):
 		jugador.escudo += 1.0
 	if rel.has("escudo_cada") and _cuenta_muertes % maxi(1, int(rel.escudo_cada[0])) == 0:
@@ -1440,6 +1561,7 @@ func _reliquias_al_matar(e: Enemigo) -> void:
 
 func _reliquias_vivas(delta: float) -> void:
 	_sin_dano_t += delta
+	_reliquias_personaje(delta)
 	if _rapidez_t > 0.0:
 		_rapidez_t -= delta
 		if _rapidez_t <= 0.0:
@@ -1509,7 +1631,11 @@ func usar_pocion(i: int) -> void:
 	efecto_anim("Recover", jugador.position + Vector2(0, -30), 150.0)
 	var id := pociones[i]
 	pociones.remove_at(i)
+	pociones_bebidas += 1
+	_vistos.pociones[id] = true
 	_efecto_pocion(id)
+	if rel.has("pj_boti"):
+		jugador.curar(float(rel.pj_boti[1]))
 	if rel.has("pocion_vida"):
 		vida_permanente += float(rel.pocion_vida)
 		bendiciones["pm"] = float(bendiciones.get("pm", 0.0)) + float(rel.get("pocion_pm", 0.0))

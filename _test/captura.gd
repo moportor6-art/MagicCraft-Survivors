@@ -7,10 +7,27 @@ func _initialize() -> void:
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
 	await process_frame
 	for a in args:
+		if a.begins_with("pj="):
+			root.get_node("Datos").personaje_id = int(a.substr(3))
 		if a.begins_with("mapa="):
 			root.get_node("Datos").mapa_id = int(a.substr(5))
 		if a.begins_with("jefe="):
 			root.get_node("Datos").set_meta("jefe_prueba", a.substr(5))
+	for pant in ["personajes", "grimorio"]:
+		if args.has(pant):
+			var mm: Node = load("res://escenas/menu.tscn").instantiate()
+			root.add_child(mm)
+			await process_frame
+			var x: Control = load("res://scripts/ui/%s.gd" % pant).new()
+			mm.add_child(x)
+			if pant == "grimorio":
+				x._cat = "enemigos"
+				x._refrescar()
+			for i in 6:
+				await process_frame
+			root.get_viewport().get_texture().get_image().save_png(salida)
+			quit()
+			return
 	if args.has("seleccion"):
 		var m: Node = load("res://escenas/menu.tscn").instantiate()
 		root.add_child(m)

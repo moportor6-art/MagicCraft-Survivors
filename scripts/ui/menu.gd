@@ -42,6 +42,28 @@ func _ready() -> void:
 		Sonido.efecto("SE_UIClick")
 		add_child(preload("res://scripts/ui/seleccion.gd").new()))
 	c.add_child(b)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 8)
+	c.add_child(fila)
+	for par in [["Personajes", "res://scripts/ui/personajes.gd"], ["Grimorio y logros", "res://scripts/ui/grimorio.gd"]]:
+		var bx := Button.new()
+		bx.text = par[0]
+		bx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bx.custom_minimum_size = Vector2(0, 64)
+		bx.add_theme_font_size_override("font_size", 22)
+		var ruta: String = par[1]
+		bx.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			var pant: Control = load(ruta).new()
+			add_child(pant)
+			pant.cerrado.connect(_refrescar_dia))
+		fila.add_child(bx)
+	_dia = Label.new()
+	_dia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dia.add_theme_font_size_override("font_size", 20)
+	_dia.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
+	c.add_child(_dia)
+	_refrescar_dia()
 	var bo := Button.new()
 	bo.text = "Opciones"
 	bo.custom_minimum_size = Vector2(0, 64)
@@ -73,6 +95,11 @@ func _ready() -> void:
 		Actualizador.buscar()
 
 var _aviso: Button
+var _dia: Label
+
+func _refrescar_dia() -> void:
+	Datos.revisar_desbloqueos()
+	_dia.text = "◆ %d diamantes · %s (Nv.%d)" % [int(Datos.progreso.diamantes), str(Datos.personaje().get("nombre", "")), Datos.nivel_pj(Datos.personaje_id)]
 
 func _mostrar_aviso(t: String) -> void:
 	_aviso.text = t

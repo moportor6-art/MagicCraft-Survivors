@@ -1948,5 +1948,315 @@
   "nombre": "Dado de ocho caras",
   "desc": "Cada vez que eliges una mejora, puedes renovar las opciones int1 veces.",
   "precio": 33
+ },
+ {
+  "id": 931,
+  "efecto": "pj_espejo",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "931",
+  "nombre": "Espejo espiritual",
+  "desc": "Límite de varitas +int1.",
+  "precio": 21
+ },
+ {
+  "id": 932,
+  "efecto": "pj_espadachin",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   90,
+   0
+  ],
+  "int2": [
+   1,
+   1
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "932",
+  "nombre": "Capa de espadachín",
+  "desc": "Cada float1 segundos tu primera varita recupera todo su PM.",
+  "precio": 25
+ },
+ {
+  "id": 933,
+  "efecto": "pj_bian",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   5,
+   -1
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "933",
+  "nombre": "Bi'an",
+  "desc": "Cada 5 segundos las espadas voladoras de Bi'an vuelven a ti y hieren a los enemigos cercanos.",
+  "precio": 24
+ },
+ {
+  "id": 934,
+  "efecto": "pj_segadora",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2,
+   1
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "934",
+  "nombre": "Segadora",
+  "desc": "El daño de quemadura y veneno de tus hechizos ×float1.",
+  "precio": 28
+ },
+ {
+  "id": 935,
+  "efecto": "pj_forma",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   50,
+   10
+  ],
+  "int2": [
+   10,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2.5,
+   0.5
+  ],
+  "float2": [
+   10,
+   -1
+  ],
+  "icono": "935",
+  "nombre": "Forma original",
+  "desc": "Cada float2 segundos golpeas el suelo: daño igual al int1% de los PS máximos de cada enemigo (int2% a jefes) en float1 m.",
+  "precio": 25
+ },
+ {
+  "id": 936,
+  "efecto": "pj_druida",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   75,
+   -15
+  ],
+  "int2": [
+   10,
+   5
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   4,
+   0.5
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "936",
+  "nombre": "Diadema de druida",
+  "desc": "Los enemigos a menos de float1 m se mueven al int1% de su velocidad. Recuperas 1 PS por segundo.",
+  "precio": 25
+ },
+ {
+  "id": 937,
+  "efecto": "pj_boticario",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "937",
+  "nombre": "Máscara con pico",
+  "desc": "Límite de pociones +int1. Ganas 1 poción cada int2 élites o jefes derrotados. Beber una poción cura int3 PS.",
+  "precio": 25
+ },
+ {
+  "id": 938,
+  "efecto": "pj_buzo",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   2,
+   0
+  ],
+  "int3": [
+   5,
+   1
+  ],
+  "float1": [
+   2,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "938",
+  "nombre": "Traje de buceo",
+  "desc": "Al abrir un cofre, también recibes una poción al azar.",
+  "precio": 25
+ },
+ {
+  "id": 939,
+  "efecto": "pj_runico",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   0,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "939",
+  "nombre": "Mago rúnico",
+  "desc": "Empiezas la aventura con 2 reliquias comunes al azar.",
+  "precio": 30
+ },
+ {
+  "id": 41,
+  "efecto": "tunica",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   -30,
+   0
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   5,
+   4
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "41",
+  "nombre": "Túnica de mago",
+  "desc": "Radio de efecto de los hechizos int1%.",
+  "precio": 23
  }
 ]

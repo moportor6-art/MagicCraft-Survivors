@@ -8,7 +8,10 @@ var varitas: Dictionary = {}         # id -> datos
 var reliquias: Dictionary = {}       # id -> datos
 var enemigos: Dictionary = {}        # clave -> datos
 var pisos: Array = []
-var pociones: Dictionary = {}        # id -> datos (0.6)                # mapas jugables (0.8): uno por bioma del original
+var pociones: Dictionary = {}        # id -> datos (0.6)
+var personajes: Array = []           # conjuntos del original (0.11)
+var logros: Array = []
+var personaje_id := 1                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
 var mapa_id := 1
 var estrellas := 1
@@ -53,6 +56,10 @@ func _ready() -> void:
 	if pc is Array:
 		for x in pc:
 			pociones[int(x.id)] = x
+	var pj: Variant = _leer("res://data/personajes.json")
+	personajes = pj if pj is Array else []
+	var lg: Variant = _leer("res://data/logros.json")
+	logros = lg if lg is Array else []
 	var ps: Variant = _leer("res://data/pisos.json")
 	pisos = ps if ps is Array else []
 	_cargar_progreso()
@@ -174,12 +181,24 @@ func _cargar_progreso() -> void:
 			progreso = d
 	if not progreso.has("mapas"):
 		progreso["mapas"] = {}
+	for k in ["pj", "stats", "vistos"]:
+		if not (progreso.get(k) is Dictionary):
+			progreso[k] = {}
+	for k in ["logros", "jugados"]:
+		if not (progreso.get(k) is Array):
+			progreso[k] = []
+	if not progreso.has("diamantes"):
+		progreso["diamantes"] = 0
+	personaje_id = int(progreso.get("ultimo_personaje", 1))
+	if not pj_desbloqueado(personaje_id):
+		personaje_id = 1
 	mapa_id = int(progreso.get("ultimo_mapa", 1))
 	estrellas = int(progreso.get("ultimas_estrellas", 1))
 
 func guardar_progreso() -> void:
 	progreso["ultimo_mapa"] = mapa_id
 	progreso["ultimas_estrellas"] = estrellas
+	progreso["ultimo_personaje"] = personaje_id
 	var f := FileAccess.open(ARCHIVO_PROGRESO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(progreso, " "))
@@ -192,3 +211,113 @@ func registrar_victoria() -> void:
 	var k := str(mapa_id)
 	progreso.mapas[k] = maxi(int(progreso.mapas.get(k, 0)), estrellas)
 	guardar_progreso()
+
+# ---------------------------------------------------------------- personajes y meta-progresión (0.11)
+func personaje(id: int = -1) -> Dictionary:
+	var b := personaje_id if id < 0 else id
+	for p in personajes:
+		if int(p.id) == b:
+			return p
+	return personajes[0] if not personajes.is_empty() else {}
+
+func carpeta_personaje() -> String:
+	var c := "res://assets/personajes/%d" % personaje_id
+	return c if ResourceLoader.exists(c + "/GroundIdleDown.png") else "res://assets/mago"
+
+## Nivel del personaje (1 = recién desbloqueado). Sube con diamantes: mejor varita inicial y reliquia de más nivel.
+func nivel_pj(id: int) -> int:
+	return maxi(1, int(progreso.pj.get(str(id), 1)))
+
+func stat(k: String) -> float:
+	return float(progreso.stats.get(k, 0.0))
+
+func sumar_stat(k: String, v: float) -> void:
+	progreso.stats[k] = stat(k) + v
+
+func max_stat(k: String, v: float) -> void:
+	progreso.stats[k] = maxf(stat(k), v)
+
+func _cumple(tipo: String, n: float) -> bool:
+	match tipo:
+		"libre": return true
+		"ganar_mapa": return mejor_estrella(int(n)) > 0
+		"jugar_mapa": return progreso.jugados.has(int(n)) or progreso.jugados.has(float(n))
+		"ganar_estrellas":
+			for k in progreso.mapas:
+				if int(progreso.mapas[k]) >= int(n):
+					return true
+			return false
+		"todos_5":
+			for i in range(1, 6):
+				if mejor_estrella(i) < 5:
+					return false
+			return true
+		"personajes": return pj_desbloqueados() >= int(n)
+		"grimorio": return grimorio_pct() >= n
+	return stat(tipo) >= n
+
+func pj_desbloqueado(id: int) -> bool:
+	if opciones_libre():
+		return true
+	var p := personaje(id)
+	if p.is_empty():
+		return false
+	var d: Dictionary = p.desbloqueo
+	return str(d.tipo) == "libre" or (progreso.get("pj_abiertos", []) as Array).has(id) or (progreso.get("pj_abiertos", []) as Array).has(float(id))
+
+func pj_desbloqueados() -> int:
+	var n := 0
+	for p in personajes:
+		if pj_desbloqueado(int(p.id)):
+			n += 1
+	return n
+
+func opciones_libre() -> bool:
+	return bool(get_node("/root/Opciones").v.get("modo_libre", false)) if has_node("/root/Opciones") else false
+
+## Revisa personajes y logros nuevos; devuelve los textos para avisar al jugador.
+func revisar_desbloqueos() -> Array:
+	var nuevos: Array = []
+	if not progreso.has("pj_abiertos"):
+		progreso["pj_abiertos"] = []
+	for _vuelta in 2:
+		for p in personajes:
+			var id := int(p.id)
+			var d: Dictionary = p.desbloqueo
+			if str(d.tipo) != "libre" and not (progreso.pj_abiertos as Array).has(id) and _cumple(str(d.tipo), float(d.get("n", 0))):
+				progreso.pj_abiertos.append(id)
+				nuevos.append("Personaje desbloqueado: " + str(p.nombre))
+	for l in logros:
+		if not (progreso.logros as Array).has(str(l.id)) and _cumple(str(l.tipo), float(l.n)):
+			progreso.logros.append(str(l.id))
+			progreso.diamantes = int(progreso.diamantes) + int(l.premio)
+			nuevos.append("Logro: %s (+%d ◆)" % [str(l.nombre), int(l.premio)])
+	guardar_progreso()
+	return nuevos
+
+# ---------------------------------------------------------------- Grimorio
+func ver(cat: String, id: Variant) -> void:
+	if not progreso.vistos.has(cat):
+		progreso.vistos[cat] = []
+	var k := str(id)
+	if not (progreso.vistos[cat] as Array).has(k):
+		progreso.vistos[cat].append(k)
+
+func visto(cat: String, id: Variant) -> bool:
+	return progreso.vistos.has(cat) and (progreso.vistos[cat] as Array).has(str(id))
+
+func total_grimorio() -> Dictionary:
+	var pers: int = 0
+	for r in reliquias:
+		if not bool(reliquias[r].get("personaje", false)):
+			pers += 1
+	return {"hechizos": familias.size(), "varitas": varitas.size(), "reliquias": pers, "pociones": pociones.size(), "enemigos": enemigos.size()}
+
+func grimorio_pct() -> float:
+	var tot := 0
+	var vis := 0
+	var t := total_grimorio()
+	for c in t:
+		tot += int(t[c])
+		vis += mini(int(t[c]), (progreso.vistos.get(c, []) as Array).size())
+	return 100.0 * vis / maxf(1.0, tot)

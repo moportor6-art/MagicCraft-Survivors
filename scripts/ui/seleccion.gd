@@ -14,6 +14,7 @@ var _dif: Array[Button] = []
 var _info: Label
 var _desc: Label
 var _fondo: TextureRect
+var _pj: Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -86,6 +87,22 @@ func _ready() -> void:
 			_refrescar())
 		g.add_child(b)
 		_tarjetas.append(b)
+	var hp := HBoxContainer.new()
+	hp.add_theme_constant_override("separation", 10)
+	v.add_child(hp)
+	_pj = _lbl("", 22)
+	_pj.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hp.add_child(_pj)
+	var bpj := Button.new()
+	bpj.text = "Cambiar personaje"
+	bpj.custom_minimum_size = Vector2(240, 58)
+	bpj.add_theme_font_size_override("font_size", 20)
+	bpj.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		var pant: Control = load("res://scripts/ui/personajes.gd").new()
+		add_child(pant)
+		pant.cerrado.connect(_refrescar))
+	hp.add_child(bpj)
 	v.add_child(_lbl("Dificultad", 30))
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -154,6 +171,7 @@ func _refrescar() -> void:
 	for i in _dif.size():
 		_dif[i].button_pressed = i + 1 == Datos.estrellas
 	_desc.text = DESC_DIF[clampi(Datos.estrellas, 1, 5) - 1]
+	_pj.text = "Personaje: %s (Nv.%d)" % [str(Datos.personaje().get("nombre", "")), Datos.nivel_pj(Datos.personaje_id)]
 	var p := Datos.mapa()
 	_fondo.texture = _suelo(str(p.get("tema", "bosque")))
 	var jefes: Array = []

@@ -1,5 +1,24 @@
 # Cambios
 
+## 0.11 — Personajes y meta-progresión (parche)
+
+**12 personajes originales** (los "conjuntos" de Magicraft, `SetConfig`), cada uno con **su aspecto original** renderizado desde el Spine del mago, **su varita inicial** y **su reliquia de personaje**:
+Inicial, Mago (Túnica de mago: lanzas desde cerca del enemigo, área −30 %), Invocador (Diadema de druida), Carrera veloz, Alma (Espejo espiritual: +1 varita), Combate cuerpo a cuerpo (Capa de espadachín), **Bi'an** (Warm Snow), **Reaper** (Backpack Battles), **Bing** (Bing in Wonderland), Boticario (Máscara con pico), **Dave** (Dave the Diver) y **Mago rúnico** (Lost Castle 2).
+- Se eligen en **Personajes** (menú) o en **Cambiar personaje** (pantalla de mapa).
+- **Mejoras con diamantes** con los costes originales: suben la varita inicial (Excaliwood dañada → reparada, lanzador rápido…) y el nivel de la reliquia de personaje.
+- **Desbloqueos** adaptados al survivor (el original usa capítulos, armas concretas o el DLC): ganar el mapa 2, jugar el mapa 4, tener 3 varitas, 3000 enemigos, 10 jefes, 1500 enemigos en una partida, 6 personajes, 200 pociones, ganar con ★★★ y 350 reliquias.
+- Opción **Modo libre** (Opciones → Gráficos) para tenerlos todos desbloqueados y probar.
+
+**Diamantes ◆** (moneda permanente): se ganan al terminar cada partida (ganando, perdiendo o abandonando) según el tiempo, las bajas, los jefes, la victoria, el mapa y las ★. Se ven en el menú y en la pantalla final.
+
+**32 logros** con premio en diamantes: partidas, bajas, jefes, cada mapa, ★★★ a ★★★★★, todos los mapas en ★★★★★, reliquias, pociones, nivel 50 y 100, 1500 bajas en una partida, 300 monedas, 3 varitas, sobrevivir al Segador, personajes y Grimorio.
+
+**Grimorio** (menú → Grimorio y logros): hechizos, varitas, reliquias, pociones y enemigos con su **nombre y descripción originales**; lo no descubierto sale en sombra. Se va llenando con lo que consigues y derrotas. Incluye la lista de logros.
+
+**Estadísticas guardadas**: partidas, bajas, jefes, pociones, reliquias y récords.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.10 — Audio y efectos originales (parche)
 
 **Música y ambiente**

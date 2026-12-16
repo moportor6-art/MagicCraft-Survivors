@@ -97,6 +97,7 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Números de daño", "numeros"))
 	c.add_child(_check("Estelas de hechizos", "estelas"))
 	c.add_child(_check("Sangre y restos", "sangre"))
+	c.add_child(_check("Modo libre: todos los personajes desbloqueados", "modo_libre"))
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
 	c.add_child(_texto("Máximo de proyectiles en pantalla"))
