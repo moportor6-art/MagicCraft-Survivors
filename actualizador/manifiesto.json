@@ -1,13 +1,13 @@
 {
- "version": "0.9",
+ "version": "0.9.1",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Enemigos, jefes con fases, Segador, 5 mapas con biomas originales, eventos, minimapa y dificultad",
+ "notas": "Reliquias (65), pociones (24), mercader, venta y reciclaje de hechizos, escudo",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.9.pck",
-  "tam": 23437872,
-  "sha256": "93151154f50b2cbcb34d8461973313a7c2bb9cecc372943feaa6feaa8c339aa9"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.9.1.pck",
+  "tam": 23703248,
+  "sha256": "360ba357e4722429623887b970e973331a4427a1e2d7c68e01f8487ac55b1a48"
  },
  "apk": {
   "version": "0.2",
