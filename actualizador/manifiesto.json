@@ -1,13 +1,13 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Versión estable: Mundo completo, jefe final, balance y pruebas automáticas",
+ "notas": "Modo clásico por salas y cinemáticas con botón Saltar",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-1.0.pck",
-  "tam": 54762160,
-  "sha256": "1eb7b843269b50e9993ce972edb8b6e164b09917c5251502dfd61a5ab8f385bf"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-1.1.pck",
+  "tam": 54843232,
+  "sha256": "984534dad565e568ac8957d164d574640cef8d4ebde458dd7bba2891b62c30a6"
  },
  "apk": {
   "version": "0.2",
