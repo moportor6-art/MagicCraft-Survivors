@@ -21,7 +21,7 @@ for r in L("RoomConfig-0"):
                 por_piso[r["belongStage"]][o["id"]] += 1
 
 enemigos = json.load(open(os.path.join(REPO, "data/enemigos.json")))
-ya = {v["id"]: k for k, v in enemigos.items() if not k.endswith(("_dificil", "_pesadilla")) and k not in ("caracol", "segador")}
+ya = {v["id"]: k for k, v in enemigos.items() if not k.endswith(("_dificil", "_pesadilla")) and k not in ("caracol", "segador") and not k.startswith("j_")}
 
 def clave(uid):
     return ya.get(uid, "u%d" % uid)
@@ -55,7 +55,7 @@ MAPAS = [
     {"id": 10, "nombre": "Corazón del abismo", "pisos": [6, 7, 8], "tema": "abismo_hondo", "vida_ref": 84, "musica": "BGM_Chapter5", "ambiente": "Ambient_T8"},
 ]
 ELITES = {1: [300201, 300501], 2: [300501, 300201], 3: [300302, 300301], 4: [300301, 300302], 5: [300701, 300401], 6: [300401, 300701],
-          7: [300801, 300901], 8: [300901, 300801], 9: [301101, 300601], 10: [300601, 301101]}
+          7: [300801, 300901], 8: [300901, 300801], 9: [300601, 300901], 10: [300601, 300801]}
 # jefes de los minutos 10, 20 y 30 (el último es el jefe del piso del original)
 JEFES = {
     1: ["j_gusano_jardin", "j_huevo", "jefe1"],

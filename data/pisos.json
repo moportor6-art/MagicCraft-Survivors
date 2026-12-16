@@ -234,7 +234,7 @@
    "u103401"
   ],
   "elites": [
-   "j_ojo",
+   "u300302",
    "u300301"
   ],
   "oleadas": [
@@ -329,7 +329,7 @@
     "tipo": "j_rafflesia",
     "vida_mult": 0.79,
     "escolta": [
-     "j_ojo"
+     "u300302"
     ],
     "final": false
    },
@@ -338,8 +338,8 @@
     "tipo": "j_baddy",
     "vida_mult": 1.58,
     "escolta": [
-     "j_ojo",
-     "j_ojo"
+     "u300302",
+     "u300302"
     ],
     "final": false
    },
@@ -348,9 +348,9 @@
     "tipo": "j_jaula",
     "vida_mult": 1.97,
     "escolta": [
-     "j_ojo",
-     "j_ojo",
-     "j_ojo"
+     "u300302",
+     "u300302",
+     "u300302"
     ],
     "final": true
    }
@@ -382,7 +382,7 @@
   ],
   "elites": [
    "u300301",
-   "j_ojo"
+   "u300302"
   ],
   "oleadas": [
    {
@@ -528,7 +528,7 @@
    "u102601"
   ],
   "elites": [
-   "j_sombra",
+   "u300701",
    "u300401"
   ],
   "oleadas": [
@@ -623,7 +623,7 @@
     "tipo": "j_legion",
     "vida_mult": 0.45,
     "escolta": [
-     "j_sombra"
+     "u300701"
     ],
     "final": false
    },
@@ -632,8 +632,8 @@
     "tipo": "j_apostol",
     "vida_mult": 1.12,
     "escolta": [
-     "j_sombra",
-     "j_sombra"
+     "u300701",
+     "u300701"
     ],
     "final": false
    },
@@ -642,9 +642,9 @@
     "tipo": "j_indescriptible",
     "vida_mult": 1.31,
     "escolta": [
-     "j_sombra",
-     "j_sombra",
-     "j_sombra"
+     "u300701",
+     "u300701",
+     "u300701"
     ],
     "final": true
    }
@@ -676,7 +676,7 @@
   ],
   "elites": [
    "u300401",
-   "j_sombra"
+   "u300701"
   ],
   "oleadas": [
    {
@@ -1112,8 +1112,8 @@
    "u104901"
   ],
   "elites": [
-   "j_rafflesia",
-   "u300601"
+   "u300601",
+   "u300901"
   ],
   "oleadas": [
    {
@@ -1207,7 +1207,7 @@
     "tipo": "j_abismo",
     "vida_mult": 0.32,
     "escolta": [
-     "j_rafflesia"
+     "u300601"
     ],
     "final": false
    },
@@ -1216,8 +1216,8 @@
     "tipo": "j_alas",
     "vida_mult": 0.93,
     "escolta": [
-     "j_rafflesia",
-     "j_rafflesia"
+     "u300601",
+     "u300601"
     ],
     "final": false
    },
@@ -1226,9 +1226,9 @@
     "tipo": "j_buzo",
     "vida_mult": 1.39,
     "escolta": [
-     "j_rafflesia",
-     "j_rafflesia",
-     "j_rafflesia"
+     "u300601",
+     "u300601",
+     "u300601"
     ],
     "final": true
    }
@@ -1262,7 +1262,7 @@
   ],
   "elites": [
    "u300601",
-   "j_rafflesia"
+   "u300801"
   ],
   "oleadas": [
    {

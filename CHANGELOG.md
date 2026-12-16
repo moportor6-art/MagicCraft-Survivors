@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.15.1 — Arreglo (parche)
+
+- Pisos 9 y 10: el élite que salía cada ~80 s era la Rafflesia como jefe completo (el original usa la misma unidad para las dos cosas). Ahora salen sus élites normales y los pisos se pueden terminar.
+
 ## 0.15 — Los jefes originales y los 10 pisos (parche)
 
 **10 pisos** en lugar de 5 mapas, uno por piso del original, cada uno con su roster de enemigos sacado de sus propias salas (`RoomConfig`) y su suelo y decoración:

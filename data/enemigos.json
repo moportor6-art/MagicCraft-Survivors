@@ -3637,8 +3637,8 @@
   "tam": 1.3650000000000002,
   "icono": true,
   "nombre": "Limo",
-  "prob": 1,
-  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo."
+  "desc": "Criaturas que cambian de forma y que son fácilmente afectadas por el entorno. Dejan charcos en el suelo.",
+  "prob": 1
  },
  "caracol_pesadilla": {
   "id": 100471,
@@ -3655,8 +3655,8 @@
   "tam": 1.4300000000000002,
   "icono": true,
   "nombre": "Limo de fuego",
-  "prob": 0.25,
-  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar."
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar.",
+  "prob": 0.25
  },
  "u100403_dificil": {
   "id": 100413,
@@ -3675,9 +3675,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.1864999999999999,
   "icono": true,
-  "prob": 1,
   "nombre": "Limo venenoso grande",
-  "desc": "Individuos grandes entre los limos venenosos. Se reproducen escupiendo individuos más pequeños."
+  "desc": "Individuos grandes entre los limos venenosos. Se reproducen escupiendo individuos más pequeños.",
+  "prob": 1
  },
  "u100403_pesadilla": {
   "id": 100471,
@@ -3696,9 +3696,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2429999999999999,
   "icono": true,
-  "prob": 0.25,
   "nombre": "Limo de fuego",
-  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar."
+  "desc": "Una rara variedad de limo de fuego que no se mancha con otros elementos. Emite una onda de choque de llamas al aterrizar.",
+  "prob": 0.25
  },
  "u103401_dificil": {
   "id": 103441,
@@ -3717,9 +3717,9 @@
   "efecto_muerte": "",
   "tam": 1.3650000000000002,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Monstruo explosivo de metralla",
-  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano."
+  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano.",
+  "prob": 0.9
  },
  "u103401_pesadilla": {
   "id": 103441,
@@ -3738,9 +3738,9 @@
   "efecto_muerte": "",
   "tam": 1.4300000000000002,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Monstruo explosivo de metralla",
-  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano."
+  "desc": "Este tipo de monstruo explosivo puede usar esquirlas para propagar la explosión a un lugar más lejano.",
+  "prob": 0.8
  },
  "u100503_dificil": {
   "id": 100543,
@@ -3758,9 +3758,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.302,
   "icono": true,
-  "prob": 0.7,
   "nombre": "Mosca carnívora malévola azul molesta",
-  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería."
+  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería.",
+  "prob": 0.7
  },
  "u100503_pesadilla": {
   "id": 100543,
@@ -3778,9 +3778,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.364,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Mosca carnívora malévola azul molesta",
-  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería."
+  "desc": "Una mosca carnívora malévola azul que ha cambiado su estrategia de supervivencia: rodea al enemigo para entorpecer sus movimientos. Por desgracia, no tiene muy buena puntería.",
+  "prob": 0.8
  },
  "u101503_dificil": {
   "id": 101543,
@@ -3798,9 +3798,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2705,
   "icono": true,
-  "prob": 0.2,
   "nombre": "Bola saltarina mocosa grande",
-  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior."
+  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
+  "prob": 0.2
  },
  "u101503_pesadilla": {
   "id": 101543,
@@ -3818,9 +3818,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.331,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Bola saltarina mocosa grande",
-  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior."
+  "desc": "Una pelota saltarina mucosa más grande que produce balas más densas al aterrizar, y contiene más material en su interior.",
+  "prob": 0.8
  },
  "u101602_dificil": {
   "id": 101642,
@@ -3838,9 +3838,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3230000000000002,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Roca crítica grande",
-  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere."
+  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere.",
+  "prob": 0.9
  },
  "u101602_pesadilla": {
   "id": 101642,
@@ -3858,9 +3858,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3860000000000001,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Roca crítica grande",
-  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere."
+  "desc": "Una gran roca aturdidora llena de energía inestable que puede causar una enorme explosión cuando muere.",
+  "prob": 0.8
  },
  "u103802_dificil": {
   "id": 103842,
@@ -3879,9 +3879,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3125,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Rueda voladora viviente grande mejorada",
-  "desc": "Una rueda voladora viviente particularmente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez."
+  "desc": "Una rueda voladora viviente particularmente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez.",
+  "prob": 0.9
  },
  "u103802_pesadilla": {
   "id": 103872,
@@ -3900,9 +3900,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.375,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Rueda voladora viviente eterna",
-  "desc": "Una rueda voladora viviente extremadamente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez."
+  "desc": "Una rueda voladora viviente extremadamente grande capaz de lanzar una mayor cantidad de anillos de energía a la vez.",
+  "prob": 0.8
  },
  "u102601_dificil": {
   "id": 102601,
@@ -3920,9 +3920,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3125,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Calavera gigante",
-  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos."
+  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos.",
+  "prob": 0.9
  },
  "u102601_pesadilla": {
   "id": 102601,
@@ -3940,9 +3940,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.375,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Calavera gigante",
-  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos."
+  "desc": "Un cráneo gigante, mucho más grande que el de cualquier ser humano, capaz de lanzar numerosos huesos mágicos.",
+  "prob": 0.8
  },
  "u102502_dificil": {
   "id": 102542,
@@ -3961,9 +3961,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3125,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Cúmulo de ojos rastreadores",
-  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen."
+  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen.",
+  "prob": 0.9
  },
  "u102502_pesadilla": {
   "id": 102542,
@@ -3982,9 +3982,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.375,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Cúmulo de ojos rastreadores",
-  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen."
+  "desc": "Ojos rastreadores agrupados que actúan independientemente cuando se rompen.",
+  "prob": 0.8
  },
  "u104001_dificil": {
   "id": 104001,
@@ -4003,9 +4003,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.2705,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Ciempiés colilargo",
-  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas."
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas.",
+  "prob": 0.9
  },
  "u104001_pesadilla": {
   "id": 104001,
@@ -4024,9 +4024,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.331,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Ciempiés colilargo",
-  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas."
+  "desc": "Una criatura parecida a un escarabajo con una cola larga capaz de escupir una gran cantidad de balas mágicas.",
+  "prob": 0.8
  },
  "u103002_dificil": {
   "id": 103042,
@@ -4045,9 +4045,9 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3230000000000002,
   "icono": true,
-  "prob": 0.9,
   "nombre": "Torturador de cadena larga",
-  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes."
+  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes.",
+  "prob": 0.9
  },
  "u103002_pesadilla": {
   "id": 103042,
@@ -4066,8 +4066,8 @@
   "efecto_muerte": "EF_Dead_Blood",
   "tam": 1.3860000000000001,
   "icono": true,
-  "prob": 0.8,
   "nombre": "Torturador de cadena larga",
-  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes."
+  "desc": "Abusadores encadenados mejorados capaces de generar más grilletes.",
+  "prob": 0.8
  }
 }
