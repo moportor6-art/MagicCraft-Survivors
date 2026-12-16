@@ -126,7 +126,13 @@ var _secreto: Enemigo = null
 var _mundo_hecho := false
 var _dano_hist: Array = []     # 1.0: [tiempo, daño total] cada 10 s, para medir tu daño por segundo
 var _dano_hist_t := 0.0
-var _jefes_t: Dictionary = {}   # 1.0: tiempo de pelea de cada jefe (se debilita si se alarga)   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var _jefes_t: Dictionary = {}
+# 1.1: cinemáticas en cola (se pausan la partida mientras duran)
+var _cola_cine: Array = []
+var _en_cine := false
+var _pausa_antes_cine := false
+var cl: Node = null   # 1.1: modo clásico por salas
+var _cargada := false   # 1.0: tiempo de pelea de cada jefe (se debilita si se alarga)   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -147,7 +153,7 @@ func _ready() -> void:
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
 	Datos.preparar_sin_fin(Datos.sin_fin)
-	if (Datos.sin_fin or Datos.mundo) and Datos.partida_a_cargar.is_empty():
+	if (Datos.sin_fin or Datos.recorrido()) and Datos.partida_a_cargar.is_empty():
 		Datos.mapa_id = 1
 	mapa = _mapa_actual()
 	var tema := str(mapa.get("tema", "bosque"))
@@ -158,6 +164,10 @@ func _ready() -> void:
 		sf = preload("res://scripts/juego/sin_fin.gd").new()
 		sf.partida = self
 		add_child(sf)
+	elif Datos.clasico:
+		cl = load("res://scripts/juego/clasico.gd").new()
+		cl.partida = self
+		_capa_fx.add_child(cl)
 	_ready_resto()
 
 func _mapa_actual() -> Dictionary:
@@ -167,6 +177,9 @@ func _mapa_actual() -> Dictionary:
 		m["jefes"] = []
 	elif Datos.mundo:
 		m["nombre"] = "Mundo · Piso %d: %s" % [int(m.get("id", 1)), str(m.get("nombre", ""))]
+	elif Datos.clasico:
+		m["nombre"] = "Clásico · Piso %d: %s" % [int(m.get("id", 1)), str(m.get("nombre", ""))]
+		m["jefes"] = []
 	return m
 
 ## 0.19: en Sin Fin el bioma cambia cada 5 oleadas.
@@ -239,6 +252,10 @@ func _ready_resto() -> void:
 	hud = preload("res://scripts/ui/hud.gd").new()
 	hud.partida = self
 	add_child(hud)
+	if cl:
+		cl.crear_mapa_ui(hud)
+		if Datos.partida_a_cargar.is_empty():
+			cl.nuevo_piso()
 	if Datos.desafios.get("contrarreloj", false):
 		duracion = 900.0
 	if Datos.modo == "pesadilla" and Datos.partida_a_cargar.is_empty():
@@ -248,10 +265,13 @@ func _ready_resto() -> void:
 		if not Datos.sin_fin and Datos.lab_atajo(int(mapa.get("id", 1))):
 			mejoras_pendientes += 2
 	if not Datos.partida_a_cargar.is_empty():
+		_cargada = true
 		cargar_estado(Datos.partida_a_cargar)
 		Datos.partida_a_cargar = {}
-		if sf or Datos.mundo:
+		if sf or Datos.recorrido():
 			cambiar_tema()
+	if Datos.partida_a_cargar.is_empty() and not _cargada:
+		call_deferred("_cines_inicio")
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
 	Sonido.musica(musica_mapa())
@@ -316,7 +336,7 @@ func _process(delta: float) -> void:
 	_reliquias_vivas(delta)
 	if maldicion_t > 0.0:
 		maldicion_t -= delta
-	if sf == null and not en_final and minuto() * 60.0 >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
+	if sf == null and cl == null and not en_final and minuto() * 60.0 >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
 		_victoria()
 	if en_final:
 		_mundo_final()
@@ -328,7 +348,7 @@ func _process(delta: float) -> void:
 		_dano_hist.append([tiempo, dano_total])
 		if _dano_hist.size() > 13:
 			_dano_hist.pop_front()
-	if mejoras_pendientes > 0 or cofres_pendientes > 0:
+	if (mejoras_pendientes > 0 or cofres_pendientes > 0) and not _en_cine:
 		_abrir_mejora()
 
 func _rehacer_grid() -> void:
@@ -444,6 +464,8 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 
 # ---------------------------------------------------------------- oleadas
 func minuto() -> float:
+	if cl:
+		return cl.minuto()
 	if Datos.mundo:
 		return tiempo_piso / 60.0 * ritmo_mundo()
 	return tiempo / 60.0
@@ -451,6 +473,9 @@ func minuto() -> float:
 func _spawns(delta: float) -> void:
 	if sf:
 		sf.actualizar(delta)
+		return
+	if cl:
+		cl.actualizar(delta)
 		return
 	var tope := int(Datos.b("combate", "tope_enemigos", 260))
 	var ol: Dictionary = {}
@@ -546,7 +571,7 @@ func _crear_enemigo(k: String, pos: Vector2, mult: float, elite: bool) -> Enemig
 	e.position = pos
 	_capa_mundo.add_child(e)
 	# en Mundo completo la vida de los enemigos crece más despacio que el resto del piso (dura 15 min, no 30)
-	e.configurar(k, minuto() * (0.6 if Datos.mundo else 1.0), mult, elite)
+	e.configurar(k, minuto() * (0.6 if Datos.recorrido() else 1.0), mult, elite)
 	enemigos.append(e)
 	return e
 
@@ -584,6 +609,8 @@ func _mover_enemigos(delta: float) -> void:
 
 func enemigo_muerto(e: Enemigo) -> void:
 	bajas += 1
+	if e.es_jefe and not e.es_segador:
+		cinematica("jefe_fin:%s" % e.clave)
 	var d: Dictionary = Datos.enemigos.get(e.clave, {})
 	var sons: Array = d.get("sonidos_muerte", ["SE_Dead_Flesh"])
 	Sonido.efecto(str(sons[randi() % sons.size()]) if not sons.is_empty() else "SE_Dead_Flesh", -8, 0.05)
@@ -648,10 +675,11 @@ func _varitas(delta: float) -> void:
 		var obj := cercano
 		if cercano != null and v.apuntado != "cercano":
 			obj = _objetivo(v.apuntado, alcance, cercano)
-			if apuntado_manual != Vector2.ZERO:
-				var cono := _objetivo_cono(apuntado_manual, alcance)
-				if cono != null:
-					obj = cono
+		# 1.1: el joystick de apuntar manda siempre (antes solo con varitas que no apuntaban al más cercano)
+		if cercano != null and apuntado_manual != Vector2.ZERO:
+			var cono := _objetivo_cono(apuntado_manual, alcance)
+			if cono != null:
+				obj = cono
 		var dv := delta / (1.0 + float(rel.get("letargo", 0.0)) / 100.0)
 		if _rigidez_t > 0.0:
 			dv = 0.0
@@ -1026,7 +1054,7 @@ func _recoger(b: Dictionary) -> void:
 	match b.tipo:
 		"exp":
 			# en Mundo completo cada piso dura 15 min: la experiencia sube algo más rápido
-			exp += float(b.valor) * (1.3 if Datos.mundo else 1.0)
+			exp += float(b.valor) * (1.3 if Datos.recorrido() else 1.0)
 			Sonido.efecto("SE_PickItem", -16, 0.03)
 			while exp >= exp_siguiente:
 				exp -= exp_siguiente
@@ -1691,7 +1719,7 @@ func _victoria() -> void:
 	Datos.registrar_victoria()
 	cerrar_partida(true)
 	Sonido.efecto("SE_RewardShow")
-	hud.final(true)
+	cinematica("final" if _mundo_hecho else "piso_fin:%d" % Datos.mapa_id, func(): hud.final(true))
 
 ## 1.0 (balance): como el "BossFightWeaken" del Sin Fin original, un jefe que dura más de 75 s pierde
 ## un 10 % de su vida cada 12 s. Así una pelea no se eterniza aunque la build vaya floja o haya muchas invocaciones.
@@ -1709,6 +1737,7 @@ func _debilitar_jefes(delta: float) -> void:
 # ---------------------------------------------------------------- Mundo completo (1.0)
 ## Piso superado en Mundo completo: cuenta como victoria del piso y se pasa al siguiente con la misma build.
 func _siguiente_piso() -> void:
+	cinematica("piso_fin:%d" % Datos.mapa_id)
 	Datos.registrar_victoria()
 	Datos.mapa_id += 1
 	if not Datos.progreso.jugados.has(Datos.mapa_id):
@@ -1739,6 +1768,7 @@ func _siguiente_piso() -> void:
 	cofres_pendientes += 1
 	jugador.curar(jugador.vida_max * 0.3)
 	hud.aviso("¡Piso superado! Piso %d" % Datos.mapa_id)
+	cinematica("piso_inicio:%d" % Datos.mapa_id)
 	Sonido.efecto("SE_RewardShow")
 	Datos.guardar_progreso()
 
@@ -1776,6 +1806,46 @@ func _ajustar_a_dps(e: Enemigo, segundos: float) -> void:
 	if minimo > e.vida_max:
 		e.vida_max = minimo
 		e.vida = minimo
+
+# ---------------------------------------------------------------- cinemáticas (1.1)
+## Pone en cola la cinemática de ese momento (si la hay y toca según Opciones) y pausa la partida mientras dura.
+## "despues" se llama al acabar (o enseguida si no hay cinemática).
+func cinematica(cuando: String, despues: Callable = Callable()) -> void:
+	var c: Dictionary = Datos.cinematica_de(cuando)
+	if c.is_empty() or not Datos.cine_toca(str(c.id)) or DisplayServer.get_name() == "headless":
+		if despues.is_valid():
+			despues.call()
+		return
+	_cola_cine.append([c, despues])
+	if not _en_cine:
+		_pausa_antes_cine = en_pausa
+		_en_cine = true
+		_siguiente_cine()
+
+func _siguiente_cine() -> void:
+	if _cola_cine.is_empty():
+		_en_cine = false
+		en_pausa = _pausa_antes_cine
+		return
+	en_pausa = true
+	if hud:
+		hud._soltar_joy()
+	var par: Array = _cola_cine.pop_front()
+	var v: Control = load("res://scripts/ui/cinematica.gd").new()
+	v.datos = par[0]
+	hud.add_child(v)
+	v.terminado.connect(func():
+		var cb: Callable = par[1]
+		if cb.is_valid():
+			cb.call()
+		_siguiente_cine())
+
+func _cines_inicio() -> void:
+	if sf:
+		cinematica("sin_fin")
+		return
+	cinematica("inicio_primera")
+	cinematica("piso_inicio:%d" % Datos.mapa_id)
 
 func _mundo_final() -> void:
 	if _final_jefe != null and is_instance_valid(_final_jefe) and _final_jefe.vivo:
@@ -1845,6 +1915,8 @@ const TRAMPAS_TEMA := {"bosque": ["telarana"], "bosque_rojo": ["telarana"], "cri
 
 func _trampas(delta: float) -> void:
 	en_telarana = false
+	if cl:
+		return
 	if not bool(Opciones.v.get("trampas", true)):
 		return
 	_trampa_t -= delta
@@ -2010,7 +2082,8 @@ func guardar_estado() -> bool:
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
 		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))},
 		"sin_fin": sf.estado() if sf else {},
-		"mundo": {"tiempo_piso": tiempo_piso, "final": en_final} if Datos.mundo else {}}
+		"mundo": {"tiempo_piso": tiempo_piso, "final": en_final} if Datos.mundo else {},
+		"clasico": cl.estado().merged({"final": en_final}) if cl else {}}
 	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
 	if f == null:
 		return false
@@ -2057,6 +2130,10 @@ func cargar_estado(d: Dictionary) -> void:
 		set_meta(k, d.meta[k])
 	if sf and d.get("sin_fin") is Dictionary:
 		sf.cargar(d.sin_fin)
+	if cl and d.get("clasico") is Dictionary:
+		cl.cargar(d.clasico)
+		if bool(d.clasico.get("final", false)):
+			_empezar_final.call_deferred()
 	if Datos.mundo and d.get("mundo") is Dictionary and not (d.mundo as Dictionary).is_empty():
 		tiempo_piso = float(d.mundo.get("tiempo_piso", 0.0))
 		if bool(d.mundo.get("final", false)):
@@ -2490,6 +2567,8 @@ func hechizo_al_azar(nivel_h: int, distinto_de: int = 0) -> int:
 
 # ---------------------------------------------------------------- mercader (0.6)
 func _mercader(_delta: float) -> void:
+	if cl:
+		return
 	if _mercader_minutos.is_empty() or minuto() < float(_mercader_minutos[0]):
 		return
 	_mercader_minutos.pop_front()
@@ -2525,9 +2604,20 @@ func abrir_tienda(ev: Node, solo_vender: bool = false, solo_pociones: bool = fal
 
 # ---------------------------------------------------------------- eventos del mapa (0.9)
 ## Altares, estatuas, cofres malditos y salas de desafío aparecen cerca del jugador cada cierto tiempo.
+func crear_evento(tipo: String, pos: Vector2) -> Node2D:
+	var ev: Node2D = EVENTO.new()
+	ev.partida = self
+	ev.tipo = tipo
+	ev.position = pos
+	if tipo == "visitante":
+		ev.npc = Datos.npcs[randi() % Datos.npcs.size()] if not Datos.npcs.is_empty() else {}
+	_capa_deco.add_child(ev)
+	eventos.append(ev)
+	return ev
+
 func _eventos(delta: float) -> void:
 	_evento_t -= delta
-	if _evento_t <= 0.0:
+	if _evento_t <= 0.0 and cl == null:
 		_evento_t = 65.0
 		if eventos.size() < 3 and _jefe_final == null:
 			var tipos := ["altar", "altar", "estatua", "estatua", "cofre_maldito", "altar_maldito", "desafio", "desafio", "visitante", "visitante"]
@@ -2556,7 +2646,7 @@ func _eventos(delta: float) -> void:
 	for ev in eventos:
 		if not is_instance_valid(ev):
 			continue
-		if ev.actualizar(delta) and ev.position.distance_to(jugador.position) < 45.0 * PX:
+		if ev.actualizar(delta) and (cl != null or ev.position.distance_to(jugador.position) < 45.0 * PX):
 			quedan.append(ev)
 		else:
 			ev.queue_free()

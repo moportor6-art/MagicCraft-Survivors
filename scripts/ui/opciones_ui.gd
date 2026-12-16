@@ -103,7 +103,16 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_check("Trampas en el mapa (telarañas, pinchos, pozos, lanzallamas, cintas)", "trampas"))
 	c.add_child(_texto("Mando Bluetooth: stick izquierdo mueve, stick derecho apunta, Start pausa, Y abre las varitas, X cambia de varita, LB/RB beben las pociones 1 y 2, A acepta en los menús."))
-	c.add_child(_check("Vibración", "vibracion"))
+	c.add_child(_texto("Cinemáticas de la historia (se pueden saltar con el botón Saltar o con B)"))
+	var cine := OptionButton.new()
+	cine.add_theme_font_size_override("font_size", 22)
+	cine.custom_minimum_size = Vector2(0, 54)
+	var modos_cine := ["primera", "siempre", "nunca"]
+	for x in ["Solo la primera vez", "Siempre", "Nunca"]:
+		cine.add_item(x)
+	cine.selected = maxi(0, modos_cine.find(str(Opciones.v.get("cinematicas", "primera"))))
+	cine.item_selected.connect(func(i): Opciones.poner("cinematicas", modos_cine[i]))
+	c.add_child(cine)
 	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
 	c.add_child(_texto("Máximo de proyectiles en pantalla"))
 	var tope := OptionButton.new()

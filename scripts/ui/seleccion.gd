@@ -191,12 +191,14 @@ func _ready() -> void:
 		Sonido.efecto("SE_UIClick")
 		Datos.sin_fin = false
 		Datos.mundo = false
+		Datos.clasico = false
 		Datos.guardar_progreso()
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	hb.add_child(ir)
 	# 1.0: Mundo completo, los 10 pisos en orden con la misma build (fila propia para que quepa en vertical)
-	var fila_modos := HBoxContainer.new()
-	fila_modos.add_theme_constant_override("separation", 12)
+	var fila_modos := HFlowContainer.new()
+	fila_modos.add_theme_constant_override("h_separation", 12)
+	fila_modos.add_theme_constant_override("v_separation", 12)
 	v.add_child(fila_modos)
 	v.move_child(fila_modos, hb.get_index())
 	var mub := Button.new()
@@ -207,10 +209,25 @@ func _ready() -> void:
 		Sonido.efecto("SE_UIClick")
 		Datos.mundo = true
 		Datos.sin_fin = false
+		Datos.clasico = false
 		Datos.guardar_progreso()
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	mub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila_modos.add_child(mub)
+	# 1.1: modo clásico, el original por salas
+	var clb := Button.new()
+	clb.text = "Modo clásico\npor salas"
+	clb.custom_minimum_size = Vector2(200, 76)
+	clb.add_theme_font_size_override("font_size", 20)
+	clb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clb.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		Datos.clasico = true
+		Datos.mundo = false
+		Datos.sin_fin = false
+		Datos.guardar_progreso()
+		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+	fila_modos.add_child(clb)
 	# 0.19: modo Sin Fin (se desbloquea al superar el piso 3)
 	var sfb := Button.new()
 	sfb.custom_minimum_size = Vector2(230, 76)
@@ -222,6 +239,7 @@ func _ready() -> void:
 			Sonido.efecto("SE_UIClick")
 			Datos.sin_fin = true
 			Datos.mundo = false
+			Datos.clasico = false
 			Datos.guardar_progreso()
 			get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	else:

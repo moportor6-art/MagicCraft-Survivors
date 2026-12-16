@@ -64,7 +64,7 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	if not es_segador:
 		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult", 1.0))
 		# 1.0: en Mundo completo la build se conserva de piso en piso, así que cada piso pega más fuerte
-		if Datos.mundo:
+		if Datos.recorrido():
 			vida_max *= 1.0 + (0.22 if es_jefe else 0.15) * float(Datos.mapa_id - 1)
 	_patrones = d.get("patrones", [])
 	_anims = d.get("anims", {})

@@ -1,5 +1,23 @@
 # Cambios
 
+## 1.1 — Modo clásico por salas y cinemáticas
+
+- **Modo clásico**: el Magicraft original por salas dentro del port, con los 10 pisos en orden y la misma build de principio a fin.
+  - Cada piso es un mapa de 10 a 14 salas: combate, desafío (a partir del piso 2), tesoro, tienda, evento y la sala del jefe al fondo.
+  - Al entrar en una sala de combate se cierran las puertas y llegan oleadas de los enemigos del piso. Al limpiarla se abren, el botín vuela hacia ti y eliges recompensa. En las de desafío salen élites y das con 2 cofres.
+  - Al vencer al jefe del piso se abre un portal al siguiente. Tras el piso 10, el jefe final (y en Pesadilla, el secreto).
+  - Mapa de salas en el sitio del minimapa, la cámara se queda dentro de la sala y la tienda se puede volver a visitar.
+  - Se apunta con el joystick derecho, que en este modo está siempre activo. Si lo sueltas, las varitas apuntan solas al enemigo más cercano.
+  - Se puede guardar y continuar. Si sales a mitad de un combate, al volver empiezas en la sala de inicio del piso, con las salas ya limpias guardadas.
+- **Cinemáticas**: 30 escenas con los diálogos originales en español. Como en el juego original no son vídeos, sino escenas montadas en el motor: barras de cine, fundidos, cámara lenta sobre el bioma, el mago animado, el jefe en escena, retratos que entran por los lados, texto que se escribe solo y su música.
+  - Saltan en su momento: la primera partida, la vuelta al campamento, al empezar y acabar cada piso, al aparecer y caer algunos jefes (Calamar gigante, Cangrejo del camión, John Watson, el Rey demonio, el Productor), el final del mundo y la primera vez en Sin Fin.
+  - Funcionan en todos los modos: pisos sueltos, Mundo completo, Sin Fin y clásico.
+  - **Botón «Saltar »»»** arriba a la derecha (o B / Start / Escape en el mando). Tocar la pantalla adelanta el texto o pasa a la línea siguiente.
+  - **Opciones → Gráficos → Cinemáticas**: solo la primera vez (por defecto), siempre o nunca.
+  - En **Historia** puedes volver a ver todas las que ya has visto.
+- El joystick de apuntar ahora manda también con las varitas que apuntan al más cercano.
+- Nuevas pruebas automáticas: todas las cinemáticas hasta el final y el botón Saltar, la generación de pisos del modo clásico con guardar y cargar, y un bot que juega el modo clásico.
+
 ## 1.0 — Versión estable: el mundo completo y el jefe final
 
 - **Mundo completo**: los 10 pisos en orden con el mismo personaje y la misma build. El piso 1 dura unos 20 min y los demás 15, cada uno con sus 3 jefes. Al pasar de piso recoges lo que quedó en el suelo, ganas un cofre y recuperas un 30 % de vida. Cada piso cuenta como ganado. Se puede guardar y continuar en cualquier piso.

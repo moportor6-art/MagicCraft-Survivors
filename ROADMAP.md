@@ -40,7 +40,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | **0.18** | **Todo el contenido restante**: las varitas especiales que faltan, reliquias de personaje y puntas de arpón, los hechizos que falten y los objetos especiales del mapa (`SpecialObjConfig`: fuentes, trampas, estatuas…) | ✅ |
 | **0.19** | **Modo Sin Fin original**: las 32 oleadas de `EndlessWaveConfig` y sus unidades (`EndlessUnitConfig`) como modo aparte, con sus maldiciones, reliquias de reemplazo (`EndlessReplaceID`) y récords | ✅ |
 | **1.0** | **Todos los pisos, jefe final y versión estable**: el mundo completo jugable en orden, el jefe final del original, balance revisado con el bot y pruebas automáticas sin fallos | ✅ |
-| 1.1 | **Modo clásico**: el original por salas (entrar a una sala, limpiarla, elegir recompensa) dentro del mismo juego, con las varitas y hechizos del survivor | ⬜ |
+| **1.1** | **Modo clásico y cinemáticas**: el original por salas (entrar a una sala, limpiarla, elegir recompensa) dentro del mismo juego, con las varitas y hechizos del survivor; cinemáticas de la historia en todos los modos con botón para saltarlas | ✅ |
 | 1.2 | **Contenido extra del cliente**: las colaboraciones y aspectos que trae el juego (Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2), con sus aspectos de reliquias, animaciones y jefe de Dave | ⬜ |
 | 1.3 | **Crossover con los otros ports**: el mago de Magicraft como personaje en Warcraft-Survivor y viceversa, compartiendo el actualizador y el launcher | ⬜ |
 | 2.0 | **Juego completo en Android**: todo el contenido del original, todos los logros, Grimorio al 100 % y modo libre con todos los mapas | ⬜ |

@@ -51,6 +51,8 @@ func _ready() -> void:
 			bc.text = "Continuar partida (mapa %d · %02d:%02d · Nv.%d)" % [int(dd.get("mapa", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
 			if dd.get("sin_fin") is Dictionary and not (dd.sin_fin as Dictionary).is_empty():
 				bc.text = "Continuar Sin Fin (oleada %d · %02d:%02d · Nv.%d)" % [int(dd.sin_fin.get("oleada", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
+			if dd.get("clasico") is Dictionary and not (dd.clasico as Dictionary).is_empty():
+				bc.text = "Continuar modo clásico (piso %d/10 · %02d:%02d · Nv.%d)" % [int(dd.get("mapa", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
 			if dd.get("mundo") is Dictionary and not (dd.mundo as Dictionary).is_empty():
 				bc.text = "Continuar Mundo completo (piso %d/10 · %02d:%02d · Nv.%d)" % [int(dd.get("mapa", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
 			bc.custom_minimum_size = Vector2(0, 70)
@@ -64,6 +66,7 @@ func _ready() -> void:
 				Datos.modo = str(dd.get("modo", "normal"))
 				Datos.sin_fin = dd.get("sin_fin") is Dictionary and not (dd.sin_fin as Dictionary).is_empty()
 				Datos.mundo = dd.get("mundo") is Dictionary and not (dd.mundo as Dictionary).is_empty()
+				Datos.clasico = dd.get("clasico") is Dictionary and not (dd.clasico as Dictionary).is_empty()
 				Datos.partida_a_cargar = dd
 				DirAccess.remove_absolute(Datos.ruta_partida())
 				get_tree().change_scene_to_file("res://escenas/partida.tscn"))
@@ -93,6 +96,14 @@ func _ready() -> void:
 	_dia.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
 	c.add_child(_dia)
 	_refrescar_dia()
+	# 1.1: al volver de la primera partida, la cinemática del campamento
+	if int(float((Datos.progreso.get("stats", {}) as Dictionary).get("partidas", 0))) >= 1 and not Datos.cine_visto("campamento") \
+			and str(Opciones.v.get("cinematicas", "primera")) != "nunca" and DisplayServer.get_name() != "headless":
+		var cc: Dictionary = Datos.cinematica("campamento")
+		if not cc.is_empty():
+			var cv: Control = load("res://scripts/ui/cinematica.gd").new()
+			cv.datos = cc
+			add_child.call_deferred(cv)
 	var bo := Button.new()
 	bo.text = "Opciones"
 	bo.custom_minimum_size = Vector2(0, 64)

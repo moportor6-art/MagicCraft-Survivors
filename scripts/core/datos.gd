@@ -15,6 +15,8 @@ var personaje_id := 1
 var maldiciones: Dictionary = {}     # id -> datos (0.14)
 var chica: Array = []                # árbol de Nimiao, la chica monstruo (0.16)
 var historia: Array = []             # 10 capítulos de escenas
+var cinematicas: Array = []          # 1.1: cinemáticas (diálogos del original con puesta en escena)
+var clasico := false                 # 1.1: modo clásico por salas
 var npcs: Array = []
 var laboratorio: Array = []          # investigaciones (0.17)
 var grupos_reliquias: Array = []
@@ -84,7 +86,7 @@ func _ready() -> void:
 	if md is Array:
 		for x in md:
 			maldiciones[int(x.id)] = x
-	for par in [["laboratorio", "res://data/laboratorio.json"], ["grupos_reliquias", "res://data/grupos_reliquias.json"], ["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["npcs", "res://data/npc.json"]]:
+	for par in [["laboratorio", "res://data/laboratorio.json"], ["grupos_reliquias", "res://data/grupos_reliquias.json"], ["chica", "res://data/chica.json"], ["historia", "res://data/historia.json"], ["cinematicas", "res://data/cinematicas.json"], ["npcs", "res://data/npc.json"]]:
 		var dd: Variant = _leer(par[1])
 		set(par[0], dd if dd is Array else [])
 	var pj: Variant = _leer("res://data/personajes.json")
@@ -289,7 +291,7 @@ func _cargar_progreso_desde_memoria() -> void:
 	# 0.16: núcleos del caos para Nimiao; quien ya jugaba recibe núcleos por los jefes que derrotó
 	if not progreso.has("nucleos"):
 		progreso["nucleos"] = int(float((progreso.get("stats", {}) as Dictionary).get("jefes_total", 0))) + (10 if (progreso.get("stats", {}) as Dictionary).has("partidas") else 0)
-	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas", "lab"]:
+	for k in ["logros", "jugados", "misiones", "chica", "vetados", "escenas_vistas", "lab", "cines"]:
 		if not (progreso.get(k) is Array):
 			progreso[k] = []
 	if not progreso.has("diamantes"):
@@ -358,6 +360,38 @@ func registrar_sin_fin(oleada: int, segundos: float, bajas: int, nivel: int) -> 
 	progreso["sin_fin"] = sfp
 	guardar_progreso()
 	return avisos
+
+# ---------------------------------------------------------------- cinemáticas (1.1)
+func cinematica(id: String) -> Dictionary:
+	for c in cinematicas:
+		if str(c.id) == id:
+			return c
+	return {}
+
+func cinematica_de(cuando: String) -> Dictionary:
+	for c in cinematicas:
+		if str(c.cuando) == cuando:
+			return c
+	return {}
+
+func cine_visto(id: String) -> bool:
+	return (progreso.get("cines", []) as Array).has(id)
+
+## Opciones → Cinemáticas: "primera" (solo la primera vez, por defecto), "siempre" o "nunca".
+func cine_toca(id: String) -> bool:
+	match str(Opciones.v.get("cinematicas", "primera")):
+		"nunca": return false
+		"siempre": return true
+	return not cine_visto(id)
+
+func marcar_cine(id: String) -> void:
+	if id != "" and not cine_visto(id):
+		progreso.cines.append(id)
+		guardar_progreso()
+
+## Recorrido por pisos (Mundo completo o modo clásico): la build se conserva de piso en piso.
+func recorrido() -> bool:
+	return mundo or clasico
 
 func registrar_victoria() -> void:
 	var k := str(mapa_id)

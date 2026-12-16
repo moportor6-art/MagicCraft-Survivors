@@ -1,0 +1,2174 @@
+[
+ {
+  "id": "intro",
+  "titulo": "El héroe elegido",
+  "cuando": "inicio_primera",
+  "tema": "bosque",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡Vaya! ¡¿Qué demonios acaba de pasar?! ¡Solo vi una sombra blanca salir disparada hacia mí!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Ha pasado un siglo, pero finalmente, el héroe llega.",
+    "lado": "der"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡Ah! ¿Por qué oigo voces dentro de mi cuerpo?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¿Tú? ¿Tú eres el héroe? Pareces débil y enclenque, por no decir que no hay ni pizca de magia en ti.",
+    "lado": "der"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "Eh, espera un momento... ¿Quién eres? ¿Y por qué estás dentro de mí?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Mi identidad no importa. Lo que importa eres tú, amigo mío. Tú eres el héroe elegido.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¡¿Elegido?! ¿Eso significa que soy el personaje principal? ¿Tendré un harén?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¿Harén? ¿Qué es eso?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Oh, no importa... Es solo que... ah, olvídalo. Si soy el personaje principal, entonces te exijo que me envíes de vuelta a casa. ¡Todavía tengo mazmorras que conquistar!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Héroe, ahora estás en un mundo invadido por antiguos dioses en el que la relación del tiempo y el espacio está perturbada. Quizá por eso estés aquí...",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Volver a tu mundo no será fácil, pero si logras derrotar a los Dioses antiguos, quizá encuentres el camino de vuelta.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Entonces, ¿el protagonista siempre tiene que derrotar al Rey Demonio?",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Como soy el personaje principal, supongo que no tengo que preocuparme de nada. ¡Te sigo!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Esto solía ser el jardín de meditación de los magos. Ahora solo son ruinas llenas de monstruos desquiciados.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Espero no perder la cabeza.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Los cristales que sueltan estos monstruos pueden ser realmente útiles. Si los coleccionas, quizá mejore tu debilucho poder mágico.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Suena un poco raro.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "campamento",
+  "titulo": "El campamento",
+  "cuando": "primera_partida_fin",
+  "tema": "bosque",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Ja, ja. Parece que nuestro héroe ya ha mordido el polvo.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Pero, ¿por qué moriría aquí?",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Espera, ¡aún respira!",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Qué raro, ¿por qué no tiene ni un rasguño?",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Probablemente murió del susto.",
+    "lado": "der"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Quiénes sois? ¿Estáis tratando de aprovecharos de mí mientras duermo?",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "¿Quién se aprovecharía de ti? Pobre tonto.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Héroe, es un alivio ver que estás bien.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Si necesitas ayuda contra los Dioses antiguos, ¡dímelo!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Eres muy amable.",
+    "lado": "izq"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Es mi responsabilidad. El maestro nos dijo que ayudáramos al héroe que sacara esa varita.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Si encuentras algunos cristales durante tu viaje, tráemelos y podré ayudarte a mejorar tus habilidades.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Creo que acabo de encontrar algunos.",
+    "lado": "izq"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Fantástico, justo lo que necesitábamos.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "¿Sabes? Hubo una profecía que decía que quien sacase la varita en este lugar sería el héroe que salvaría el mundo.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Ah, sí? Me acabo de enterar.",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Me pregunto si la profecía se cumplirá si me encargo de este \"héroe\".",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Qué bien... Encantado de conocerte.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_1",
+  "titulo": "El bosque de setas",
+  "cuando": "piso_inicio:1",
+  "tema": "bosque",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Oye, eres todo un experto abriéndote camino a través del bosque.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Espero que te sea igual de fácil por aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Dónde estamos? Este sitio parece una fortaleza.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Sí, era la última fortaleza en pie contra los Dioses antiguos.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Aguantó estoicamente durante décadas contra oleadas de monstruos, ganándose el sobrenombre de \"Fortaleza eterna\".",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Pero cuando los suministros empezaron a escasear, los monstruos consiguieron tomarla y todavía siguen ocupándola.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Menudo desperdicio. Ni siquiera saben usar las almohadas.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_2",
+  "titulo": "Más hondo en el bosque",
+  "cuando": "piso_inicio:2",
+  "tema": "bosque_rojo",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Me estás dejando de piedra.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Han pasado años desde que alguien cruzó por este pasaje.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Pasaje? ¿Llamas pasaje a este páramo?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Ja, ja, sí! Así lo llamaban aquellos malditos magos en su época.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Hace cien años, esos magos del panteón de los Dioses antiguos abrieron este pasaje para echar un vistazo al «ser divino» que adoraban.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Pero en esta expedición solo descubrieron unas criaturas enormes y extrañas que, al ser demasiado grandes para atravesar el pasaje, enviaron a sus esbirros a devastar el mundo humano.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Ahora, con todo pata arriba, hay monstruos tanto dentro como fuera. Tienes que tener cuidado por aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Entonces, ¿aún no hemos llegado al jefe final? Me siento imparable ahora. ¡No tienen ninguna oportunidad!",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_3",
+  "titulo": "La cripta",
+  "cuando": "piso_inicio:3",
+  "tema": "cripta",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Je, je, ¿recuerdas este sendero, Héroe?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No es como antes.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Sí, desde que los Dioses antiguos llegaron, todo se fue a la porra, incluidas las plantas.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Han aprendido a moverse y amoldarse por sí mismas. El bosque que conociste una vez ya no existe.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Qué traviesas.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_4",
+  "titulo": "La cripta del mago",
+  "cuando": "piso_inicio:4",
+  "tema": "cripta_honda",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Vaya, este lugar es tan... ¿redondo...?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¿En serio? ¿Solo eso?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Y algo rojizo.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "... En fin, independientemente de eso, nos estamos acercando a los Dioses antiguos.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Los monstruos aquí deben de ser bastante peligrosos, así que ándate con ojo.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Nah, un pelín más rosado.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_5",
+  "titulo": "Ruinas",
+  "cuando": "piso_inicio:5",
+  "tema": "ruinas",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ostras, ¡hay muchísima carne aquí!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Sí, parece que hemos llegado al corazón de los Dioses antiguos, ¡el Trono antiguo!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿El Trono antiguo? ¡Es un nombre impresionante!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Este sitio está infestado de monstruos antiguos y son todos letales.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "No ignores a ningún enemigo que se cruce en tu camino.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Espero que ellos me ignoren a mí.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_6",
+  "titulo": "Ruinas de cristal",
+  "cuando": "piso_inicio:6",
+  "tema": "ruinas_cristal",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Reliquias escarlata!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Eh?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Se rumorea que solo aquellos que acaban con monstruos sin recibir un rasguño llegan a verlas.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Pero no puedes recogerlas si no eres lo suficientemente fuerte.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Puedo jugar 48 horas seguidas. ¿Eso cuenta?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Esta varita tiene algunos huecos extra.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Para qué son estos huecos extra?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Para almacenar hechizos como la mayoría del resto.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Cuando los hechizos de los huecos delanteros activan la condición de recarga, los de los huecos traseros se recargan. Una vez que estén completamente cargados, todos los hechizos de los huecos traseros se lanzarán a la vez.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Entonces, ¿cuánta energía necesitan esos huecos?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Depende del maná total necesario para los hechizos de esos huecos.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Huh... déjame pensar.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_7",
+  "titulo": "El templo",
+  "cuando": "piso_inicio:7",
+  "tema": "templo",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "*Tos*",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Cuidado! Parece que hay alguien con cara de pocos amigos por allí.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¡Seguro que es de las raras!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¿Rara? ¿A qué viene esa obsesión con las raras? ¿Qué es eso?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Son esas cartas raras de los juegos de cartas. ¿Es que no juegas a juegos de móvil o qué?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "...",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "piso_8",
+  "titulo": "El templo sumergido",
+  "cuando": "piso_inicio:8",
+  "tema": "templo_azul",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "*Cof*...",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Como has visto, este mundo está infestado de monstruos, pero también hay reliquias abandonadas por aventureros de otros tiempos.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¿Ves esa cosa pequeña y brillante de ahí delante? Échale un ojo, quizá consigas una buena mejora.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Cruzo los dedos para que sea de las raras.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "piso_9",
+  "titulo": "El abismo",
+  "cuando": "piso_inicio:9",
+  "tema": "abismo",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Héroe, al llegar tan lejos, puede que hayas supuesto una amenaza para los Dioses antiguos.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Están extendiendo más su influencia en nuestro mundo, haciendo a los monstruos incluso más peligrosos.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Me preocupa la chica que se adentró antes en el bosque.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Si la encuentras, asegúrate de traerla de vuelta.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "piso_10",
+  "titulo": "El corazón del abismo",
+  "cuando": "piso_inicio:10",
+  "tema": "abismo_hondo",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Has llegado muy lejos. Parece ser que te infravaloré.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Pero mientras que el Rey demonio siga vivo, esto no acabará.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No te preocupes, con mi ayuda no os pasará nada.",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "¿Quién dijo que necesitamos tu ayuda? Aunque... aprecio tu esfuerzo.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_1",
+  "titulo": "Lyon",
+  "cuando": "piso_fin:1",
+  "tema": "bosque",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Probé un bocado y no esperaba que las patas de araña tuvieran este tipo de efecto.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¡Bueno, bueno! ¿Este es el héroe del que habéis estado hablando sin parar?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Se ve... diferente al de las historias.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Sí, es un atuendo realmente único.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "¡Bienvenido de nuevo, Héroe! Tienes que conocer a Lyon; acaba de volver de una aventura y quizá te pueda echar una mano.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Lyon solía estudiar la naturaleza, pero desde que su hogar fue destruido, ha estado inmerso en investigar a los Dioses antiguos.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Gracias a él, conseguimos evitar a los monstruos y encontramos esta guarida. Su maestría quizá sea lo que realmente necesitas.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Nunca creí que vería el día en el que la profecía se hiciera realidad. Pareces... todo un personaje.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Lo tomaré como un cumplido.",
+    "lado": "izq"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Bien, si te encuentras con algo de Sangre de dios antiguo en tus viajes, tráemela para mi investigación, por favor.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "He estado investigando sobre esto últimamente. Parece que tiene efectos bastante fuertes sobre las plantas y los bichos. Podría ser útil, quién sabe.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_2",
+  "titulo": "Bella",
+  "cuando": "piso_fin:2",
+  "tema": "bosque_rojo",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Snif, snif... Nunca pensé que encontraría a otro humano aquí. Creí que estaba perdida.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Siempre dijeron que esta fortaleza era impenetrable, pero ¿quién imaginaba que los monstruos se abrirían paso hasta aquí?",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "¿Un campamento? ¡Genial! Me dirigiré hacia allí.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Aquí tienes algo que encontré antes. Espero que te ayude.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Elegir la tela correcta es esencial, ya que las diferentes texturas ofrecen distintas calidades.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Oh, Héroe, ¡estás de vuelta! ¿Te gusta mi nuevo atuendo?",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "La chica que rescataste, Bella, era una diseñadora de moda de la academia que puede fabricar diferentes túnicas y varitas. Pídele que te haga un conjunto a ti también.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Gracias de nuevo, Héroe. Con tu ayuda pude escapar de la fortaleza. Si en algún momento necesitas equipamiento nuevo, búscame.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "¿Necesitas equipamiento nuevo?",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Bueno, solo puedo hacer ropa. Déjame ver... ¡Ya está!",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Toma.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_3",
+  "titulo": "Grey escapa del pasaje",
+  "cuando": "piso_fin:3",
+  "tema": "cripta",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "¡Vaya! ¿Has venido hasta aquí para rescatarme? ¡Qué suerte!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Este lugar me pone de los nervios. Me he desorientado y he acabado atrapada y sola aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "¿Quieres que vaya a tu campamento? Bueno, ¿por qué no? Quizá pueda ayudaros a protegeros.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Conserva esto para que te proteja.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Gracias.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "(Menos mal que no me desoriento fácilmente.)",
+    "lado": "izq"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Soy Grey y acabo de escapar del pasaje. Ese sitio era demasiado peligroso, perdí totalmente la noción de la orientación.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Guau, ¿de verdad escapaste del pasaje? ¡Ese lugar es como un laberinto!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Ja, ja. Sí, tengo mucha suerte de conoceros a todos.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Este terreno vacío de la derecha es perfecto para montar un campo de entrenamiento. En mis tiempos fui una entrenadora famosa, así que dejad que os enseñe bien.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "La arena de entrenamiento se ve bien, pero no necesito ninguna lección. No soy tan débil como parezco.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "¿Y qué hay de ti, Vivian? Tú pareces bastante frágil. Después de mi entrenamiento diabólico, estarás bien cachas.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Em... Bueno... Oh, mira, ¡el Héroe ha vuelto!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Eh, pero si eres el Héroe legendario. Ven, te enseñaré la arena de entrenamiento que he construido.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_4",
+  "titulo": "Un campamento con vida",
+  "cuando": "piso_fin:4",
+  "tema": "cripta_honda",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Vaya, jamás pensé que habría un espacio tan grande aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Es un gran sitio, perfecto para construir una arena de entrenamiento.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Hace tiempo, yo era una famosa entrenadora. Dejadme que os dé unas buenas lecciones.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "La arena de entrenamiento se ve bien, pero no necesito ninguna lección. No soy tan débil como parezco.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "¿Y qué hay de ti, Vivian? Tú pareces bastante frágil. Después de mi entrenamiento diabólico, estarás bien cachas.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Em... Bueno... Oh, mira, ¡el Héroe ha vuelto!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Anda, mi salvador. Ven, te enseñaré la arena de entrenamiento que he construido.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Hacía eones que el campamento no estaba tan lleno de vida.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Oye, este lugar no está nada mal.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Pero sobrevivir en este mundo significa hacerse más fuerte.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Esta es la arena de entrenamiento que he creado. Aquí puedes probar los hechizos que hayas encontrado.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Sin embargo, mi magia solo funciona en esta área. No puedes llevártelos fuera.",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "No dudes en volver cuando quieras.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_5",
+  "titulo": "Lilian",
+  "cuando": "piso_fin:5",
+  "tema": "ruinas",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ja, ja. ¿Ya está? Debo de ser un genio.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "...",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Nadie vuelve de ese pasaje. Está envuelto en misterio.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Tengo un mal presentimiento, los Dioses antiguos de las leyendas no se parecen a eso... Ellos son más... majestuosos.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Majestuosos? Ja, curiosa elección de palabras...",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Por cierto, ¿qué es esta enorme masa?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Parece que está vivo. Siento un gran poder mágico emanando de él.",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Ya que hemos llegado al final, ¿por qué no nos lo llevamos de vuelta para estudiarlo? Podría enseñarnos algo valioso.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¿Has alcanzado la parte más profunda del pasaje?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¿Y has vuelto de allí con vida? Admirable.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Increíble... No me atrevería a acercarme a esa zona.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Héroe, ¿qué es esta cosa que has traído de vuelta?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No tengo ni idea. Pensé en comprobar si es comestible.",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Insensato, ¿cómo podrías siquiera considerar comerte algo como esto?",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Está claro que esta cosa no es normal. Será mejor quemarla.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "¿Es... un demonio?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¡No, es humana! ¡Una humana que fue sacrificada!",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Un sacrificio humano ofrecido por esos peregrinos. Parece ser verdad eso de que sacrificaban chicas jóvenes para obtener poder mágico.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Pero ¿por qué parece un demonio?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Creo que el ritual de sacrificio fue interrumpido y esta chica quedó en un estado entre humano y demonio.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "*Cof*...",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¿Dónde estoy? ¿Estoy viva?",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Me engañaron y me dejaron ahí sola. Mi último recuerdo es estar rodeada de monstruos.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "¿Cómo pudieron hacer algo así a una chica tan adorable como tú?",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Poder recuperar mi vida es una bendición. Oh, ¿este es el héroe del que me has hablado?",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Héroe, me han dicho que me salvaste. Espero que mi apariencia actual no te asuste.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "En serio, ¿qué podría ser más molón que una chica tentáculo? *Slup*.",
+    "lado": "izq"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "...",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Valiente héroe, aunque ya no puedo luchar, conozco muchos secretos sobre los Dioses Antiguos.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Si encuentras un Núcleo del caos, puedo ayudarte a encontrar hechizos más poderosos durante tus aventuras.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_6",
+  "titulo": "La masa de carne",
+  "cuando": "piso_fin:6",
+  "tema": "ruinas_cristal",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Héroe, desde que rescataste a Lilian, los monstruos del bosque se han vuelto más hostiles.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Algo parece estar agitándose en la distancia, afectando a las criaturas de este mundo. Por favor, ve con cuidado cuando te aventures ahí fuera.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Tengo que admitir que eres un poco más fuerte de lo que pensaba.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Solo un poco?",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Insensato, esto está lejos de terminar.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Héroe, esta masa de carne de la que nació Lilian tiene un gran valor de investigación.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Extraje algo de los fragmentos que quedaban.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¡Un Núcleo del caos! Espero que te sirva.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Y también tengo algunas nuevas investigaciones por aquí. Ven a verlas cuando tengas tiempo.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_7",
+  "titulo": "Otra esfera",
+  "cuando": "piso_fin:7",
+  "tema": "templo",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¡Otra esfera!",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Sí, es parecido al último. ¿No habrá también dentro un humano que se esté transformando en monstruo?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Entonces serían... chicas tentáculo gemelas, hermanas... Vaya... solo pensarlo es un poco pervertido.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Ejem. Lo sabía, ¿por qué te emocionas tanto? Y eso de «pervertido», ¿a qué viene?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Quiero decir... que estos monstruos son los pervertidos por hacerles algo tan cruel a esas chicas.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Volvamos rápido y veamos qué otros humanos inocentes hay dentro. Ja... ja, ja.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "…",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Increíble... Tú siempre dando sorpresas. ¿Qué has traído esta vez?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Esta cosa se parece a la última. ¿Podría ser...?",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Oh, no, ¿otra chica atrapada dentro?",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Héroe, tienes que salvarla.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Esta cosa... me resulta familiar...",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Quizá sepa cómo abrirla.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Ah, ¿qué ha sido eso?",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "¿Por qué se ha ido corriendo?",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Parece otro sacrificio humano, como Lilian.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Pero esta parecía más corrompida... Incluso le asustan los humanos.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Pobre chica.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Puede que la conociera de antes.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_8",
+  "titulo": "Una amenaza",
+  "cuando": "piso_fin:8",
+  "tema": "templo_azul",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Mi Héroe. La masa de carne que has traído esta vez también tiene un gran valor de investigación.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Esta vez me las he arreglado para extraer incluso más núcleos del caos.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Con suerte, harán tu aventura un poco más fácil.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¡Justo a tiempo! He conseguido nuevos proyectos de investigación. Pásate cuando tengas un momento.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Esta chica corrompida me resulta familiar.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Como si fuese una antigua compañera.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "fin_9",
+  "titulo": "Gina",
+  "cuando": "piso_fin:9",
+  "tema": "abismo",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Héroe, no soy capaz de estar entre humanos.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Si necesitas ayuda, ven a buscarme aquí.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Puedo ayudarte a evitar algunos hechizos que no quieras para tu aventura.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Pero si quieres evitar demasiados hechizos, tendrás que gastar cristales.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "¿Cómo sabes mi nombre?",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¡Gina! ¡Soy yo, Lilian!",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¿No me reconoces? Solíamos explorar el pasaje juntas.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "¡Lilian! ¡Eres tú!",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Tú y yo...",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "¿Por qué nos hemos convertido en esto?",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Cada vez que veo humanos, solo quiero atacarlos.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "No puedo controlarme.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Te has corrompido demasiado.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¿No volverás al campamento conmigo?",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "No, me temo que os haría daño a todos.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Además, con estos tentáculos nadie me aceptaría.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¡Eso no es verdad! El Héroe te aceptará. ¡Le van mucho los tentáculos!",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "¿Te refieres a ese humano que va tan raro vestido?",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Es un poco peculiar, sí.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Héroe, ¡vi a Gina en el bosque!",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Es la chica que nació de aquel corazón.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ah, eso es genial. ¿Dónde está?",
+    "lado": "izq"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Le preocupa que pueda hacernos daño, así que no ha vuelto conmigo.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Qué? ¿Acaso va a comernos? Tengo que traerla de vuelta.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿!!?",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Gina? Guau, ¿¡una superchica tentáculos!?",
+    "lado": "izq"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Huh... ¿Eres el Héroe, verdad?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ja, ja. Sí.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Por fin te encuentro. Vuelve al campamento conmigo, voy a formar una legión de chicas tentáculo.",
+    "lado": "izq"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Héroe, estás despierto.",
+    "lado": "der"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Eh? ¿Qué pasa?",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "Tú... no me vas a comer, ¿verdad?",
+    "lado": "izq"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Perdóname por atacarte, no me pude controlar.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Quizá esté demasiado corrompida...",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Héroe, ¿has encontrado a Gina?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Sí, y casi encuentro a Dios también.",
+    "lado": "izq"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Ah... Espero que Gina pueda vivir en paz en el bosque.",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Hola, hola, Héroe.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Gina, llevas mucho tiempo ahí fuera. ¿No te preocupa que te secuestren?",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Quiero decir, no estás intentando que te secuestren los goblins, ¿verdad?",
+    "lado": "izq"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Eso es raro. ¿Por qué alguien querría ser secuestrado?",
+    "lado": "der"
+   },
+   {
+    "r": 701,
+    "n": "Gina",
+    "t": "Aun así, gracias Héroe. Los goblins se extinguieron cuando los primeros monstruos aparecieron.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "jefe_calamar",
+  "titulo": "El calamar gigante",
+  "cuando": "jefe:j_gusano",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ese calamar es enorme. ¿Lo hemos visto por alguna parte?",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Aquí no hay ninguna Leahs-chan a la que salvar, pero si queremos volver a casa, tenemos que darle caña.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "jefe_cangrejo",
+  "titulo": "El cangrejo del camión",
+  "cuando": "jefe:j_cangrejo",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Ese camión de ahí se está moviendo?",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Nop, ¡es el Cangrejo ermitaño del camión! ¿Nos ha seguido?",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "jefe_watson",
+  "titulo": "John Watson",
+  "cuando": "jefe:j_buzo",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "¡Oye!",
+    "lado": "der"
+   },
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "Tú otra vez...\nNo te bastaba con contaminar el océano... ¿¡ahora quieres matar criaturas inocentes!?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Qué haces aquí? No son para nada inocentes...",
+    "lado": "izq"
+   },
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "¡Deja de mentir! John Watson, líder de Sea Blue, ¡Guardianes del Mar! ¡Vas a pagar por todo el daño que has hecho!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No tengo ni idea de qué me hablas. Solo quiero volver a bucear y pescar.",
+    "lado": "izq"
+   },
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "¡Ya basta! ¡Toma esto!",
+    "lado": "der"
+   },
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "Por tu culpa nuestro plan ha fallado y estamos aquí atrapados...",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "En vez de perder el tiempo peleando, piensa primero en cómo volver.",
+    "lado": "izq"
+   },
+   {
+    "r": 9901,
+    "n": "John Watson",
+    "t": "¡Ríndete!",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "jefe_watson_fin",
+  "titulo": "Volveré a por ti",
+  "cuando": "jefe_fin:j_buzo",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9903,
+    "n": "John Watson",
+    "t": "No te pongas chulito... Volveré a por ti... a por ti... a por ti...",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Espero que haya aprendido la lección.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "rey_demonio",
+  "titulo": "El Rey demonio",
+  "cuando": "jefe:j_devorador_final",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Has llegado muy lejos. Parece ser que te infravaloré.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Pero mientras que el Rey demonio siga vivo, esto no acabará.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "No te preocupes, con mi ayuda no os pasará nada.",
+    "lado": "izq"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "¿Quién dijo que necesitamos tu ayuda? Aunque... aprecio tu esfuerzo.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "final",
+  "titulo": "El Rey demonio ha caído",
+  "cuando": "final",
+  "tema": "abismo_hondo",
+  "musica": "BGM_MainMenu",
+  "lineas": [
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Lo conseguiste! ¡De verdad que lo hiciste!",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Acabaste con el Rey demonio! ¡La paz por fin volverá a estas tierras de nuevo!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ja, ja. Al fin se acabó. ¿Puedo volver ya a casa y explorar algunas mazmorras?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Huh... déjame pensar. Puedes, pero ¿cómo planeas volver?",
+    "lado": "der"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Eh? Entonces, ¿no tienes ni idea de cómo hacerme volver?",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "¡Nunca dije que supiera hacerlo!",
+    "lado": "der"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Oye, tranquilo, Héroe. El Rey demonio acaba de morir y el tiempo y el espacio aún no se han restaurado del todo. Quizá un día, cuando todo se estabilice, vuelvas a casa de forma natural.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "... No sé yo si creerme eso.",
+    "lado": "izq"
+   },
+   {
+    "r": 9991,
+    "n": "Espectro",
+    "t": "Dada la situación, este ojo parece sospechoso. Me lo quedaré para investigarlo.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "¡Increíble! Mi Héroe, de verdad has derrotado al Rey demonio.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Dios mío, mi querido Héroe. ¡Sabía que podías hacerlo!",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "No me lo creo, la profecía se ha cumplido.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Este ojo... Héroe, ¿se lo quitaste al Rey demonio?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Sí, me lo quedé como recuerdo.",
+    "lado": "izq"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "¡Tenemos que destruirlo! Héroe, ¡el Rey demonio usa este ojo para controlar a los monstruos!",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Cuando estaba dentro del corazón, me estuvo controlando todo el tiempo. ¡Tenemos que destruirlo para prevenir que siga controlando a los monstruos!",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Sí, de acuerdo con mi investigación, todos los monstruos estaban controlados a distancia por el Rey demonio. Este ojo debe de ser la fuente.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "¿A qué estamos esperando? ¡Mira esto!",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "¡Héroe, de verdad has derrotado al Rey Demonio...! ¡Eres increíble!",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Siempre creí que lo conseguirías, pero incluso contemplando este momento con mis propios ojos, aún siento que estoy soñando.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Ahora solo falta acabar con los monstruos que quedan para que la paz vuelva por fin a este mundo.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Sin embargo, parece que esos monstruos han sucumbido a un último frenesí y son más feroces que nunca.",
+    "lado": "der"
+   },
+   {
+    "r": 101,
+    "n": "Vivian",
+    "t": "Ni siquiera tú debes bajar la guardia, Héroe... Por favor, vuelve sano y salvo.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Acabar con el Rey demonio demuestra que tienes habilidades después de todo.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "Pero no te vengas muy arriba, los monstruos de ahí fuera se han vuelto locos.",
+    "lado": "der"
+   },
+   {
+    "r": 201,
+    "n": "Nimiao",
+    "t": "No bajes la guardia hasta el final.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Mi Héroe, gracias a ti, el mundo por fin vuelve a la normalidad.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Pero el resto de monstruos frenéticos no deben de ser subestimados.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Extraje algunos núcleos del caos de los pedazos del ojo del Rey demonio.",
+    "lado": "der"
+   },
+   {
+    "r": 301,
+    "n": "Lyon",
+    "t": "Esto te ayudará a ocuparte mejor de ellos.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "¡Increíble, Héroe! El mundo por fin está volviendo a su forma original.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "Cuando llegue el momento, tendré mi propia tiendita llena de ropa preciosa.",
+    "lado": "der"
+   },
+   {
+    "r": 401,
+    "n": "Bella",
+    "t": "¡Y le diré a todo el mundo que el Héroe que derrotó al Rey demonio lleva la ropa que yo hice!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Oye, Héroe, la pelea con el Rey demonio tuvo que ser dura, ¿verdad?",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "¡Desde luego tu victoria es gracias al entrenamiento que te di!",
+    "lado": "der"
+   },
+   {
+    "r": 501,
+    "n": "Grey",
+    "t": "Parece ser que salvar el mundo aún depende de mí, ¡ja, ja!",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Es como si fuera un sueño, Héroe.",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Si el mundo vuelve a ser como era, ¿me seguirán aceptando los demás?",
+    "lado": "der"
+   },
+   {
+    "r": 601,
+    "n": "Lilian",
+    "t": "Me preocupa mucho.",
+    "lado": "der"
+   }
+  ]
+ },
+ {
+  "id": "productor",
+  "titulo": "El productor",
+  "cuando": "jefe:j_productor",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 9999,
+    "n": "Productor • Li Shujian",
+    "t": "Un placer conocerte, Héroe. Soy el productor, Li Shujian.",
+    "lado": "der"
+   },
+   {
+    "r": 9999,
+    "n": "Productor • Li Shujian",
+    "t": "Eres excepcional, no todo el mundo llega tan lejos.",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Vaya, ¡no puedo creer que esté conociendo al productor en persona!",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "productor_fin",
+  "titulo": "Debería comprar el juego",
+  "cuando": "jefe_fin:j_productor",
+  "tema": "",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Debería ir a comprar el juego.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "La verdad es que debería comprar el juego.",
+    "lado": "izq"
+   }
+  ]
+ },
+ {
+  "id": "sin_fin",
+  "titulo": "Más allá del abismo",
+  "cuando": "sin_fin",
+  "tema": "abismo_hondo",
+  "musica": "",
+  "lineas": [
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡¿Qué ha sido ese ruido?!",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Han atacado los monstruos el campamento?",
+    "lado": "izq"
+   }
+  ]
+ }
+]

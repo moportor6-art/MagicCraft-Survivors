@@ -24,6 +24,9 @@ prueba "Laboratorio y conjuntos"        "OK" 300 res://_test/laboratorio.gd
 prueba "Contenido 0.18"                 "OK" 400 res://_test/resto.gd
 prueba "Sin Fin: guardar y cargar"      "igual true" 300 res://_test/sf_guardado.gd
 prueba "Mundo completo y final"         "OK" 400 res://_test/mundo.gd
+prueba "Cinemáticas (todas + Saltar)"    "OK" 600 res://_test/cinematicas.gd
+prueba "Clásico: salas, guardar y cargar" "OK" 300 res://_test/clasico_guardado.gd
+prueba "Clásico (bot, 20 min)"          "^FIN" 600 res://_test/clasico.gd -- 1200 inmortal
 prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
 for m in 1 5 10; do
 	prueba "Piso $m (bot, 30 min)"       "^FIN" 400 res://_test/smoke.gd -- 1900 inmortal fuerte mapa=$m

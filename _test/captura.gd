@@ -7,6 +7,8 @@ func _initialize() -> void:
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
 	await process_frame
 	for a in args:
+		if a == "clasico":
+			root.get_node("Datos").clasico = true
 		if a == "mundo":
 			root.get_node("Datos").mundo = true
 		if a == "sinfin":
@@ -19,6 +21,25 @@ func _initialize() -> void:
 			root.get_node("Datos").mapa_id = int(a.substr(5))
 		if a.begins_with("jefe="):
 			root.get_node("Datos").set_meta("jefe_prueba", a.substr(5))
+	# 1.1: captura de una cinemática: cine=<id> (seg = segundos que corre antes de la foto; toques = líneas que avanza)
+	var opc: Node = root.get_node("Opciones")
+	opc.v["cinematicas"] = "siempre" if Array(args).any(func(x): return str(x).begins_with("cine=")) else "nunca"
+	for a in args:
+		if a.begins_with("cine="):
+			var cv: Control = load("res://scripts/ui/cinematica.gd").new()
+			cv.datos = root.get_node("Datos").cinematica(a.substr(5))
+			root.add_child(cv)
+			var t0 := Time.get_ticks_msec()
+			while Time.get_ticks_msec() - t0 < seg * 1000.0:
+				await process_frame
+			for b in args:
+				if b.begins_with("toques="):
+					for k in int(b.substr(7)):
+						cv._avanzar(); cv._avanzar()
+						for f in 30: await process_frame
+			root.get_viewport().get_texture().get_image().save_png(salida)
+			quit()
+			return
 	for pant in ["personajes", "grimorio", "chica", "historia"]:
 		if args.has(pant):
 			var mm: Node = load("res://escenas/menu.tscn").instantiate()

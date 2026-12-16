@@ -49,6 +49,31 @@ func _ready() -> void:
 		cerrado.emit()
 		queue_free())
 	v.add_child(volver)
+	# 1.1: las cinemáticas que ya viste se pueden volver a ver
+	var tc := Label.new()
+	tc.text = "Cinemáticas"
+	tc.add_theme_font_size_override("font_size", 26)
+	tc.add_theme_color_override("font_color", Color(0.95, 0.8, 1.0))
+	_lista.add_child(tc)
+	for cd in Datos.cinematicas:
+		var vista := Datos.cine_visto(str(cd.id)) or Datos.opciones_libre()
+		var bc := Button.new()
+		bc.custom_minimum_size = Vector2(0, 58)
+		bc.add_theme_font_size_override("font_size", 20)
+		bc.text = ("» " + str(cd.titulo)) if vista else "??? (aún no la has visto)"
+		bc.disabled = not vista
+		var datos_c: Dictionary = cd
+		bc.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			var cv: Control = load("res://scripts/ui/cinematica.gd").new()
+			cv.datos = datos_c
+			add_child(cv))
+		_lista.add_child(bc)
+	var td := Label.new()
+	td.text = "Diálogos por capítulo"
+	td.add_theme_font_size_override("font_size", 26)
+	td.add_theme_color_override("font_color", Color(0.95, 0.8, 1.0))
+	_lista.add_child(td)
 	for c in Datos.historia:
 		var piso := int(c.piso)
 		var abierto := Datos.opciones_libre() or (Datos.progreso.jugados as Array).has(piso) or (Datos.progreso.jugados as Array).has(float(piso)) or piso == 1

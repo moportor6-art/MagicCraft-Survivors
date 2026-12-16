@@ -9,6 +9,8 @@ func _initialize() -> void:
 		seg = float(args[0])
 	await process_frame
 	for a in args:
+		if a == "clasico":
+			root.get_node("Datos").clasico = true
 		if a == "mundo":
 			root.get_node("Datos").mundo = true
 		if a == "sinfin":
