@@ -9,6 +9,18 @@ var _bt_descargar: Button
 var _bt_completo: Button
 var _bt_reiniciar: Button
 var _barra: ProgressBar
+var _panel: PanelContainer
+
+## 2.1.2: la ventana cabe siempre en la pantalla (antes los textos largos la estiraban hacia la derecha en vertical).
+## En vertical usa casi toda la altura.
+func _ajustar() -> void:
+	if not is_instance_valid(_panel):
+		return
+	var vp := get_viewport().get_visible_rect().size
+	var ancho := minf(760.0, vp.x - 24.0)
+	var alto := minf(maxf(600.0, vp.y * 0.85), vp.y - 40.0)
+	_panel.offset_left = -ancho / 2; _panel.offset_right = ancho / 2
+	_panel.offset_top = -alto / 2; _panel.offset_bottom = alto / 2
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -17,15 +29,15 @@ func _ready() -> void:
 	fondo.color = Color(0.03, 0.02, 0.06, 0.78)
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
-	var vp := get_viewport().get_visible_rect().size
-	var ancho := minf(760.0, vp.x - 30.0)
-	var alto := minf(600.0, vp.y - 40.0)
 	var panel := PanelContainer.new()
 	var st := Datos.caja("UIMenueConfirmBG", 40, 24)
 	panel.add_theme_stylebox_override("panel", st)
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.offset_left = -ancho / 2; panel.offset_right = ancho / 2; panel.offset_top = -alto / 2; panel.offset_bottom = alto / 2
+	panel.clip_contents = true
 	add_child(panel)
+	_panel = panel
+	_ajustar()
+	get_viewport().size_changed.connect(_ajustar)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
@@ -40,6 +52,7 @@ func _ready() -> void:
 	var tabs := TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.add_theme_font_size_override("font_size", 22)
+	tabs.clip_tabs = true
 	v.add_child(tabs)
 	tabs.add_child(_pestana_graficos())
 	tabs.add_child(_pestana_sonido())
@@ -62,18 +75,40 @@ func _boton(s: String, f: Callable) -> Button:
 	b.text = s
 	b.custom_minimum_size = Vector2(0, 58)
 	b.add_theme_font_size_override("font_size", 22)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
 		f.call())
 	return b
 
-func _check(s: String, clave: String) -> CheckButton:
+## Texto que baja de línea a la izquierda e interruptor a la derecha (un CheckButton con texto no se parte
+## y estiraba la ventana fuera de la pantalla). Tocar el texto también cambia el interruptor.
+func _check(s: String, clave: String) -> Control:
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	var l := _texto(s, 22)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.custom_minimum_size = Vector2(120, 0)
+	l.mouse_filter = Control.MOUSE_FILTER_STOP
+	fila.add_child(l)
 	var c := CheckButton.new()
-	c.text = s
 	c.button_pressed = bool(Opciones.v.get(clave, false))
-	c.add_theme_font_size_override("font_size", 22)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	c.toggled.connect(func(x): Opciones.poner(clave, x))
-	return c
+	fila.add_child(c)
+	l.gui_input.connect(func(ev: InputEvent):
+		if (ev is InputEventMouseButton or ev is InputEventScreenTouch) and not ev.pressed:
+			c.button_pressed = not c.button_pressed)
+	return fila
+
+## Desplegable que no se estira con la opción más larga.
+func _lista() -> OptionButton:
+	var o := OptionButton.new()
+	o.add_theme_font_size_override("font_size", 22)
+	o.custom_minimum_size = Vector2(0, 54)
+	o.fit_to_longest_item = false
+	o.clip_text = true
+	return o
 
 func _caja(nombre: String) -> VBoxContainer:
 	var sc := ScrollContainer.new()
@@ -88,9 +123,7 @@ func _caja(nombre: String) -> VBoxContainer:
 func _pestana_graficos() -> Control:
 	var c := _caja("Gráficos")
 	c.add_child(_texto("Límite de FPS"))
-	var fps := OptionButton.new()
-	fps.add_theme_font_size_override("font_size", 22)
-	fps.custom_minimum_size = Vector2(0, 54)
+	var fps := _lista()
 	var valores := [0, 144, 120, 90, 60, 30]
 	for x in valores:
 		fps.add_item("Sin tope" if x == 0 else "%d FPS" % x)
@@ -108,9 +141,7 @@ func _pestana_graficos() -> Control:
 	# 2.1.1
 	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas... como en el original)", "reliquias_visibles"))
 	c.add_child(_texto("Marca del enemigo al que apuntan las varitas"))
-	var marca := OptionButton.new()
-	marca.add_theme_font_size_override("font_size", 22)
-	marca.custom_minimum_size = Vector2(0, 54)
+	var marca := _lista()
 	var marcas := ["auto", "mira", "cara", "nada"]
 	for x in ["Automática (mira en el móvil, nada en PC)", "Mira", "Carita del puntero (Aspectos)", "Ninguna"]:
 		marca.add_item(x)
@@ -118,9 +149,7 @@ func _pestana_graficos() -> Control:
 	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
 	c.add_child(marca)
 	c.add_child(_texto("Tamaño de los hechizos en pantalla"))
-	var tam := OptionButton.new()
-	tam.add_theme_font_size_override("font_size", 22)
-	tam.custom_minimum_size = Vector2(0, 54)
+	var tam := _lista()
 	var tams := [0.0, 1.0, 1.25, 1.5, 1.8, 2.2]
 	for x in ["Automático (más grandes en el móvil)", "Original (x1)", "x1,25", "x1,5", "x1,8", "x2,2"]:
 		tam.add_item(x)
@@ -128,9 +157,7 @@ func _pestana_graficos() -> Control:
 	tam.item_selected.connect(func(i): Opciones.poner("tam_hechizos", tams[i]))
 	c.add_child(tam)
 	c.add_child(_texto("Cinemáticas de la historia (se pueden saltar con el botón Saltar o con B)"))
-	var cine := OptionButton.new()
-	cine.add_theme_font_size_override("font_size", 22)
-	cine.custom_minimum_size = Vector2(0, 54)
+	var cine := _lista()
 	var modos_cine := ["primera", "siempre", "nunca"]
 	for x in ["Solo la primera vez", "Siempre", "Nunca"]:
 		cine.add_item(x)
@@ -138,9 +165,7 @@ func _pestana_graficos() -> Control:
 	cine.item_selected.connect(func(i): Opciones.poner("cinematicas", modos_cine[i]))
 	c.add_child(cine)
 	c.add_child(_texto("Temporada (cofres, menú, pantalla de derrota y aspectos gratis de temporada)"))
-	var temp := OptionButton.new()
-	temp.add_theme_font_size_override("font_size", 22)
-	temp.custom_minimum_size = Vector2(0, 54)
+	var temp := _lista()
 	var temps := ["auto", "normal", "halloween", "navidad", "primavera", "verano"]
 	for x in ["Según la fecha", "Normal", "Halloween", "Navidad", "Año Nuevo lunar / primavera", "Verano"]:
 		temp.add_item(x)
@@ -149,9 +174,7 @@ func _pestana_graficos() -> Control:
 	c.add_child(temp)
 	c.add_child(_check("Mostrar FPS y contadores", "mostrar_fps"))
 	c.add_child(_texto("Máximo de proyectiles en pantalla"))
-	var tope := OptionButton.new()
-	tope.add_theme_font_size_override("font_size", 22)
-	tope.custom_minimum_size = Vector2(0, 54)
+	var tope := _lista()
 	var topes := [300, 600, 1000, 2000] + ([4000] if Opciones.es_pc() else [])
 	for x in topes:
 		tope.add_item("%d" % x)
@@ -164,9 +187,7 @@ func _pestana_graficos() -> Control:
 func _pestana_pc() -> Control:
 	var c := _caja("PC")
 	c.add_child(_texto("Pantalla"))
-	var pm := OptionButton.new()
-	pm.add_theme_font_size_override("font_size", 22)
-	pm.custom_minimum_size = Vector2(0, 54)
+	var pm := _lista()
 	var modos := ["ventana", "completa", "sin_bordes"]
 	for x in ["En ventana", "Pantalla completa", "Ventana sin bordes"]:
 		pm.add_item(x)
@@ -174,9 +195,7 @@ func _pestana_pc() -> Control:
 	pm.item_selected.connect(func(i): Opciones.poner("pantalla", modos[i]))
 	c.add_child(pm)
 	c.add_child(_texto("Resolución de la ventana"))
-	var rs := OptionButton.new()
-	rs.add_theme_font_size_override("font_size", 22)
-	rs.custom_minimum_size = Vector2(0, 54)
+	var rs := _lista()
 	for x in Opciones.RESOLUCIONES:
 		rs.add_item(x)
 	rs.selected = maxi(0, Opciones.RESOLUCIONES.find(str(Opciones.v.get("resolucion", "1600x900"))))

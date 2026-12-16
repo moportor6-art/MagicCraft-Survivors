@@ -1,6 +1,6 @@
 # Cambios
 
-## 2.1.2 — HUD por piezas sueltas
+## 2.1.2 — HUD por piezas sueltas y Opciones que caben en el móvil
 
 - **El editor de HUD ya separa cada valor**: antes "Vida y nivel" movía juntos el nivel, la barra de vida, las reliquias y los FPS, y "Bajas y monedas" movía juntas las bajas, las monedas y las llaves. Ahora cada uno es un recuadro propio: **Nivel, Vida, Reliquias, FPS, Bajas, Monedas y Llaves**, cada uno con su posición y su tamaño.
 - **Las reliquias ya no se montan sobre las bajas y las monedas**: van en filas (10 por fila en horizontal, 8 en vertical) que bajan al llenarse.
@@ -8,6 +8,8 @@
 - Los HUD ya guardados conservan todo lo demás; solo la vida y las bajas vuelven a su sitio por defecto, porque cambió lo que contienen.
 - Las Llaves y los FPS se ven en el editor aunque no tengas llaves o tengas los FPS apagados, para poder colocarlos.
 - Nueva prueba automática: ninguna pieza del HUD se pisa con otra con 25 reliquias, y mover una no mueve las demás.
+- **La ventana de Opciones ya cabe en el móvil**: los textos largos de los interruptores y de los desplegables la estiraban fuera de la pantalla. Ahora los textos bajan de línea con el interruptor a la derecha (tocar el texto también lo cambia), los desplegables no se estiran y la ventana se ajusta al girar el teléfono. En vertical usa casi toda la altura.
+- Nueva prueba automática: la ventana de Opciones cabe en vertical, horizontal y PC en todas las pestañas.
 
 ## 2.1.1 — Arreglos de visibilidad (auditoría)
 
