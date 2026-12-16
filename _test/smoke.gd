@@ -9,6 +9,8 @@ func _initialize() -> void:
 		seg = float(args[0])
 	await process_frame
 	for a in args:
+		if a == "sinfin":
+			root.get_node("Datos").sin_fin = true
 		if a.begins_with("modo="):
 			root.get_node("Datos").modo = a.substr(5)
 		if a.begins_with("pj="):
@@ -103,7 +105,7 @@ func _initialize() -> void:
 				for s in v.ranuras:
 					ns.append(root.get_node("Datos").hechizos[s].nombre.left(10) + str(root.get_node("Datos").hechizos[s].level) if s != 0 else "_")
 				desc += "[%s] " % ", ".join(ns)
-			print("min %d nv %d vida %d/%d enemigos %d proy %d bajas %d reliquias %d ev %d jefes %s  %s" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.proyectiles.size(), p.bajas, p.reliquias.size(), p.eventos.size(), str(p.enemigos.filter(func(x): return x.es_jefe).map(func(x): return "%s f%d %d/%d" % [x.clave, x.fase, x.vida, x.vida_max])), desc])
+			print(("ola %d exp %d/%d mp %d bot %d pausa %s tienda %s " % [p.sf.oleada, p.exp, p.exp_siguiente, p.mejoras_pendientes, p.botin.size(), p.en_pausa, p.tienda_abierta] if p.sf else "") + "min %d nv %d vida %d/%d enemigos %d proy %d bajas %d reliquias %d ev %d jefes %s  %s" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.proyectiles.size(), p.bajas, p.reliquias.size(), p.eventos.size(), str(p.enemigos.filter(func(x): return x.es_jefe).map(func(x): return "%s f%d %d/%d" % [x.clave, x.fase, x.vida, x.vida_max])), desc])
 		if Time.get_ticks_msec() % 1 == 0:
 			await process_frame if int(p.tiempo * 30) % 300 == 0 else null
 	print("FIN tiempo %.0f s, terminada %s, muerto %s, nivel %d, bajas %d, max enemigos %d, max proyectiles %d, daño %d, real %.1f s" % [p.tiempo, p.terminada, p.jugador.muerto, p.nivel, p.bajas, max_e, max_p, p.dano_total, (Time.get_ticks_msec() - t0) / 1000.0])

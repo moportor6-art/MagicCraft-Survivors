@@ -187,9 +187,41 @@ func _ready() -> void:
 	ir.add_theme_font_size_override("font_size", 32)
 	ir.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
+		Datos.sin_fin = false
 		Datos.guardar_progreso()
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	hb.add_child(ir)
+	# 0.19: modo Sin Fin (se desbloquea al superar el piso 3)
+	var sfb := Button.new()
+	sfb.custom_minimum_size = Vector2(230, 76)
+	sfb.add_theme_font_size_override("font_size", 22)
+	var rec: Dictionary = Datos.progreso.get("sin_fin", {})
+	if Datos.sin_fin_desbloqueado():
+		sfb.text = "Sin Fin" + ("\nrécord: oleada %d" % int(rec.record) if int(rec.get("record", 0)) > 0 else "")
+		sfb.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			Datos.sin_fin = true
+			Datos.guardar_progreso()
+			get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+	else:
+		sfb.text = "Sin Fin\n(supera el piso 3)"
+		sfb.disabled = true
+	hb.add_child(sfb)
+	var rkb := Button.new()
+	rkb.text = "Ranking"
+	rkb.custom_minimum_size = Vector2(150, 76)
+	rkb.add_theme_font_size_override("font_size", 22)
+	rkb.disabled = (rec.get("ranking", []) as Array).is_empty()
+	rkb.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		var lineas: Array = ["Ranking local de Sin Fin"]
+		var i := 1
+		for x in rec.get("ranking", []):
+			var pj: Dictionary = Datos.personaje(int(x.get("pj", 1)))
+			lineas.append("%d. Oleada %d · %02d:%02d · %s · Nv.%d · %s" % [i, int(x.oleada), int(x.tiempo) / 60, int(x.tiempo) % 60, str(pj.get("nombre", "")), int(x.get("nivel", 1)), str(x.get("fecha", ""))])
+			i += 1
+		_info.text = "\n".join(lineas))
+	hb.add_child(rkb)
 	ir.call_deferred("grab_focus")
 	_refrescar()
 

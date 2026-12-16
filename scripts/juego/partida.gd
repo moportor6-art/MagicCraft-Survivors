@@ -111,7 +111,8 @@ var reciclajes := 0
 var _reabrir: Array = []      # Gafas de erudito / Segundo cerebro: elegir otra de las mismas opciones
 var trampas: Array = []
 var _trampa_t := 12.0
-var en_telarana := false   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
+var en_telarana := false
+var sf: Node = null   # 0.19: modo Sin Fin   # 0.16: cartas fijadas (Bloqueo de hechizos de Nimiao)
 # 0.14: maldiciones (id -> acumulaciones)
 var maldiciones: Dictionary = {}
 var _rigidez_t := -3.0
@@ -131,9 +132,43 @@ func _ready() -> void:
 	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
-	mapa = Datos.mapa()
+	Datos.preparar_sin_fin(Datos.sin_fin)
+	if Datos.sin_fin and Datos.partida_a_cargar.is_empty():
+		Datos.mapa_id = 1
+	mapa = _mapa_actual()
 	var tema := str(mapa.get("tema", "bosque"))
 	_suelo = Sprite2D.new()
+	_poner_tema(tema)
+	_capa_suelo.add_child(_suelo)
+	if Datos.sin_fin:
+		sf = preload("res://scripts/juego/sin_fin.gd").new()
+		sf.partida = self
+		add_child(sf)
+	_ready_resto()
+
+func _mapa_actual() -> Dictionary:
+	var m: Dictionary = Datos.mapa().duplicate()
+	if Datos.sin_fin:
+		m["nombre"] = "Sin Fin"
+		m["jefes"] = []
+	return m
+
+## 0.19: en Sin Fin el bioma cambia cada 5 oleadas.
+func cambiar_tema() -> void:
+	mapa = _mapa_actual()
+	_poner_tema(str(mapa.get("tema", "bosque")))
+	for k in _deco_chunks.keys():
+		(_deco_chunks[k] as Node2D).queue_free()
+	_deco_chunks.clear()
+	for t in trampas:
+		if is_instance_valid(t):
+			t.queue_free()
+	trampas.clear()
+	Sonido.musica(musica_mapa())
+	Sonido.ambiente(str(mapa.get("ambiente", "")))
+	hud.aviso(str(Datos.mapa().get("nombre", "")))
+
+func _poner_tema(tema: String) -> void:
 	if tema == "bosque":
 		_suelo.texture = Datos.tex("res://assets/mapa/suelo0.png")
 		_deco_lista = DECO
@@ -147,7 +182,8 @@ func _ready() -> void:
 	_suelo.region_enabled = true
 	_suelo.region_rect = Rect2(0, 0, 4096, 4096)
 	_suelo.modulate = TINTE_TEMA.get(tema, Color(0.82, 0.86, 0.8))
-	_capa_suelo.add_child(_suelo)
+
+func _ready_resto() -> void:
 	jugador = Jugador.new()
 	_capa_mundo.add_child(jugador)
 	jugador.murio.connect(_derrota)
@@ -173,7 +209,7 @@ func _ready() -> void:
 	if not Datos.varitas.has(vid):
 		vid = int(Datos.b("varita", "varita_inicial", 1))
 	varitas.append(Varita.new(vid))
-	if not Datos.progreso.jugados.has(int(mapa.get("id", 1))):
+	if not Datos.sin_fin and not Datos.progreso.jugados.has(int(mapa.get("id", 1))):
 		Datos.progreso.jugados.append(int(mapa.get("id", 1)))
 	Datos.sumar_stat("partidas_empezadas", 1)
 	exp_siguiente = float(Datos.b("experiencia", "base", 6))
@@ -193,11 +229,13 @@ func _ready() -> void:
 		ganar_maldicion()
 	if Datos.partida_a_cargar.is_empty():
 		cofres_pendientes += Datos.lab("llavero")
-		if Datos.lab_atajo(int(mapa.get("id", 1))):
+		if not Datos.sin_fin and Datos.lab_atajo(int(mapa.get("id", 1))):
 			mejoras_pendientes += 2
 	if not Datos.partida_a_cargar.is_empty():
 		cargar_estado(Datos.partida_a_cargar)
 		Datos.partida_a_cargar = {}
+		if sf:
+			cambiar_tema()
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
 	Sonido.musica(musica_mapa())
@@ -261,7 +299,7 @@ func _process(delta: float) -> void:
 	_reliquias_vivas(delta)
 	if maldicion_t > 0.0:
 		maldicion_t -= delta
-	if tiempo >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
+	if sf == null and tiempo >= duracion and _jefe_final == null and _jefes_hechos.size() >= 3:
 		_victoria()
 	if mejoras_pendientes > 0 or cofres_pendientes > 0:
 		_abrir_mejora()
@@ -382,6 +420,9 @@ func minuto() -> float:
 	return tiempo / 60.0
 
 func _spawns(delta: float) -> void:
+	if sf:
+		sf.actualizar(delta)
+		return
 	var tope := int(Datos.b("combate", "tope_enemigos", 260))
 	var ol: Dictionary = {}
 	var lista_ol: Variant = mapa.get("oleadas")
@@ -838,6 +879,8 @@ func bala_enemiga(desde: Vector2, dir: Vector2, vel_m: float) -> void:
 
 ## Barrera arcana: la varita gasta maná para bloquear daño y luego devuelve el golpe.
 func _barrera(dano: float) -> float:
+	if sf:
+		dano *= sf.dano_etapa()
 	for v in varitas:
 		if v.pasivos.has("barrera") and v.mp > 1.0:
 			var coste := float(v.pasivos.barrera) / 10.0
@@ -899,6 +942,12 @@ func _soltar(tipo: String, pos: Vector2, valor: float) -> void:
 			cerca.valor = float(cerca.valor) + valor
 			cerca.n.modulate = Color(1.0, 0.6, 1.0)
 			return
+	if botin.size() > 400 and tipo != "exp" and tipo != "cofre" and tipo != "pocion":
+		# 0.19: tope de botín suelto (monedas y corazones) para que el móvil no se arrastre
+		for x in botin:
+			if x.tipo == tipo:
+				x.valor = float(x.valor) + valor
+				return
 	var s := Sprite2D.new()
 	match tipo:
 		"exp":
@@ -1680,6 +1729,8 @@ func _trampas(delta: float) -> void:
 func maldicion_al_azar() -> int:
 	var l: Array = []
 	for id in Datos.maldiciones:
+		if Datos.sin_fin and not bool(Datos.maldiciones[id].get("sin_fin", true)):
+			continue
 		if int(maldiciones.get(id, 0)) < int(Datos.maldiciones[id].max):
 			l.append(id)
 	return int(l[randi() % l.size()]) if not l.is_empty() else 0
@@ -1814,7 +1865,8 @@ func guardar_estado() -> bool:
 		"bolsa": Array(bolsa), "reliquias": rel_g, "pociones": Array(pociones), "bendiciones": bendiciones, "vida_permanente": vida_permanente,
 		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "reciclajes": reciclajes, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
-		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))}}
+		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))},
+		"sin_fin": sf.estado() if sf else {}}
 	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
 	if f == null:
 		return false
@@ -1859,6 +1911,8 @@ func cargar_estado(d: Dictionary) -> void:
 	cofres_pendientes = int(d.get("cofres", 0))
 	for k in d.get("meta", {}):
 		set_meta(k, d.meta[k])
+	if sf and d.get("sin_fin") is Dictionary:
+		sf.cargar(d.sin_fin)
 	_recalcular_reliquias()
 	jugador.vida = minf(float(d.vida), jugador.vida_max)
 	jugador.escudo = float(d.get("escudo", 0.0))
@@ -1871,6 +1925,8 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 		return resumen_meta
 	_cerrada = true
 	var n_des := Datos.desafios.values().count(true) + (2 if Datos.modo == "dificil" else (4 if Datos.modo == "pesadilla" else 0))
+	if sf:
+		return _cerrar_sin_fin()
 	var dia := int(round((tiempo / 60.0 * 1.5 + bajas / 150.0 + jefes_muertos * 8.0 + (25.0 if victoria else 0.0)) * Datos.dif("premio") * (0.6 + 0.4 * float(mapa.get("id", 1)) / 2.0) * (1.0 + 0.25 * n_des)))
 	if FileAccess.file_exists(Datos.ruta_partida()):
 		DirAccess.remove_absolute(Datos.ruta_partida())
@@ -1900,6 +1956,39 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 		nuevos.push_front("+%d núcleos del caos (para Nimiao)" % nuc)
 	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
 	return resumen_meta
+
+## 0.19: fin de una partida de Sin Fin: récord, ranking local (10 mejores), diamantes y núcleos.
+func _cerrar_sin_fin() -> Dictionary:
+	var hecha: int = int(sf.oleada) - 1
+	if FileAccess.file_exists(Datos.ruta_partida()):
+		DirAccess.remove_absolute(Datos.ruta_partida())
+	var dia := int(round((hecha * 3.0 + bajas / 200.0 + jefes_muertos * 8.0) * (1.0 + 0.25 * Datos.desafios.values().count(true))))
+	Datos.progreso.diamantes = int(Datos.progreso.diamantes) + dia
+	Datos.progreso.nucleos = int(Datos.progreso.get("nucleos", 0)) + jefes_muertos
+	Datos.sumar_stat("partidas", 1)
+	Datos.sumar_stat("bajas_total", bajas)
+	Datos.sumar_stat("jefes_total", jefes_muertos)
+	Datos.max_stat("bajas_partida", bajas)
+	Datos.max_stat("nivel_partida", nivel)
+	Datos.max_stat("sin_fin", hecha)
+	for c in _vistos:
+		for id in _vistos[c]:
+			Datos.ver(c, id)
+	var nuevos: Array = Datos.registrar_sin_fin(hecha, tiempo, bajas, nivel)
+	nuevos.append_array(Datos.revisar_desbloqueos())
+	if jefes_muertos > 0:
+		nuevos.push_front("+%d núcleos del caos (para Nimiao)" % jefes_muertos)
+	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
+	return resumen_meta
+
+var _ev_tienda_sf: Node = null
+func abrir_tienda_sin_fin() -> void:
+	# un surtido nuevo en cada visita del mercader
+	if _ev_tienda_sf and is_instance_valid(_ev_tienda_sf):
+		_ev_tienda_sf.queue_free()
+	_ev_tienda_sf = Node.new()
+	add_child(_ev_tienda_sf)
+	abrir_tienda(_ev_tienda_sf)
 
 func _reliquias_personaje(delta: float) -> void:
 	Datos.max_stat("varitas", varitas.size())
@@ -1977,12 +2066,12 @@ func ganar_reliquia(id: int) -> void:
 func mejorar_reliquia_al_azar() -> void:
 	var l: Array = []
 	for r in reliquias:
-		if int(reliquias[r]) < int(Datos.reliquias[r].max) and str(Datos.reliquias[r].efecto) != "tesoro" and not bool(Datos.reliquias[r].get("personaje", false)):
+		if int(reliquias[r]) < int(Datos.reliquias[r].max) and str(Datos.reliquias[r].efecto) != "tesoro" and not bool(Datos.reliquias[r].get("personaje", false)) and not Datos.reliquia_bloqueada(int(r)):
 			l.append(r)
 	if l.is_empty():
 		var comunes: Array = []
 		for r in Datos.reliquias:
-			if int(Datos.reliquias[r].rareza) == 1 and not reliquias.has(r):
+			if int(Datos.reliquias[r].rareza) == 1 and not reliquias.has(r) and not Datos.reliquia_bloqueada(int(r)):
 				comunes.append(r)
 		if comunes.is_empty():
 			return
@@ -2220,7 +2309,7 @@ func _efecto_pocion(id: int) -> void:
 			if not lr.is_empty():
 				var vieja: int = lr[randi() % lr.size()]
 				var rz := int(Datos.reliquias[vieja].rareza)
-				var otras: Array = Datos.reliquias.keys().filter(func(r): return int(Datos.reliquias[r].rareza) == rz and not reliquias.has(r) and not bool(Datos.reliquias[r].get("personaje", false)) and not bool(Datos.reliquias[r].get("arpon", false)))
+				var otras: Array = Datos.reliquias.keys().filter(func(r): return int(Datos.reliquias[r].rareza) == rz and not reliquias.has(r) and not bool(Datos.reliquias[r].get("personaje", false)) and not bool(Datos.reliquias[r].get("arpon", false)) and not Datos.reliquia_bloqueada(int(r)))
 				if not otras.is_empty():
 					var nueva: int = otras[randi() % otras.size()]
 					reliquias.erase(vieja)

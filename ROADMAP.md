@@ -38,7 +38,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | **0.16** | **NPC e historia**: los 9 NPC con retrato, la chica que se activa con hechizos (`ActivateGirlConfig`, 19 etapas), los diálogos de `HardDialogueConfig` y los compañeros | ✅ |
 | **0.17** | **Laboratorio y conjuntos**: el árbol de 26 investigaciones (`ResearchConfig`), los 12 conjuntos de varita + reliquia (`SetConfig`) y los 5 bonos de grupo de reliquias (`RelicGroupConfig`) | ✅ |
 | **0.18** | **Todo el contenido restante**: las varitas especiales que faltan, reliquias de personaje y puntas de arpón, los hechizos que falten y los objetos especiales del mapa (`SpecialObjConfig`: fuentes, trampas, estatuas…) | ✅ |
-| **0.19** | **Modo Sin Fin original**: las 32 oleadas de `EndlessWaveConfig` y sus unidades (`EndlessUnitConfig`) como modo aparte, con sus maldiciones, reliquias de reemplazo (`EndlessReplaceID`) y récords | ⬜ |
+| **0.19** | **Modo Sin Fin original**: las 32 oleadas de `EndlessWaveConfig` y sus unidades (`EndlessUnitConfig`) como modo aparte, con sus maldiciones, reliquias de reemplazo (`EndlessReplaceID`) y récords | ✅ |
 | **1.0** | **Todos los pisos, jefe final y versión estable**: el mundo completo jugable en orden, el jefe final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
 | 1.1 | **Modo clásico**: el original por salas (entrar a una sala, limpiarla, elegir recompensa) dentro del mismo juego, con las varitas y hechizos del survivor | ⬜ |
 | 1.2 | **Contenido extra del cliente**: las colaboraciones y aspectos que trae el juego (Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2), con sus aspectos de reliquias, animaciones y jefe de Dave | ⬜ |

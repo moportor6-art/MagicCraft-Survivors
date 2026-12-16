@@ -117,7 +117,31 @@
   "icono": "6",
   "nombre": "Mirada sanguinaria",
   "desc": "Si tus PS no están al máximo, al derrotar a un enemigo hay una probabilidad del int1% de restaurar int2 PS.",
-  "precio": 15
+  "precio": 15,
+  "sin_fin": {
+   "int1": [
+    5,
+    5
+   ],
+   "int2": [
+    1,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 5,
+   "desc": "Si tus PS no están al máximo, al derrotar a un enemigo hay una probabilidad del int1% de restaurar int2 PS."
+  }
  },
  {
   "id": 7,
@@ -177,7 +201,31 @@
   "icono": "14",
   "nombre": "Guantes de buscador",
   "desc": "Al derrotar a un enemigo, hay una probabilidad del int1% de que suelte monedas.",
-  "precio": 15
+  "precio": 15,
+  "sin_fin": {
+   "int1": [
+    6,
+    3
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "Al matar a un enemigo, hay un int1% de probabilidad de que suelte monedas. \nAl terminar el nivel, las monedas flotan hacia el jugador."
+  }
  },
  {
   "id": 22,
@@ -267,7 +315,31 @@
   "icono": "29",
   "nombre": "Botas de Merlín",
   "desc": "Restaura int1 de PM cada vez que muere un enemigo",
-  "precio": 10
+  "precio": 10,
+  "sin_fin": {
+   "int1": [
+    2,
+    1
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 5,
+   "desc": "Restaura int1 de PM cada vez que muere un enemigo"
+  }
  },
  {
   "id": 34,
@@ -417,7 +489,31 @@
   "icono": "47",
   "nombre": "Corazón de brasas",
   "desc": "Los enemigos en un radio de float1&range metros reciben PowFloat2&DMG de daño por segundo.",
-  "precio": 12
+  "precio": 12,
+  "sin_fin": {
+   "int1": [
+    0,
+    0
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    4,
+    0.5
+   ],
+   "float2": [
+    16,
+    2
+   ],
+   "max": 10,
+   "desc": "Los enemigos en un radio de float1&range m reciben PowFloat2&DMG de daño por segundo y no pueden recuperar salud."
+  }
  },
  {
   "id": 48,
@@ -717,7 +813,31 @@
   "icono": "8",
   "nombre": "Armadura ósea espiritual",
   "desc": "Al morir un enemigo, hay una probabilidad del int1% de ganar 1 punto de escudo (máx. 10).",
-  "precio": 13
+  "precio": 13,
+  "sin_fin": {
+   "int1": [
+    5,
+    3
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 5,
+   "desc": "Al morir un enemigo, hay una probabilidad del int1% de generar un escudo que orbita a tu alrededor."
+  }
  },
  {
   "id": 9,
@@ -867,7 +987,31 @@
   "icono": "16",
   "nombre": "Hombreras óseas espirituales",
   "desc": "Ganas int1 puntos de escudo.\nGanas int3 punto(s) de escudo por cada int2 enemigos derrotados.",
-  "precio": 99
+  "precio": 99,
+  "sin_fin": {
+   "int1": [
+    20,
+    0
+   ],
+   "int2": [
+    9,
+    0
+   ],
+   "int3": [
+    1,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 1,
+   "desc": "Ganas int1 puntos de escudo.\nGanas int3 punto(s) de escudo por cada int2 enemigos derrotados."
+  }
  },
  {
   "id": 17,
@@ -1047,7 +1191,31 @@
   "icono": "24",
   "nombre": "Pendientes de la fortuna",
   "desc": "Opciones al elegir mejoras +int1.",
-  "precio": 16
+  "precio": 16,
+  "sin_fin": {
+   "int1": [
+    1,
+    1
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 2,
+   "desc": "La tienda vende int1 reliquias adicionales"
+  }
  },
  {
   "id": 25,
@@ -1287,7 +1455,31 @@
   "icono": "36",
   "nombre": "Corona ósea espiritual",
   "desc": "Ganas int2 de escudo temporal al derrotar int1 enemigos.",
-  "precio": 12
+  "precio": 12,
+  "sin_fin": {
+   "int1": [
+    10,
+    -2
+   ],
+   "int2": [
+    1,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 2,
+   "desc": "Ganas int2 de escudo temporal al derrotar int1 enemigos."
+  }
  },
  {
   "id": 38,
@@ -1317,7 +1509,31 @@
   "icono": "38",
   "nombre": "Dado de seis caras",
   "desc": "Cada vez que eliges una mejora, puedes renovar las opciones int1 veces.",
-  "precio": 17
+  "precio": 17,
+  "sin_fin": {
+   "int1": [
+    1,
+    1
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 5,
+   "desc": "Obtener int1 oportunidad de actualización gratis de tienda"
+  }
  },
  {
   "id": 40,
@@ -1617,7 +1833,31 @@
   "icono": "66",
   "nombre": "Marca oscura",
   "desc": "Un objeto aleatorio de la tienda del mercader es gratis.",
-  "precio": 21
+  "precio": 21,
+  "sin_fin": {
+   "int1": [
+    1,
+    1
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 1,
+   "desc": "Un artículo aleatorio del inventario inicial de la tienda es gratis."
+  }
  },
  {
   "id": 68,
@@ -1647,7 +1887,8 @@
   "icono": "68",
   "nombre": "Cofre infinito",
   "desc": "Cuando abras un cofre, habrá una probabilidad del int1% de generar otro.",
-  "precio": 22
+  "precio": 22,
+  "excluida_sin_fin": true
  },
  {
   "id": 71,
@@ -1797,7 +2038,31 @@
   "icono": "79",
   "nombre": "Bolsa de objetos de valor",
   "desc": "Huecos de pociones int1\nMonedas +int3",
-  "precio": 17
+  "precio": 17,
+  "sin_fin": {
+   "int1": [
+    -1,
+    -1
+   ],
+   "int2": [
+    5,
+    5
+   ],
+   "int3": [
+    100,
+    100
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "Espacios para pociones int1\nMonedas +int3"
+  }
  },
  {
   "id": 81,
@@ -1827,7 +2092,31 @@
   "icono": "81",
   "nombre": "Potenciador tónico",
   "desc": "La curación de los altares +int1%.",
-  "precio": 21
+  "precio": 21,
+  "sin_fin": {
+   "int1": [
+    30,
+    20
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "Las recompensas de vida máxima aumentan un int1%"
+  }
  },
  {
   "id": 82,
@@ -1857,7 +2146,31 @@
   "icono": "82",
   "nombre": "Campana de la suerte",
   "desc": "Las monedas de eventos y desafíos +int1%.",
-  "precio": 23
+  "precio": 23,
+  "sin_fin": {
+   "int1": [
+    20,
+    15
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "Recompensas de monedas al terminar cada planta +int1%"
+  }
  },
  {
   "id": 84,
@@ -1917,7 +2230,31 @@
   "icono": "901",
   "nombre": "Oreja de conejo de la suerte",
   "desc": "Opciones al elegir mejoras +int1 (solo hechizos).",
-  "precio": 17
+  "precio": 17,
+  "sin_fin": {
+   "int1": [
+    1,
+    1
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "La tienda vende int1 hechizos adicionales"
+  }
  },
  {
   "id": 902,
@@ -1947,7 +2284,31 @@
   "icono": "902",
   "nombre": "Dado de ocho caras",
   "desc": "Cada vez que eliges una mejora, puedes renovar las opciones int1 veces.",
-  "precio": 33
+  "precio": 33,
+  "sin_fin": {
+   "int1": [
+    2,
+    2
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 3,
+   "desc": "Obtener int1 oportunidad de actualización gratis de tienda"
+  }
  },
  {
   "id": 931,
@@ -2349,7 +2710,8 @@
   "nombre": "Capa del merodeador",
   "desc": "Si no recibes daño en float1 segundos, te vuelves invisible: los enemigos pierden tu rastro hasta que te golpean.",
   "precio": 22,
-  "arpon": false
+  "arpon": false,
+  "excluida_sin_fin": true
  },
  {
   "id": 61,
@@ -2442,7 +2804,31 @@
   "nombre": "Pagaré",
   "desc": "Puedes comprar en el mercader aunque no tengas monedas suficientes, pero recibes una maldición al azar.",
   "precio": 30,
-  "arpon": false
+  "arpon": false,
+  "sin_fin": {
+   "int1": [
+    5,
+    0
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 1,
+   "desc": "Si no tienes suficientes monedas, puedes realizar la compra de todos modos, pero recibes una maldición aleatoria. Hasta int1 veces por piso."
+  }
  },
  {
   "id": 80,
@@ -2473,7 +2859,31 @@
   "nombre": "Segundo cerebro",
   "desc": "Cuando eliges una reliquia, puedes elegir int1 reliquia adicional de las mismas opciones.",
   "precio": 218,
-  "arpon": false
+  "arpon": false,
+  "sin_fin": {
+   "int1": [
+    1,
+    0
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 1,
+   "desc": "Añade a la tienda una reliquia adicional que sigue siendo gratis hasta que se compra por primera vez"
+  }
  },
  {
   "id": 903,
@@ -2504,7 +2914,31 @@
   "nombre": "Gafas de erudito",
   "desc": "Cuando eliges un hechizo, puedes elegir int1 hechizo adicional de las mismas opciones.",
   "precio": 138,
-  "arpon": false
+  "arpon": false,
+  "sin_fin": {
+   "int1": [
+    1,
+    0
+   ],
+   "int2": [
+    0,
+    0
+   ],
+   "int3": [
+    0,
+    0
+   ],
+   "float1": [
+    0,
+    0
+   ],
+   "float2": [
+    0,
+    0
+   ],
+   "max": 1,
+   "desc": "Añade a la tienda un hechizo adicional que sigue siendo gratis hasta que se compra por primera vez"
+  }
  },
  {
   "id": 961,
@@ -2691,5 +3125,67 @@
   "desc": "El arpón hace un 10 % más de daño por cada punta de capacidad (en el original: capacidad de arpón +int1).",
   "precio": 18,
   "arpon": true
+ },
+ {
+  "id": 1001,
+  "efecto": "dano",
+  "max": 50,
+  "rareza": 4,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "1001",
+  "nombre": "Modificación corporal 2",
+  "desc": "En modo infinito, todo el DAÑO +int1%",
+  "precio": 0,
+  "solo_sin_fin": true
+ },
+ {
+  "id": 1002,
+  "efecto": "vida",
+  "max": 50,
+  "rareza": 4,
+  "int1": [
+   5,
+   5
+  ],
+  "int2": [
+   0,
+   0
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   0,
+   0
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "1002",
+  "nombre": "Modificación corporal",
+  "desc": "En modo infinito, PS máximos +int1",
+  "precio": 0,
+  "solo_sin_fin": true
  }
 ]

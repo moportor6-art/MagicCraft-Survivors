@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.19 — Modo Sin Fin
+
+- **Nuevo modo Sin Fin** (se desbloquea al superar el piso 3), con las tablas del original: 32 oleadas de `EndlessWaveConfig` (y sigue después) y las unidades de `EndlessUnitConfig` en 6 grupos (básicos, cuerpo a cuerpo, reforzados, tiradores, tiradores reforzados y apoyo). La lista de enemigos crece oleada a oleada como en el juego.
+- **Jefe cada 5 oleadas** (6, 11, 16…), de 3 grupos según la etapa. Si la pelea se alarga, el jefe se debilita.
+- Al superar a un jefe: eliges **Modificación corporal** (vida máx. o daño, reliquias propias del modo) y llega el mercader.
+- Cada oleada da un cofre y monedas, y las gemas vuelan hacia ti. El **bioma cambia cada 5 oleadas**.
+- La vida de los enemigos sube por oleada y su daño por etapa (x1 a x4), como en el original (la vida algo suavizada).
+- **18 reliquias "(modificada)"**: en Sin Fin usan los valores del original para este modo. Las reliquias y maldiciones que el original quita en Sin Fin tampoco salen aquí.
+- **Récord y ranking local** (las 10 mejores partidas) en la pantalla de mapas. Las partidas de Sin Fin se pueden guardar y continuar.
+- Tope de monedas y corazones sueltos en el suelo, para que el móvil no se arrastre en partidas largas.
+
 ## 0.18 — El contenido que faltaba
 
 - **7 reliquias más del original:** Maleficio (más daño por cada maldición), Merodeador (te vuelves invisible tras un rato sin recibir daño), Observación minuciosa (barras de vida en élites y jefes), Amuleto de protección (puede quitar maldiciones cada minuto), Pagaré (compras sin oro a cambio de una maldición), Segundo cerebro y Gafas de erudito (eliges otra reliquia u otro hechizo de la misma tanda).

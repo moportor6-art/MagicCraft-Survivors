@@ -49,6 +49,8 @@ func _ready() -> void:
 		if dd is Dictionary:
 			var tt := int(dd.get("tiempo", 0))
 			bc.text = "Continuar partida (mapa %d · %02d:%02d · Nv.%d)" % [int(dd.get("mapa", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
+			if dd.get("sin_fin") is Dictionary and not (dd.sin_fin as Dictionary).is_empty():
+				bc.text = "Continuar Sin Fin (oleada %d · %02d:%02d · Nv.%d)" % [int(dd.sin_fin.get("oleada", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
 			bc.custom_minimum_size = Vector2(0, 70)
 			bc.add_theme_font_size_override("font_size", 22)
 			bc.pressed.connect(func():
@@ -58,6 +60,7 @@ func _ready() -> void:
 				Datos.personaje_id = int(dd.personaje)
 				Datos.desafios = dd.get("desafios", {})
 				Datos.modo = str(dd.get("modo", "normal"))
+				Datos.sin_fin = dd.get("sin_fin") is Dictionary and not (dd.sin_fin as Dictionary).is_empty()
 				Datos.partida_a_cargar = dd
 				DirAccess.remove_absolute(Datos.ruta_partida())
 				get_tree().change_scene_to_file("res://escenas/partida.tscn"))

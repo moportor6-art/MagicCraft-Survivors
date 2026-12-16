@@ -7,6 +7,8 @@ func _initialize() -> void:
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
 	await process_frame
 	for a in args:
+		if a == "sinfin":
+			root.get_node("Datos").sin_fin = true
 		if a.begins_with("modo="):
 			root.get_node("Datos").modo = a.substr(5)
 		if a.begins_with("pj="):

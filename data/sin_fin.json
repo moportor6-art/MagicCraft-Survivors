@@ -1,0 +1,671 @@
+{
+ "oleadas": [
+  {
+   "oleada": 1,
+   "enemigos": 40,
+   "duracion": 20,
+   "grupos": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 2,
+   "enemigos": 60,
+   "duracion": 25,
+   "grupos": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 3,
+   "enemigos": 80,
+   "duracion": 30,
+   "grupos": [
+    2,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "oleada": 4,
+   "enemigos": 100,
+   "duracion": 35,
+   "grupos": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "oleada": 5,
+   "enemigos": 120,
+   "duracion": 40,
+   "grupos": [
+    2,
+    0,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "oleada": 6,
+   "enemigos": 135,
+   "duracion": 45,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 7,
+   "enemigos": 150,
+   "duracion": 50,
+   "grupos": [
+    2,
+    0,
+    2,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "oleada": 8,
+   "enemigos": 165,
+   "duracion": 55,
+   "grupos": [
+    2,
+    0,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 9,
+   "enemigos": 180,
+   "duracion": 60,
+   "grupos": [
+    2,
+    0,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 10,
+   "enemigos": 195,
+   "duracion": 60,
+   "grupos": [
+    2,
+    0,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 11,
+   "enemigos": 210,
+   "duracion": 60,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 12,
+   "enemigos": 220,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 13,
+   "enemigos": 230,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 14,
+   "enemigos": 240,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 15,
+   "enemigos": 250,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 16,
+   "enemigos": 260,
+   "duracion": 60,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 17,
+   "enemigos": 270,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 18,
+   "enemigos": 280,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 19,
+   "enemigos": 290,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 20,
+   "enemigos": 300,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 21,
+   "enemigos": 310,
+   "duracion": 60,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 22,
+   "enemigos": 320,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 23,
+   "enemigos": 330,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 24,
+   "enemigos": 340,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 25,
+   "enemigos": 350,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 26,
+   "enemigos": 360,
+   "duracion": 60,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 27,
+   "enemigos": 370,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 28,
+   "enemigos": 380,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 29,
+   "enemigos": 390,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 30,
+   "enemigos": 400,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "oleada": 31,
+   "enemigos": 400,
+   "duracion": 60,
+   "grupos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "oleada": 32,
+   "enemigos": 400,
+   "duracion": 60,
+   "grupos": [
+    1,
+    0,
+    2,
+    2,
+    1,
+    1
+   ]
+  }
+ ],
+ "unidades": [
+  {
+   "id": 130101,
+   "enemigo": "arana",
+   "grupo": 1,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 130201,
+   "enemigo": "gusano",
+   "grupo": 4,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 0.3
+  },
+  {
+   "id": 130301,
+   "enemigo": "u300301",
+   "grupo": 2,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 0.3
+  },
+  {
+   "id": 130302,
+   "enemigo": "u300302",
+   "grupo": 3,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 4,
+   "vida": 0.3
+  },
+  {
+   "id": 130401,
+   "enemigo": "limo_agua",
+   "grupo": 2,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 130402,
+   "enemigo": "limo_moco",
+   "grupo": 3,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 3,
+   "vida": 1.0
+  },
+  {
+   "id": 130501,
+   "enemigo": "bolita",
+   "grupo": 6,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 4,
+   "vida": 1.0
+  },
+  {
+   "id": 130601,
+   "enemigo": "u100601",
+   "grupo": 5,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 4,
+   "vida": 1.0
+  },
+  {
+   "id": 130701,
+   "enemigo": "u300701",
+   "grupo": 1,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 0.3
+  },
+  {
+   "id": 130901,
+   "enemigo": "u300901",
+   "grupo": 4,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 0.3
+  },
+  {
+   "id": 131001,
+   "enemigo": "esfera_morada",
+   "grupo": 2,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 131002,
+   "enemigo": "esfera_amarilla",
+   "grupo": 3,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 4,
+   "vida": 1.0
+  },
+  {
+   "id": 131101,
+   "enemigo": "u301101",
+   "grupo": 4,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 0.3
+  },
+  {
+   "id": 131301,
+   "enemigo": "u101301",
+   "grupo": 6,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 131501,
+   "enemigo": "u101501",
+   "grupo": 6,
+   "prob": 0.1,
+   "etapa": 1,
+   "cantidad": 4,
+   "vida": 1.0
+  },
+  {
+   "id": 131601,
+   "enemigo": "piedra",
+   "grupo": 6,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 132501,
+   "enemigo": "u102501",
+   "grupo": 1,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 132601,
+   "enemigo": "u102601",
+   "grupo": 1,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 132701,
+   "enemigo": "u102701",
+   "grupo": 5,
+   "prob": 0.2,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  },
+  {
+   "id": 132801,
+   "enemigo": "u102801",
+   "grupo": 1,
+   "prob": 1,
+   "etapa": 1,
+   "cantidad": 1,
+   "vida": 1.0
+  }
+ ],
+ "grupos": [
+  "",
+  "Básicos",
+  "Cuerpo a cuerpo",
+  "Élites cuerpo a cuerpo",
+  "Tiradores",
+  "Élites tiradores",
+  "Apoyo"
+ ],
+ "jefes": [
+  [
+   "j_gusano_jardin",
+   "j_huevo",
+   "jefe1",
+   "j_gusano",
+   "j_rafflesia",
+   "j_baddy"
+  ],
+  [
+   "j_jaula",
+   "j_trueno",
+   "j_mago",
+   "j_legion",
+   "j_apostol",
+   "j_baddy"
+  ],
+  [
+   "j_indescriptible",
+   "j_cangrejo",
+   "j_abismo",
+   "j_alas",
+   "j_buzo",
+   "j_devorador"
+  ]
+ ],
+ "dano_etapa": [
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  4.0
+ ],
+ "vida_oleada": [
+  1.2,
+  1.21,
+  1.22,
+  1.23,
+  1.24,
+  1.25,
+  1.26,
+  1.27,
+  1.28,
+  1.29,
+  1.3,
+  1.3
+ ],
+ "temas": [
+  "bosque",
+  "cripta",
+  "ruinas",
+  "templo",
+  "abismo",
+  "bosque_rojo",
+  "cripta_honda",
+  "ruinas_cristal",
+  "templo_azul",
+  "abismo_hondo"
+ ]
+}

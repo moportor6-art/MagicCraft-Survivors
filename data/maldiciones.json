@@ -17,7 +17,8 @@
    0
   ],
   "nombre": "Recursos caducados",
-  "desc": "Los recursos desaparecerán si no se recogen en float1 seg."
+  "desc": "Los recursos desaparecerán si no se recogen en float1 seg.",
+  "sin_fin": true
  },
  {
   "id": 4,
@@ -37,7 +38,8 @@
    0
   ],
   "nombre": "Secuaces sedientos de sangre",
-  "desc": "La velocidad de los enemigos aumenta en un int1%."
+  "desc": "La velocidad de los enemigos aumenta en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 5,
@@ -57,7 +59,8 @@
    6
   ],
   "nombre": "Espíritus vengativos",
-  "desc": "Cuando un enemigo muere, hay un int1% de probabilidad de que salga un espíritu que te persigue durante float1 seg."
+  "desc": "Cuando un enemigo muere, hay un int1% de probabilidad de que salga un espíritu que te persigue durante float1 seg.",
+  "sin_fin": true
  },
  {
   "id": 6,
@@ -77,7 +80,8 @@
    0
   ],
   "nombre": "Desliz frenético",
-  "desc": "Pierdes int1 moneda(s) al recibir DAÑO."
+  "desc": "Pierdes int1 moneda(s) al recibir DAÑO.",
+  "sin_fin": true
  },
  {
   "id": 7,
@@ -97,7 +101,8 @@
    0
   ],
   "nombre": "Espacio-tiempo inestable",
-  "desc": "Cuando recibas DAÑO, serás teletransportado a una posición aleatoria."
+  "desc": "Cuando recibas DAÑO, serás teletransportado a una posición aleatoria.",
+  "sin_fin": true
  },
  {
   "id": 8,
@@ -117,7 +122,8 @@
    0
   ],
   "nombre": "Daño perpetuo",
-  "desc": "Cuando recibas DAÑO, hay un int1% de probabilidades de que también se reduzcan tus PS totales."
+  "desc": "Cuando recibas DAÑO, hay un int1% de probabilidades de que también se reduzcan tus PS totales.",
+  "sin_fin": true
  },
  {
   "id": 9,
@@ -137,7 +143,8 @@
    1
   ],
   "nombre": "Rigidez",
-  "desc": "Incapaz de atacar en float1 seg. tras recibir DAÑO."
+  "desc": "Incapaz de atacar en float1 seg. tras recibir DAÑO.",
+  "sin_fin": true
  },
  {
   "id": 11,
@@ -157,7 +164,8 @@
    0
   ],
   "nombre": "Atrofia muscular",
-  "desc": "Velocidad de movimiento -int1%."
+  "desc": "Velocidad de movimiento -int1%.",
+  "sin_fin": true
  },
  {
   "id": 13,
@@ -177,7 +185,8 @@
    0
   ],
   "nombre": "Reflujo ácido",
-  "desc": "La velocidad de los proyectiles de hechizos se reduce en un int1%."
+  "desc": "La velocidad de los proyectiles de hechizos se reduce en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 14,
@@ -197,7 +206,8 @@
    0
   ],
   "nombre": "Fragilidad",
-  "desc": "Se reduce todo el DAÑO infligido en un int1%."
+  "desc": "Se reduce todo el DAÑO infligido en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 15,
@@ -217,7 +227,8 @@
    0
   ],
   "nombre": "Letargo",
-  "desc": "Incrementa el intervalo de lanzamiento de hechizos y de la recarga de las varitas en un int1%."
+  "desc": "Incrementa el intervalo de lanzamiento de hechizos y de la recarga de las varitas en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 19,
@@ -237,7 +248,8 @@
    0
   ],
   "nombre": "Proliferación salvaje",
-  "desc": "Hay un int1% de probabilidades de encontrar el doble de enemigos, excluyendo jefes."
+  "desc": "Hay un int1% de probabilidades de encontrar el doble de enemigos, excluyendo jefes.",
+  "sin_fin": false
  },
  {
   "id": 20,
@@ -257,7 +269,8 @@
    0
   ],
   "nombre": "Moneda corroída",
-  "desc": "Hay un int1% de probabilidades de recibir int2 de DAÑO cuando recoges monedas o diamantes."
+  "desc": "Hay un int1% de probabilidades de recibir int2 de DAÑO cuando recoges monedas o diamantes.",
+  "sin_fin": false
  },
  {
   "id": 21,
@@ -277,7 +290,8 @@
    0
   ],
   "nombre": "Centro de gravedad adelantado",
-  "desc": "El empuje de los hechizos se invierte."
+  "desc": "El empuje de los hechizos se invierte.",
+  "sin_fin": true
  },
  {
   "id": 22,
@@ -297,7 +311,8 @@
    0
   ],
   "nombre": "Ceguera nocturna",
-  "desc": "Tu campo de visión se oscurece."
+  "desc": "Tu campo de visión se oscurece.",
+  "sin_fin": true
  },
  {
   "id": 23,
@@ -317,7 +332,8 @@
    0
   ],
   "nombre": "Impaciencia",
-  "desc": "La regeneración de PM se reduce en un int1%."
+  "desc": "La regeneración de PM se reduce en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 24,
@@ -337,7 +353,8 @@
    0
   ],
   "nombre": "Supresión mágica",
-  "desc": "Se reducen los PM totales en un int1%."
+  "desc": "Se reducen los PM totales en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 25,
@@ -357,7 +374,8 @@
    0
   ],
   "nombre": "Lanzamiento ineficiente",
-  "desc": "Coste de PM ×int1%."
+  "desc": "Coste de PM ×int1%.",
+  "sin_fin": true
  },
  {
   "id": 27,
@@ -377,7 +395,8 @@
    0
   ],
   "nombre": "Profanamiento",
-  "desc": "Reliquias a escoger: -int1."
+  "desc": "Reliquias a escoger: -int1.",
+  "sin_fin": false
  },
  {
   "id": 28,
@@ -397,7 +416,8 @@
    0
   ],
   "nombre": "Sangre furiosa",
-  "desc": "Regeneración de PS de enemigos: +int1."
+  "desc": "Regeneración de PS de enemigos: +int1.",
+  "sin_fin": true
  },
  {
   "id": 29,
@@ -417,7 +437,8 @@
    0
   ],
   "nombre": "Desconcierto",
-  "desc": "No ves tu vida ni tus recursos en el HUD."
+  "desc": "No ves tu vida ni tus recursos en el HUD.",
+  "sin_fin": true
  },
  {
   "id": 35,
@@ -437,7 +458,8 @@
    0
   ],
   "nombre": "Mochila menguante",
-  "desc": "Huecos de pociones: -int1."
+  "desc": "Huecos de pociones: -int1.",
+  "sin_fin": true
  },
  {
   "id": 36,
@@ -457,7 +479,8 @@
    0
   ],
   "nombre": "Alergia a pociones",
-  "desc": "Reduce los PS en int1 cada vez que se utiliza una poción."
+  "desc": "Reduce los PS en int1 cada vez que se utiliza una poción.",
+  "sin_fin": true
  },
  {
   "id": 37,
@@ -477,7 +500,8 @@
    40
   ],
   "nombre": "Persecución explosiva",
-  "desc": "Cada 15 segundos cae una bomba cerca de ti."
+  "desc": "Cada 15 segundos cae una bomba cerca de ti.",
+  "sin_fin": true
  },
  {
   "id": 38,
@@ -497,7 +521,8 @@
    0
   ],
   "nombre": "Desvanecimiento",
-  "desc": "Elimina una reliquia de forma aleatoria. La maldición se disipa después."
+  "desc": "Elimina una reliquia de forma aleatoria. La maldición se disipa después.",
+  "sin_fin": true
  },
  {
   "id": 39,
@@ -517,7 +542,8 @@
    0
   ],
   "nombre": "Flaqueza",
-  "desc": "PS totales: -int1"
+  "desc": "PS totales: -int1",
+  "sin_fin": true
  },
  {
   "id": 41,
@@ -537,7 +563,8 @@
    0
   ],
   "nombre": "Reloj antiguo",
-  "desc": "Cada 10 segundos vuelves a donde estabas hace float1 seg."
+  "desc": "Cada 10 segundos vuelves a donde estabas hace float1 seg.",
+  "sin_fin": true
  },
  {
   "id": 43,
@@ -557,7 +584,8 @@
    0
   ],
   "nombre": "Debilidad",
-  "desc": "Probabilidad de CRÍT. de todo tipo de DAÑO: int1%."
+  "desc": "Probabilidad de CRÍT. de todo tipo de DAÑO: int1%.",
+  "sin_fin": true
  },
  {
   "id": 44,
@@ -577,7 +605,8 @@
    0
   ],
   "nombre": "Tienda letárgica",
-  "desc": "Objetos disponibles en tiendas: -int1."
+  "desc": "Objetos disponibles en tiendas: -int1.",
+  "sin_fin": false
  },
  {
   "id": 45,
@@ -597,7 +626,8 @@
    0
   ],
   "nombre": "Miopía",
-  "desc": "Dispersión: +int1."
+  "desc": "Dispersión: +int1.",
+  "sin_fin": true
  },
  {
   "id": 46,
@@ -617,7 +647,8 @@
    0
   ],
   "nombre": "Desaliño",
-  "desc": "Límite de invocaciones ÷int1."
+  "desc": "Límite de invocaciones ÷int1.",
+  "sin_fin": true
  },
  {
   "id": 47,
@@ -637,7 +668,8 @@
    0
   ],
   "nombre": "Caracol incansable",
-  "desc": "Un lentísimo caracol te perseguirá eternamente y no puede ser asesinado."
+  "desc": "Un lentísimo caracol te perseguirá eternamente y no puede ser asesinado.",
+  "sin_fin": true
  },
  {
   "id": 48,
@@ -657,7 +689,8 @@
    0
   ],
   "nombre": "Vieja herida",
-  "desc": "Esta maldición no tiene efecto, pero recibes int1 de daño al eliminarla."
+  "desc": "Esta maldición no tiene efecto, pero recibes int1 de daño al eliminarla.",
+  "sin_fin": true
  },
  {
   "id": 49,
@@ -677,7 +710,8 @@
    0
   ],
   "nombre": "Impulso inverso",
-  "desc": "Retroceso invertido de los hechizos."
+  "desc": "Retroceso invertido de los hechizos.",
+  "sin_fin": true
  },
  {
   "id": 50,
@@ -697,7 +731,8 @@
    0
   ],
   "nombre": "Vulnerabilidad",
-  "desc": "Incrementa el DAÑO recibido en un int1%."
+  "desc": "Incrementa el DAÑO recibido en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 51,
@@ -717,7 +752,8 @@
    0
   ],
   "nombre": "Compresión",
-  "desc": "Disminuye el radio de efecto de hechizos y reliquias en un int1%."
+  "desc": "Disminuye el radio de efecto de hechizos y reliquias en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 52,
@@ -737,7 +773,8 @@
    0
   ],
   "nombre": "Rencor hacia la riqueza",
-  "desc": "Por cada int1 monedas que tengas, el daño recibido se incrementa en un int2% hasta un float1%."
+  "desc": "Por cada int1 monedas que tengas, el daño recibido se incrementa en un int2% hasta un float1%.",
+  "sin_fin": true
  },
  {
   "id": 53,
@@ -757,7 +794,8 @@
    0
   ],
   "nombre": "Rebelión",
-  "desc": "Lanzamiento de hechizos invertido."
+  "desc": "Lanzamiento de hechizos invertido.",
+  "sin_fin": true
  },
  {
   "id": 54,
@@ -777,7 +815,8 @@
    0
   ],
   "nombre": "Complicado",
-  "desc": "Reduce el daño que reciben los enemigos en un int1%."
+  "desc": "Reduce el daño que reciben los enemigos en un int1%.",
+  "sin_fin": true
  },
  {
   "id": 56,
@@ -797,7 +836,8 @@
    0
   ],
   "nombre": "Fricción nula",
-  "desc": "No puedes detenerte y siempre te mueves a una velocidad baja."
+  "desc": "No puedes detenerte y siempre te mueves a una velocidad baja.",
+  "sin_fin": true
  },
  {
   "id": 57,
@@ -817,7 +857,8 @@
    0
   ],
   "nombre": "Marcha del mismo lado",
-  "desc": "Solo puedes lanzar hechizos en cuatro direcciones diagonales."
+  "desc": "Solo puedes lanzar hechizos en cuatro direcciones diagonales.",
+  "sin_fin": true
  },
  {
   "id": 59,
@@ -837,7 +878,8 @@
    0
   ],
   "nombre": "Cofre mímico",
-  "desc": "¡Los cofres tienen una probabilidad de abrir sus fauces!"
+  "desc": "¡Los cofres tienen una probabilidad de abrir sus fauces!",
+  "sin_fin": false
  },
  {
   "id": 60,
@@ -857,7 +899,8 @@
    0
   ],
   "nombre": "Engaño",
-  "desc": "Todo el daño +int1% con PS al máximo.\nTodo el daño int2% si los PS no están al máximo."
+  "desc": "Todo el daño +int1% con PS al máximo.\nTodo el daño int2% si los PS no están al máximo.",
+  "sin_fin": true
  },
  {
   "id": 62,
@@ -877,7 +920,8 @@
    0
   ],
   "nombre": "Plaga",
-  "desc": "Las invocaciones aparecen con solo int1 PS"
+  "desc": "Las invocaciones aparecen con solo int1 PS",
+  "sin_fin": true
  },
  {
   "id": 63,
@@ -897,6 +941,7 @@
    0
   ],
   "nombre": "No puedo contenerme",
-  "desc": "Reduce en int1 las opciones de recompensa de hechizo"
+  "desc": "Reduce en int1 las opciones de recompensa de hechizo",
+  "sin_fin": false
  }
 ]

@@ -18,6 +18,8 @@ var historia: Array = []             # 10 capítulos de escenas
 var npcs: Array = []
 var laboratorio: Array = []          # investigaciones (0.17)
 var grupos_reliquias: Array = []
+var sin_fin := false                 # 0.19: modo Sin Fin
+var sin_fin_datos: Dictionary = {}
 var modo := "normal"                 # normal / dificil / pesadilla (0.14)
 const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
@@ -70,6 +72,8 @@ func _ready() -> void:
 		varitas[int(v.id)] = v
 	for r in _leer("res://data/reliquias.json"):
 		reliquias[int(r.id)] = r
+	var sfd: Variant = _leer("res://data/sin_fin.json")
+	sin_fin_datos = sfd if sfd is Dictionary else {}
 	enemigos = _leer("res://data/enemigos.json")
 	var pc: Variant = _leer("res://data/pociones.json")
 	if pc is Array:
@@ -312,6 +316,48 @@ func guardar_progreso() -> void:
 func mejor_estrella(id: int) -> int:
 	return int(progreso.mapas.get(str(id), 0))
 
+# ---------------------------------------------------------------- modo Sin Fin (0.19)
+## Reliquias "(modificada)": en Sin Fin varias reliquias usan los valores de EndlessReplaceID del original.
+func preparar_sin_fin(activo: bool) -> void:
+	for id in reliquias:
+		var r: Dictionary = reliquias[id]
+		if not r.has("sin_fin"):
+			continue
+		if activo and not r.has("_normal"):
+			r["_normal"] = {"int1": r.int1, "int2": r.int2, "int3": r.get("int3", [0, 0]), "float1": r.float1, "float2": r.float2, "max": r.max, "desc": r.desc, "nombre": r.nombre}
+			for k in ["int1", "int2", "int3", "float1", "float2", "max", "desc"]:
+				r[k] = r.sin_fin[k]
+			r.nombre = str(r.nombre) + " (modificada)"
+		elif not activo and r.has("_normal"):
+			for k in r._normal:
+				r[k] = r._normal[k]
+			r.erase("_normal")
+
+func sin_fin_desbloqueado() -> bool:
+	if opciones_libre():
+		return true
+	for k in progreso.mapas:
+		if int(k) >= 3:
+			return true
+	return false
+
+## Guarda la partida en el ranking local (10 mejores) y devuelve los avisos para la pantalla final.
+func registrar_sin_fin(oleada: int, segundos: float, bajas: int, nivel: int) -> Array:
+	var sfp: Dictionary = progreso.get("sin_fin", {})
+	var avisos: Array = []
+	if oleada > int(sfp.get("record", 0)):
+		if int(sfp.get("record", 0)) > 0:
+			avisos.append("¡Nuevo récord: oleada %d!" % oleada)
+		sfp["record"] = oleada
+	var rk: Array = sfp.get("ranking", [])
+	rk.append({"oleada": oleada, "tiempo": int(segundos), "bajas": bajas, "nivel": nivel, "pj": personaje_id, "modo": modo,
+		"fecha": Time.get_date_string_from_system()})
+	rk.sort_custom(func(a, b): return int(a.oleada) > int(b.oleada) or (int(a.oleada) == int(b.oleada) and int(a.tiempo) < int(b.tiempo)))
+	sfp["ranking"] = rk.slice(0, 10)
+	progreso["sin_fin"] = sfp
+	guardar_progreso()
+	return avisos
+
 func registrar_victoria() -> void:
 	var k := str(mapa_id)
 	progreso.mapas[k] = maxi(int(progreso.mapas.get(k, 0)), estrellas)
@@ -446,6 +492,11 @@ func familia_bloqueada(f: Variant) -> bool:
 	return _bloqueadas_cache.has(int(f))
 
 func reliquia_bloqueada(id: int) -> bool:
+	var rd: Dictionary = reliquias.get(id, {})
+	if sin_fin and bool(rd.get("excluida_sin_fin", false)):
+		return true
+	if not sin_fin and bool(rd.get("solo_sin_fin", false)):
+		return true
 	for n in chica:
 		if str(n.tipo) == "reliquias" and (n.reliquias as Array).has(id) and not chica_activo(int(n.id)):
 			return true
