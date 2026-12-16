@@ -15,7 +15,10 @@ var botin: Array = []          # {nodo, tipo, valor}
 var reliquias: Dictionary = {} # id -> nivel
 var rel: Dictionary = {}       # estadísticas sumadas de reliquias
 var dano_critico := 200.0
-var calidad_estelas := true
+var calidad_estelas: bool:
+	get: return bool(Opciones.v.estelas)
+var ajustes_sangre: bool:
+	get: return bool(Opciones.v.sangre)
 
 var tiempo := 0.0
 var nivel := 1
@@ -34,6 +37,9 @@ var _elite_t := 0.0
 var _jefes_hechos: Dictionary = {}
 var _jefe_final: Enemigo = null
 var _capa_suelo: Node2D
+var _capa_manchas: Node2D
+var _manchas: Array[Node2D] = []
+var _restos: Array[Node2D] = []
 var _capa_deco: Node2D
 var _capa_mundo: Node2D
 var _capa_fx: Node2D
@@ -49,6 +55,7 @@ func _ready() -> void:
 	duracion = float(Datos.b("partida", "duracion_seg", 1800))
 	dano_critico = float(Datos.b("combate", "dano_critico", 200))
 	_capa_suelo = Node2D.new(); add_child(_capa_suelo)
+	_capa_manchas = Node2D.new(); add_child(_capa_manchas)
 	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
@@ -62,7 +69,9 @@ func _ready() -> void:
 	jugador = Jugador.new()
 	_capa_mundo.add_child(jugador)
 	jugador.murio.connect(_derrota)
-	jugador.danado.connect(func(_d): if hud: hud.sacudir())
+	jugador.danado.connect(func(_d):
+		Opciones.vibrar(40)
+		if hud: hud.sacudir())
 	camara = Camera2D.new()
 	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = 9.0
@@ -91,6 +100,7 @@ func _process(delta: float) -> void:
 		return
 	delta = minf(delta, 0.05)
 	tiempo += delta
+	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
 	_rehacer_grid()
 	var entrada := entrada_tactil
 	var kb := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -115,6 +125,8 @@ func _process(delta: float) -> void:
 func _rehacer_grid() -> void:
 	_grid.clear()
 	for e in enemigos:
+		if not is_instance_valid(e):
+			continue
 		var c := Vector2i(floori(e.position.x / CELDA), floori(e.position.y / CELDA))
 		if not _grid.has(c):
 			_grid[c] = []
@@ -128,7 +140,9 @@ func enemigos_cerca(pos: Vector2, r: float) -> Array:
 		for y in range(a.y, b.y + 1):
 			var l: Variant = _grid.get(Vector2i(x, y))
 			if l:
-				res.append_array(l)
+				for e in l:
+					if is_instance_valid(e) and e.vivo:
+						res.append(e)
 	return res
 
 func enemigo_mas_cercano(pos: Vector2, r: float, excluir: Dictionary = {}) -> Enemigo:
@@ -184,7 +198,7 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 		if nombre.begins_with("d2_h"):
 			var g := Sprite2D.new()
 			g.texture = Datos.tex("res://assets/fx/glow1.png")
-			var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			var m := Datos.mat_suma
 			g.material = m
 			g.modulate = Color(1, 0.6, 0.3, 0.35)
 			g.scale = Vector2.ONE * 2.2
@@ -261,7 +275,7 @@ func _crear_enemigo(k: String, pos: Vector2, mult: float, elite: bool) -> Enemig
 func _mover_enemigos(delta: float) -> void:
 	var jp := jugador.position
 	for e in enemigos:
-		if not e.vivo:
+		if not is_instance_valid(e) or not e.vivo:
 			continue
 		e.actualizar(delta, jp)
 		# separación entre enemigos (los voladores no empujan)
@@ -283,8 +297,11 @@ func _mover_enemigos(delta: float) -> void:
 
 func enemigo_muerto(e: Enemigo) -> void:
 	bajas += 1
-	Sonido.efecto(["SE_Dead_Flesh", "SE_Dead_Flesh2", "SE_Dead_Flesh3"][randi() % 3], -8, 0.05)
-	chispa(e.position, Color(0.75, 0.35, 0.9), 2.0)
+	var d: Dictionary = Datos.enemigos.get(e.clave, {})
+	var sons: Array = d.get("sonidos_muerte", ["SE_Dead_Flesh"])
+	Sonido.efecto(str(sons[randi() % sons.size()]) if not sons.is_empty() else "SE_Dead_Flesh", -8, 0.05)
+	_sangre(e.position, e.radio, int(d.get("restos", 5)), e.es_jefe or e.es_elite)
+	e.morir()
 	var gema := "gema_chica"
 	if e.es_elite:
 		gema = "gema_elite"
@@ -377,7 +394,7 @@ func _limpiar_proyectiles() -> void:
 func bala_enemiga(desde: Vector2, dir: Vector2, vel_m: float) -> void:
 	var s := Sprite2D.new()
 	s.texture = Datos.tex("res://assets/fx/glow1.png")
-	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var m := Datos.mat_suma
 	s.material = m
 	s.modulate = Color(1.0, 0.35, 0.3, 0.95)
 	s.scale = Vector2.ONE * 0.28
@@ -682,13 +699,70 @@ func _reliquias_activas(delta: float) -> void:
 				if e.vivo and e.position.distance_to(jugador.position) < float(rel.brasas) * PX:
 					e.recibir(float(rel.brasas_dano) * float(rel.dano_mult), Vector2.ZERO, false)
 
+# ---------------------------------------------------------------- muerte: sangre y restos (EF_Dead_Blood + Corpse_Meat del original)
+const COLOR_SANGRE := Color(0.62, 0.04, 0.12, 0.9)
+
+func _sangre(pos: Vector2, radio_m: float, restos: int, grande: bool) -> void:
+	if not ajustes_sangre:
+		return
+	var m := Sprite2D.new()
+	m.texture = Datos.tex("res://assets/fx/sangre/mancha%d.png" % randi_range(1, 4))
+	m.modulate = COLOR_SANGRE
+	m.rotation = randf() * TAU
+	var esc := radio_m * PX * 2.4 / 230.0 * (1.6 if grande else 1.0)
+	m.scale = Vector2(esc, esc * 0.75) * 0.4
+	m.position = pos
+	_capa_manchas.add_child(m)
+	var tw := m.create_tween()
+	tw.tween_property(m, "scale", Vector2(esc, esc * 0.75), 0.12).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(9.0)
+	tw.tween_property(m, "modulate:a", 0.0, 3.0)
+	tw.tween_callback(m.queue_free)
+	_manchas.append(m)
+	while _manchas.size() > int(Datos.b("combate", "tope_manchas", 90)):
+		var v: Node2D = _manchas.pop_front()
+		if is_instance_valid(v):
+			v.queue_free()
+	# chorro en el momento de morir
+	var c := Sprite2D.new()
+	c.texture = Datos.tex("res://assets/fx/sangre/chorro%d.png" % randi_range(1, 4))
+	c.modulate = COLOR_SANGRE
+	c.offset = Vector2(0, -c.texture.get_height() * 0.5)
+	c.rotation = randf_range(-0.5, 0.5)
+	c.scale = Vector2.ONE * radio_m * PX * 2.0 / 300.0
+	c.position = pos
+	_capa_fx.add_child(c)
+	var tc := c.create_tween()
+	tc.tween_property(c, "modulate:a", 0.0, 0.35)
+	tc.tween_callback(c.queue_free)
+	# trozos de carne que saltan y se quedan un rato en el suelo
+	for i in mini(restos, 4 if not grande else 8):
+		if _restos.size() > int(Datos.b("combate", "tope_restos", 160)):
+			var v: Node2D = _restos.pop_front()
+			if is_instance_valid(v):
+				v.queue_free()
+		var r := Sprite2D.new()
+		r.texture = Datos.tex("res://assets/fx/restos/carne%d.png" % randi_range(1, 3))
+		r.position = pos + Vector2(0, -radio_m * PX)
+		r.rotation = randf() * TAU
+		r.scale = Vector2.ONE * 0.8
+		_capa_manchas.add_child(r)
+		_restos.append(r)
+		var destino := pos + Vector2.from_angle(randf() * TAU) * randf_range(14, 52) * (1.5 if grande else 1.0)
+		var tr := r.create_tween()
+		tr.tween_property(r, "position", destino, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tr.parallel().tween_property(r, "rotation", r.rotation + randf_range(-6, 6), 0.35)
+		tr.tween_interval(6.0)
+		tr.tween_property(r, "modulate:a", 0.0, 2.0)
+		tr.tween_callback(r.queue_free)
+
 # ---------------------------------------------------------------- efectos
 func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:
 	if _capa_fx.get_child_count() > 700:
 		return
 	var s := Sprite2D.new()
 	s.texture = Datos.tex("res://assets/fx/flare04.png")
-	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var m := Datos.mat_suma
 	s.material = m
 	s.modulate = color
 	s.position = pos
@@ -703,7 +777,7 @@ func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:
 func anillo(pos: Vector2, radio_m: float, color: Color) -> void:
 	var s := Sprite2D.new()
 	s.texture = Datos.tex("res://assets/fx/circle_chunkyborder.png")
-	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var m := Datos.mat_suma
 	s.material = m
 	s.modulate = Color(color, 0.9)
 	s.position = pos
@@ -723,7 +797,7 @@ func anillo(pos: Vector2, radio_m: float, color: Color) -> void:
 
 func rayo(a: Vector2, b: Vector2, color: Color, ancho: float) -> void:
 	var l := Line2D.new()
-	var m := CanvasItemMaterial.new(); m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var m := Datos.mat_suma
 	l.material = m
 	l.width = ancho
 	l.default_color = color

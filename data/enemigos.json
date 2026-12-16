@@ -6,7 +6,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "caminar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "arana_roja": {
   "id": 100102,
@@ -15,7 +22,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "caminar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "limo_agua": {
   "id": 100401,
@@ -24,7 +38,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "saltar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "limo_moco": {
   "id": 100402,
@@ -33,7 +54,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "saltar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "limo_fuego": {
   "id": 100411,
@@ -42,7 +70,14 @@
   "empuje": 0.5,
   "vuela": false,
   "ia": "saltar_disparo",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 5,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "bolita": {
   "id": 100501,
@@ -51,7 +86,13 @@
   "empuje": 1,
   "vuela": true,
   "ia": "rapido",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "bolita_b": {
   "id": 100502,
@@ -60,7 +101,13 @@
   "empuje": 1,
   "vuela": true,
   "ia": "rapido",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "seta": {
   "id": 100801,
@@ -69,7 +116,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "caminar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "seta_roja": {
   "id": 100803,
@@ -78,7 +132,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "caminar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "esfera_morada": {
   "id": 101001,
@@ -87,7 +148,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "rodar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "esfera_amarilla": {
   "id": 101002,
@@ -96,7 +164,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "rodar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "piedra": {
   "id": 101601,
@@ -105,7 +180,13 @@
   "empuje": -1.5,
   "vuela": false,
   "ia": "embestir",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "calamar": {
   "id": 102301,
@@ -114,7 +195,14 @@
   "empuje": 1,
   "vuela": true,
   "ia": "disparar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "ojo": {
   "id": 102001,
@@ -123,7 +211,14 @@
   "empuje": 1,
   "vuela": false,
   "ia": "volar",
-  "tipo": 3
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "gusano": {
   "id": 300201,
@@ -132,7 +227,14 @@
   "empuje": 5,
   "vuela": false,
   "ia": "elite_carga",
-  "tipo": 4
+  "tipo": 4,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  },
  "jefe1": {
   "id": 500101,
@@ -141,6 +243,13 @@
   "empuje": 0,
   "vuela": true,
   "ia": "jefe_salto",
-  "tipo": 5
+  "tipo": 5,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood"
  }
 }

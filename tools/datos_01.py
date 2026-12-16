@@ -51,7 +51,8 @@ EN={"arana":(100101,"caminar"),"arana_roja":(100102,"caminar"),"limo_agua":(1004
     "gusano":(300201,"elite_carga"),"jefe1":(500101,"jefe_salto")}
 E={}
 for k,(i,ia) in EN.items():
-    u=U[i]; E[k]={"id":i,"vida":u["maxHP"],"velocidad":u["moveSpeed"],"empuje":u["knockbackRatio"],"vuela":u["isFly"],"ia":ia,"tipo":u["unitType"]}
+    u=U[i]; E[k]={"id":i,"vida":u["maxHP"],"velocidad":u["moveSpeed"],"empuje":u["knockbackRatio"],"vuela":u["isFly"],"ia":ia,"tipo":u["unitType"],
+            "restos":u["corpseCount"],"tipo_restos":u["corpseType"],"sonidos_muerte":u["deadSEs"],"efecto_muerte":u["deadEF"]}
 for n,o in [("hechizos",H),("varitas",V),("reliquias",R),("enemigos",E)]:
     json.dump(o,open(os.path.join(P,"data",n+".json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
 print(len(H),"hechizos",len(V),"varitas",len(R),"reliquias",len(E),"enemigos")

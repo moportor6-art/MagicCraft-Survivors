@@ -75,8 +75,7 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 			position = objetivo + Vector2(0, -260 if p.comp == "meteorito" else 0)
 
 func _crear_visual(esc: float) -> void:
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var mat := Datos.mat_suma
 	_glow = Sprite2D.new()
 	_glow.texture = Datos.tex("res://assets/fx/glow1.png")
 	_glow.material = mat

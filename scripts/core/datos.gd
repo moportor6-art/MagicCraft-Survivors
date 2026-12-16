@@ -9,8 +9,12 @@ var reliquias: Dictionary = {}       # id -> datos
 var enemigos: Dictionary = {}        # clave -> datos
 var _texturas: Dictionary = {}
 const PX := 64.0
+## Material aditivo compartido: un solo material para todos los brillos permite dibujarlos en lote.
+var mat_suma: CanvasItemMaterial
 
 func _ready() -> void:
+	mat_suma = CanvasItemMaterial.new()
+	mat_suma.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	balance = _leer("res://data/balance.json")
 	for h in _leer("res://data/hechizos.json"):
 		hechizos[int(h.id)] = h

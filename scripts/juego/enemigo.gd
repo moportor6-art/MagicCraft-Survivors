@@ -51,7 +51,7 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	velocidad = maxf(float(d.get("velocidad", 1.0)), float(vmin.get(k, 0.0)))
 	if velocidad <= 0.0:
 		velocidad = 1.2
-	empuje_ratio = float(d.get("empuje", 1.0))
+	empuje_ratio = maxf(0.0, float(d.get("empuje", 1.0)))  # negativo en el original = no se deja empujar
 	var tams: Dictionary = Datos.b("enemigos", "tam", {})
 	_tam = float(tams.get(k, 1.0))
 	radio = _tam * 0.38
@@ -324,3 +324,13 @@ func recibir(d: float, dir: Vector2, critico: bool, mostrar: bool = true) -> voi
 		vivo = false
 		if partida:
 			partida.enemigo_muerto(self)
+
+## Animación de muerte: se aplasta y desaparece; después se borra el nodo (antes se quedaba congelado).
+func morir() -> void:
+	_sombra.visible = false
+	for l in _patas:
+		l.visible = false
+	var tw := create_tween()
+	tw.tween_property(_spr, "scale", Vector2(_spr.scale.x * 1.35, _spr.scale.y * 0.35), 0.12)
+	tw.parallel().tween_property(_spr, "self_modulate", Color(1.0, 0.35, 0.35, 0.0), 0.14)
+	tw.tween_callback(queue_free)

@@ -56,5 +56,9 @@ func musica(nombre: String) -> void:
 	_musica.volume_db = volumen_musica
 	_musica.play()
 
+func ajustar_musica() -> void:
+	if _musica:
+		_musica.volume_db = volumen_musica
+
 func parar_musica() -> void:
 	_musica.stop()

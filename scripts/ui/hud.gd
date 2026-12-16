@@ -2,7 +2,8 @@ extends CanvasLayer
 ## HUD táctil: vida, experiencia, tiempo, varitas con sus ranuras y maná, joystick flotante, pausa y jefe.
 
 var partida: Node
-var numeros_activos := true
+var numeros_activos: bool:
+	get: return bool(Opciones.v.numeros)
 var _vida: ProgressBar
 var _vida_txt: Label
 var _exp: ProgressBar
@@ -329,7 +330,7 @@ func _abrir_pausa() -> void:
 	partida.en_pausa = true
 	_soltar_joy()
 	Sonido.efecto("SE_UIOpen")
-	var p := _panel_centrado(440, 420)
+	var p := _panel_centrado(440, 360)
 	_pausa = p.get_parent()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -339,14 +340,9 @@ func _abrir_pausa() -> void:
 	v.add_child(_boton("Continuar", func():
 		_pausa.queue_free()
 		partida.en_pausa = false))
-	var cn := CheckButton.new(); cn.text = "Números de daño"; cn.button_pressed = numeros_activos
-	cn.add_theme_font_size_override("font_size", 22)
-	cn.toggled.connect(func(x): numeros_activos = x)
-	v.add_child(cn)
-	var ce := CheckButton.new(); ce.text = "Estelas de hechizos"; ce.button_pressed = partida.calidad_estelas
-	ce.add_theme_font_size_override("font_size", 22)
-	ce.toggled.connect(func(x): partida.calidad_estelas = x)
-	v.add_child(ce)
+	v.add_child(_boton("Opciones", func():
+		var o := preload("res://scripts/ui/opciones_ui.gd").new()
+		add_child(o)))
 	v.add_child(_boton("Abandonar partida", func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 
 func final(victoria: bool) -> void:

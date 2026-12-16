@@ -42,10 +42,49 @@ func _ready() -> void:
 		Sonido.efecto("SE_UIClick")
 		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
 	c.add_child(b)
+	var bo := Button.new()
+	bo.text = "Opciones"
+	bo.custom_minimum_size = Vector2(0, 64)
+	bo.add_theme_font_size_override("font_size", 26)
+	bo.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		abrir_opciones(false))
+	c.add_child(bo)
+	_aviso = Button.new()
+	_aviso.visible = false
+	_aviso.custom_minimum_size = Vector2(0, 58)
+	_aviso.add_theme_font_size_override("font_size", 20)
+	_aviso.add_theme_color_override("font_color", Color(1, 0.9, 0.45))
+	_aviso.pressed.connect(func(): abrir_opciones(true))
+	c.add_child(_aviso)
 	var v := Label.new()
-	v.text = "v%s · fangame sin fines de lucro de Magicraft (Wave Game / bilibili)" % ProjectSettings.get_setting("application/config/version")
+	v.text = "v%s · fangame sin fines de lucro de Magicraft (Wave Game / bilibili)" % Actualizador.version_actual
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_theme_font_size_override("font_size", 14)
 	v.modulate = Color(1, 1, 1, 0.7)
 	c.add_child(v)
 	Sonido.musica("BGM_MainMenu")
+	Actualizador.confirmar_arranque()
+	if Actualizador.aviso_arranque != "":
+		_mostrar_aviso(Actualizador.aviso_arranque)
+	if bool(Opciones.v.buscar_al_iniciar):
+		Actualizador.resultado.connect(_al_buscar)
+		Actualizador.buscar()
+
+var _aviso: Button
+
+func _mostrar_aviso(t: String) -> void:
+	_aviso.text = t
+	_aviso.visible = true
+
+func _al_buscar(tipo: String) -> void:
+	if Actualizador.resultado.is_connected(_al_buscar):
+		Actualizador.resultado.disconnect(_al_buscar)
+	match tipo:
+		"disponible": _mostrar_aviso("¡Versión %s disponible! Toca para actualizar" % Actualizador.manifiesto.get("version", "?"))
+		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Actualizador.manifiesto.get("version", "?"))
+
+func abrir_opciones(actualizador: bool) -> void:
+	var o := preload("res://scripts/ui/opciones_ui.gd").new()
+	o.set_meta("abrir_actualizador", actualizador)
+	add_child(o)
