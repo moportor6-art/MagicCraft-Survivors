@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.12 — Guardado, desafíos y misiones (parche)
+
+**Guardado**
+- **3 ranuras de progreso** (Opciones → Guardado): cada una con sus personajes, diamantes, logros, mapas y Grimorio. La ranura 1 es tu progreso de siempre.
+- **Respaldo automático**: antes de cada guardado se copia el anterior (.bak); si el archivo se daña, se recupera solo.
+- **Exportar / importar** el progreso con el portapapeles (texto que empieza por `MCS1:`), para pasarlo a otro teléfono o guardarlo en una nota.
+
+**Guardar y salir a mitad de partida** (menú de pausa): se guardan el tiempo, el nivel, la experiencia, las monedas, las varitas con sus hechizos y ranuras, la bolsa, las reliquias, las pociones, las bendiciones, los jefes ya derrotados, el mercader y las mejoras pendientes. En el menú sale **Continuar partida**. Los enemigos en pantalla no se guardan; un jefe que estaba vivo vuelve a aparecer.
+
+**Desafíos** (pantalla de mapa, se pueden combinar; **+25 % de diamantes cada uno**): Una sola varita, Sin reliquias, Solo invocaciones (los hechizos nuevos no son proyectiles), **Contrarreloj** (15 minutos con jefes en los minutos 5, 10 y 15) y **Horda infinita** (el doble de enemigos).
+
+**Misiones por mapa** (5 en cada uno, con diamantes): ganar el mapa, ganar sin pociones, derrotar a muchos enemigos en una partida, ganar con un desafío y ganar con ★★★★. Se ven en la pantalla de mapa.
+
+**Pruebas**: `_test/guardado.gd` juega, guarda a mitad, recarga y compara el estado (igual), y prueba exportar/importar y los desafíos.
+
+**Compatibilidad**: parche sobre la APK 0.2.
+
 ## 0.11 — Personajes y meta-progresión (parche)
 
 **12 personajes originales** (los "conjuntos" de Magicraft, `SetConfig`), cada uno con **su aspecto original** renderizado desde el Spine del mago, **su varita inicial** y **su reliquia de personaje**:

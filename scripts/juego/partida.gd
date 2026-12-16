@@ -165,6 +165,11 @@ func _ready() -> void:
 	hud = preload("res://scripts/ui/hud.gd").new()
 	hud.partida = self
 	add_child(hud)
+	if Datos.desafios.get("contrarreloj", false):
+		duracion = 900.0
+	if not Datos.partida_a_cargar.is_empty():
+		cargar_estado(Datos.partida_a_cargar)
+		Datos.partida_a_cargar = {}
 	get_viewport().size_changed.connect(_ajustar_zoom)
 	_ajustar_zoom()
 	Sonido.musica(musica_mapa())
@@ -345,7 +350,7 @@ func _spawns(delta: float) -> void:
 			ol = o
 	_spawn_t -= delta
 	if _spawn_t <= 0 and enemigos.size() < tope and _jefe_final == null:
-		_spawn_t = float(ol.get("cada_seg", 1.0)) * Datos.dif("intervalo") * (0.6 if maldicion_t > 0.0 else 1.0)
+		_spawn_t = float(ol.get("cada_seg", 1.0)) * Datos.dif("intervalo") * (0.6 if maldicion_t > 0.0 else 1.0) * (0.5 if Datos.desafios.get("horda", false) else 1.0)
 		var tipos: Dictionary = ol.get("tipos", {})
 		var total := 0.0
 		for v in tipos.values():
@@ -373,11 +378,12 @@ func _spawns(delta: float) -> void:
 	if not (lista_j is Array):
 		lista_j = Datos.b("enemigos", "jefes", [])
 	for j in lista_j:
-		var m := float(j.minuto)
+		var m := float(j.minuto) * (duracion / 1800.0)
 		if minuto() >= m and not _jefes_hechos.has(m):
 			_jefes_hechos[m] = true
 			var e := _crear_enemigo(str(j.tipo), _punto_borde(randf() * TAU), float(j.vida_mult), false)
 			e.es_final = bool(j.get("final", false))
+			e.set_meta("jefe_m", m)
 			hud.jefe(e)
 			Sonido.musica("BGM_BossChapter5" if (int(mapa.get("id", 1)) >= 4 and bool(j.get("final", false))) else "BGM_Boss")
 			for esc in j.get("escolta", []):
@@ -910,6 +916,8 @@ func generar_opciones(cofre: bool) -> Array:
 		if id == 0:
 			continue
 		var tipo := str(Datos.hechizos[id].tipo)
+		if tipo == "proyectil" and Datos.desafios.get("solo_invocaciones", false):
+			continue
 		var peso := float(m.get("peso_" + tipo, 1))
 		if actual > 0:
 			peso *= 0.8
@@ -922,7 +930,7 @@ func generar_opciones(cofre: bool) -> Array:
 	for r in Datos.reliquias:
 		var d: Dictionary = Datos.reliquias[r]
 		var lv := int(reliquias.get(r, 0))
-		if lv >= int(d.max) or bool(d.get("personaje", false)):
+		if lv >= int(d.max) or bool(d.get("personaje", false)) or Datos.desafios.get("sin_reliquias", false):
 			continue
 		var pr: Array = m.probabilidad_reliquia_rareza
 		var rz := clampi(int(d.rareza), 0, pr.size() - 1)
@@ -1400,13 +1408,96 @@ func _derrota() -> void:
 	Sonido.parar_musica()
 	hud.final(false)
 
+# ---------------------------------------------------------------- guardar a mitad de partida (0.12)
+func _varita_a_dic(v: Varita) -> Dictionary:
+	return {"id": v.id, "ranuras": Array(v.ranuras), "secundarias": Array(v.secundarias), "bloqueadas": Array(v.bloqueadas),
+		"sec_bloqueadas": Array(v.sec_bloqueadas), "apuntado": v.apuntado, "compradas": int(v.get_meta("ranuras_compradas", 0))}
+
+func _dic_a_varita(d: Dictionary) -> Varita:
+	var v := Varita.new(int(d.id))
+	v.ranuras.assign((d.ranuras as Array).map(func(x): return int(x)))
+	v.secundarias.assign((d.secundarias as Array).map(func(x): return int(x)))
+	v.bloqueadas.assign((d.bloqueadas as Array).map(func(x): return bool(x)))
+	v.sec_bloqueadas.assign((d.sec_bloqueadas as Array).map(func(x): return bool(x)))
+	v.apuntado = str(d.get("apuntado", "cercano"))
+	v.set_meta("ranuras_compradas", int(d.get("compradas", 0)))
+	return v
+
+## Estado de la partida para "Guardar y salir" (los enemigos en pantalla no se guardan).
+func guardar_estado() -> bool:
+	var jefes_vivos: Array = []
+	for e in enemigos:
+		if is_instance_valid(e) and e.vivo and e.has_meta("jefe_m"):
+			jefes_vivos.append(float(e.get_meta("jefe_m")))
+	var hechos: Array = []
+	for k in _jefes_hechos:
+		if not jefes_vivos.has(float(k)):
+			hechos.append(float(k))
+	var rel_g := {}
+	for r in reliquias:
+		rel_g[str(r)] = reliquias[r]
+	var d := {"version": 1, "mapa": Datos.mapa_id, "estrellas": Datos.estrellas, "personaje": Datos.personaje_id, "desafios": Datos.desafios,
+		"tiempo": tiempo, "nivel": nivel, "exp": exp, "exp_siguiente": exp_siguiente, "oro": oro, "bajas": bajas, "dano_total": dano_total,
+		"vida": jugador.vida, "escudo": jugador.escudo, "varitas": varitas.map(_varita_a_dic), "guardadas": varitas_guardadas.map(_varita_a_dic),
+		"bolsa": Array(bolsa), "reliquias": rel_g, "pociones": Array(pociones), "bendiciones": bendiciones, "vida_permanente": vida_permanente,
+		"revivir_usados": revivir_usados, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
+		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
+		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))}}
+	var f := FileAccess.open(Datos.ruta_partida(), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(d))
+	Datos.guardar_progreso()
+	return true
+
+func cargar_estado(d: Dictionary) -> void:
+	tiempo = float(d.tiempo)
+	nivel = int(d.nivel)
+	exp = float(d.exp)
+	exp_siguiente = float(d.exp_siguiente)
+	oro = int(d.oro)
+	bajas = int(d.bajas)
+	dano_total = float(d.get("dano_total", 0.0))
+	varitas.clear()
+	for x in d.varitas:
+		varitas.append(_dic_a_varita(x))
+	varitas_guardadas.clear()
+	for x in d.get("guardadas", []):
+		varitas_guardadas.append(_dic_a_varita(x))
+	bolsa.assign((d.bolsa as Array).map(func(x): return int(x)))
+	reliquias.clear()
+	for k in d.reliquias:
+		reliquias[int(k)] = int(d.reliquias[k])
+	pociones.assign((d.pociones as Array).map(func(x): return int(x)))
+	bendiciones = d.get("bendiciones", {})
+	vida_permanente = float(d.get("vida_permanente", 0.0))
+	revivir_usados = int(d.get("revivir_usados", 0))
+	_jefes_hechos.clear()
+	for m in d.get("jefes_hechos", []):
+		_jefes_hechos[float(m)] = true
+	jefes_muertos = int(d.get("jefes_muertos", 0))
+	pociones_bebidas = int(d.get("pociones_bebidas", 0))
+	reliquias_ganadas = int(d.get("reliquias_ganadas", 0))
+	_mercader_minutos = d.get("mercader", [])
+	mejoras_pendientes = int(d.get("mejoras", 0))
+	cofres_pendientes = int(d.get("cofres", 0))
+	for k in d.get("meta", {}):
+		set_meta(k, d.meta[k])
+	_recalcular_reliquias()
+	jugador.vida = minf(float(d.vida), jugador.vida_max)
+	jugador.escudo = float(d.get("escudo", 0.0))
+	hud.aviso("Partida recuperada")
+
 # ---------------------------------------------------------------- meta-progresión (0.11)
 ## Diamantes, estadísticas, Grimorio y logros al terminar (ganando, perdiendo o abandonando).
 func cerrar_partida(victoria: bool) -> Dictionary:
 	if _cerrada:
 		return resumen_meta
 	_cerrada = true
-	var dia := int(round((tiempo / 60.0 * 1.5 + bajas / 150.0 + jefes_muertos * 8.0 + (25.0 if victoria else 0.0)) * Datos.dif("premio") * (0.6 + 0.4 * float(mapa.get("id", 1)) / 2.0)))
+	var n_des := Datos.desafios.values().count(true)
+	var dia := int(round((tiempo / 60.0 * 1.5 + bajas / 150.0 + jefes_muertos * 8.0 + (25.0 if victoria else 0.0)) * Datos.dif("premio") * (0.6 + 0.4 * float(mapa.get("id", 1)) / 2.0) * (1.0 + 0.25 * n_des)))
+	if FileAccess.file_exists(Datos.ruta_partida()):
+		DirAccess.remove_absolute(Datos.ruta_partida())
 	Datos.progreso.diamantes = int(Datos.progreso.diamantes) + dia
 	Datos.sumar_stat("partidas", 1)
 	Datos.sumar_stat("bajas_total", bajas)
@@ -1425,7 +1516,9 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 	for c in _vistos:
 		for id in _vistos[c]:
 			Datos.ver(c, id)
-	resumen_meta = {"diamantes": dia, "nuevos": Datos.revisar_desbloqueos()}
+	var nuevos: Array = Datos.revisar_misiones(int(mapa.get("id", 1)), victoria, bajas, pociones_bebidas)
+	nuevos.append_array(Datos.revisar_desbloqueos())
+	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
 	return resumen_meta
 
 func _reliquias_personaje(delta: float) -> void:
@@ -1468,6 +1561,8 @@ func _reliquias_personaje(delta: float) -> void:
 
 # ---------------------------------------------------------------- reliquias en vivo (0.6)
 func varitas_max() -> int:
+	if Datos.desafios.get("una_varita", false):
+		return 1
 	return maxi(1, int(Datos.b("jugador", "varitas_max", 3)) + int(rel.get("varitas_mod", 0.0)))
 
 func mult_velocidad() -> float:

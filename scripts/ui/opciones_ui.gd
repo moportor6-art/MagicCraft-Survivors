@@ -43,9 +43,10 @@ func _ready() -> void:
 	v.add_child(tabs)
 	tabs.add_child(_pestana_graficos())
 	tabs.add_child(_pestana_sonido())
+	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
-		tabs.current_tab = 2
+		tabs.current_tab = 3
 
 func _texto(s: String, t: int = 20) -> Label:
 	var l := Label.new()
@@ -123,6 +124,38 @@ func _pestana_sonido() -> Control:
 		var clave: String = par[1]
 		s.value_changed.connect(func(x): Opciones.poner(clave, x))
 		c.add_child(s)
+	return c.get_parent()
+
+## 0.12: tres ranuras de progreso, respaldo automático y exportar/importar con el portapapeles.
+func _pestana_guardado() -> Control:
+	var c := _caja("Guardado")
+	var info := _texto("")
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var botones: Array[Button] = []
+	var refrescar := func():
+		for i in 3:
+			botones[i].text = "%sRanura %d · %s" % ["» " if Datos.ranura == i + 1 else "", i + 1, Datos.resumen_ranura(i + 1)]
+	c.add_child(_texto("Ranura activa (cada una es un progreso distinto: personajes, diamantes, logros, mapas):"))
+	for i in 3:
+		var n := i + 1
+		var b := _boton("", func():
+			Datos.cambiar_ranura(n)
+			info.text = "Ranura %d cargada." % n
+			refrescar.call())
+		botones.append(b)
+		c.add_child(b)
+	refrescar.call()
+	c.add_child(_texto("El juego guarda un respaldo automático (.bak) antes de cada guardado y lo recupera si el archivo se daña."))
+	c.add_child(_boton("Exportar progreso (copiar al portapapeles)", func():
+		DisplayServer.clipboard_set(Datos.exportar_progreso())
+		info.text = "Copiado. Pégalo en una nota o mensaje para guardarlo."))
+	c.add_child(_boton("Importar progreso (pegar del portapapeles)", func():
+		if Datos.importar_progreso(DisplayServer.clipboard_get()):
+			info.text = "Progreso importado en la ranura %d." % Datos.ranura
+			refrescar.call()
+		else:
+			info.text = "El portapapeles no tiene un progreso válido (empieza por MCS1:)."))
+	c.add_child(info)
 	return c.get_parent()
 
 func _pestana_actualizador() -> Control:

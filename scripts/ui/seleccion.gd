@@ -15,6 +15,7 @@ var _info: Label
 var _desc: Label
 var _fondo: TextureRect
 var _pj: Label
+var _misiones: Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -123,6 +124,29 @@ func _ready() -> void:
 		_dif.append(bd)
 	_desc = _lbl("", 18)
 	v.add_child(_desc)
+	v.add_child(_lbl("Desafíos (+25 % de diamantes cada uno)", 24))
+	var fd := HFlowContainer.new()
+	fd.add_theme_constant_override("h_separation", 8)
+	fd.add_theme_constant_override("v_separation", 8)
+	v.add_child(fd)
+	for d in Datos.DESAFIOS:
+		var bd := Button.new()
+		bd.text = str(d[1])
+		bd.toggle_mode = true
+		bd.button_pressed = bool(Datos.desafios.get(d[0], false))
+		bd.tooltip_text = str(d[2])
+		bd.custom_minimum_size = Vector2(200, 52)
+		bd.add_theme_font_size_override("font_size", 17)
+		var clave: String = d[0]
+		var desc: String = d[2]
+		bd.toggled.connect(func(on: bool):
+			Sonido.efecto("SE_UIClick")
+			Datos.desafios[clave] = on
+			_desc.text = desc)
+		fd.add_child(bd)
+	_misiones = _lbl("", 17)
+	_misiones.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	v.add_child(_misiones)
 	_info = _lbl("", 18)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(_info)
@@ -171,6 +195,10 @@ func _refrescar() -> void:
 	for i in _dif.size():
 		_dif[i].button_pressed = i + 1 == Datos.estrellas
 	_desc.text = DESC_DIF[clampi(Datos.estrellas, 1, 5) - 1]
+	var lm: Array = []
+	for mi in Datos.misiones(Datos.mapa_id):
+		lm.append("%s %s (+%d ◆)" % ["✓" if Datos.mision_hecha(str(mi.id)) else "·", str(mi.texto), int(mi.premio)])
+	_misiones.text = "Misiones de este mapa:\n" + "\n".join(lm)
 	_pj.text = "Personaje: %s (Nv.%d)" % [str(Datos.personaje().get("nombre", "")), Datos.nivel_pj(Datos.personaje_id)]
 	var p := Datos.mapa()
 	_fondo.texture = _suelo(str(p.get("tema", "bosque")))

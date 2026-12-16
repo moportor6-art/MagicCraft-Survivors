@@ -125,7 +125,7 @@ func _generar() -> void:
 		_items.append({"tipo": "hechizo", "id": id, "precio": pr})
 	var rels: Array = []
 	for r in Datos.reliquias:
-		if int(partida.reliquias.get(r, 0)) < int(Datos.reliquias[r].max) and not bool(Datos.reliquias[r].get("personaje", false)):
+		if int(partida.reliquias.get(r, 0)) < int(Datos.reliquias[r].max) and not bool(Datos.reliquias[r].get("personaje", false)) and not Datos.desafios.get("sin_reliquias", false):
 			rels.append(r)
 	rels.shuffle()
 	for r in rels.slice(0, 2):

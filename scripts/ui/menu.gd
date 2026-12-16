@@ -42,6 +42,24 @@ func _ready() -> void:
 		Sonido.efecto("SE_UIClick")
 		add_child(preload("res://scripts/ui/seleccion.gd").new()))
 	c.add_child(b)
+	if FileAccess.file_exists(Datos.ruta_partida()):
+		var bc := Button.new()
+		var dd: Variant = JSON.parse_string(FileAccess.open(Datos.ruta_partida(), FileAccess.READ).get_as_text())
+		if dd is Dictionary:
+			var tt := int(dd.get("tiempo", 0))
+			bc.text = "Continuar partida (mapa %d · %02d:%02d · Nv.%d)" % [int(dd.get("mapa", 1)), tt / 60, tt % 60, int(dd.get("nivel", 1))]
+			bc.custom_minimum_size = Vector2(0, 70)
+			bc.add_theme_font_size_override("font_size", 22)
+			bc.pressed.connect(func():
+				Sonido.efecto("SE_UIClick")
+				Datos.mapa_id = int(dd.mapa)
+				Datos.estrellas = int(dd.estrellas)
+				Datos.personaje_id = int(dd.personaje)
+				Datos.desafios = dd.get("desafios", {})
+				Datos.partida_a_cargar = dd
+				DirAccess.remove_absolute(Datos.ruta_partida())
+				get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+			c.add_child(bc)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	c.add_child(fila)

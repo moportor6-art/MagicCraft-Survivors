@@ -581,7 +581,7 @@ func _abrir_pausa() -> void:
 	partida.en_pausa = true
 	_soltar_joy()
 	Sonido.efecto("SE_UIOpen")
-	var p := _panel_centrado(440, 500)
+	var p := _panel_centrado(440, 580)
 	_pausa = p.get_parent()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
@@ -601,6 +601,9 @@ func _abrir_pausa() -> void:
 	v.add_child(_boton("Editar HUD", func():
 		_pausa.queue_free()
 		abrir_editor()))
+	v.add_child(_boton("Guardar y salir", func():
+		if partida.guardar_estado():
+			get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 	v.add_child(_boton("Abandonar partida", func():
 		partida.cerrar_partida(false)
 		get_tree().change_scene_to_file("res://escenas/menu.tscn")))

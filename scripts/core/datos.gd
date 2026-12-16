@@ -16,7 +16,18 @@ var personaje_id := 1                # mapas jugables (0.8): uno por bioma del o
 var mapa_id := 1
 var estrellas := 1
 var progreso: Dictionary = {"mapas": {}}
-const ARCHIVO_PROGRESO := "user://progreso.json"
+var ARCHIVO_PROGRESO := "user://progreso.json"
+## 0.12: ranuras de guardado, partida a medias, desafíos
+var ranura := 1
+var partida_a_cargar: Dictionary = {}
+var desafios: Dictionary = {}       # una_varita, sin_reliquias, solo_invocaciones, contrarreloj, horda
+const DESAFIOS := [
+	["una_varita", "Una sola varita", "Solo puedes llevar una varita."],
+	["sin_reliquias", "Sin reliquias", "No aparecen reliquias en mejoras, cofres ni tienda."],
+	["solo_invocaciones", "Solo invocaciones", "Los hechizos nuevos solo son invocaciones, modificadores y pasivos."],
+	["contrarreloj", "Contrarreloj", "15 minutos; los jefes llegan en los minutos 5, 10 y 15."],
+	["horda", "Horda infinita", "El doble de enemigos."],
+]
 ## Dificultad ★1..★5: vida, daño, intervalo de aparición, recompensas
 const DIFICULTAD := [
 	{"vida": 0.75, "dano": 0.7, "intervalo": 1.15, "premio": 0.9, "elites": 1.2},
@@ -174,17 +185,72 @@ func mapa() -> Dictionary:
 func dif(clave: String) -> float:
 	return float(DIFICULTAD[clampi(estrellas, 1, 5) - 1].get(clave, 1.0))
 
+func ruta_ranura(n: int) -> String:
+	return "user://progreso.json" if n == 1 else "user://progreso_%d.json" % n
+
+func ruta_partida() -> String:
+	return "user://partida_guardada_%d.json" % ranura
+
+func cambiar_ranura(n: int) -> void:
+	guardar_progreso()
+	ranura = clampi(n, 1, 3)
+	var f := FileAccess.open("user://ranura.txt", FileAccess.WRITE)
+	if f:
+		f.store_string(str(ranura))
+	progreso = {"mapas": {}}
+	_cargar_progreso()
+
+## Resumen de una ranura para el menú de guardado.
+func resumen_ranura(n: int) -> String:
+	var ruta := ruta_ranura(n)
+	if not FileAccess.file_exists(ruta):
+		return "Vacía"
+	var d: Variant = JSON.parse_string(FileAccess.open(ruta, FileAccess.READ).get_as_text())
+	if not (d is Dictionary):
+		return "Dañada"
+	var st: Dictionary = d.get("stats", {})
+	return "%d partidas · ◆ %d · %d mapas ganados" % [int(st.get("partidas", 0)), int(d.get("diamantes", 0)), (d.get("mapas", {}) as Dictionary).size()]
+
+func exportar_progreso() -> String:
+	guardar_progreso()
+	return "MCS1:" + Marshalls.utf8_to_base64(JSON.stringify(progreso))
+
+func importar_progreso(t: String) -> bool:
+	t = t.strip_edges()
+	if not t.begins_with("MCS1:"):
+		return false
+	var d: Variant = JSON.parse_string(Marshalls.base64_to_utf8(t.substr(5)))
+	if not (d is Dictionary) or not d.has("mapas"):
+		return false
+	progreso = d
+	_cargar_progreso_desde_memoria()
+	guardar_progreso()
+	return true
+
 func _cargar_progreso() -> void:
+	if FileAccess.file_exists("user://ranura.txt"):
+		ranura = clampi(int(FileAccess.open("user://ranura.txt", FileAccess.READ).get_as_text()), 1, 3)
+	ARCHIVO_PROGRESO = ruta_ranura(ranura)
+	if not FileAccess.file_exists(ARCHIVO_PROGRESO) and FileAccess.file_exists(ARCHIVO_PROGRESO + ".bak"):
+		DirAccess.copy_absolute(ARCHIVO_PROGRESO + ".bak", ARCHIVO_PROGRESO)
 	if FileAccess.file_exists(ARCHIVO_PROGRESO):
 		var d: Variant = JSON.parse_string(FileAccess.open(ARCHIVO_PROGRESO, FileAccess.READ).get_as_text())
 		if d is Dictionary:
 			progreso = d
+		elif FileAccess.file_exists(ARCHIVO_PROGRESO + ".bak"):
+			# archivo dañado: se recupera el respaldo automático
+			var b: Variant = JSON.parse_string(FileAccess.open(ARCHIVO_PROGRESO + ".bak", FileAccess.READ).get_as_text())
+			if b is Dictionary:
+				progreso = b
+	_cargar_progreso_desde_memoria()
+
+func _cargar_progreso_desde_memoria() -> void:
 	if not progreso.has("mapas"):
 		progreso["mapas"] = {}
 	for k in ["pj", "stats", "vistos"]:
 		if not (progreso.get(k) is Dictionary):
 			progreso[k] = {}
-	for k in ["logros", "jugados"]:
+	for k in ["logros", "jugados", "misiones"]:
 		if not (progreso.get(k) is Array):
 			progreso[k] = []
 	if not progreso.has("diamantes"):
@@ -199,6 +265,9 @@ func guardar_progreso() -> void:
 	progreso["ultimo_mapa"] = mapa_id
 	progreso["ultimas_estrellas"] = estrellas
 	progreso["ultimo_personaje"] = personaje_id
+	# respaldo automático del guardado anterior
+	if FileAccess.file_exists(ARCHIVO_PROGRESO):
+		DirAccess.copy_absolute(ARCHIVO_PROGRESO, ARCHIVO_PROGRESO + ".bak")
 	var f := FileAccess.open(ARCHIVO_PROGRESO, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(progreso, " "))
@@ -294,6 +363,39 @@ func revisar_desbloqueos() -> Array:
 			nuevos.append("Logro: %s (+%d ◆)" % [str(l.nombre), int(l.premio)])
 	guardar_progreso()
 	return nuevos
+
+# ---------------------------------------------------------------- misiones por mapa (0.12)
+func misiones(mapa_n: int) -> Array:
+	var p := 20 + 10 * mapa_n
+	return [
+		{"id": "m%d_ganar" % mapa_n, "texto": "Gana el mapa", "premio": p},
+		{"id": "m%d_sinpoc" % mapa_n, "texto": "Gana sin beber pociones", "premio": p + 20},
+		{"id": "m%d_bajas" % mapa_n, "texto": "Derrota a %d enemigos en una partida aquí" % (1500 + 500 * mapa_n), "premio": p + 10, "n": 1500 + 500 * mapa_n},
+		{"id": "m%d_desafio" % mapa_n, "texto": "Gana con al menos un desafío activo", "premio": p + 30},
+		{"id": "m%d_estrellas" % mapa_n, "texto": "Gana con ★★★★", "premio": p + 40},
+	]
+
+func mision_hecha(id: String) -> bool:
+	return (progreso.misiones as Array).has(id)
+
+## Revisa las misiones del mapa al terminar; devuelve los textos de las cumplidas ahora.
+func revisar_misiones(mapa_n: int, victoria: bool, bajas_n: int, pociones_n: int) -> Array:
+	var r: Array = []
+	for m in misiones(mapa_n):
+		if mision_hecha(str(m.id)):
+			continue
+		var ok := false
+		match str(m.id).get_slice("_", 1):
+			"ganar": ok = victoria
+			"sinpoc": ok = victoria and pociones_n == 0
+			"bajas": ok = bajas_n >= int(m.n)
+			"desafio": ok = victoria and desafios.values().has(true)
+			"estrellas": ok = victoria and estrellas >= 4
+		if ok:
+			progreso.misiones.append(str(m.id))
+			progreso.diamantes = int(progreso.diamantes) + int(m.premio)
+			r.append("Misión: %s (+%d ◆)" % [str(m.texto), int(m.premio)])
+	return r
 
 # ---------------------------------------------------------------- Grimorio
 func ver(cat: String, id: Variant) -> void:
