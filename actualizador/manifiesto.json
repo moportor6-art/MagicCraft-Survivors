@@ -1,13 +1,13 @@
 {
- "version": "0.19",
+ "version": "1.0",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Modo Sin Fin: oleadas del original, jefes, reliquias modificadas, récord y ranking",
+ "notas": "Versión estable: Mundo completo, jefe final, balance y pruebas automáticas",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-0.19.pck",
-  "tam": 54505600,
-  "sha256": "a41e19b4d50e9571efecdb3e5d22e9eb29b7da1ecff979b1ce24260c9c7cff52"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-1.0.pck",
+  "tam": 54762160,
+  "sha256": "1eb7b843269b50e9993ce972edb8b6e164b09917c5251502dfd61a5ab8f385bf"
  },
  "apk": {
   "version": "0.2",
