@@ -1,13 +1,13 @@
 {
- "version": "2.1.6",
+ "version": "2.1.7",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Los menús ya no se salen de la pantalla del móvil",
+ "notas": "Pociones automáticas según la situación y baúl o venta barata de lo que sobra al terminar",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.6.pck",
-  "tam": 88384144,
-  "sha256": "9549d7a318791ca8f883f8c76561512737229ff8950cec820c08637f4ec8bb32"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.7.pck",
+  "tam": 88395616,
+  "sha256": "f02cf40dc6fb960b6e87717491164bd870ab0fa685245bef147588363e6d921a"
  },
  "apk": {
   "version": "0.2",
