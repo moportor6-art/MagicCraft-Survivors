@@ -1,5 +1,26 @@
 # Cambios
 
+## 2.1.17 — Auditoría original vs port II: enemigos de los pisos 1 a 10 y crías de jefes
+
+- **41 monstruos y 1 élite del original que faltaban**, cada uno en el mapa de su piso (sacados de las salas del original) y con su arte, vida (misma escala que el resto del mapa), velocidad y sonidos originales:
+  - Bosque de setas: Lirio de agua, Orbe recolector creciente y mucoso, mixto y venenoso, Hongo infeccioso grande, Hongo mutante grande, Huevo grande de araña (y el de ojos rojos), Gusano, Flor carnívora, Escarabajo de concha, Cabeza de cara de serpiente, Viscosidad replicante, Pulpo de mariposas sangrientas grandes, Araña colmillo de lobo y la élite **Araña gigante**.
+  - Bosque profundo: Fantasma enfurecido, Madre de mariposas sangrientas, Orbe recolector venenoso creciente, Aglomeración maligna, Flor carnívora de tallo largo, Gusano grande, Monstruo tumulto, Lirio de agua ágil, Escarabajo de concha grande y Urna espeluznante.
+  - Cripta de huesos: Mago esqueleto, Interceptor grande, Urna fantasmal, Urna fantasmal brillante y Armadura viviente.
+  - Cripta del mago: Soldado esqueleto fusionado y Mago esqueleto fusionado.
+  - Ruinas carmesí: Ojo abisal, Bestia cornuda grande, Calavera del rey y Espina ósea Chthonia.
+  - Ruinas de cristal: Arquero decapitado y Arquero decapitado teletransportador.
+  - Templo sumergido: Bebedor de maná y Pilar sombrío grande.
+  - Entran en las oleadas según su vida: los débiles pronto y los fuertes (más de 1000 PS en el original) más tarde y menos a menudo.
+- **Crías de los jefes y élites del original** (11): al invocar, cada jefe ya no saca enemigos cualquiera del mapa sino sus crías:
+  - Devorador eterno → Cría de devorador; El Indescriptible → Sanguijuela, Sanguijuela gigante y Tentáculos agarradores; Legión del nido → Vanguardia, Tirador, Tanque y Obispo del nido; Apóstol → Huevo de apóstol; Rafflesia → Rafflesia joven.
+  - La élite **Incubador** suelta 2 crías de incubador cada 7 s.
+  - Su vida guarda la proporción del original respecto a su jefe (sin pasar del 12 % de la del jefe).
+- El mapa 1 tiene ahora sus propias oleadas (las de siempre más sus monstruos nuevos).
+- **Las varitas atacan los objetos rompibles** cuando no hay enemigos a tiro (como en el original, donde apuntas tú): disparan solas a la caja, vasija o barril más cercano y lo rompen. Se puede quitar en Opciones → Mod Plus ("Sin enemigos cerca, disparar a las cajas…"). En cuanto aparece un enemigo, vuelven a él.
+- Herramienta nueva: `tools/datos_217.py` (los añade a partir de las tablas del original).
+- **No entran** (no salen en las salas de los pisos 1 a 10 del original, los invocan otros o no tienen arte): Hidra voladora, Gusano barbilargo, Cría de deambulador y Lianas; y las variantes que solo existen en Difícil o Pesadilla, que el port ya hace con su propio sistema de versiones reforzadas.
+- Prueba nueva: los 53 enemigos nuevos aparecen con su arte, se mueven, mueren sin errores, están en las oleadas de su mapa o como crías, y los jefes invocan las suyas.
+
 ## 2.1.16 — Auditoría original vs port I: el mapa
 
 - **Objetos rompibles del original**: las cajas, vasijas, tablones, huesos, cristales, pilares y arbustos del decorado (los mismos sprites del original) ahora se rompen con tus hechizos y con las explosiones, con su sonido. Los hechizos que los tocan se paran como en el original (salvo si atraviesan o rebotan); los que caen del cielo pasan por encima.

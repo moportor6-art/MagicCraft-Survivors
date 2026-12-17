@@ -36,6 +36,7 @@ var v := {
 	"estilo_hechizos": "original",   # 2.1.8: original (partículas del juego original) / remaster (efectos hechos para el port)
 	"calidad_particulas": "auto",    # 2.1.8: auto (media en el móvil, alta en PC) / alta / media / baja
 	"pociones_auto": "inteligente",
+	"atacar_objetos": true,          # 2.1.17: sin enemigos cerca, las varitas disparan a cajas, vasijas y barriles
 	"sacudida": 70,                  # 2.1.14: fuerza de la sacudida de cámara (0 = nada, 100 = máxima)
 	"pausa_impacto": true,           # 2.1.14: el juego se frena un instante al matar jefes y élites
 	"auto_mejoras": false,

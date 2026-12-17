@@ -135,6 +135,7 @@ var _en_cine := false
 var _pausa_antes_cine := false
 var cl: Node = null   # 1.1: modo clásico por salas
 var _cargada := false
+var _blanco: Enemigo = null   # 2.1.17: blanco de las varitas cuando apuntan a un objeto rompible (no es un enemigo de verdad)
 var objetivo_puntero: Node2D = null   # 1.2: enemigo al que apuntan tus varitas (lleva el puntero)
 var _puntero: Sprite2D
 var _mira: Sprite2D
@@ -408,7 +409,9 @@ func _cuantas(n_p: int, n_l: int) -> String:
 	return " y ".join(l)
 
 func _exit_tree() -> void:
-	_fin_parada()   # 2.1.14: nunca dejar el juego frenado
+	_fin_parada()
+	if _blanco and is_instance_valid(_blanco):
+		_blanco.free()   # 2.1.14: nunca dejar el juego frenado
 	# si se sale de la partida terminada sin elegir, se guarda en el baúl lo que quepa y se vende el resto
 	if _cerrada and not sobrante_resuelto:
 		resolver_sobrante("guardar")
@@ -893,12 +896,21 @@ func _varitas(delta: float) -> void:
 	var quieto := movido < 0.01
 	_quieto_t = (_quieto_t + delta) if quieto else 0.0
 	var cercano := enemigo_mas_cercano(jugador.position, alcance)
+	# 2.1.17: sin enemigos a tiro, las varitas disparan a los objetos rompibles (cajas, vasijas, barriles...)
+	if cercano == null and rompibles and bool(Opciones.v.get("atacar_objetos", true)):
+		var o: Dictionary = rompibles.mas_cercano(jugador.position, alcance)
+		if not o.is_empty():
+			if _blanco == null:
+				_blanco = Enemigo.new()
+				_blanco.radio = 0.3
+			_blanco.position = (o.pos as Vector2) + Vector2(0, _blanco.radio * PX)
+			cercano = _blanco
 	for v in varitas:
 		v.quieto = quieto
 		if movido > 0.0:
 			v.evento(2, movido)
 		var obj := cercano
-		if cercano != null and v.apuntado != "cercano":
+		if cercano != null and v.apuntado != "cercano" and cercano != _blanco:
 			obj = _objetivo(v.apuntado, alcance, cercano)
 		# 1.1: el joystick de apuntar manda siempre (antes solo con varitas que no apuntaban al más cercano)
 		if cercano != null and apuntado_manual != Vector2.ZERO:
@@ -933,7 +945,7 @@ func _varitas(delta: float) -> void:
 						_lanzar(d2, obj)
 		for d in disparos:
 			_lanzar(d, obj)
-		if not disparos.is_empty() and obj != null:
+		if not disparos.is_empty() and obj != null and obj != _blanco:
 			_pasivos_al_lanzar(v, obj)
 		_pasivos_tiempo(v, delta)
 

@@ -248,6 +248,7 @@ func _pestana_mod_plus() -> Control:
 	sac.item_selected.connect(func(i): Opciones.poner("sacudida", fuerzas[i]))
 	c.add_child(sac)
 	c.add_child(_check("Pausa de impacto: el juego se frena un instante al matar jefes y élites y en sus cambios de fase", "pausa_impacto"))
+	c.add_child(_check("Sin enemigos cerca, disparar a las cajas, vasijas y barriles", "atacar_objetos"))
 	c.add_child(_titulo("Personaje"))
 	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas...)", "reliquias_visibles"))
 	c.add_child(_titulo("Automático"))

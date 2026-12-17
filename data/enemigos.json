@@ -848,7 +848,11 @@
   "tam": 2.2,
   "icono": true,
   "nombre": "Incubador",
-  "desc": "Una criatura mágica gigantesca que genera descendencia constantemente."
+  "desc": "Una criatura mágica gigantesca que genera descendencia constantemente.",
+  "crias": [
+   "u300421"
+  ],
+  "invoca_cada": 7.0
  },
  "u104401": {
   "id": 104401,
@@ -3409,7 +3413,10 @@
    "invocar"
   ],
   "nombre": "Rafflesia",
-  "desc": "Monstruos gigantes antiguos inmóviles conocidos por sus ataques de amplio alcance."
+  "desc": "Monstruos gigantes antiguos inmóviles conocidos por sus ataques de amplio alcance.",
+  "crias": [
+   "u301121"
+  ]
  },
  "j_baddy": {
   "id": 301201,
@@ -3502,7 +3509,13 @@
    "lluvia"
   ],
   "nombre": "Legión del nido",
-  "desc": "Invoca continuamente criaturas del nido para formar una legión. Derrotar a sus miembros debilita a la propia legión."
+  "desc": "Invoca continuamente criaturas del nido para formar una legión. Derrotar a sus miembros debilita a la propia legión.",
+  "crias": [
+   "u301421",
+   "u301422",
+   "u301423",
+   "u301424"
+  ]
  },
  "j_apostol": {
   "id": 301501,
@@ -3525,7 +3538,10 @@
    "abanico"
   ],
   "nombre": "Apóstol",
-  "desc": "Un gigante dormido atado por múltiples cordones umbilicales que se vuelve violentamente feroz cuando los cordones se cortan."
+  "desc": "Un gigante dormido atado por múltiples cordones umbilicales que se vuelve violentamente feroz cuando los cordones se cortan.",
+  "crias": [
+   "u301521"
+  ]
  },
  "j_indescriptible": {
   "id": 500401,
@@ -3549,7 +3565,12 @@
    "invocar"
   ],
   "nombre": "El Indescriptible",
-  "desc": "Una criatura maligna a la que le crecen tentáculos por todo su cuerpo."
+  "desc": "Una criatura maligna a la que le crecen tentáculos por todo su cuerpo.",
+  "crias": [
+   "u500421",
+   "u500422",
+   "u500425"
+  ]
  },
  "j_cangrejo": {
   "id": 501001,
@@ -3620,7 +3641,10 @@
    "anillo"
   ],
   "nombre": "Devorador eterno",
-  "desc": "La codicia del Devorador por la magia no tiene fin. Ordena a los monstruos invadir otros mundos y recolectar esencia mágica, y después devora a esos mismos monstruos."
+  "desc": "La codicia del Devorador por la magia no tiene fin. Ordena a los monstruos invadir otros mundos y recolectar esencia mágica, y después devora a esos mismos monstruos.",
+  "crias": [
+   "u500653"
+  ]
  },
  "u100403_dificil": {
   "id": 100413,
@@ -4213,5 +4237,1113 @@
   "nombre": "Comandante de la legión",
   "desc": "Convoca distintas unidades de élite para realizar bombardeos coordinados, luego combina ataques de filo y disparos a corta y larga distancia.",
   "mecanico": true
+ },
+ "u100901": {
+  "id": 100901,
+  "vida": 50,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Lirio de agua",
+  "desc": "Atacantes vegetales capaces de emitir láseres desde sus flores."
+ },
+ "u101005": {
+  "id": 101005,
+  "vida": 75,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Orbe recolector creciente",
+  "desc": "Un orbe recolector que aún no tiene piernas, por lo que la mitad de su cuerpo se encuentra bajo tierra."
+ },
+ "u100802": {
+  "id": 100802,
+  "vida": 120,
+  "velocidad": 1.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Hongo infeccioso grande",
+  "desc": "Hongo infeccioso anormalmente grande capaz de resistir más daño."
+ },
+ "u100202": {
+  "id": 100202,
+  "vida": 200,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Egg"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Huevo grande de araña",
+  "desc": "Huevos grandes de araña apiñados de los que las arañas salen sin parar."
+ },
+ "u105501": {
+  "id": 105501,
+  "vida": 55,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.22,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Gusano",
+  "desc": "Una criatura subterránea capaz de moverse rápidamente a través de complejos túneles subterráneos."
+ },
+ "u104101": {
+  "id": 104101,
+  "vida": 130,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Flor carnívora",
+  "desc": "Una planta carnívora feroz que extiende sus tallos para expandir su rango de caza."
+ },
+ "u101701": {
+  "id": 101701,
+  "vida": 90,
+  "velocidad": 2.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Escarabajo de concha",
+  "desc": "Una criatura con un caparazón duro. Cuando cierra el caparazón, puede bloquear el daño externo."
+ },
+ "u101006": {
+  "id": 101006,
+  "vida": 85,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Orbe recolector mucoso creciente",
+  "desc": "Un orbe recolector mucoso que aún no tiene piernas, por lo que la mitad de su cuerpo se encuentra bajo tierra."
+ },
+ "u100804": {
+  "id": 100804,
+  "vida": 160,
+  "velocidad": 1.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Hongo mutante grande",
+  "desc": "Hongo mutante gigante que dispara balas mágicas con mayor densidad."
+ },
+ "u101821": {
+  "id": 101821,
+  "vida": 80,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Snake"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Cabeza de cara de serpiente",
+  "desc": "La cabeza de una Serpiente con rostro cornuda, que sigue moviéndose incluso después de ser cortada."
+ },
+ "u101201": {
+  "id": 101201,
+  "vida": 120,
+  "velocidad": 3,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.26,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Viscosidad replicante",
+  "desc": "Una masa de barro en descomposición que no puede dejar de replicarse. Debes eliminarla antes de verte superado por ella."
+ },
+ "u102302": {
+  "id": 102302,
+  "vida": 120,
+  "velocidad": 1.0,
+  "empuje": 0.5,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.56,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Pulpo de mariposas sangrientas grandes",
+  "desc": "La etapa subadulta del pulpo de mariposas sangrientas. Libera mariposas mágicas rastreadoras cuando se siente atacado."
+ },
+ "u101004": {
+  "id": 101004,
+  "vida": 105,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Orbe recolector mixto",
+  "desc": "Un orbe recolector con una dieta particularmente compleja. Escupe balas mágicas multicolores."
+ },
+ "u100103": {
+  "id": 100103,
+  "vida": 200,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Araña colmillo de lobo",
+  "desc": "Sujetos rojos excepcionalmente fuertes entre las arañas y capaces de disparar un hilo de balas rojas mágicas."
+ },
+ "u100203": {
+  "id": 100203,
+  "vida": 300,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Egg"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Huevo grande de araña de ojos rojos",
+  "desc": "Huevos grandes de araña de ojos rojos apiñados de los que las arañas salen sin parar."
+ },
+ "u101003": {
+  "id": 101003,
+  "vida": 95,
+  "velocidad": 1.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Orbe recolector venenoso",
+  "desc": "Un orbe recolector que ha ingerido cristales venenosos. Escupe balas mágicas con atributo de veneno y deja veneno en el suelo."
+ },
+ "u300101": {
+  "id": 300101,
+  "vida": 560,
+  "velocidad": 2.1,
+  "empuje": 0.0,
+  "vuela": false,
+  "ia": "elite_carga",
+  "tipo": 4,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 2.2,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Araña gigante",
+  "desc": "Una araña excepcionalmente grande que lanza telarañas para atrapar a sus oponentes."
+ },
+ "u100701": {
+  "id": 100701,
+  "vida": 150,
+  "velocidad": 3,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 2,
+  "sonidos_muerte": [
+   "SE_Dead_Ghost2"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.17,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Fantasma enfurecido",
+  "desc": "Fantasmas evasivos que rondan por el castillo."
+ },
+ "u102303": {
+  "id": 102303,
+  "vida": 160,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Madre de mariposas sangrientas",
+  "desc": "La etapa madura del pulpo de mariposas sangrientas. Ha encontrado su hogar y ha echado raíces. Debido a su habilidad para liberar una gran cantidad de mariposas mágicas, su capacidad de vuelo ha disminuido."
+ },
+ "u101007": {
+  "id": 101007,
+  "vida": 95,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Orbe recolector venenoso creciente",
+  "desc": "Un orbe recolector venenoso que aún no tiene piernas, por lo que la mitad de su cuerpo se encuentra bajo tierra."
+ },
+ "u101901": {
+  "id": 101901,
+  "vida": 80,
+  "velocidad": 5,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Aglomeración maligna",
+  "desc": "Criaturas agrupadas en forma de bola. Para derrotarlas, primero debes deshacer el grupo."
+ },
+ "u104102": {
+  "id": 104102,
+  "vida": 240,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Flor carnívora de tallo largo",
+  "desc": "Una flor carnívora adulta con un tallo más largo y flexible."
+ },
+ "u105502": {
+  "id": 105502,
+  "vida": 100,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Gusano grande",
+  "desc": "Un gusano subterráneo más grande, muy activo y difícil de atrapar."
+ },
+ "u100301": {
+  "id": 100301,
+  "vida": 600,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.23,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Monstruo tumulto",
+  "desc": "Criaturas inestables que se desintegran en individuos más pequeños y se fusionan de nuevo. Aún se desconoce si los grandes aparecen antes que los pequeños."
+ },
+ "u100902": {
+  "id": 100902,
+  "vida": 140,
+  "velocidad": 1.0,
+  "empuje": 1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Lirio de agua ágil",
+  "desc": "Lirio de agua excepcionalmente poderoso. Es capaz de detectar su entorno a través de sus hojas y evitar el peligro de antemano."
+ },
+ "u101703": {
+  "id": 101703,
+  "vida": 200,
+  "velocidad": 2.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.61,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Escarabajo de concha grande",
+  "desc": "Escarabajo de caparazón duro gigante que deja un caparazón reflectante tras su muerte."
+ },
+ "u102201": {
+  "id": 102201,
+  "vida": 300,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Jar3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Urna espeluznante",
+  "desc": "Criatura mágica disfrazada de urna. Dispara balas mágicas para protegerse cuando es atacada."
+ },
+ "u105602": {
+  "id": 105602,
+  "vida": 102,
+  "velocidad": 3,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Mago esqueleto",
+  "desc": "Restos esqueléticos de magos de la Fortaleza Eterna. Cuando reciben mucho daño, entran en un estado de falsa muerte y se irán recuperando lentamente a menos que se les detenga."
+ },
+ "u101303": {
+  "id": 101303,
+  "vida": 212,
+  "velocidad": 5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Interceptor grande",
+  "desc": "Un interceptor excepcionalmente poderoso que deja constantemente balas mágicas en su camino."
+ },
+ "u102202": {
+  "id": 102202,
+  "vida": 191,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Jar3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Urna fantasmal",
+  "desc": "Criatura mágica disfrazada de urna. Su interior es ahora un lugar de residencia para fantasmas."
+ },
+ "u103901": {
+  "id": 103901,
+  "vida": 574,
+  "velocidad": 3,
+  "empuje": 0.2,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 10,
+  "sonidos_muerte": [
+   "SE_Dead_Monster39"
+  ],
+  "efecto_muerte": "EF_Dead_SmokeHigh",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Armadura viviente",
+  "desc": "Una armadura golem de defensa creada por los magos de la Fortaleza Eterna e infundida con magia. Es capaz de utilizar esgrima mágica."
+ },
+ "u102203": {
+  "id": 102203,
+  "vida": 255,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Jar3"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Urna fantasmal brillante",
+  "desc": "Criatura mágica disfrazada de urna. Su interior es ahora un lugar de residencia para fantasmas brillantes."
+ },
+ "u105621": {
+  "id": 105621,
+  "vida": 203,
+  "velocidad": 4,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Soldado esqueleto fusionado",
+  "desc": "Un soldado esquelético deformado con varias cabezas compartiendo un mismo cuerpo. Separarlas lo devolverá a la normalidad."
+ },
+ "u105622": {
+  "id": 105622,
+  "vida": 203,
+  "velocidad": 3.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Ghost",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Mago esqueleto fusionado",
+  "desc": "Un mago esqueleto deformado con varias cabezas compartiendo un mismo cuerpo. Separarlas lo devolverá a la normalidad."
+ },
+ "u103101": {
+  "id": 103101,
+  "vida": 61,
+  "velocidad": 3,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Ojo abisal",
+  "desc": "Criaturas que viven en el abismo, capaces de emitir rayos caóticos que alteran la dirección de los enemigos. Mantén la calma al caer en el abismo para evitar caídas posteriores."
+ },
+ "u103702": {
+  "id": 103702,
+  "vida": 123,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "embestir",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Bestia cornuda grande",
+  "desc": "Una bestia cornuda feroz y violenta capaz de embestir mientras cambia de dirección."
+ },
+ "u102602": {
+  "id": 102602,
+  "vida": 480,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 50,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Monster26"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.28,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Calavera del rey",
+  "desc": "Un cráneo enorme con un anillo de púas. Seguramente perteneciese a un rey entre los antiguos gigantes."
+ },
+ "u103501": {
+  "id": 103501,
+  "vida": 335,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Monster35"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Espina ósea Chthonia",
+  "desc": "Increíbles demonios gusanos que se mueven bajo tierra."
+ },
+ "u105101": {
+  "id": 105101,
+  "vida": 213,
+  "velocidad": 3.5,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.21,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Arquero decapitado",
+  "desc": "Una especie humanoide que vive en el abismo, capaz de predecir la posición del enemigo y arrojarle lanzas."
+ },
+ "u105102": {
+  "id": 105102,
+  "vida": 638,
+  "velocidad": 3.5,
+  "empuje": 0.1,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Arquero decapitado teletransportador",
+  "desc": "El mejor de los arqueros sin cabeza. Es capaz de utilizar teletransportación espacial."
+ },
+ "u104302": {
+  "id": 104302,
+  "vida": 167,
+  "velocidad": 3,
+  "empuje": 0.2,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 9,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.27,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Bebedor de maná",
+  "desc": "Un absorbente de maná que drena la energía mental de varios objetivos a la vez y reprime a los lanzadores en una zona amplia."
+ },
+ "u104802": {
+  "id": 104802,
+  "vida": 438,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 15,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Rock"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "tam": 1.62,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Pilar sombrío grande",
+  "desc": "Un gigantesco pilar totémico parasitado por monstruos, capaz de otorgar escudos de invulnerabilidad a los enemigos cercanos."
+ },
+ "u500653": {
+  "id": 500653,
+  "vida": 569,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh2",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Cría de devorador",
+  "desc": "Numerosas crías diminutas del Devorador.",
+  "cria": true
+ },
+ "u500421": {
+  "id": 500421,
+  "vida": 150,
+  "velocidad": 4.5,
+  "empuje": 0.1,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.24,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Sanguijuela",
+  "desc": "Criaturas formadas por los tentáculos de el Indescriptible. Son numerosas y persiguen implacablemente a sus objetivos.",
+  "cria": true
+ },
+ "u500422": {
+  "id": 500422,
+  "vida": 840,
+  "velocidad": 5.5,
+  "empuje": 0.01,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 12,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Sanguijuela gigante",
+  "desc": "Una sanguijuela más grande y resistente.",
+  "cria": true
+ },
+ "u500425": {
+  "id": 500425,
+  "vida": 150,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.25,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Tentáculos agarradores",
+  "desc": "Tentáculos invocados por el Indescriptible. No causan daño, pero pueden ralentizar el movimiento.",
+  "cria": true
+ },
+ "u301421": {
+  "id": 301421,
+  "vida": 80,
+  "velocidad": 3.5,
+  "empuje": 0.01,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 4,
+  "tipo_restos": 16,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Vanguardia del nido",
+  "desc": "Criaturas insectoides de otro mundo que persiguen implacablemente a sus objetivos. Su velocidad aumenta con el tiempo.",
+  "cria": true
+ },
+ "u301422": {
+  "id": 301422,
+  "vida": 80,
+  "velocidad": 2.5,
+  "empuje": 0.01,
+  "vuela": false,
+  "ia": "saltar",
+  "tipo": 3,
+  "restos": 4,
+  "tipo_restos": 16,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Tirador del nido",
+  "desc": "Atacantes a distancia del nido que disparan proyectiles mágicos desde órganos arcanos situados en sus cabezas.",
+  "cria": true
+ },
+ "u301423": {
+  "id": 301423,
+  "vida": 480,
+  "velocidad": 3,
+  "empuje": 0.01,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 16,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.29,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Tanque del nido",
+  "desc": "Criaturas grandes del nido que embisten con gran fuerza usando sus cuerpos robustos.",
+  "cria": true
+ },
+ "u301424": {
+  "id": 301424,
+  "vida": 480,
+  "velocidad": 3.5,
+  "empuje": 0.01,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 16,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.27,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Obispo del nido",
+  "desc": "Criaturas del nido con magia potenciada, capaces de lanzar explosivos mágicos a larga distancia.",
+  "cria": true
+ },
+ "u301521": {
+  "id": 301521,
+  "vida": 96,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.2,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Huevo de apóstol",
+  "desc": "Una criatura parecida a un huevo conectada por cordones umbilicales como el gigante que libera balas mágicas cuando se rompe.",
+  "cria": true
+ },
+ "u301121": {
+  "id": 301121,
+  "vida": 118,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.3,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Rafflesia joven",
+  "desc": "Una cría de Rafflesia sin raíces fijas, capaz de desplazarse rápidamente bajo tierra.",
+  "cria": true
+ },
+ "u300421": {
+  "id": 300421,
+  "vida": 54,
+  "velocidad": 4,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 1,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh",
+   "SE_Dead_Flesh2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "tam": 1.18,
+  "icono": true,
+  "auditoria": "2.1.17",
+  "nombre": "Cría de incubador",
+  "desc": "Descendencia del incubador. Lo mejor es eliminarlos antes de que nazcan.",
+  "cria": true
  }
 }

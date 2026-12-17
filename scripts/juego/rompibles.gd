@@ -125,6 +125,21 @@ func golpear(pos: Vector2, radio: float, dano: float, todos: bool = false, exclu
 					return true
 	return dio
 
+## 2.1.17: el objeto rompible más cercano (para que las varitas les disparen cuando no hay enemigos, como en el original)
+func mas_cercano(pos: Vector2, alcance: float) -> Dictionary:
+	var mejor: Dictionary = {}
+	var md := alcance * alcance
+	var cx := floori(pos.x / TAM_CHUNK)
+	var cy := floori(pos.y / TAM_CHUNK)
+	for x in range(cx - 1, cx + 2):
+		for y in range(cy - 1, cy + 2):
+			for o in _por_chunk.get(Vector2i(x, y), []):
+				var d: float = (o.pos as Vector2).distance_squared_to(pos)
+				if d < md:
+					md = d
+					mejor = o
+	return mejor
+
 func _romper(o: Dictionary) -> void:
 	rotos[o.clave] = true
 	rotos_total += 1

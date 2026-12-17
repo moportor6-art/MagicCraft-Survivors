@@ -71,5 +71,28 @@ func _initialize() -> void:
 	print("llaves %d -> %d · vida %.0f -> %.0f" % [ll0, p.llaves, v0, p.jugador.vida])
 	if p.llaves != ll0 + 1: fallos.append("no se recogió la llave")
 	if p.jugador.vida < v0 + 9.0: fallos.append("no curó la salud")
+	# 2.1.17: sin enemigos cerca, las varitas disparan solas a una caja y la rompen
+	for e in p.enemigos:
+		if is_instance_valid(e): e.queue_free()
+	p.enemigos.clear()
+	p._spawn_t = 9999.0
+	var s2 := Sprite2D.new()
+	s2.texture = D.tex("res://assets/mapa/deco/d1_1.png")
+	s2.position = p.jugador.position + Vector2(180, 0)
+	p.add_child(s2)
+	var k2 := Vector2i(floori(s2.position.x / 1024.0), floori(s2.position.y / 1024.0))
+	rr.registrar(k2, 998, s2, "D1", {})
+	var rotos0: int = rr.rotos_total
+	for i in 240:
+		p.en_pausa = false; p.mejoras_pendientes = 0; p.cofres_pendientes = 0
+		p._spawn_t = 9999.0
+		for e in p.enemigos:
+			if is_instance_valid(e) and e != p._blanco: e.queue_free()
+		p.enemigos.clear()
+		p._process(0.05)
+		await process_frame
+		if rr.rotos_total > rotos0: break
+	print("varitas contra la caja sin enemigos: rota=", rr.rotos_total > rotos0)
+	if rr.rotos_total <= rotos0: fallos.append("las varitas no atacan los objetos sin enemigos")
 	print("ROMPIBLES ", "OK" if fallos.is_empty() else "FALLA " + str(fallos))
 	quit()

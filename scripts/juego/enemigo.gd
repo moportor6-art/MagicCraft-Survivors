@@ -54,6 +54,22 @@ var _reserva := 0.0
 var _fuga := 0.0
 var _barra_vida: Line2D
 
+## 2.1.17: élites que sueltan crías en el original (el Incubador): cada cierto tiempo, 2 crías a su lado
+var _cria_t := 4.0
+func _invocar_crias(delta: float) -> void:
+	var d: Dictionary = Datos.enemigos.get(clave, {})
+	if not d.has("crias") or partida == null:
+		return
+	_cria_t -= delta
+	if _cria_t > 0.0:
+		return
+	_cria_t = float(d.get("invoca_cada", 7.0))
+	var crias: Array = d.crias
+	if crias.is_empty() or partida.enemigos.size() > int(Datos.b("combate", "tope_enemigos", 260)):
+		return
+	for i in 2:
+		partida._crear_enemigo(str(crias[randi() % crias.size()]), position + Vector2.from_angle(randf() * TAU) * 1.5 * Datos.PX, 1.0, false)
+
 func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void:
 	clave = k
 	var d: Dictionary = Datos.enemigos.get(k, {})
@@ -246,6 +262,7 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 			_altura = 18.0 + sin(_t * 3.0) * 6.0
 		"elite_carga":
 			mov = _ia_elite(delta, dir, v)
+			_invocar_crias(delta)
 		"jefe_salto":
 			mov = _ia_jefe(delta, dir, dist, v, objetivo)
 		"jefe_fases":
@@ -514,7 +531,10 @@ func _empezar_patron(objetivo: Vector2) -> void:
 				_lluvia.append({"pos": p, "t": 0.9 + i * 0.08})
 		"invocar":
 			Sonido.efecto("SE_Boss5_Portal", -4)
-			var ros: Array = Datos.mapa().get("roster", [])
+			# 2.1.17: cada jefe invoca sus crías del original; si no tiene, enemigos del mapa
+			var ros: Array = Datos.enemigos.get(clave, {}).get("crias", [])
+			if ros.is_empty():
+				ros = Datos.mapa().get("roster", [])
 			for i in 3 + fase:
 				if ros.is_empty() or partida.enemigos.size() > int(Datos.b("combate", "tope_enemigos", 260)) + 40:
 					break
