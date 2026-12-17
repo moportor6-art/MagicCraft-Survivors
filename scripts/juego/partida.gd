@@ -52,6 +52,7 @@ var _capa_manchas: Node2D
 var _manchas: Array = []
 var _restos: Array = []
 var _capa_deco: Node2D
+var rompibles = null   # 2.1.16: objetos rompibles del original (ver rompibles.gd)
 var _capa_mundo: Node2D
 var _capa_fx: Node2D
 var _deco_chunks: Dictionary = {}
@@ -169,6 +170,7 @@ func _ready() -> void:
 	_capa_suelo = Node2D.new(); add_child(_capa_suelo)
 	_capa_manchas = Node2D.new(); add_child(_capa_manchas)
 	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
+	rompibles = preload("res://scripts/juego/rompibles.gd").new(self)   # 2.1.16
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
 	fx_orig = preload("res://scripts/juego/fx_original.gd").new()   # 2.1.8: partículas originales
@@ -210,6 +212,9 @@ func cambiar_tema() -> void:
 	for k in _deco_chunks.keys():
 		(_deco_chunks[k] as Node2D).queue_free()
 	_deco_chunks.clear()
+	if rompibles:
+		rompibles.vaciar()
+		rompibles.rotos.clear()
 	for t in trampas:
 		if is_instance_valid(t):
 			t.queue_free()
@@ -457,7 +462,11 @@ func _process(delta: float) -> void:
 		entrada = _ultima_dir * 0.35
 	if kb.length() > 0.1:
 		entrada = kb
+	if mov_invertido > 0.0:
+		mov_invertido -= delta
+		entrada = -entrada
 	jugador.mover(delta, entrada, mult_velocidad())
+	_medir_dps()
 	_actualizar_suelo()
 	_spawns(delta)
 	_varitas(delta)
@@ -590,6 +599,8 @@ func _actualizar_suelo() -> void:
 		if absi(k.x - ch.x) > 3 or absi(k.y - ch.y) > 3:
 			(_deco_chunks[k] as Node2D).queue_free()
 			_deco_chunks.erase(k)
+			if rompibles:
+				rompibles.quitar_chunk(k)
 
 const TINTE_TEMA := {"bosque_rojo": Color(0.85, 0.8, 0.8), "cripta_honda": Color(0.75, 0.72, 0.8), "ruinas_cristal": Color(0.8, 0.85, 0.88), "templo_azul": Color(0.8, 0.86, 0.95), "abismo_hondo": Color(0.85, 0.82, 0.95), "cripta": Color(0.78, 0.76, 0.8), "ruinas": Color(0.85, 0.75, 0.78), "templo": Color(0.8, 0.82, 0.92), "abismo": Color(0.82, 0.78, 0.92)}
 const DECO_TEMAS := {
@@ -608,6 +619,14 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 		if _deco_lista.is_empty():
 			break
 		var nombre: String = _deco_lista[rng.randi() % _deco_lista.size()]
+		# 2.1.16: los que se rompen en el original tienen vida y premio (decidido al aparecer, como allí)
+		var R = preload("res://scripts/juego/rompibles.gd")
+		var clase: String = R.clase_de(nombre)
+		var prem: Dictionary = rompibles.premio(clase, R.tema_de(nombre, str(mapa.get("tema", ""))), rng) if clase != "" and rompibles else {}
+		if nombre == "d4_fruit" and not prem.has("bayas"):
+			nombre = "d4_1"           # el arbusto con fruta solo sale si de verdad lleva bayas
+		elif prem.has("bayas") and _deco_lista.has("d4_fruit"):
+			nombre = "d4_fruit"
 		var t := Datos.tex(_deco_ruta % nombre)
 		if t == null:
 			continue
@@ -622,6 +641,8 @@ func _crear_chunk(k: Vector2i) -> Node2D:
 		if s.position.length() < 200:
 			continue
 		n.add_child(s)
+		if clase != "" and rompibles:
+			rompibles.registrar(k, i, s, clase, prem)
 		if nombre.begins_with("d2_h") or nombre.contains("_H") or nombre.contains("Full"):
 			var g := Sprite2D.new()
 			g.texture = Datos.tex("res://assets/fx/glow1.png")
@@ -1255,6 +1276,12 @@ func _soltar(tipo: String, pos: Vector2, valor: float) -> void:
 		"corazon":
 			s.texture = Datos.tex("res://assets/iconos/recursos/31.png")
 			s.scale = Vector2.ONE * 0.5
+		"salud":   # 2.1.16: salud de cajas y bayas (recursos 31 y 32 del original)
+			s.texture = Datos.tex("res://assets/iconos/recursos/%d.png" % (32 if valor >= 10.0 else 31))
+			s.scale = Vector2.ONE * 0.45
+		"llave":
+			s.texture = Datos.tex("res://assets/iconos/recursos/21.png")
+			s.scale = Vector2.ONE * 0.45
 		"pocion":
 			s.texture = Datos.tex("res://assets/iconos/pociones/%d.png" % int(valor))
 			s.scale = Vector2.ONE * 0.4
@@ -1318,6 +1345,11 @@ func _recoger(b: Dictionary) -> void:
 			Sonido.efecto("SE_ChestOpen")
 		"corazon":
 			jugador.curar(15)
+		"salud":
+			jugador.curar(float(b.valor))
+			Sonido.efecto("SE_ItemPick_Coin", -12)
+		"llave":
+			cambiar_llaves(1)
 
 # ---------------------------------------------------------------- mejoras al subir de nivel
 func _abrir_mejora() -> void:
@@ -1356,7 +1388,42 @@ func _abrir_mejora() -> void:
 		ui.queue_free()
 		en_pausa = false)
 
-var registro_auto: Array = []   # 2.1.15: lo elegido solo en esta partida (se ve en la pausa)
+## 2.1.16: medidor de daño del espantapájaros (últimos 5 s; con la investigación, también por hechizo)
+func _medir_dps() -> void:
+	if not medidor_dps:
+		return
+	if _dps_muestras.is_empty() or tiempo - float(_dps_muestras[-1][0]) >= 0.5:
+		_dps_muestras.append([tiempo, dano_total, dano_por_familia.duplicate()])
+		while _dps_muestras.size() > 11:
+			_dps_muestras.pop_front()
+
+func texto_dps() -> String:
+	if not medidor_dps or _dps_muestras.size() < 2:
+		return ""
+	var a: Array = _dps_muestras[0]
+	var b: Array = _dps_muestras[-1]
+	var dt := maxf(0.5, float(b[0]) - float(a[0]))
+	var t := "Daño por segundo: %d" % int((float(b[1]) - float(a[1])) / dt)
+	if Datos.lab("espantapajaros") > 0:
+		var por: Array = []
+		for k in b[2]:
+			var d := (float(b[2][k]) - float((a[2] as Dictionary).get(k, 0.0))) / dt
+			if d > 0.5:
+				por.append([d, k])
+		por.sort_custom(func(x, y): return x[0] > y[0])
+		for x in por.slice(0, 3):
+			var nom := "Otros"
+			for f in [x[1], int(x[1]), float(x[1])]:
+				if Datos.familias.has(f):
+					nom = str(Datos.hechizos[Datos.familias[f][0]].nombre)
+					break
+			t += "\n  %s: %d" % [nom, int(x[0])]
+	return t
+
+var registro_auto: Array = []
+var mov_invertido := 0.0       # 2.1.16: pozo inverso
+var medidor_dps := false        # 2.1.16: lo enciende el espantapájaros de entrenamiento
+var _dps_muestras: Array = []    # [tiempo, daño total, daño por familia]   # 2.1.15: lo elegido solo en esta partida (se ve en la pausa)
 
 func _auto_sin_pausa(ops: Array, cofre: bool) -> bool:
 	var AM = preload("res://scripts/juego/auto_mejoras.gd")
@@ -1901,6 +1968,8 @@ func impacto(pos: Vector2, color: Color, tam: float = 1.0, familia: int = 0, ele
 		chispa(pos, color, tam)
 
 func explosion(pos: Vector2, radio_m: float, color: Color, familia: int = 0, elem: String = "") -> void:
+	if rompibles:
+		rompibles.golpear(pos, radio_m * PX, 60.0, true)   # 2.1.16: las explosiones rompen lo que pillan
 	if familia > 0 and fx_orig and fx_orig.activo() and fx_orig.explosion(pos, familia, elem if elem != "" else _elemento(color), radio_m):
 		return
 	efecto_anim("FallExplosion_" + str(COLOR_EXPLOSION.get(_elemento(color), "Purple")), pos, radio_m * PX * 2.4)
@@ -2278,9 +2347,9 @@ func _quizas_reabrir(opciones: Array, o: Dictionary) -> void:
 	mejoras_pendientes += 1
 
 ## Trampas del original según el bioma (telarañas, pinchos, pozos, lanzallamas y cintas).
-const TRAMPAS_TEMA := {"bosque": ["telarana"], "bosque_rojo": ["telarana"], "cripta": ["pinchos", "telarana"], "cripta_honda": ["pinchos", "telarana"],
-	"ruinas": ["pozo", "pinchos"], "ruinas_cristal": ["pozo", "pinchos"], "templo": ["lanzallamas", "pinchos"], "templo_azul": ["lanzallamas", "pinchos"],
-	"abismo": ["cinta", "pozo"], "abismo_hondo": ["cinta", "pozo", "lanzallamas"]}
+const TRAMPAS_TEMA := {"bosque": ["telarana"], "bosque_rojo": ["telarana"], "cripta": ["pinchos", "telarana", "columnas"], "cripta_honda": ["pinchos", "telarana", "columnas", "reloj"],
+	"ruinas": ["pozo", "pinchos", "columnas"], "ruinas_cristal": ["pozo", "pinchos", "reloj"], "templo": ["lanzallamas", "pinchos", "reloj", "columnas"], "templo_azul": ["lanzallamas", "pinchos", "reloj"],
+	"abismo": ["cinta", "pozo", "pozo_inverso"], "abismo_hondo": ["cinta", "pozo", "lanzallamas", "pozo_inverso"]}
 
 func _trampas(delta: float) -> void:
 	en_telarana = false
@@ -3062,6 +3131,10 @@ func _eventos(delta: float) -> void:
 			if Datos.lab("reciclador") > 0 and piso >= 7:
 				tipos.append("reciclador")
 			tipos.append_array(["sintetizador", "refundidor", "bendicion_sangre", "tienda_pociones", "cofre_cerrado"])
+			# 2.1.16: objetos de mapa del original
+			tipos.append_array(["convertidora", "todo_en_uno", "cofre_pinchos", "cofre_pinchos", "npc_encerrado"])
+			if not eventos.any(func(x): return is_instance_valid(x) and x.tipo == "espantapajaros"):
+				tipos.append("espantapajaros")
 			var ev: Node2D = EVENTO.new()
 			ev.partida = self
 			ev.tipo = tipos[randi() % tipos.size()]
@@ -3070,7 +3143,11 @@ func _eventos(delta: float) -> void:
 			eventos.append(ev)
 			if ev.tipo == "visitante":
 				ev.npc = Datos.npcs[randi() % Datos.npcs.size()] if not Datos.npcs.is_empty() else {}
-			hud.aviso({"sintetizador": "Sintetizador de hechizos cerca", "refundidor": "Refundidor de hechizos cerca", "bendicion_sangre": "Altar de sangre cerca", "tienda_pociones": "Tienda de pociones cerca", "manantial": "Un manantial apareció", "bayas": "Arbusto de bayas cerca", "caja_fuerte": "Una caja fuerte apareció", "lenguas": "Racimo de lenguas carroñeras cerca", "reciclador": "El Reciclador ha llegado", "visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca"}.get(ev.tipo, ""))
+			if ev.tipo == "npc_encerrado":
+				# los encerrados del original son Bella (NPC4) y Grey (NPC5)
+				var encerrados: Array = Datos.npcs.filter(func(x): return int(x.get("id", 0)) in [401, 501])
+				ev.npc = encerrados[randi() % encerrados.size()] if not encerrados.is_empty() else {"id": 401, "nombre": "Bella", "regalo": "reliquia"}
+			hud.aviso({"sintetizador": "Sintetizador de hechizos cerca", "refundidor": "Refundidor de hechizos cerca", "bendicion_sangre": "Altar de sangre cerca", "tienda_pociones": "Tienda de pociones cerca", "manantial": "Un manantial apareció", "bayas": "Arbusto de bayas cerca", "caja_fuerte": "Una caja fuerte apareció", "lenguas": "Racimo de lenguas carroñeras cerca", "reciclador": "El Reciclador ha llegado", "visitante": "Alguien te espera cerca", "altar_maldito": "Un altar maldito apareció", "altar": "Un altar apareció cerca", "estatua": "Una estatua antigua apareció", "cofre_maldito": "Un cofre maldito apareció", "desafio": "Sala de desafío cerca", "convertidora": "Una convertidora de reliquias apareció", "todo_en_uno": "Máquina «todo en uno» cerca", "cofre_pinchos": "Un cofre con pinchos apareció", "espantapajaros": "Espantapájaros de entrenamiento cerca", "npc_encerrado": "Alguien está encerrado cerca"}.get(ev.tipo, ""))
 	var quedan: Array = []
 	for ev in eventos:
 		if not is_instance_valid(ev):

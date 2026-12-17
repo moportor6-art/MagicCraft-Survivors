@@ -371,7 +371,22 @@ func _buscar(delta: float, grados_seg: float) -> void:
 	var maxg := deg_to_rad(grados_seg) * delta
 	dir = dir.rotated(clampf(ang, -maxg, maxg))
 
+var _rotos_golpeados := {}
 func _chocar() -> void:
+	# 2.1.16: los objetos rompibles del mapa paran el hechizo como en el original (salvo que atraviese o rebote)
+	if partida.rompibles and not en_el_aire_proyectil() and partida.rompibles.golpear(position, _r_golpe_px, float(p.dano), false, _rotos_golpeados):
+		if p.comp == "bomba":
+			_explotar(position, maxf(1.4, float(p.radio)))
+			_morir(true)
+			return
+		if penetracion > 0:
+			penetracion -= 1
+		elif rebotes > 0:
+			rebotes -= 1
+			dir = dir.rotated(randf_range(2.0, 4.2))
+		else:
+			_fin()
+			return
 	var lista: Array = partida.enemigos_cerca(position, _r_golpe_px + 20.0)
 	if lista.is_empty():
 		return
@@ -657,3 +672,7 @@ func _morir(destello: bool) -> void:
 	_rastro_fx = null
 	if destello and partida and not (partida.fx_orig and partida.fx_orig.activo()):
 		partida.chispa(position, _color)
+
+## 2.1.16: los que caen del cielo (meteoros, etc.) no chocan con las cajas por el camino
+func en_el_aire_proyectil() -> bool:
+	return str(p.get("comp", "")) in ["meteorito", "frasco", "tormenta", "caer"]

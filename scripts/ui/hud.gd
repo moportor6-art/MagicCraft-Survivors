@@ -45,6 +45,7 @@ func ocultar_estado(si: bool) -> void:
 func apuntando() -> bool:
 	return _apu_dedo != -1
 var _sacudida := 0.0
+var _dps_lbl: Label = null
 var _pausa: Control
 var _reliq_box: HFlowContainer
 var _fps: Label
@@ -655,6 +656,17 @@ func _process(delta: float) -> void:
 	# sin llaves no se ve, salvo en el editor de HUD para poder colocarlo
 	_llaves.visible = partida.llaves > 0 or editor != null
 	_refrescar_varitas()
+	# 2.1.16: medidor de daño del espantapájaros
+	var td: String = partida.texto_dps()
+	if td != "" and _dps_lbl == null:
+		_dps_lbl = _texto(16)
+		_dps_lbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
+		_dps_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_dps_lbl)
+	if _dps_lbl:
+		_dps_lbl.visible = td != ""
+		_dps_lbl.text = td
+		_dps_lbl.position = Vector2(14, get_viewport().get_visible_rect().size.y * 0.34)
 	_fps.visible = bool(Opciones.v.get("mostrar_fps", false)) or editor != null
 	if _fps.visible:
 		_fps.text = "FPS %d · enemigos %d · hechizos %d" % [Engine.get_frames_per_second(), partida.enemigos.size(), partida.proyectiles.size()]

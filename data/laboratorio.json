@@ -210,6 +210,16 @@
   "pisos": []
  },
  {
+  "id": 211,
+  "previo": 0,
+  "efecto": "espantapajaros",
+  "int1": 1,
+  "coste": 80,
+  "nombre": "Espantapájaros avanzado",
+  "desc": "El espantapájaros de entrenamiento puede recopilar información más detallada. También se puede desactivar.",
+  "pisos": []
+ },
+ {
   "id": 221,
   "previo": 0,
   "efecto": "atajo",

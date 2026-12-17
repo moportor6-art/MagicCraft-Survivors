@@ -1,6 +1,7 @@
 extends Node2D
 ## Trampas del mapa (0.18), sacadas de los objetos especiales del original (SpecialObjConfig):
 ## telaraña (frena), pinchos que salen del suelo, pozo del abismo, lanzallamas giratorio y cinta transportadora.
+## 2.1.16: reloj de pinchos (SpecialObj29), columnas que suben y bajan (SpecialObj9) y pozo inverso (SpecialObj15).
 ## Afectan al jugador; los pinchos, el lanzallamas y la cinta también a los enemigos. Sin class_name.
 
 const PX := 64.0
@@ -11,6 +12,7 @@ var _golpe_t := 0.0
 var _dir := Vector2.RIGHT
 var _spr: Sprite2D
 var _llamas: Array[Sprite2D] = []
+var _aguja: Sprite2D = null
 
 func _ready() -> void:
 	# 2.1.1: antes z_index -1 los dejaba debajo del suelo (invisibles). En la capa de decorado ya quedan bajo los enemigos.
@@ -26,6 +28,13 @@ func _ready() -> void:
 		"cinta":
 			_spr = _sprite("SO13", 2.4)
 			_spr.rotation = _dir.angle() + PI / 2.0
+		"reloj":
+			_spr = _sprite_obj("SO29_1", 1.6)   # la aguja del original es un efecto: aquí se dibuja (ver _draw)
+		"columnas":
+			_spr = _sprite_obj("SO9_6", 1.2)
+		"pozo_inverso":
+			_spr = _sprite("SO15", 2.4)
+			_spr.modulate = Color(0.55, 0.75, 1.0, 0.9)
 		"lanzallamas":
 			_spr = _sprite("SO15", 1.2)
 			for i in 6:
@@ -40,6 +49,14 @@ func _ready() -> void:
 func _sprite(n: String, tam_m: float) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = Datos.tex("res://assets/mapa/trampas/%s.png" % n)
+	if s.texture:
+		s.scale = Vector2.ONE * (tam_m * PX / maxf(s.texture.get_width(), s.texture.get_height()))
+	add_child(s)
+	return s
+
+func _sprite_obj(n: String, tam_m: float) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = Datos.tex("res://assets/mapa/objetos/%s.png" % n)
 	if s.texture:
 		s.scale = Vector2.ONE * (tam_m * PX / maxf(s.texture.get_width(), s.texture.get_height()))
 	add_child(s)
@@ -88,6 +105,38 @@ func actualizar(delta: float) -> void:
 			for e in partida.enemigos_cerca(position, 1.6 * PX):
 				if e.vivo and not e.es_jefe:
 					e.position += _dir * 3.0 * PX * delta
+		"reloj":
+			# la aguja gira y hace daño a lo que barre (como el reloj de pinchos del original)
+			var ang := _t * 1.3
+			if _golpe_t <= 0.0:
+				var b := position + Vector2.from_angle(ang - PI / 2.0) * 2.0 * PX
+				if Geometry2D.get_closest_point_to_segment(j.position, position, b).distance_to(j.position) < 0.45 * PX:
+					_golpe_t = 0.6
+					j.recibir(dano())
+				for e in partida.enemigos_cerca(position, 2.2 * PX):
+					if e.vivo and not e.es_jefe and Geometry2D.get_closest_point_to_segment(e.position, position, b).distance_to(e.position) < 0.5 * PX:
+						e.recibir(dano() * 2.0, Vector2.ZERO, false)
+		"columnas":
+			# sube 2,5 s y baja 2,5 s; arriba es un muro que empuja fuera a quien esté encima
+			var arriba := fmod(_t, 5.0) < 2.5
+			_spr.texture = Datos.tex("res://assets/mapa/objetos/%s.png" % ("SO9_1" if arriba else "SO9_6"))
+			_spr.offset = Vector2(0, -_spr.texture.get_height() * 0.35) if _spr.texture else Vector2.ZERO
+			if arriba:
+				var r := 0.7 * PX
+				if dj.length() < r:
+					j.position = position + (dj.normalized() if dj.length() > 1.0 else Vector2.RIGHT) * r
+				for e in partida.enemigos_cerca(position, r):
+					if e.vivo and not e.es_jefe:
+						var de: Vector2 = e.position - position
+						e.position = position + (de.normalized() if de.length() > 1.0 else Vector2.LEFT) * r
+		"pozo_inverso":
+			# dentro, el movimiento va al revés (medio segundo cada vez, como el original)
+			_spr.rotation -= delta * 0.6
+			if dj.length() < 1.1 * PX:
+				partida.mov_invertido = 0.5
+			for e in partida.enemigos_cerca(position, 1.1 * PX):
+				if e.vivo and not e.es_jefe:
+					e.position -= (partida.jugador.position - e.position).normalized() * 2.0 * PX * delta
 		"lanzallamas":
 			var ang := _t * 1.1
 			var dir := Vector2.from_angle(ang)
@@ -107,6 +156,17 @@ func actualizar(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if tipo == "reloj":
+		# aguja de pinchos que gira (2 m)
+		var d := Vector2.from_angle(_t * 1.3 - PI / 2.0)
+		var n := d.orthogonal()
+		draw_line(Vector2.ZERO, d * 2.0 * PX, Color(0.25, 0.22, 0.3), 10.0, true)
+		draw_line(Vector2.ZERO, d * 2.0 * PX, Color(0.85, 0.7, 0.3), 3.0, true)
+		for i in 6:
+			var c := d * (0.45 + i * 0.27) * PX
+			draw_colored_polygon(PackedVector2Array([c + n * 5.0, c - n * 5.0, c + d * 3.0 + n * 16.0]), Color(0.75, 0.75, 0.8))
+			draw_colored_polygon(PackedVector2Array([c + n * 5.0, c - n * 5.0, c + d * 3.0 - n * 16.0]), Color(0.75, 0.75, 0.8))
+		return
 	if tipo == "telarana":
 		# telaraña dibujada: radios y anillos
 		var c := Color(0.9, 0.9, 0.95, 0.5)

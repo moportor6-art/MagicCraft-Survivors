@@ -1,5 +1,24 @@
 # Cambios
 
+## 2.1.16 — Auditoría original vs port I: el mapa
+
+- **Objetos rompibles del original**: las cajas, vasijas, tablones, huesos, cristales, pilares y arbustos del decorado (los mismos sprites del original) ahora se rompen con tus hechizos y con las explosiones, con su sonido. Los hechizos que los tocan se paran como en el original (salvo si atraviesan o rebotan); los que caen del cielo pasan por encima.
+- **Dan recursos como en el original** (reglas de `OutputMgr` del cliente):
+  - Cajas del bosque: 15 % de 1 moneda (5 monedas del piso 9 en adelante).
+  - Cajas de la cripta: 15 % de 1 moneda. Con la investigación **Caja fuerte**, un 3 % salen **de hierro** (brillan y aguantan más) y dan 5 monedas, una llave o 10 de salud, a partes iguales.
+  - Arbustos del bosque: con **Bayas silvestres**, un 3 % llevan bayas (salen con fruta) y dan 5 de salud.
+  - El resto (vasijas, tablones, huesos, cristales, pilares) solo se rompen, como en el original.
+  - Lo roto no vuelve a salir al volver a esa zona. Las monedas siguen la economía del port (cada moneda vale la mitad, 2.1.5).
+- **Objetos de mapa del original** (aparecen como eventos):
+  - **Convertidora de reliquias**: cambia una reliquia por otra de la misma rareza; la primera vez gratis y luego 20 PS más cada vez (como el original). Aquí cambia la última reliquia que cogiste.
+  - **Máquina «todo en uno»**: funde 3 hechizos del mismo nivel de la bolsa en 1 del nivel siguiente.
+  - **Cofre con pinchos**: al tocarlo se abre y da un hechizo.
+  - **Espantapájaros de entrenamiento**: su interruptor enciende un **medidor de daño por segundo** (últimos 5 s). Con la investigación nueva **Espantapájaros avanzado** (la que faltaba de las 26) da el detalle por hechizo y se puede apagar.
+  - **NPC encerrados**: Bella o Grey en una jaula; quédate dentro 3 s para liberarlas y te dan su regalo dos veces.
+- **Trampas nuevas del original**: **reloj de pinchos** (una aguja que gira y daña), **columnas que suben y bajan** (arriba son un muro) y **pozo inverso** (dentro, el movimiento va al revés).
+- Pruebas nuevas: objetos rompibles (qué se rompe, probabilidades de premio y que se recojan) y objetos de mapa y trampas.
+- **Sin cambios respecto al original que quede pendiente aquí**: el agujero verde del original resultó ser solo decorado con luz (no hace nada), así que no hace falta como objeto.
+
 ## 2.1.15 — APK nueva de 81 MB y más automático
 
 - **APK nueva (2.1.15) de 81 MB** (antes 128): las texturas grandes (personajes, aspectos, enemigos, jefes, mapas, efectos) se guardan en WebP con calidad 0,85. A simple vista son iguales (35–42 dB de diferencia media); la interfaz y los iconos siguen sin pérdida.

@@ -3,8 +3,8 @@ extends Node2D
 ## Sin class_name: se carga con preload (la APK 0.2 no conoce clases nuevas).
 
 const PX := 64.0
-const RADIO := {"cofre_cerrado": 1.1, "sintetizador": 1.3, "refundidor": 1.3, "bendicion_sangre": 1.3, "tienda_pociones": 1.4, "manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
-const COLOR := {"cofre_cerrado": Color(1.0, 0.8, 0.3), "sintetizador": Color(0.6, 0.9, 1.0), "refundidor": Color(0.8, 0.7, 1.0), "bendicion_sangre": Color(1.0, 0.25, 0.3), "tienda_pociones": Color(1.0, 0.5, 0.8), "manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
+const RADIO := {"convertidora": 1.4, "todo_en_uno": 1.3, "cofre_pinchos": 1.1, "espantapajaros": 1.0, "npc_encerrado": 1.5, "cofre_cerrado": 1.1, "sintetizador": 1.3, "refundidor": 1.3, "bendicion_sangre": 1.3, "tienda_pociones": 1.4, "manantial": 1.5, "bayas": 1.1, "caja_fuerte": 1.1, "lenguas": 1.1, "reciclador": 1.5, "visitante": 1.4, "altar_maldito": 1.4, "mercader": 1.5, "altar": 1.6, "estatua": 1.3, "cofre_maldito": 1.1, "desafio": 5.0}
+const COLOR := {"convertidora": Color(1.0, 0.55, 0.45), "todo_en_uno": Color(0.5, 0.95, 1.0), "cofre_pinchos": Color(0.95, 0.75, 0.45), "espantapajaros": Color(0.9, 0.85, 0.6), "npc_encerrado": Color(1.0, 0.9, 0.55), "cofre_cerrado": Color(1.0, 0.8, 0.3), "sintetizador": Color(0.6, 0.9, 1.0), "refundidor": Color(0.8, 0.7, 1.0), "bendicion_sangre": Color(1.0, 0.25, 0.3), "tienda_pociones": Color(1.0, 0.5, 0.8), "manantial": Color(0.4, 0.8, 1.0), "bayas": Color(0.9, 0.3, 0.5), "caja_fuerte": Color(1.0, 0.85, 0.3), "lenguas": Color(0.8, 0.4, 0.7), "reciclador": Color(0.5, 1.0, 0.7), "visitante": Color(1.0, 0.8, 0.4), "altar_maldito": Color(0.85, 0.2, 0.45), "mercader": Color(0.45, 1.0, 0.55), "altar": Color(0.45, 0.85, 1.0), "estatua": Color(1.0, 0.85, 0.35), "cofre_maldito": Color(0.75, 0.3, 1.0), "desafio": Color(1.0, 0.35, 0.3)}
 const BENDICIONES := [
 	["dano", 12.0, "+12 % de daño"],
 	["vida", 20.0, "+20 de vida máxima"],
@@ -69,6 +69,19 @@ func _ready() -> void:
 		"altar_maldito":
 			_spr.texture = Datos.tex("res://assets/mapa/eventos/altar.png")
 			_spr.modulate = Color(1.0, 0.4, 0.55)
+		# 2.1.16: objetos de mapa del original
+		"convertidora":
+			_spr.texture = Datos.tex("res://assets/mapa/objetos/SO226_Main.png")
+		"todo_en_uno":
+			_spr.texture = Datos.tex("res://assets/mapa/trampas/SO15.png")
+			_spr.modulate = COLOR[tipo]
+		"cofre_pinchos":
+			_spr.texture = Datos.tex("res://assets/mapa/objetos/SO4_2_Close_Default.png")
+		"espantapajaros":
+			_spr.texture = Datos.tex("res://assets/mapa/objetos/SO36_Close.png")
+		"npc_encerrado":
+			_spr.texture = Datos.tex("res://assets/npc/retratos/%d.png" % int(npc.get("id", 401)))
+			_spr.modulate = Color(0.75, 0.75, 0.8)
 	if _spr.texture:
 		var t := _spr.texture
 		_spr.scale = Vector2.ONE * ((2.2 if tipo in ["mercader", "visitante"] else 1.6) * PX / maxf(t.get_width(), t.get_height()))
@@ -91,6 +104,11 @@ func coste_estatua() -> int:
 
 func _texto() -> void:
 	match tipo:
+		"convertidora": _lbl.text = "Convertidora de reliquias (%s)" % ("gratis" if _usos_convertidora() == 0 else "%d PS" % (_usos_convertidora() * 20))
+		"todo_en_uno": _lbl.text = "Todo en uno: 3 hechizos → 1 mejor"
+		"cofre_pinchos": _lbl.text = "Cofre con pinchos"
+		"espantapajaros": _lbl.text = "Medidor de daño: %s" % ("encendido" if partida.medidor_dps else "apagado")
+		"npc_encerrado": _lbl.text = "Libera a %s: quédate dentro" % str(npc.get("nombre", "")) if progreso < 1.0 else ""
 		"cofre_cerrado": _lbl.text = "Cofre cerrado: necesita una llave"
 		"sintetizador": _lbl.text = "Sintetizador: fusiona hechizos de la bolsa"
 		"refundidor": _lbl.text = "Refundidor: reforja la bolsa"
@@ -237,6 +255,51 @@ func actualizar(delta: float) -> bool:
 				_fin("")
 				# 2.1.4: la frase sale en un bocadillo de cómic sobre el NPC (antes se salía de la pantalla del móvil)
 				partida.hud.bocadillo(str(npc.get("nombre", "")), str(fr[randi() % fr.size()]) if not fr.is_empty() else "...", position)
+		"convertidora":
+			# como SpecialObj226RelicReroller: la primera vez gratis y luego 20 PS más cada vez; cambia una reliquia
+			# por otra de la misma rareza (aquí la última que cogiste que no sea del personaje)
+			if dentro and not activo:
+				activo = true
+				var msg := _convertir_reliquia()
+				partida.hud.nota(msg, null, COLOR[tipo])
+				_texto()
+			elif not dentro:
+				activo = false
+		"todo_en_uno":
+			if dentro:
+				_fin(_todo_en_uno())
+		"cofre_pinchos":
+			# como SpecialObj4_2: al tocarlo se abre y suelta un hechizo
+			if dentro:
+				var nv := clampi(1 + int(partida.minuto() / 10.0), 1, 3)
+				var id: int = partida.hechizo_al_azar(nv)
+				partida.guardar_hechizo(id)
+				_fin("Cofre con pinchos: " + str(Datos.hechizos[id].nombre))
+		"espantapajaros":
+			# como SpecialObj36: el interruptor enciende el medidor de daño; con Espantapájaros avanzado también se apaga
+			# y da el detalle por hechizo
+			if dentro and not activo:
+				activo = true
+				if not partida.medidor_dps:
+					partida.medidor_dps = true
+					partida.hud.nota("Medidor de daño encendido" + (" (detallado)" if Datos.lab("espantapajaros") > 0 else ""), null, COLOR[tipo])
+				elif Datos.lab("espantapajaros") > 0:
+					partida.medidor_dps = false
+					partida.hud.nota("Medidor de daño apagado", null, COLOR[tipo])
+				_spr.texture = Datos.tex("res://assets/mapa/objetos/%s.png" % ("SO36_Open" if partida.medidor_dps else "SO36_Close"))
+				_texto()
+			elif not dentro:
+				activo = false
+		"npc_encerrado":
+			# NPC encerrados del original (NPC4/NPC5 囚禁): se liberan quedándose dentro; dan su regalo dos veces
+			progreso = clampf(progreso + (delta / 3.0 if dentro else -delta / 6.0), 0.0, 1.0)
+			if progreso >= 1.0:
+				_regalo_npc()
+				_regalo_npc()
+				partida.hud.bocadillo(str(npc.get("nombre", "")), "¡Gracias por sacarme de aquí!", position)
+				Datos.sumar_stat("npc_liberados", 1)
+				_fin("")
+			_texto()
 		"altar_maldito":
 			if dentro:
 				partida.ganar_maldicion()
@@ -340,6 +403,78 @@ func _sintetizar() -> String:
 			break
 	return ("Sintetizador: %d fusión(es)" % hechas) if hechas > 0 else "Sintetizador: necesitas un Prototipo o 3 hechizos del mismo nivel en la bolsa"
 
+func _usos_convertidora() -> int:
+	return int(partida.get_meta("convertidora_usos", 0))
+
+func _convertir_reliquia() -> String:
+	var lista: Array = []
+	for r in partida.reliquias:
+		var d: Dictionary = Datos.reliquias.get(r, {})
+		if not d.is_empty() and not bool(d.get("personaje", false)) and int(d.get("rareza", 0)) > 0:
+			lista.append(r)
+	if lista.is_empty():
+		return "Convertidora: no tienes reliquias que cambiar"
+	var coste := _usos_convertidora() * 20
+	var j = partida.jugador
+	if coste > 0 and j.vida + j.escudo <= coste:
+		return "Convertidora: necesitas más de %d PS" % coste
+	var vieja: int = lista[lista.size() - 1]
+	var rareza := int(Datos.reliquias[vieja].get("rareza", 1))
+	var opciones: Array = []
+	for r in Datos.reliquias:
+		var d: Dictionary = Datos.reliquias[r]
+		if r != vieja and int(d.get("rareza", 0)) == rareza and not bool(d.get("personaje", false)) and not partida.reliquias.has(r) and not Datos.reliquia_bloqueada(int(r)) and not bool(d.get("arpon", false)):
+			opciones.append(r)
+	if opciones.is_empty():
+		return "Convertidora: no hay otra reliquia de esa rareza"
+	if coste > 0:
+		j.recibir(float(coste))
+	partida.set_meta("convertidora_usos", _usos_convertidora() + 1)
+	var nv := int(partida.reliquias[vieja])
+	partida.reliquias.erase(vieja)
+	var nueva: int = opciones[randi() % opciones.size()]
+	partida.ganar_reliquia(nueva)
+	for k in nv - 1:
+		if int(partida.reliquias.get(nueva, 0)) < int(Datos.reliquias[nueva].get("max", 1)):
+			partida.ganar_reliquia(nueva)
+	partida._recalcular_reliquias()
+	Sonido.efecto("SE_Relic_Reroll", -4)
+	return "Convertidora: %s → %s" % [str(Datos.reliquias[vieja].nombre), str(Datos.reliquias[nueva].nombre)]
+
+## Como la máquina «todo en uno» del original (UIMoreInOne): varios hechizos del mismo nivel y rareza se funden en uno
+## del nivel siguiente. Aquí, de 3 en 3, con los de la bolsa.
+func _todo_en_uno() -> String:
+	var b: Array = partida.bolsa
+	var hechos: Array = []
+	for vuelta in 3:
+		var grupos := {}
+		for k in b.size():
+			var h: Dictionary = Datos.hechizos[b[k]]
+			if str(h.get("comportamiento", "")) == "material" or int(h.level) >= 3 or not bool(h.get("canCompound", true)):
+				continue
+			var clave := "%d:%d" % [int(h.level), int(h.get("dropType", 0))]
+			if not grupos.has(clave):
+				grupos[clave] = []
+			grupos[clave].append(k)
+		var junta: Array = []
+		var nivel := 0
+		for c in grupos:
+			if (grupos[c] as Array).size() >= 3:
+				junta = (grupos[c] as Array).slice(0, 3)
+				nivel = int(str(c).split(":")[0])
+				break
+		if junta.is_empty():
+			break
+		junta.sort()
+		for k in range(junta.size() - 1, -1, -1):
+			b.remove_at(junta[k])
+		var nuevo: int = partida.hechizo_al_azar(nivel + 1)
+		b.append(nuevo)
+		hechos.append(str(Datos.hechizos[nuevo].nombre))
+	if hechos.is_empty():
+		return "Todo en uno: necesitas 3 hechizos del mismo nivel en la bolsa"
+	return "Todo en uno: " + ", ".join(hechos)
+
 func _regalo_npc() -> void:
 	var j: Node = partida.jugador
 	match str(npc.get("regalo", "")):
@@ -377,6 +512,6 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, r, 0, TAU, 64, Color(c, 0.35 * pulso + 0.15), 4.0, true)
 	if tipo == "desafio" and activo:
 		draw_arc(Vector2.ZERO, r, -PI / 2, -PI / 2 + TAU * (tiempo_desafio / 25.0), 64, Color(c, 0.9), 7.0, true)
-	if tipo == "altar" and progreso > 0.0:
+	if tipo in ["altar", "npc_encerrado"] and progreso > 0.0:
 		draw_arc(Vector2.ZERO, r * 0.8, -PI / 2, -PI / 2 + TAU * progreso, 48, Color(0.6, 1.0, 1.0, 0.9), 8.0, true)
 	draw_circle(Vector2.ZERO, r, Color(c, 0.06))

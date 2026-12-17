@@ -326,7 +326,7 @@ func _sala_especial() -> void:
 				_ev_tienda[actual] = ev
 			partida.abrir_tienda(_ev_tienda[actual])
 		"evento":
-			var tipos := ["altar", "estatua", "cofre_maldito", "altar_maldito", "visitante", "sintetizador", "refundidor", "bendicion_sangre", "tienda_pociones", "manantial"]
+			var tipos := ["altar", "estatua", "cofre_maldito", "altar_maldito", "visitante", "sintetizador", "refundidor", "bendicion_sangre", "tienda_pociones", "manantial", "convertidora", "todo_en_uno", "cofre_pinchos"]
 			var ev: Node2D = partida.crear_evento(tipos[randi() % tipos.size()], centro(actual) + Vector2(0, -1.5 * PX))
 			partida.hud.aviso("Algo te espera en esta sala")
 
