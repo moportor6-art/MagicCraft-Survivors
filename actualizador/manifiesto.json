@@ -1,10 +1,14 @@
 {
- "version": "2.1.18.4",
+ "version": "2.1.19",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Auditoría de modificadores: gatillos, Grimorio, efectos finales, cristales en invocaciones",
- "parche": null,
+ "notas": "La Armería (Enter the Gungeon) y los diálogos que faltaban del original",
+ "parche": {
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.19.pck",
+  "tam": 3952640,
+  "sha256": "3f18bd4b34f603fc32d9421451f594e8d22d5bd94cbc65dac5a601b822f0e2c3"
+ },
  "apk": {
   "version": "2.1.15",
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-2.1.15.apk"
@@ -12,193 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "7fbdd9d3fc9588326c0e926048e5ef77f1f5c2b0",
- "capas_base": "2.1.15",
- "capas": [
-  {
-   "version": "2.1.16",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.16.pck",
-   "tam": 286208,
-   "sha256": "31c3adc39c66c362b271dc2e228cdb88e05274d9681939c3c40db4f25ca59373",
-   "solo_datos": false,
-   "archivos": [
-    "res://assets/mapa/objetos/SO226_Main.png",
-    "res://assets/mapa/objetos/SO29_1.png",
-    "res://assets/mapa/objetos/SO36_Close.png",
-    "res://assets/mapa/objetos/SO36_Disable.png",
-    "res://assets/mapa/objetos/SO36_Open.png",
-    "res://assets/mapa/objetos/SO4_2_Close_Default.png",
-    "res://assets/mapa/objetos/SO9_1.png",
-    "res://assets/mapa/objetos/SO9_6.png",
-    "res://data/laboratorio.json",
-    "res://data/version.json",
-    "res://scripts/juego/clasico.gd",
-    "res://scripts/juego/evento.gd",
-    "res://scripts/juego/partida.gd",
-    "res://scripts/juego/proyectil.gd",
-    "res://scripts/juego/rompibles.gd",
-    "res://scripts/juego/trampa.gd",
-    "res://scripts/ui/hud.gd"
-   ]
-  },
-  {
-   "version": "2.1.17",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.17.pck",
-   "tam": 813280,
-   "sha256": "b8195d516bbac127385d8659d5ab6986572dd7cd4445ed2030a0698fa5ce919e",
-   "solo_datos": false,
-   "archivos": [
-    "res://assets/enemigos/u100103/0.png",
-    "res://assets/enemigos/u100202/0.png",
-    "res://assets/enemigos/u100203/0.png",
-    "res://assets/enemigos/u100301/0.png",
-    "res://assets/enemigos/u100701/0.png",
-    "res://assets/enemigos/u100802/0.png",
-    "res://assets/enemigos/u100804/0.png",
-    "res://assets/enemigos/u100901/0.png",
-    "res://assets/enemigos/u100902/0.png",
-    "res://assets/enemigos/u101003/0.png",
-    "res://assets/enemigos/u101004/0.png",
-    "res://assets/enemigos/u101005/0.png",
-    "res://assets/enemigos/u101006/0.png",
-    "res://assets/enemigos/u101007/0.png",
-    "res://assets/enemigos/u101201/0.png",
-    "res://assets/enemigos/u101303/0.png",
-    "res://assets/enemigos/u101701/0.png",
-    "res://assets/enemigos/u101703/0.png",
-    "res://assets/enemigos/u101821/0.png",
-    "res://assets/enemigos/u101901/0.png",
-    "res://assets/enemigos/u102201/0.png",
-    "res://assets/enemigos/u102202/0.png",
-    "res://assets/enemigos/u102203/0.png",
-    "res://assets/enemigos/u102302/0.png",
-    "res://assets/enemigos/u102303/0.png",
-    "res://assets/enemigos/u102602/0.png",
-    "res://assets/enemigos/u103101/0.png",
-    "res://assets/enemigos/u103501/0.png",
-    "res://assets/enemigos/u103702/0.png",
-    "res://assets/enemigos/u103901/0.png",
-    "res://assets/enemigos/u104101/0.png",
-    "res://assets/enemigos/u104102/0.png",
-    "res://assets/enemigos/u104302/0.png",
-    "res://assets/enemigos/u104802/0.png",
-    "res://assets/enemigos/u105101/0.png",
-    "res://assets/enemigos/u105102/0.png",
-    "res://assets/enemigos/u105501/0.png",
-    "res://assets/enemigos/u105502/0.png",
-    "res://assets/enemigos/u105602/0.png",
-    "res://assets/enemigos/u105621/0.png",
-    "res://assets/enemigos/u105622/0.png",
-    "res://assets/enemigos/u300101/0.png",
-    "res://assets/enemigos/u300421/0.png",
-    "res://assets/enemigos/u301121/0.png",
-    "res://assets/enemigos/u301421/0.png",
-    "res://assets/enemigos/u301422/0.png",
-    "res://assets/enemigos/u301423/0.png",
-    "res://assets/enemigos/u301424/0.png",
-    "res://assets/enemigos/u301521/0.png",
-    "res://assets/enemigos/u500421/0.png",
-    "res://assets/enemigos/u500422/0.png",
-    "res://assets/enemigos/u500425/0.png",
-    "res://assets/enemigos/u500653/0.png",
-    "res://data/enemigos.json",
-    "res://data/pisos.json",
-    "res://data/version.json",
-    "res://scripts/core/opciones.gd",
-    "res://scripts/juego/enemigo.gd",
-    "res://scripts/juego/partida.gd",
-    "res://scripts/juego/rompibles.gd",
-    "res://scripts/ui/opciones_ui.gd"
-   ]
-  },
-  {
-   "version": "2.1.17.1",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.17.1.pck",
-   "tam": 30336,
-   "sha256": "906458d8aa384ce718c8da6073258736d8385a2b9ef7e7cff746f1f0533fac0b",
-   "solo_datos": false,
-   "archivos": [
-    "res://data/version.json",
-    "res://scripts/juego/proyectil.gd",
-    "res://scripts/juego/rompibles.gd"
-   ]
-  },
-  {
-   "version": "2.1.18",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.pck",
-   "tam": 364016,
-   "sha256": "276e90b3caa4a0be5343396c34dfcd010731dbfe9db6a94c0642f07939b55aa2",
-   "solo_datos": false,
-   "archivos": [
-    "res://assets/enemigos/u130101/0.png",
-    "res://assets/enemigos/u130201/0.png",
-    "res://assets/enemigos/u130301/0.png",
-    "res://assets/enemigos/u130302/0.png",
-    "res://assets/enemigos/u130401/0.png",
-    "res://assets/enemigos/u130402/0.png",
-    "res://assets/enemigos/u130501/0.png",
-    "res://assets/enemigos/u130601/0.png",
-    "res://data/enemigos.json",
-    "res://data/pisos.json",
-    "res://data/sin_fin.json",
-    "res://data/version.json",
-    "res://scripts/juego/auto_mejoras.gd",
-    "res://scripts/juego/partida.gd",
-    "res://scripts/juego/rompibles.gd"
-   ]
-  },
-  {
-   "version": "2.1.18.1",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.1.pck",
-   "tam": 159920,
-   "sha256": "9e88e1115ce53e4738b3d9770333805ba428e74f49a1cf9e41e1fabcd52363a5",
-   "solo_datos": false,
-   "archivos": [
-    "res://data/version.json",
-    "res://scripts/juego/invocacion.gd",
-    "res://scripts/juego/partida.gd",
-    "res://scripts/ui/hud.gd"
-   ]
-  },
-  {
-   "version": "2.1.18.2",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.2.pck",
-   "tam": 9504,
-   "sha256": "699c070e9312038387af022c8d543c893aec8ce65e021b00db98c7ab6a582a21",
-   "solo_datos": false,
-   "archivos": [
-    "res://data/version.json",
-    "res://scripts/ui/menu.gd"
-   ]
-  },
-  {
-   "version": "2.1.18.3",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.3.pck",
-   "tam": 68288,
-   "sha256": "3972de9b0229cf4c63ea64660a860ca087ecc2b723b93bbcf55bdcee72b473e1",
-   "solo_datos": false,
-   "archivos": [
-    "res://data/version.json",
-    "res://scripts/juego/auto_mejoras.gd",
-    "res://scripts/juego/enemigo.gd",
-    "res://scripts/juego/proyectil.gd",
-    "res://scripts/juego/varita.gd"
-   ]
-  },
-  {
-   "version": "2.1.18.4",
-   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.4.pck",
-   "tam": 169328,
-   "sha256": "2c5854a7b00f3bc71e31d838f74d2b3027bdc7f745dab7809e7c09fceba2af49",
-   "solo_datos": false,
-   "archivos": [
-    "res://data/version.json",
-    "res://scripts/juego/invocacion.gd",
-    "res://scripts/juego/partida.gd",
-    "res://scripts/juego/proyectil.gd",
-    "res://scripts/juego/varita.gd"
-   ]
-  }
- ],
- "tipo": "capa"
+ "commit": "aa350d2c9c8bfaf37c60ad736a461fd8749985d7",
+ "capas_base": "2.1.19",
+ "capas": [],
+ "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
