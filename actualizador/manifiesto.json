@@ -1,13 +1,13 @@
 {
- "version": "2.1.11",
+ "version": "2.1.12",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Mapas y dificultades por orden: gana el anterior para abrir el siguiente",
+ "notas": "Mejoras automáticas según el personaje y botón flotante AUTO",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.11.pck",
-  "tam": 94982928,
-  "sha256": "8fb995dc7cbb81d35fb852425cceb3168c87fdac0097921c0804d274fc5a18c1"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.12.pck",
+  "tam": 94990816,
+  "sha256": "2e7c9aa79b5375f08d89ae2f7edefb1d3c1a3b6844765f3378c77282c63a7e24"
  },
  "apk": {
   "version": "0.2",
