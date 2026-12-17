@@ -1,9 +1,9 @@
 {
- "version": "2.1.17",
+ "version": "2.1.17.1",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Auditoría II: 41 monstruos y 1 élite del original, crías de jefes y varitas que atacan objetos",
+ "notas": "Arreglo: todos los hechizos rompen objetos y el golpe se nota",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "fcd8dabb3cfe5aaeb71ee59c2cd28a337315500c",
+ "commit": "b136336b3dc6589c66ef1c3fdce0f5331e94a906",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -109,6 +109,18 @@
     "res://scripts/juego/partida.gd",
     "res://scripts/juego/rompibles.gd",
     "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "2.1.17.1",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.17.1.pck",
+   "tam": 30336,
+   "sha256": "906458d8aa384ce718c8da6073258736d8385a2b9ef7e7cff746f1f0533fac0b",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/proyectil.gd",
+    "res://scripts/juego/rompibles.gd"
    ]
   }
  ],
