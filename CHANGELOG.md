@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.1.10 — El suelo ya no da saltos (mapa 2 en adelante)
+
+- **Arreglado el "trompicón" al moverse desde el mapa 2.** El suelo es una imagen que se va recolocando cerca del jugador; se movía siempre en pasos de 512 px, pero los suelos de los mapas 2, 5 a 11 (Bosque profundo, ruinas, templos y abismos) miden 1024 px. Cada vez que cruzabas una de esas líneas, todo el suelo se desplazaba media baldosa de golpe: parecía que el terreno (y el personaje) daba un salto, aunque los FPS no bajaban. Ahora se recoloca en pasos del tamaño de su propia textura y el dibujo queda fijo en el mundo.
+- Los mapas 1, 3 y 4 (suelos de 512 y 128 px) no tenían el fallo.
+- Revisados los 11 mapas moviéndose 20 s seguidos: sin picos de tiempo por fotograma ni saltos raros en la posición del personaje.
+- Nueva prueba automática: el suelo de los 10 escenarios se mantiene continuo al moverse.
+
 ## 2.1.9 — Pestaña «Mod Plus» en Opciones
 
 - **Nueva pestaña «Mod Plus»** (justo después de Gráficos) con todo lo que se añadió al port y no está en el Magicraft original, en un solo sitio:

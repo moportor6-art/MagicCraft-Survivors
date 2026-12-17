@@ -571,7 +571,11 @@ func enemigo_mas_cercano(pos: Vector2, r: float, excluir: Dictionary = {}) -> En
 # ---------------------------------------------------------------- suelo y decorado
 func _actualizar_suelo() -> void:
 	var p := jugador.position
-	var t := 512.0
+	# 2.1.10: el suelo se recoloca a saltos del tamaño de SU textura. Antes era siempre 512 px y los suelos de
+	# 1024 px (mapa 2 en adelante) se desplazaban media baldosa al cruzar cada línea: parecía que el terreno
+	# (y el personaje) daba saltos.
+	var tw := float(_suelo.texture.get_width()) if _suelo.texture else 512.0
+	var t := tw * ceilf(512.0 / maxf(1.0, tw))
 	_suelo.position = Vector2(floorf(p.x / t) * t, floorf(p.y / t) * t)
 	var ch := Vector2i(floori(p.x / 1024.0), floori(p.y / 1024.0))
 	for x in range(ch.x - 2, ch.x + 3):

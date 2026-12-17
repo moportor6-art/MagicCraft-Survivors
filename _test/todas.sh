@@ -20,6 +20,7 @@ prueba "Guardado y exportar"            "IGUAL=true" 300 res://_test/guardado.gd
 prueba "Visibilidad (eventos, hechizos, reliquias)" "AUDITORIA OK" 1500 res://_test/auditoria.gd
 prueba "Controles y mando"              "OK" 200 res://_test/controles.gd
 prueba "HUD por piezas (editor)"       "HUD PIEZAS OK" 200 res://_test/hud_piezas.gd
+prueba "Suelo continuo en todos los mapas" "SUELO OK" 200 res://_test/suelo_continuo.gd
 prueba "Todos los menús caben en la pantalla" "MENUS MOVIL OK" 600 res://_test/menus_movil.gd
 prueba "Opciones caben en el móvil"     "OPCIONES MOVIL OK" 200 res://_test/opciones_movil.gd
 prueba "Reliquias, pociones y tienda"   "OK t=" 300 res://_test/reliquias.gd
