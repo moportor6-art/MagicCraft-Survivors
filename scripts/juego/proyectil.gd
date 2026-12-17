@@ -271,36 +271,46 @@ func actualizar(delta: float) -> void:
 			_caer(delta)
 			return
 		C_AGUJERO:
-			position += dir * vel * delta
+			if not _orbitar(delta):
+				position += dir * vel * delta
 			_nucleo.rotation += delta * 5.0
 			_zona_dps(delta, float(p.radio), true)
 		C_SERPIENTE:
-			_buscar(delta, 90.0)
-			position += dir.rotated(sin(_t * 8.0) * 0.6) * vel * delta
+			if _orbitar(delta):
+				position += Vector2.from_angle(_angulo_orbita).rotated(PI * 0.5) * sin(_t * 8.0) * 6.0
+			else:
+				_buscar(delta, 90.0)
+				position += dir.rotated(sin(_t * 8.0) * 0.6) * vel * delta
 			_zona_dps(delta, _radio_golpe, false)
 		C_BUMERAN:
-			if not _vuelta and _t > float(p.duracion) * 0.4:
-				_vuelta = true
-				golpeados.clear()
-			if _vuelta:
-				var j: Vector2 = partida.jugador.position
-				dir = dir.lerp((j - position).normalized(), minf(1.0, delta * 8.0)).normalized()
-				if position.distance_squared_to(j) < 576.0:
-					_morir(false)
-					return
-			position += dir * vel * delta
+			if _orbitar(delta):
+				# en órbita no vuelve a la mano: gira alrededor del mago y vuelve a cortar cada medio segundo
+				if int(_t * 2.0) != int((_t - delta) * 2.0):
+					golpeados.clear()
+			else:
+				if not _vuelta and _t > float(p.duracion) * 0.4:
+					_vuelta = true
+					golpeados.clear()
+				if _vuelta:
+					var j: Vector2 = partida.jugador.position
+					dir = dir.lerp((j - position).normalized(), minf(1.0, delta * 8.0)).normalized()
+					if position.distance_squared_to(j) < 576.0:
+						_morir(false)
+						return
+				position += dir * vel * delta
 			_nucleo.rotation += delta * 18.0
 		C_CONTINUO:
 			_continuo(delta)
 		C_MINA:
-			if _t < 0.4:
+			if not _orbitar(delta) and _t < 0.4:
 				position += dir * vel * delta
 			if partida.choque_en(position, 1.0 * Datos.PX, {}) != null or vida <= 0.0:
 				_explotar(position, maxf(1.5, float(p.radio)))
 				_morir(true)
 				return
 		C_NOVA:
-			position += dir * vel * delta
+			if not _orbitar(delta):
+				position += dir * vel * delta
 			_nucleo.rotation += delta * 4.0
 			if _t >= (_disparos_nova + 1) * maxf(0.15, float(p.f2)) and _disparos_nova < maxi(1, int(p.i1)):
 				_disparos_nova += 1
@@ -325,13 +335,11 @@ func actualizar(delta: float) -> void:
 				_padre = null
 				_c = C_NORMAL
 		C_MARIPOSA:
-			_buscar(delta, 70.0)
-			position += dir.rotated(sin(_t * 10.0 + float(get_instance_id() % 7)) * 0.5) * vel * delta
+			if not _orbitar(delta):
+				_buscar(delta, 70.0)
+				position += dir.rotated(sin(_t * 10.0 + float(get_instance_id() % 7)) * 0.5) * vel * delta
 		_:
-			if _orbita > 0.0:
-				_angulo_orbita += vel / maxf(1.0, _orbita_r) * delta
-				position = partida.jugador.position + Vector2.from_angle(_angulo_orbita) * _orbita_r
-			else:
+			if not _orbitar(delta):
 				if _giro_seg > 0.0:
 					_buscar(delta, _giro_seg)
 				position += dir * vel * delta
@@ -361,6 +369,17 @@ func actualizar(delta: float) -> void:
 				_estela.remove_point(0)
 	if vida <= 0.0 and vivo:
 		_fin()
+
+## Órbita (y Autorrastreo / Órbita libre): el hechizo gira alrededor del mago en lugar de seguir su trayectoria.
+## 2.1.18.3: antes solo lo hacían los proyectiles normales; la serpiente, el bumerán, la mariposa, el agujero negro,
+## la nova y la mina ignoraban el modificador y salían volando.
+func _orbitar(delta: float) -> bool:
+	if _orbita <= 0.0:
+		return false
+	_angulo_orbita += maxf(vel, 4.0 * Datos.PX) / maxf(1.0, _orbita_r) * delta
+	position = partida.jugador.position + Vector2.from_angle(_angulo_orbita) * _orbita_r
+	dir = Vector2.from_angle(_angulo_orbita + PI * 0.5)
+	return true
 
 func _buscar(delta: float, grados_seg: float) -> void:
 	var e: Enemigo = partida.enemigo_mas_cercano(position, 8.0 * Datos.PX, golpeados)
@@ -454,6 +473,7 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 		if rr.has("arpon_veneno"):
 			e.quemadura = maxf(e.quemadura, float(rr.arpon_veneno))
 			e.quemadura_dps = maxf(e.quemadura_dps, dano * 0.2)
+			e.quemadura_veneno = true
 		if rr.has("arpon_hielo") and not e.es_jefe:
 			e.congelado = maxf(e.congelado, float(rr.arpon_hielo))
 		if rr.has("arpon_fuego"):
@@ -496,6 +516,7 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 	if float(p.quemar) > 0:
 		e.quemadura = float(p.quemar_seg)
 		e.quemadura_dps = float(p.dano) * float(p.quemar) / 100.0
+		e.quemadura_veneno = bool(p.get("veneno", false))
 	Sonido.efecto(str(p.sonido_impacto), -10, 0.06)
 	partida.impacto(e.position + Vector2(0, -e.radio * Datos.PX), _color, 1.0, int(p.get("familia", 0)), elemento())
 

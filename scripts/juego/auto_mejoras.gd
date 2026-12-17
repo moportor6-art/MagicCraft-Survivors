@@ -94,6 +94,9 @@ static func puntuar(partida: Node, o: Dictionary) -> float:
 				s += 1.6 if tengo > 0 or not hueco else 2.2   # con hueco libre, la magia ideal del personaje
 			if str(h.get("comportamiento", "")) == "material":
 				s -= 2.0
+			# 2.1.18.3: un modificador de invocaciones sin ninguna invocación montada no hace nada
+			if tengo == 0 and Varita.solo_invocacion(h) and not partida.varitas.any(func(v): return v.tiene_invocacion()):
+				s -= 4.0
 			return s
 		"ranura":
 			return 2.4 if not hueco else 0.7

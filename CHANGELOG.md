@@ -1,5 +1,19 @@
 # Cambios
 
+## 2.1.18.3 — Auditoría de modificadores: Órbita en hechizos especiales, veneno visible y aviso de modificadores sin efecto
+
+No era cosa del personaje ni de la Guadaña de muerte. Al revisar la varita (Cristal de veneno + Cordón umbilical + Órbita + Serpiente espectral) salieron tres problemas:
+
+- **Órbita no funcionaba en los hechizos especiales**: solo la respetaban los proyectiles normales. La **Serpiente espectral**, la **Hoja bumerán**, la **Mariposa**, el **Agujero negro**, la **Nova arcana** y la **Mina trampa** salían volando como si no la tuvieran. Ahora giran alrededor del mago con el radio y la duración de la Órbita. Lo mismo vale para **Autorrastreo** y **Órbita libre**.
+  - La serpiente sigue ondulando mientras gira.
+  - El bumerán en órbita no vuelve a la mano: corta a los enemigos cada medio segundo.
+- **El veneno no se notaba**: sí hacía daño, pero sin ninguna señal. Ahora el enemigo envenenado se tiñe de verde y suelta burbujas verdes. Con quemadura (Cristal de llama, Arpón de fuego…) se tiñe de naranja con chispas.
+- **Cordón umbilical delante de un proyectil no hace nada**: en el original solo afecta a las invocaciones, igual que Suero de trol, Parásito, Indomabilidad, Explosión de cadáver, Enlace de alma, Invocación fusionada y Esencia del alma.
+  - El editor de varitas ahora avisa debajo del hechizo: «Ojo: sin efecto aquí (solo sirve con invocaciones)».
+  - Al colocarlos (a mano con auto-armar o en automático), estos modificadores van delante de una invocación si tienes alguna.
+  - El modo automático casi no los elige si no llevas ninguna invocación.
+- Prueba nueva: `_test/orbita_mods.gd` (Órbita con 6 tipos de hechizo, veneno aplicado, aviso del editor y colocación del Cordón).
+
 ## 2.1.18.2 — Actualizador de un solo botón en el menú
 
 - Junto a **Opciones**, en el menú principal, hay un botón **Actualizar** que hace todo con un toque:

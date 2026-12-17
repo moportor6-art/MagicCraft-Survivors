@@ -20,6 +20,8 @@ var congelado := 0.0
 var lento := 0.0
 var quemadura := 0.0
 var quemadura_dps := 0.0
+var quemadura_veneno := false   # 2.1.18.3: veneno (verde) o fuego (naranja): se ve en el enemigo
+var _t_burbuja := 0.0
 var empuje := Vector2.ZERO
 var partida: Node = null
 
@@ -226,9 +228,18 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 		recibir(quemadura_dps * delta * (float(partida.rel.get("quem_mult", 1.0)) if partida else 1.0), Vector2.ZERO, false, false)
 		if not vivo:
 			return
+		_t_burbuja -= delta
+		if _t_burbuja <= 0.0 and partida:
+			_t_burbuja = 0.55
+			partida.chispa(position + Vector2(randf_range(-12, 12), -_tam * Datos.PX * 0.6), Color(0.55, 1.0, 0.3) if quemadura_veneno else Color(1.0, 0.55, 0.2), 0.6)
 	if _golpe > 0:
 		_golpe -= delta
 		_spr.self_modulate = Color(1, 0.45, 0.45) if _golpe > 0 else Color.WHITE
+	elif quemadura > 0:
+		_spr.self_modulate = Color(0.7, 1.15, 0.55) if quemadura_veneno else Color(1.2, 0.8, 0.55)
+	elif quemadura > -0.2:
+		quemadura = -1.0
+		_spr.self_modulate = Color.WHITE
 	if congelado > 0:
 		congelado -= delta
 		_spr.self_modulate = Color(0.55, 0.8, 1.3)

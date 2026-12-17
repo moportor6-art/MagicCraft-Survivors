@@ -528,6 +528,19 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 	return p
 
 ## Coloca un hechizo nuevo en la varita como lo haría un jugador ("auto-armar").
+## 2.1.18.3: modificadores que solo afectan a invocaciones (en el original igual): delante de un proyectil no hacen nada
+const SOLO_INVOCACION := ["parasito", "suero", "cordon", "fusion", "explosion_cadaver", "esencia", "indomable", "enlace"]
+
+static func solo_invocacion(h: Dictionary) -> bool:
+	return str(h.get("tipo", "")) == "modificador" and str(h.get("comportamiento", "")) in SOLO_INVOCACION
+
+func tiene_invocacion() -> bool:
+	for lista in [ranuras, secundarias]:
+		for s in lista:
+			if str(Datos.hechizos.get(s, {}).get("tipo", "")) == "invocacion":
+				return true
+	return false
+
 func colocar(s: int) -> bool:
 	var h: Dictionary = Datos.hechizos.get(s, {})
 	# mejora de nivel: misma familia, nivel menor (en ranuras normales o secundarias)
@@ -548,9 +561,11 @@ func colocar(s: int) -> bool:
 		return false
 	var tipo := str(h.get("tipo", ""))
 	if tipo == "modificador":
+		# los de invocación van delante de una invocación (delante de un proyectil no harían nada)
+		var destinos := ["invocacion"] if solo_invocacion(h) else ["proyectil", "invocacion"]
 		for i in ranuras.size():
 			var o: Dictionary = Datos.hechizos.get(ranuras[i], {})
-			if str(o.get("tipo", "")) in ["proyectil", "invocacion"]:
+			if str(o.get("tipo", "")) in destinos:
 				var oa: Dictionary = Datos.hechizos.get(ranuras[i - 1] if i > 0 else -1, {})
 				if str(oa.get("tipo", "")) != "modificador":
 					if _insertar(i, s):
@@ -601,14 +616,22 @@ func vista_previa(rel: Dictionary) -> String:
 		if (r.grupo as Array).is_empty():
 			break
 		var nombres: Array = []
+		var inutiles: Array = []
 		for g in r.grupo:
 			var t := str(g.h.nombre)
 			if not (g.mods as Array).is_empty():
 				t += " (+%d mod.)" % (g.mods as Array).size()
+			# 2.1.18.3: avisa de los modificadores que no hacen nada sobre este hechizo
+			if str(g.h.get("tipo", "")) != "invocacion":
+				for m in g.mods:
+					if solo_invocacion(m):
+						inutiles.append(str(m.nombre))
 			if int(g.copias) > 0:
 				t += " ×%d" % (1 + int(g.copias))
 			nombres.append(t)
 		lineas.append("%d. %s · %d PM" % [lineas.size() + 1, ", ".join(nombres), roundi(float(r.coste) * coste_pm_mult(rel))])
+		if not inutiles.is_empty():
+			lineas.append("   Ojo: sin efecto aquí (solo sirve con invocaciones): %s" % ", ".join(inutiles))
 		i = int(r.i)
 	if lineas.is_empty():
 		return "Sin hechizos de ataque: la varita no lanzará nada."
