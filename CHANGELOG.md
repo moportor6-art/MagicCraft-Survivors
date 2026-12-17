@@ -1,5 +1,25 @@
 # Cambios
 
+## 2.1.18.4 — Auditoría completa de modificadores, invocaciones y pasivos
+
+Revisé uno por uno los 40 hechizos de ataque e invocaciones combinados con los 50 modificadores (2.040 combinaciones) y los 26 pasivos. Cada combinación se lanza contra una fila de enemigos y se mide si el modificador cambia algo: daño, enemigos golpeados, duración, distancia, velocidad, estados, copias, teletransporte. Lo que estaba roto:
+
+- **Los gatillos no funcionaban nunca**: Dueto, Fuegos artificiales deslumbrantes, Enredo y Eco. La varita se paraba en el hechizo de la izquierda y el gatillo se leía en el siguiente lanzamiento como un modificador suelto, sin efecto.
+  - Ahora se leen con su hechizo de la derecha, y el editor de varitas lo muestra («Bala mágica → Dueto: Láser»).
+- **El Grimorio autómata no hacía daño**: disparaba una copia de sí mismo con 0 de daño. Ahora, como en el original, lanza el primer hechizo de ataque a su derecha en la varita. Si no hay ninguno, lanza Balas mágicas. Lo que lance lleva los modificadores que tenga el Grimorio delante.
+- **Los hechizos que terminan de golpe ignoraban los efectos finales**: Láser, Explosión arcana, Tormenta eléctrica, Adava Keravda, Espada Rompemagia, Meteorito, Frasco alquímico, Mina trampa y Bomba estelar. Ahora sí aplican el Cristal de trueno, la Teletransportación final, la Separación, el Dueto y los Fuegos artificiales en el punto donde acaban.
+- **Las invocaciones no aplicaban los cristales**: el aura del Cráneo, el zarpazo de la Mano, el rayo del Pilar y los bichos del Nido no envenenaban, quemaban, congelaban ni ralentizaban. Ahora sí, y además usan el crítico del hechizo. Las balas del Pop y del Genio ya se aceleran con el Acelerador.
+- **Cadena de rayos**: ahora, como en el original, un rayo une el hechizo con el anterior (o contigo) y daña todo lo que hay en medio. Antes solo dañaba lo que tocaba el propio hechizo y casi nunca se notaba.
+- **Burbuja de agua condensada con Órbita**: ahora gira a tu alrededor. Es lo único que faltaba de la Órbita después de la 2.1.18.3.
+- **Pasivos**: los 26 hacen lo que dicen. Sin cambios.
+- **Lo que no cambia, y por qué**:
+  - En las combinaciones que siguen sin efecto, el modificador no tiene sentido con ese hechizo, igual que en el original. Por ejemplo, el Acelerador o la Duración en un Láser instantáneo, la Penetración en hechizos que ya atraviesan todo, o el Rebote en un rayo continuo.
+  - Los modificadores de invocación sobre proyectiles ya avisan en el editor desde la 2.1.18.3.
+- **Herramienta y prueba nuevas**:
+  - `_test/matriz_mods.gd` lanza la matriz completa (`-- familias=… mods=…` para acotarla).
+  - `_test/matriz_mods.gd -- comprobar` comprueba las 13 combinaciones que estaban rotas.
+  - `_test/pasivos_audit.gd` revisa los pasivos.
+
 ## 2.1.18.3 — Auditoría de modificadores: Órbita en hechizos especiales, veneno visible y aviso de modificadores sin efecto
 
 No era cosa del personaje ni de la Guadaña de muerte. Al revisar la varita (Cristal de veneno + Cordón umbilical + Órbita + Serpiente espectral) salieron tres problemas:

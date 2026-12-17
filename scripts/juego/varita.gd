@@ -224,7 +224,10 @@ func _sacar(lista: Array[int], i: int, por_sacar: int, saltar: Array = []) -> Di
 	var gatillo_der: Dictionary = {}
 	var ascender := false
 	var abaratar := 0.0
-	while por_sacar > 0 and i < n:
+	# 2.1.18.4: un gatillo (Dueto, Fuegos artificiales, Enredo, Eco) justo a la derecha del último hechizo sacado
+	# también se lee, con su hechizo de la derecha. Antes el bucle paraba al sacar el hechizo de la izquierda y el
+	# gatillo se leía en el siguiente lanzamiento como un modificador suelto: estos cuatro no funcionaban nunca.
+	while i < n and (por_sacar > 0 or not gatillo_der.is_empty() or (not grupo.is_empty() and _gatillo_en(lista, i))):
 		var idx := i
 		var s: int = lista[i]
 		i += 1
@@ -275,12 +278,31 @@ func _sacar(lista: Array[int], i: int, por_sacar: int, saltar: Array = []) -> Di
 			gatillo_der = {}
 			continue
 		grupo.append({"h": h, "mods": mods.duplicate(), "copias": copias, "cargas": []})
+		# 2.1.18.4: el Grimorio autómata registra el primer hechizo de ataque a su derecha y es lo que lanza
+		if str(h.get("comportamiento", "")) == "inv_grimorio":
+			for j in range(i, n):
+				var hd: Dictionary = Datos.hechizos.get(lista[j], {})
+				if str(hd.get("tipo", "")) == "proyectil":
+					grupo[-1]["registro"] = hd
+					break
+			# sin nada a su derecha lanza Balas mágicas (también con los modificadores que lleve delante)
+			if not grupo[-1].has("registro") and Datos.hechizos.has(10011):
+				grupo[-1]["registro"] = Datos.hechizos[10011]
 		copias = 0
 		por_sacar -= 1
 	if salva_extra > 0 and grupo.size() > 1:
 		var base := coste / grupo.size()
 		coste += base * (salva_coste / 100.0 - 1.0) * mini(salva_extra, grupo.size() - 1)
 	return {"grupo": grupo, "i": i, "coste": coste, "intervalo": intervalo, "salva_angulo": salva_angulo}
+
+## ¿Hay un gatillo en la ranura i (saltando huecos vacíos)?
+func _gatillo_en(lista: Array[int], i: int) -> bool:
+	while i < lista.size():
+		if lista[i] != 0:
+			var h: Dictionary = Datos.hechizos.get(lista[i], {})
+			return str(h.get("tipo", "")) == "modificador" and str(h.get("comportamiento", "")) in GATILLOS_DER
+		i += 1
+	return false
 
 func _subir_nivel(h: Dictionary) -> Dictionary:
 	var ids: Array = Datos.familias.get(int(h.familia), [])
@@ -350,6 +372,8 @@ func _crear_disparos(r: Dictionary, rel: Dictionary) -> Array:
 	for g in r.grupo:
 		evento(5)
 		var p := _parametros(g.h, g.mods, rel)
+		if g.has("registro"):
+			p["registro"] = _parametros(g.registro, g.mods, rel)
 		p["angulo_extra"] = float(r.salva_angulo) + float(datos.get("angle", 0))
 		var cargas: Array = []
 		for cg in g.get("cargas", []):
@@ -628,6 +652,8 @@ func vista_previa(rel: Dictionary) -> String:
 						inutiles.append(str(m.nombre))
 			if int(g.copias) > 0:
 				t += " ×%d" % (1 + int(g.copias))
+			for cg in g.get("cargas", []):
+				t += " → %s: %s" % [str(cg.trig.nombre), str(cg.h.nombre)]
 			nombres.append(t)
 		lineas.append("%d. %s · %d PM" % [lineas.size() + 1, ", ".join(nombres), roundi(float(r.coste) * coste_pm_mult(rel))])
 		if not inutiles.is_empty():

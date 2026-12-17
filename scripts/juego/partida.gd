@@ -88,6 +88,7 @@ var _rapidez_t := 0.0
 var _rapidez_pct := 0.0
 var _quieto_t := 0.0
 var _cuenta_muertes := 0
+var ultimo_proyectil: Proyectil = null   # 2.1.18.4: la Cadena de rayos se enlaza con el hechizo anterior
 var _duendes: Array = []   # 2.1.18.1: {n, linea, estado, obj, t, cd, pos}
 var _mercader_minutos := [3.0, 8.0, 13.0, 18.0, 23.0, 28.0]
 var tienda_abierta := false
@@ -479,6 +480,8 @@ func _process(delta: float) -> void:
 		pr.actualizar(delta)
 	_fuente = -1
 	for inv in invocaciones:
+		if not is_instance_valid(inv):
+			continue
 		_fuente = int(inv.p.get("familia", -1))
 		inv.actualizar(delta)
 	_fuente = -1
@@ -1162,7 +1165,9 @@ func crear_proyectil(d: Dictionary, desde: Vector2, dir: Vector2, obj: Vector2) 
 		pr = Proyectil.new()
 		_capa_fx.add_child(pr)
 	proyectiles.append(pr)
+	pr.enlace = ultimo_proyectil if is_instance_valid(ultimo_proyectil) and ultimo_proyectil.vivo else null
 	pr.iniciar(d, desde, dir, obj, self)
+	ultimo_proyectil = pr
 
 func _limpiar_proyectiles() -> void:
 	var vivos: Array[Proyectil] = []

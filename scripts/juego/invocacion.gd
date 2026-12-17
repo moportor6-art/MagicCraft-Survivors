@@ -194,17 +194,17 @@ func _atacar() -> void:
 			var r := maxf(1.5, float(p.radio)) * Datos.PX
 			for o: Enemigo in partida.enemigos_cerca(position, r):
 				if o.vivo and o.position.distance_to(position) < r:
-					o.recibir(float(p.dano), Vector2.ZERO, false)
+					_golpear(o, float(p.dano), Vector2.ZERO)
 			partida.anillo(position, r / Datos.PX, Color(0.6, 1.0, 0.5))
 		"inv_mano":
 			if e and e.position.distance_to(position) < 60.0 + e.radio * Datos.PX:
-				e.recibir(float(p.dano), (e.position - position).normalized() * 80.0, false)
+				_golpear(e, float(p.dano), (e.position - position).normalized() * 80.0)
 				partida.chispa(e.position, Color(0.7, 0.4, 1.0))
 				_vel -= (e.position - position).normalized() * 220.0  # rebote del zarpazo
 		"inv_pilar":
 			if e:
 				partida.rayo(position + Vector2(0, -120), e.position, Color(1.0, 0.95, 0.6), 6.0)
-				e.recibir(maxf(8.0, float(p.dano) + 12.0), Vector2.ZERO, false)
+				_golpear(e, maxf(8.0, float(p.dano) + 12.0), Vector2.ZERO)
 		"inv_nido":
 			if _bichos.size() < 6 and e:
 				var b := Sprite2D.new()
@@ -214,11 +214,26 @@ func _atacar() -> void:
 				b.position = position
 				partida._capa_fx.add_child(b)
 				_bichos.append({"n": b, "t": 6.0})
+		"inv_grimorio":
+			# 2.1.18.4: lanza el hechizo que registró (el primero de ataque a su derecha en la varita); sin él, una
+			# Bala mágica. Antes disparaba una copia de sí mismo con 0 de daño: el Grimorio no hacía nada.
+			if e:
+				var reg: Dictionary = p.get("registro", {})
+				var q: Dictionary
+				if reg.is_empty():
+					q = partida.varitas[0]._parametros(Datos.hechizos[10011], [], partida.rel)
+				else:
+					q = reg.duplicate()
+				q.cargas = []
+				q.orbita = 0.0
+				partida.crear_proyectil(q, position, (e.position - position).normalized(), e.position)
+				partida.chispa(position, Color(0.85, 0.7, 1.0), 0.7)
 		_:
 			if e:
 				var q := p.duplicate()
 				q.comp = "bala"
-				q.velocidad = 14.0
+				# 2.1.18.4: el Acelerador (y lo que sume velocidad) también acelera las balas de la invocación
+				q.velocidad = 14.0 + maxf(0.0, float(p.get("velocidad", 0.0)))
 				q.duracion = 1.2
 				q.cargas = []
 				q.erase("invocacion")
@@ -238,10 +253,26 @@ func _actualizar_bichos(delta: float) -> void:
 		if b.t <= 0.0:
 			for o: Enemigo in partida.enemigos_cerca(b.n.position, 70.0):
 				if o.vivo and o.position.distance_to(b.n.position) < 70.0:
-					o.recibir(float(p.dano), Vector2.ZERO, false)
+					_golpear(o, float(p.dano), Vector2.ZERO)
 			partida.anillo(b.n.position, 1.0, Color(1.0, 0.6, 0.3))
 			b.n.queue_free()
 	_bichos = _bichos.filter(func(x): return x.t > 0.0)
+
+## 2.1.18.4: golpe directo de una invocación (aura del Cráneo, zarpazo de la Mano, rayo del Pilar, bichos del Nido):
+## usa el crítico del hechizo y aplica los cristales de la varita (veneno, llama, hielo, limo), como sus proyectiles.
+func _golpear(e: Enemigo, d: float, empuje: Vector2) -> void:
+	var crit := randf() * 100.0 < float(p.get("critico", 0.0))
+	if crit:
+		d *= float(partida.dano_critico) / 100.0
+	e.recibir(d, empuje, crit)
+	if p.has("lento") and not e.es_jefe:
+		e.lento = maxf(e.lento, float(p.lento))
+	if float(p.get("congelar", 0.0)) > 0.0 and not e.es_jefe:
+		e.congelado = maxf(e.congelado, float(p.congelar))
+	if float(p.get("quemar", 0.0)) > 0.0:
+		e.quemadura = float(p.quemar_seg)
+		e.quemadura_dps = float(p.dano) * float(p.quemar) / 100.0
+		e.quemadura_veneno = bool(p.get("veneno", false))
 
 func terminar() -> void:
 	if not vivo:

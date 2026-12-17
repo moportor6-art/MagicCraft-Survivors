@@ -62,6 +62,7 @@ var _linea: Line2D
 var _padre: Proyectil = null   # Enredo: orbita alrededor de este proyectil
 var _disparos_nova := 0
 var _t_cadena := 0.0
+var enlace: Proyectil = null   # hechizo anterior (Cadena de rayos)
 var _ecos := 0
 var _teleportado := false
 var _radio_zona := 0.0
@@ -71,6 +72,7 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 	# el nodo puede venir del pool: se deja todo como nuevo
 	p = par.duplicate()
 	vivo = true
+	_finalizado = false
 	visible = true
 	rotation = 0.0
 	golpeados.clear()
@@ -137,13 +139,13 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 	match p.comp:
 		"explosion":
 			_explotar(position, float(p.radio))
-			_morir(false)
+			_acabar_en(position, false)
 		"laser":
 			_rayo()
-			_morir(false)
+			_acabar_en(objetivo, false)
 		"tormenta":
 			_tormenta()
-			_morir(false)
+			_acabar_en(objetivo, false)
 		"meteorito", "frasco":
 			vida = 0.55
 			position = objetivo + Vector2(0, -260 if p.comp == "meteorito" else 0)
@@ -152,10 +154,10 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 			p.dano = float(p.dano) * (1.0 + partida.bajas / 2000.0)
 			partida.rayo(objetivo + Vector2(0, -300), objetivo, _color, 9.0)
 			_explotar(objetivo, maxf(0.8, float(p.radio)))
-			_morir(false)
+			_acabar_en(objetivo, false)
 		"rompemagia":
 			_tajo()
-			_morir(false)
+			_acabar_en(position, false)
 		"impulso":
 			partida.jugador.invencible = maxf(partida.jugador.invencible, float(p.duracion) + 0.2)
 		"burbuja":
@@ -306,7 +308,7 @@ func actualizar(delta: float) -> void:
 				position += dir * vel * delta
 			if partida.choque_en(position, 1.0 * Datos.PX, {}) != null or vida <= 0.0:
 				_explotar(position, maxf(1.5, float(p.radio)))
-				_morir(true)
+				_acabar_en(position, true)
 				return
 		C_NOVA:
 			if not _orbitar(delta):
@@ -321,7 +323,8 @@ func actualizar(delta: float) -> void:
 					q.velocidad = 16.0; q.duracion = 1.0; q.cargas = []
 					partida.crear_proyectil(q, position, (e.position - position).normalized(), e.position)
 		C_ESTATICO:
-			# Burbuja de agua condensada: crece y daña más cada segundo
+			# Burbuja de agua condensada: crece y daña más cada segundo (con Órbita, gira alrededor del mago)
+			_orbitar(delta)
 			_radio_zona *= 1.0 + float(p.f2) / 100.0 * delta
 			p.dano = float(p.dano) * (1.0 + float(p.f3) / 100.0 * delta)
 			_nucleo.scale = Vector2.ONE * _radio_zona * Datos.PX / 128.0 * 2.2
@@ -349,10 +352,18 @@ func actualizar(delta: float) -> void:
 		_t_cadena -= delta
 		if _t_cadena <= 0.0:
 			_t_cadena = maxf(0.1, float(p.get("cadena_cada", 0.2)))
-			for e: Enemigo in partida.enemigos_cerca(position, 1.6 * Datos.PX):
-				if e.vivo and e.position.distance_to(position) < 1.6 * Datos.PX:
-					e.recibir(float(p.cadena_dano), Vector2.ZERO, false)
-					partida.rayo(position, e.position, Color(0.6, 0.85, 1.0), 3.0)
+			# 2.1.18.4: como en el original, un rayo une este hechizo con el anterior (o con el mago si ya no
+			# está) y daña todo lo que hay en medio. Antes solo dañaba lo que tocaba el hechizo y casi nunca se veía.
+			var otro: Vector2 = enlace.position if is_instance_valid(enlace) and enlace.vivo and enlace != self else partida.jugador.position + Vector2(0, -0.6 * Datos.PX)
+			if otro.distance_to(position) < 9.0 * Datos.PX:
+				partida.rayo(position, otro, Color(0.6, 0.85, 1.0), 4.0)
+				var medio := (position + otro) * 0.5
+				for e: Enemigo in partida.enemigos_cerca(medio, position.distance_to(otro) * 0.5 + 1.6 * Datos.PX):
+					if not e.vivo:
+						continue
+					var q := Geometry2D.get_closest_point_to_segment(e.position, position, otro)
+					if q.distance_to(e.position) < 0.8 * Datos.PX + e.radio * Datos.PX:
+						e.recibir(float(p.cadena_dano), Vector2.ZERO, false)
 	if p.get("teleporte_medio", false) and not _teleportado and vida < float(p.duracion) * 0.5:
 		_teleportado = true
 		var e2: Enemigo = partida.enemigo_mas_cercano(position + Vector2.from_angle(randf() * TAU) * 200.0, 8.0 * Datos.PX)
@@ -396,7 +407,7 @@ func _chocar() -> void:
 	if partida.rompibles and not en_el_aire_proyectil() and partida.rompibles.golpear(position, _r_golpe_px, float(p.dano), false, _rotos_golpeados):
 		if p.comp == "bomba":
 			_explotar(position, maxf(1.4, float(p.radio)))
-			_morir(true)
+			_acabar_en(position, true)
 			return
 		if penetracion > 0:
 			penetracion -= 1
@@ -419,7 +430,7 @@ func _chocar() -> void:
 		_danar(e, dir)
 		if p.comp == "bomba":
 			_explotar(position, maxf(1.4, float(p.radio)))
-			_morir(true)
+			_acabar_en(position, true)
 			return
 		if penetracion > 0:
 			penetracion -= 1
@@ -625,7 +636,7 @@ func _caer(delta: float) -> void:
 		position = objetivo
 		if p.comp == "meteorito":
 			_explotar(objetivo, maxf(1.2, float(p.radio)))
-			_morir(true)
+			_acabar_en(objetivo, true)
 		else:
 			_explotar(objetivo, 1.2)
 			# charco: zona que sigue dañando
@@ -651,6 +662,19 @@ func _fin() -> void:
 		return
 	if p.comp == "supernova" or p.comp == "nova":
 		_explotar(position, 3.0 if p.comp == "supernova" else 1.2)
+	_efectos_finales()
+	if p.comp == "bomba":
+		_explotar(position, maxf(1.4, float(p.radio)))
+	_morir(true)
+
+## Lo que pasa al terminar un hechizo (Cristal de trueno, Teletransportación final, Dueto, Fuegos artificiales,
+## Separación, monedas). 2.1.18.4: también los que terminan de golpe (Láser, Explosión arcana, Tormenta, Adava,
+## Rompemagia, Meteorito, Frasco, Mina, Bomba); antes esos modificadores no hacían nada con ellos.
+var _finalizado := false
+func _efectos_finales() -> void:
+	if _finalizado:
+		return
+	_finalizado = true
 	if p.has("trueno") and randf() * 100.0 < float(p.trueno[2]):
 		var d := float(p.dano)
 		p.dano = d * float(p.trueno[1]) / 100.0
@@ -687,9 +711,12 @@ func _fin() -> void:
 			q.escala = float(p.escala) * 0.7
 			q.orbita = 0.0
 			partida.crear_proyectil(q, position, dir.rotated(TAU * i / float(p.separar)), position)
-	if p.comp == "bomba":
-		_explotar(position, maxf(1.4, float(p.radio)))
-	_morir(true)
+
+## Termina un hechizo instantáneo o que explota, con sus efectos finales en "en" (donde acaba).
+func _acabar_en(en: Vector2, destello: bool) -> void:
+	position = en
+	_efectos_finales()
+	_morir(destello)
 
 func _morir(destello: bool) -> void:
 	if not vivo:
