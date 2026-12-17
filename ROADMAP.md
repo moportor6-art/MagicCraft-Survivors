@@ -60,8 +60,33 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | 2.1.13 | **Actualizador por capas**: solo se descarga lo que cambia (KB en lugar de ~100 MB); datos, texturas y sonidos se aplican sin reiniciar; el código pide reinicio (en PC se reabre solo) | ✅ |
 | 2.1.14 | **Transparencia en las mejoras** (personajes, reliquias, varitas y hechizos con sus números antes → después), **icono del juego** y **sensación de golpe** (sacudida suave y pausa de impacto); primera actualización por capas | ✅ |
 | 2.1.15 | **APK nueva de 81 MB** (texturas WebP; icono en el lanzador; las capas van sobre la APK), **automático sin pausa** (mejoras y cofres), **tienda automática**, **recordar lo que sobra**, **eventos inteligentes** y **modo del original encadenado** (Normal → Difícil → Pesadilla) | ✅ |
+| 2.1.16 | **Auditoría original vs port I — el mapa:** los **97 objetos rompibles** del original (cajas, vasijas, tablones, huesos, cristales, pilares, árboles y arbustos) con sus premios (15–20 % de monedas; cajas de hierro con la investigación Caja fuerte: monedas, llave o salud; arbustos de bayas con salud) y los **objetos de mapa** que faltan: espantapájaros de entrenamiento con la investigación **Espantapájaros avanzado**, máquina convertidora, máquina «todo en uno», cofre con pinchos, reloj de pinchos, columnas que suben y bajan, pozo inverso, agujero verde y NPC encerrados que se rescatan | ⬜ |
+| 2.1.17 | **Auditoría II — enemigos de los pisos 1 a 10:** los ~80 monstruos que faltan (huevos grandes de araña, reyes limo, hongos grandes, orbes recolectores, urnas fantasmales, gusanos, flores carnívoras, hidras voladoras, arqueros decapitados, armaduras vivientes, magos esqueleto, fantasmas enfurecidos…), las élites que faltan (Araña gigante, Mago corrupto Sabur, Señor del nido…) y las **crías que invocan jefes y élites** (cría de devorador, sanguijuelas, tentáculos, tropa del nido, cría de incubador) | ⬜ |
+| 2.1.18 | **Auditoría III — el capítulo mecánico completo:** sus ~40 monstruos (Reptador, Tirador, Embestidor, Cañón, Saltador, Monstruo láser, Teletransportador, drones, Aniquilador, Lanzamisiles, Peonza, Cubo de rayos…), las 18 élites «Súper» y sus **6 jefes** (Arma hexápoda, Armadura de artillería flotante, Núcleo de control electrónico, Rueda rodante I y II, Portadrones) en la **Legión mecánica** y en el Sin Fin, sustituyendo a los enemigos prestados de otros pisos | ⬜ |
+| 2.1.19 | **Auditoría IV — colaboración y acertijos:** los ~25 enemigos de la colaboración del original con **Enter the Gungeon** (Monstruo escopeta, Monstruo bala, Bala francotiradora, Monstruo granada, Murciélago pistola, Doncella de plomo, Kiki, Banshee bomba…) y las **~24 salas de acertijos** del original con su premio (botones en orden, memoria, laberinto, empujar cajas, conectar, un trazo, pescar, ruleta rusa, música, aparcar, esquivar balas…) | ⬜ |
 | — | **Pausa de MagicCraft-Survivors**: con la 2.1 el juego queda terminado. Se hace el **port survivor de *Wizards and Guns*** en su propio repo (mismo actualizador y formato de roadmap) | — |
 | 2.2 | **Crossover con *Wizards and Guns***, cuando su port esté hecho: su mago como personaje invitado aquí (su arma como varita especial, sus disparos como hechizos de ranura), su bioma, enemigos y jefe como piso extra (también en Sin Fin y en el modo clásico), reliquias inspiradas en su juego; y el mago de Magicraft como invitado en su port. Mismo actualizador y guardado compartido | ⬜ |
+
+## Auditoría original vs port (hecha en la 2.1.15)
+
+Comparación de las tablas, los textos y el código del cliente original de Magicraft con lo que tiene el port.
+
+**Completo:** hechizos, varitas, pociones, maldiciones, conjuntos de reliquias, personajes, la chica, el modo Sin Fin (32 oleadas) y las reliquias (con las «(modificadas)» del Sin Fin). Lo que no está de esas tablas son entradas internas del original sin nombre ni texto (49 hechizos de prueba, 1 varita, la reliquia y la maldición 999).
+
+**Falta (y en qué versión entra):**
+
+| Qué | Cuánto | Versión |
+|---|---|---|
+| Objetos rompibles con premio (cajas, vasijas, arbustos de bayas, cajas de hierro…) | 97 tipos | 2.1.16 |
+| Objetos de mapa (espantapájaros + investigación, convertidora, «todo en uno», cofre con pinchos, reloj de pinchos, columnas, pozo inverso, agujero verde, NPC encerrados) | ~10 | 2.1.16 |
+| Monstruos de los pisos 1 a 10 (sobre todo variantes grandes y especiales) | ~80 | 2.1.17 |
+| Élites de los pisos 1 a 10 y jefes sin nombre en los textos | ~7 élites, 5 jefes | 2.1.17 |
+| Crías que invocan jefes y élites | ~12 | 2.1.17 |
+| Capítulo mecánico: monstruos, élites «Súper» y jefes | ~40 + 18 + 6 | 2.1.18 |
+| Colaboración con Enter the Gungeon (enemigos) | ~25 | 2.1.19 |
+| Salas de acertijos | ~24 | 2.1.19 |
+
+**Notas:** algunos enemigos podrían estar ya en el port con otro nombre o como variante de dificultad: se confirma uno por uno al meterlos. Los «compañeros» del original (33 unidades) no se cuentan: el port hace las invocaciones con su propio código. Los diálogos (251 líneas) quedan pendientes de comparar uno a uno.
 
 ## Lecciones para el próximo roadmap
 
