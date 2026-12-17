@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.6 — Los menús ya no se salen de la pantalla
+
+- **El menú principal y la elección de mapa se salían por la derecha en el móvil.** Dos causas:
+  - Con un personaje de nombre largo (p. ej. «Conjunto de mago de combate cuerpo a cuerpo») la línea de diamantes del menú y la línea «Personaje: …» de la elección de mapa no bajaban de línea y estiraban toda la pantalla. Ahora bajan de línea.
+  - En la elección de mapa, el suelo de fondo de cada tarjeta exigía su tamaño real (1024 px) y obligaba a la tarjeta a medir eso. Ahora se adapta a la tarjeta.
+- La ayuda de teclas y los avisos del HUD también se ajustan a ventanas estrechas.
+- **Nueva prueba automática que revisa TODOS los menús** (menú principal, elección de mapa, Personajes, Aspectos, Grimorio con sus pestañas, Historia, Nimiao, Laboratorio, Opciones con sus pestañas, y en partida: HUD, subir de nivel, tienda, varitas, pausa y editor de HUD) en vertical, horizontal y PC, con el personaje de nombre más largo: ningún elemento puede salirse de la pantalla.
+
 ## 2.1.5 — Más reto: menos oro y botín, enemigos con más vida
 
 - **La dificultad empezaba en ★ Paseo** (enemigos con 75 % de vida y 70 % de daño) aunque el modo dijera "Normal": son dos selectores distintos (las estrellas y el "Modo del original"). Ahora empieza en **★★ Normal**, y si nunca elegiste las estrellas a mano tu guardado pasa a ★★.

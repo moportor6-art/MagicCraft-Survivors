@@ -341,7 +341,8 @@ func _ready() -> void:
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# 2.1.4: el aviso baja de línea y nunca es más ancho que la pantalla
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_aviso.offset_left = -400; _aviso.offset_right = 400; _aviso.offset_top = -160
+	var media := minf(400.0, get_viewport().get_visible_rect().size.x / 2.0 - 20.0)
+	_aviso.offset_left = -media; _aviso.offset_right = media; _aviso.offset_top = -160
 	_aviso.modulate.a = 0
 	raiz.add_child(_aviso)
 	# joystick
@@ -812,7 +813,9 @@ func ayuda_teclas() -> void:
 	l.add_theme_constant_override("outline_size", 6)
 	l.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	l.offset_top = -230; l.offset_bottom = -170
-	l.offset_left = -420; l.offset_right = 420
+	var mitad := minf(420.0, get_viewport().get_visible_rect().size.x / 2.0 - 16.0)   # 2.1.6: ventana estrecha
+	l.offset_left = -mitad; l.offset_right = mitad
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(l)

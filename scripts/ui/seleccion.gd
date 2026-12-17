@@ -57,6 +57,8 @@ func _ready() -> void:
 		var tr := TextureRect.new()
 		tr.texture = _suelo(str(p.tema))
 		tr.stretch_mode = TextureRect.STRETCH_TILE
+		# 2.1.6: sin esto el suelo de fondo (1024 px) obligaba a la tarjeta a medir 1024 y la pantalla se salía de lado
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		tr.offset_left = 4; tr.offset_top = 4; tr.offset_right = -4; tr.offset_bottom = -4
 		tr.modulate = Color(0.75, 0.75, 0.8)
@@ -99,6 +101,8 @@ func _ready() -> void:
 	v.add_child(hp)
 	_pj = _lbl("", 22)
 	_pj.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 2.1.6: nombres de personaje largos
+	_pj.custom_minimum_size.x = 120
 	hp.add_child(_pj)
 	var bpj := Button.new()
 	bpj.text = "Cambiar personaje"

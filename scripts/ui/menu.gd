@@ -101,6 +101,7 @@ func _ready() -> void:
 	c.add_child(fila2)
 	_dia = Label.new()
 	_dia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_dia.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # 2.1.6: con un personaje de nombre largo estiraba el menú
 	_dia.add_theme_font_size_override("font_size", 20)
 	_dia.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
 	c.add_child(_dia)
@@ -131,6 +132,7 @@ func _ready() -> void:
 	var v := Label.new()
 	v.text = "v%s · fangame sin fines de lucro de Magicraft (Wave Game / bilibili)" % Actualizador.version_actual
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_theme_font_size_override("font_size", 14)
 	v.modulate = Color(1, 1, 1, 0.7)
 	c.add_child(v)
