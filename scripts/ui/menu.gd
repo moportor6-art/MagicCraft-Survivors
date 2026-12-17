@@ -120,14 +120,30 @@ func _ready() -> void:
 			var cv: Control = load("res://scripts/ui/cinematica.gd").new()
 			cv.datos = cc
 			add_child.call_deferred(cv)
+	# 2.1.18.2: Opciones y, al lado, el actualizador de un solo botón (busca, descarga y pide reiniciar)
+	var fila3 := HBoxContainer.new()
+	fila3.add_theme_constant_override("separation", 8)
+	c.add_child(fila3)
 	var bo := Button.new()
 	bo.text = "Opciones"
+	bo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bo.custom_minimum_size = Vector2(0, 64)
 	bo.add_theme_font_size_override("font_size", 26)
 	bo.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
 		abrir_opciones(false))
-	c.add_child(bo)
+	fila3.add_child(bo)
+	bt_actualizar = Button.new()
+	bt_actualizar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bt_actualizar.custom_minimum_size = Vector2(0, 64)
+	bt_actualizar.add_theme_font_size_override("font_size", 22)
+	bt_actualizar.pressed.connect(_pulsar_actualizar)
+	fila3.add_child(bt_actualizar)
+	var C = Datos.capas
+	C.estado.connect(_act_estado)
+	C.resultado.connect(_act_resultado)
+	C.progreso.connect(_act_progreso)
+	_act_resultado(C.evaluar(C.manifiesto) if not C.manifiesto.is_empty() else "")
 	_aviso = Button.new()
 	_aviso.visible = false
 	_aviso.custom_minimum_size = Vector2(0, 58)
@@ -148,11 +164,13 @@ func _ready() -> void:
 	Datos.capas.confirmar_arranque()
 	if Actualizador.aviso_arranque != "":
 		_mostrar_aviso(Actualizador.aviso_arranque)
-	if bool(Opciones.v.buscar_al_iniciar):
-		Datos.capas.resultado.connect(_al_buscar)
-		Datos.capas.buscar()
+	if bool(Opciones.v.buscar_al_iniciar) and C.manifiesto.is_empty() and not C.ocupado():
+		C.buscar()
 
 var _aviso: Button
+var bt_actualizar: Button
+var act_estado := ""        # "" | buscando | al_dia | disponible | descargando | apk | listo_reinicio | error
+var _act_auto := false      # al pulsar "Actualizar" se descarga sola si hay versión nueva
 var _dia: Label
 
 func _refrescar_dia() -> void:
@@ -163,12 +181,70 @@ func _mostrar_aviso(t: String) -> void:
 	_aviso.text = t
 	_aviso.visible = true
 
-func _al_buscar(tipo: String) -> void:
-	if Datos.capas.resultado.is_connected(_al_buscar):
-		Datos.capas.resultado.disconnect(_al_buscar)
+## 2.1.18.2: actualizador de un solo botón en el menú. Un toque busca; si hay versión nueva la descarga sola;
+## si hace falta reiniciar, el mismo botón reinicia. Lo de Opciones → Actualizador sigue igual.
+func _pulsar_actualizar() -> void:
+	var C = Datos.capas
+	if C.ocupado():
+		return
+	Sonido.efecto("SE_UIClick")
+	match act_estado:
+		"disponible":
+			_act_poner("descargando", "Descargando...")
+			C.descargar()
+		"apk":
+			Actualizador.abrir_descarga_completa()
+		"listo_reinicio":
+			C.reiniciar()
+		_:
+			_act_auto = true
+			_act_poner("buscando", "Buscando...")
+			C.buscar()
+
+func _act_poner(estado: String, texto: String) -> void:
+	act_estado = estado
+	bt_actualizar.text = texto
+	var destacar := estado in ["disponible", "apk", "listo_reinicio"]
+	bt_actualizar.add_theme_color_override("font_color", Color(1, 0.88, 0.4) if destacar else Color(1, 1, 1))
+	bt_actualizar.add_theme_color_override("font_hover_color", Color(1, 0.95, 0.6) if destacar else Color(1, 1, 1))
+
+func _act_estado(t: String) -> void:
+	if t.begins_with("Buscando") and act_estado != "buscando":
+		_act_poner("buscando", "Buscando...")
+
+func _act_resultado(tipo: String) -> void:
+	var C = Datos.capas
 	match tipo:
-		"disponible": _mostrar_aviso("¡Versión %s disponible (%s)! Toca para actualizar" % [Datos.capas.manifiesto.get("version", "?"), Actualizador.tam_texto(Datos.capas.tam_plan)])
-		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Datos.capas.manifiesto.get("version", "?"))
+		"disponible":
+			if _act_auto:
+				_act_auto = false
+				_act_poner("descargando", "Descargando...")
+				C.descargar()
+			else:
+				_act_poner("disponible", "Actualizar a %s (%s)" % [C.manifiesto.get("version", "?"), Actualizador.tam_texto(C.tam_plan)])
+		"apk":
+			_act_poner("apk", "Descargar APK %s" % C.manifiesto.get("version", "?"))
+		"al_dia":
+			_act_poner("al_dia", "Al día (v%s)" % Actualizador.version_actual)
+		"listo_reinicio":
+			_act_poner("listo_reinicio", "Cerrar para aplicar" if Actualizador.es_android() else "Reiniciar para aplicar")
+		"listo_caliente":
+			_act_poner("al_dia", "Aplicando...")
+		"error":
+			_act_poner("error", "Sin conexión: reintentar")
+		_:
+			_act_poner("", "Actualizar")
+	_act_auto = _act_auto and tipo == ""
+
+func _act_progreso(rec: int, total: int) -> void:
+	if total > 0 and act_estado == "descargando":
+		bt_actualizar.text = "Descargando %d %%" % int(100.0 * rec / total)
+
+func _exit_tree() -> void:
+	var C = Datos.capas
+	for par in [[C.estado, _act_estado], [C.resultado, _act_resultado], [C.progreso, _act_progreso]]:
+		if par[0].is_connected(par[1]):
+			par[0].disconnect(par[1])
 
 func abrir_opciones(actualizador: bool) -> void:
 	var o := preload("res://scripts/ui/opciones_ui.gd").new()

@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.1.18.2 — Actualizador de un solo botón en el menú
+
+- Junto a **Opciones**, en el menú principal, hay un botón **Actualizar** que hace todo con un toque:
+  - **Un toque** busca la última versión. Si hay una nueva, la descarga sola y muestra el porcentaje.
+  - Si la versión necesita reinicio, el botón cambia a **Reiniciar para aplicar** (en Android, **Cerrar para aplicar**). Otro toque y listo.
+  - Si solo cambian datos, texturas o sonidos, se aplica al momento sin reiniciar.
+  - Si al abrir el juego ya encontró una versión nueva, el botón sale en dorado: **Actualizar a X (tamaño)**.
+  - Si hace falta una APK nueva, el botón la abre para descargarla. Sin conexión, sale **Sin conexión: reintentar**.
+- **Opciones → Actualizador** sigue igual, con todas sus opciones.
+- Prueba nueva: `_test/menu_actualizar.gd`.
+
 ## 2.1.18.1 — Invocaciones en enjambre y duendecillos con láser
 
 - **Las invocaciones cazan en enjambre**: antes flotaban a tu lado y atacaban desde ahí. Ahora, si hay enemigos a unos 7,5 m, cada una elige su propia presa y vuela a por ella. Se reparten entre los enemigos en vez de ir todas al mismo, y prefieren a los jefes. Rodean a su presa, cada una por su lado, y cuando no queda nadie vuelven contigo. Si la presa se aleja más de 10,5 m de ti, la sueltan.
