@@ -1,9 +1,5 @@
 # Builds de MagicCraft Survivors
 
-- `apk/`: APK completas (firmadas con la clave del proyecto).
-- `actualizador/manifiesto.json`: lo que lee el juego para saber si hay versión nueva.
-- `actualizador/parche-<versión>.pck`: parches.
-
 ## Juego completo (versión 2.1.15)
 
 - **Android:** [`apk/MagicCraft-Survivors-2.1.15.apk`](apk/MagicCraft-Survivors-2.1.15.apk) (81 MB, firmada). Se instala encima de la anterior y conserva el progreso.
