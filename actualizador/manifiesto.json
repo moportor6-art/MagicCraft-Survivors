@@ -1,13 +1,13 @@
 {
- "version": "2.1.10",
+ "version": "2.1.11",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "El suelo ya no da saltos al moverse (mapa 2 en adelante)",
+ "notas": "Mapas y dificultades por orden: gana el anterior para abrir el siguiente",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.10.pck",
-  "tam": 94981904,
-  "sha256": "ddd14c4842379a6ada09fe8fb14364328117d022ee7ed1839fdc659e3d47a339"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.11.pck",
+  "tam": 94982928,
+  "sha256": "8fb995dc7cbb81d35fb852425cceb3168c87fdac0097921c0804d274fc5a18c1"
  },
  "apk": {
   "version": "0.2",
