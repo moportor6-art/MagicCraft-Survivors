@@ -1,9 +1,9 @@
 {
- "version": "2.1.17.1",
+ "version": "2.1.18",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Arreglo: todos los hechizos rompen objetos y el golpe se nota",
+ "notas": "Capítulo mecánico (8 monstruos con arte), hotfix del cierre en partidas largas y automático más inteligente",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "b136336b3dc6589c66ef1c3fdce0f5331e94a906",
+ "commit": "8d35a98ff25ace1ca2f40bee85da3c74f56a314b",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -120,6 +120,30 @@
    "archivos": [
     "res://data/version.json",
     "res://scripts/juego/proyectil.gd",
+    "res://scripts/juego/rompibles.gd"
+   ]
+  },
+  {
+   "version": "2.1.18",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.pck",
+   "tam": 364016,
+   "sha256": "276e90b3caa4a0be5343396c34dfcd010731dbfe9db6a94c0642f07939b55aa2",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/enemigos/u130101/0.png",
+    "res://assets/enemigos/u130201/0.png",
+    "res://assets/enemigos/u130301/0.png",
+    "res://assets/enemigos/u130302/0.png",
+    "res://assets/enemigos/u130401/0.png",
+    "res://assets/enemigos/u130402/0.png",
+    "res://assets/enemigos/u130501/0.png",
+    "res://assets/enemigos/u130601/0.png",
+    "res://data/enemigos.json",
+    "res://data/pisos.json",
+    "res://data/sin_fin.json",
+    "res://data/version.json",
+    "res://scripts/juego/auto_mejoras.gd",
+    "res://scripts/juego/partida.gd",
     "res://scripts/juego/rompibles.gd"
    ]
   }
