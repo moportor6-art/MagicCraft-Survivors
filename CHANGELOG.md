@@ -1,5 +1,15 @@
 # Cambios
 
+## 2.1.8 — Partículas originales de los hechizos (estilo Original / Remaster)
+
+- **Nuevo estilo "Original" para los hechizos** (Opciones > Gráficos > Estilo de los hechizos), activado por defecto: los rastros, impactos y explosiones usan las **partículas del juego original**, sacadas del cliente de Magicraft (1013 efectos con partículas de 2270 prefabs; 80 familias de hechizos), con su versión por elemento: normal, fuego, rayo, hielo, veneno, limo y vacío.
+  - El elemento sale de los cristales de la varita, como en el original: cristal de llama → fuego, de trueno o cadena de rayos → rayo, glacial → hielo, de veneno → veneno, de limo → limo.
+  - Si un hechizo no tiene su propia variante, usa la de otro hechizo parecido del original con el mismo elemento.
+  - El cuerpo brillante de la bala es el del port (en el original no está guardado como partículas).
+- **Estilo "Remaster"**: los efectos que tenía el port hasta ahora (estelas dibujadas y destellos), por si los prefieres.
+- **Calidad de las partículas**: Automática (media en el móvil, alta en PC), Alta, Media o Baja. Cada calidad pone un tope de efectos y rastros a la vez y de densidad de partículas; en Baja las balas no llevan rastro.
+- Herramienta nueva `tools/fx/magicraft_fx.py` (basada en la de AnimonSurvivor): lee los sistemas de partículas de Unity (vida, velocidad, tamaño, color y tamaño a lo largo de la vida, ráfagas, forma, hoja de animación, mezcla aditiva y textura) y los deja listos para Godot.
+
 ## 2.1.7 — Pociones automáticas y baúl para lo que sobra
 
 - **Las pociones se beben solas cuando conviene** (Opciones > Automático; viene activado en «Inteligente»):

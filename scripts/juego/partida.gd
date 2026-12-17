@@ -156,7 +156,8 @@ var _ultima_dir := Vector2.RIGHT
 var _ceguera: ColorRect
 var _cerrada := false
 
-var auto_pociones: Node = null   # 2.1.7: pociones automáticas
+var auto_pociones: Node = null
+var fx_orig: Node2D = null   # 2.1.8: partículas originales de los hechizos (estilo "Original")   # 2.1.7: pociones automáticas
 
 func _ready() -> void:
 	auto_pociones = preload("res://scripts/juego/auto_pociones.gd").new()
@@ -170,6 +171,8 @@ func _ready() -> void:
 	_capa_deco = Node2D.new(); _capa_deco.y_sort_enabled = true; add_child(_capa_deco)
 	_capa_mundo = Node2D.new(); _capa_mundo.y_sort_enabled = true; add_child(_capa_mundo)
 	_capa_fx = Node2D.new(); add_child(_capa_fx)
+	fx_orig = preload("res://scripts/juego/fx_original.gd").new()   # 2.1.8: partículas originales
+	_capa_fx.add_child(fx_orig)
 	Datos.preparar_sin_fin(Datos.sin_fin)
 	if (Datos.sin_fin or Datos.recorrido()) and Datos.partida_a_cargar.is_empty():
 		Datos.mapa_id = 1
@@ -1836,11 +1839,15 @@ func efecto_anim(nombre: String, pos: Vector2, tam_px: float, rot: float = 0.0) 
 		_pool_anim.append(s))
 	return true
 
-func impacto(pos: Vector2, color: Color, tam: float = 1.0) -> void:
+func impacto(pos: Vector2, color: Color, tam: float = 1.0, familia: int = 0, elem: String = "") -> void:
+	if familia > 0 and fx_orig and fx_orig.activo() and fx_orig.impacto(pos, familia, elem if elem != "" else _elemento(color), tam):
+		return
 	if not efecto_anim("Hit_" + _elemento(color), pos, 70.0 * tam, randf() * TAU):
 		chispa(pos, color, tam)
 
-func explosion(pos: Vector2, radio_m: float, color: Color) -> void:
+func explosion(pos: Vector2, radio_m: float, color: Color, familia: int = 0, elem: String = "") -> void:
+	if familia > 0 and fx_orig and fx_orig.activo() and fx_orig.explosion(pos, familia, elem if elem != "" else _elemento(color), radio_m):
+		return
 	efecto_anim("FallExplosion_" + str(COLOR_EXPLOSION.get(_elemento(color), "Purple")), pos, radio_m * PX * 2.4)
 
 func chispa(pos: Vector2, color: Color, tam: float = 1.0) -> void:

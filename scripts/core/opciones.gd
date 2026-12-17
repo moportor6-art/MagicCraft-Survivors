@@ -33,6 +33,8 @@ var v := {
 	"marca_objetivo": "auto",     # auto (mira en el móvil, cara en PC) / mira / cara / nada
 	"tam_hechizos": 0.0,          # 0 = automático (1.5 en el móvil, 1.0 en PC)
 	"reliquias_visibles": true,
+	"estilo_hechizos": "original",   # 2.1.8: original (partículas del juego original) / remaster (efectos hechos para el port)
+	"calidad_particulas": "auto",    # 2.1.8: auto (media en el móvil, alta en PC) / alta / media / baja
 	"pociones_auto": "inteligente",  # 2.1.7: inteligente / emergencia (solo curar y salvarte) / no
 	"pociones_umbral": 40.0,         # % de vida por debajo del cual se bebe una poción de curación   # las reliquias se ven puestas en el mago, como en el original
 }

@@ -65,6 +65,7 @@ var _t_cadena := 0.0
 var _ecos := 0
 var _teleportado := false
 var _radio_zona := 0.0
+var _rastro_fx: Node2D = null   # 2.1.8: rastro con las partículas originales
 
 func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, padre: Node) -> void:
 	# el nodo puede venir del pool: se deja todo como nuevo
@@ -132,6 +133,7 @@ func iniciar(par: Dictionary, desde: Vector2, direccion: Vector2, obj: Vector2, 
 		_angulo_orbita = dir.angle()
 	_cachear()
 	_crear_visual(esc)
+	_poner_rastro(esc)
 	match p.comp:
 		"explosion":
 			_explotar(position, float(p.radio))
@@ -191,6 +193,34 @@ func _cachear() -> void:
 	_dps = bool(p.dps) or _c in [C_CONTINUO, C_ESTATICO]
 	_gira_sprite = p.comp in ["espada", "flecha"]
 	_r_golpe_px = _radio_golpe * Datos.PX
+
+## 2.1.8: en el estilo "Original" la bala lleva el rastro de partículas del juego original (en lugar de la estela
+## dibujada del estilo "Remaster"); el cuerpo brillante se queda, un poco más discreto.
+## Elemento del hechizo según los cristales de la varita (como en el original: fuego, rayo, hielo, veneno, limo)
+func elemento() -> String:
+	if bool(p.get("veneno", false)):
+		return "Venom"
+	if float(p.get("quemar", 0.0)) > 0.0:
+		return "Fire"
+	if p.has("trueno") or p.has("cadena_dano"):
+		return "Thunder"
+	if float(p.get("congelar", 0.0)) > 0.0:
+		return "Frozen"
+	if p.has("lento"):
+		return "Mucus"
+	return "Player"
+
+func _poner_rastro(esc: float) -> void:
+	if partida == null or partida.fx_orig == null or not partida.fx_orig.activo():
+		return
+	if _c in [C_CONTINUO, C_ESTATICO, C_MINA] or p.comp in ["explosion", "laser", "tormenta", "nova", "supernova"]:
+		return
+	if _estela:
+		_estela.visible = false
+	if _glow:
+		_glow.modulate.a = 0.55
+	var elem := elemento()
+	_rastro_fx = partida.fx_orig.rastro(self, int(p.get("familia", 0)), elem, clampf(esc, 0.6, 2.0))
 
 func _crear_visual(esc: float) -> void:
 	esc *= Opciones.escala_hechizos()
@@ -452,7 +482,7 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 		e.quemadura = float(p.quemar_seg)
 		e.quemadura_dps = float(p.dano) * float(p.quemar) / 100.0
 	Sonido.efecto(str(p.sonido_impacto), -10, 0.06)
-	partida.impacto(e.position + Vector2(0, -e.radio * Datos.PX), _color)
+	partida.impacto(e.position + Vector2(0, -e.radio * Datos.PX), _color, 1.0, int(p.get("familia", 0)), elemento())
 
 func _zona_dps(delta: float, radio_m: float, atrae: bool) -> void:
 	_tick -= delta
@@ -472,7 +502,7 @@ func _zona_dps(delta: float, radio_m: float, atrae: bool) -> void:
 
 func _explotar(en: Vector2, radio_m: float) -> void:
 	partida.anillo(en, radio_m, _color)
-	partida.explosion(en, radio_m, _color)
+	partida.explosion(en, radio_m, _color, int(p.get("familia", 0)), elemento())
 	Sonido.efecto(str(p.sonido_impacto), -6, 0.05)
 	for e: Enemigo in partida.enemigos_cerca(en, radio_m * Datos.PX + 40.0):
 		if e.vivo and e.position.distance_to(en) <= radio_m * Datos.PX + e.radio * Datos.PX:
@@ -622,5 +652,8 @@ func _morir(destello: bool) -> void:
 	visible = false
 	if _estela:
 		_estela.clear_points()
-	if destello and partida:
+	if _rastro_fx and partida and partida.fx_orig:
+		partida.fx_orig.soltar_rastro(_rastro_fx)
+	_rastro_fx = null
+	if destello and partida and not (partida.fx_orig and partida.fx_orig.activo()):
 		partida.chispa(position, _color)

@@ -150,6 +150,23 @@ func _pestana_graficos() -> Control:
 	marca.selected = maxi(0, marcas.find(str(Opciones.v.get("marca_objetivo", "auto"))))
 	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
 	c.add_child(marca)
+	# 2.1.8: estilo de los proyectiles y disparos
+	c.add_child(_texto("Estilo de los hechizos (proyectiles, impactos y explosiones)"))
+	var est := _lista()
+	var estilos := ["original", "remaster"]
+	for x in ["Original: partículas del juego original", "Remaster: efectos hechos para el port"]:
+		est.add_item(x)
+	est.selected = maxi(0, estilos.find(str(Opciones.v.get("estilo_hechizos", "original"))))
+	est.item_selected.connect(func(i): Opciones.poner("estilo_hechizos", estilos[i]))
+	c.add_child(est)
+	c.add_child(_texto("Calidad de las partículas"))
+	var cal := _lista()
+	var calidades := ["auto", "alta", "media", "baja"]
+	for x in ["Automática (media en el móvil, alta en PC)", "Alta", "Media", "Baja (para móviles modestos)"]:
+		cal.add_item(x)
+	cal.selected = maxi(0, calidades.find(str(Opciones.v.get("calidad_particulas", "auto"))))
+	cal.item_selected.connect(func(i): Opciones.poner("calidad_particulas", calidades[i]))
+	c.add_child(cal)
 	c.add_child(_texto("Tamaño de los hechizos en pantalla"))
 	var tam := _lista()
 	var tams := [0.0, 1.0, 1.25, 1.5, 1.8, 2.2]
