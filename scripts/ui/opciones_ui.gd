@@ -241,6 +241,8 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_titulo("Personaje"))
 	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas...)", "reliquias_visibles"))
 	c.add_child(_titulo("Automático"))
+	c.add_child(_check("Elegir las mejoras solo (nivel y cofres), según tu personaje", "auto_mejoras"))
+	c.add_child(_check("Botón flotante AUTO en la partida (se mueve con Editar HUD)", "boton_auto"))
 	c.add_child(_texto("Pociones automáticas"))
 	var modo := _lista()
 	var modos := ["inteligente", "emergencia", "no"]

@@ -35,7 +35,10 @@ var v := {
 	"reliquias_visibles": true,
 	"estilo_hechizos": "original",   # 2.1.8: original (partículas del juego original) / remaster (efectos hechos para el port)
 	"calidad_particulas": "auto",    # 2.1.8: auto (media en el móvil, alta en PC) / alta / media / baja
-	"pociones_auto": "inteligente",  # 2.1.7: inteligente / emergencia (solo curar y salvarte) / no
+	"pociones_auto": "inteligente",
+	"auto_mejoras": false,           # 2.1.12: elegir solas las mejoras de nivel y cofres según el personaje
+	"auto_mejoras_espera": 0.8,      # segundos que se ve la elección antes de aplicarse
+	"boton_auto": true,              # botón flotante AUTO en la partida  # 2.1.7: inteligente / emergencia (solo curar y salvarte) / no
 	"pociones_umbral": 40.0,         # % de vida por debajo del cual se bebe una poción de curación   # las reliquias se ven puestas en el mago, como en el original
 }
 const RESOLUCIONES := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]

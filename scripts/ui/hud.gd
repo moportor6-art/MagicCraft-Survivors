@@ -29,6 +29,7 @@ var _apu_punta: Control
 var _apu_dedo := -1
 var _apu_origen := Vector2.ZERO
 var _btn_cambiar: Button
+var _btn_auto: Button
 
 var _oculto := false
 
@@ -52,10 +53,10 @@ const RADIO_JOY := 90.0
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
 ## 2.1.2: "estado" y "datos" se separan en piezas sueltas (nivel, vida, reliquias, FPS, bajas, monedas, llaves).
-const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varita 1", "varita2": "Varita 2", "varita3": "Varita 3", "varita4": "Varita 4", "varita5": "Varita 5", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita"}
+const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varita 1", "varita2": "Varita 2", "varita3": "Varita 3", "varita4": "Varita 4", "varita5": "Varita 5", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita", "auto": "Botón AUTO"}
 const POR_DEFECTO := {
-	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.99, 0.917, 1.0], "varita2": [0.99, 0.753, 1.0], "varita3": [0.99, 0.589, 1.0], "varita4": [0.99, 0.425, 1.0], "varita5": [0.99, 0.261, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.33, 0.92, 1.0], "joystick": "libre"},
-	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.99, 0.965, 1.0], "varita2": [0.99, 0.897, 1.0], "varita3": [0.99, 0.829, 1.0], "varita4": [0.99, 0.761, 1.0], "varita5": [0.99, 0.693, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.2, 0.885, 1.0], "joystick": "libre"},
+	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.99, 0.917, 1.0], "varita2": [0.99, 0.753, 1.0], "varita3": [0.99, 0.589, 1.0], "varita4": [0.99, 0.425, 1.0], "varita5": [0.99, 0.261, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.33, 0.92, 1.0], "auto": [0.965, 0.165, 1.0], "joystick": "libre"},
+	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.99, 0.965, 1.0], "varita2": [0.99, 0.897, 1.0], "varita3": [0.99, 0.829, 1.0], "varita4": [0.99, 0.761, 1.0], "varita5": [0.99, 0.693, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.2, 0.885, 1.0], "auto": [0.92, 0.1, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -310,6 +311,17 @@ func _ready() -> void:
 	_btn_cambiar.focus_mode = Control.FOCUS_NONE
 	_btn_cambiar.pressed.connect(func(): partida.rotar_varitas())
 	bcv.add_child(_btn_cambiar)
+	# 2.1.12: botón flotante AUTO (mejoras y pociones automáticas), movible con el editor de HUD
+	var bau := _bloque("auto", raiz)
+	bau.custom_minimum_size = Vector2(104, 52)
+	bau.mouse_filter = Control.MOUSE_FILTER_PASS
+	_btn_auto = Button.new()
+	_btn_auto.custom_minimum_size = Vector2(104, 52)
+	_btn_auto.add_theme_font_size_override("font_size", 18)
+	_btn_auto.focus_mode = Control.FOCUS_NONE
+	_btn_auto.pressed.connect(abrir_auto)
+	bau.add_child(_btn_auto)
+	_pintar_auto()
 	# pociones (0.6): toca para beber
 	var bpo := _bloque("pociones", raiz)
 	bpo.custom_minimum_size = Vector2(4 * 70, 66)
@@ -484,6 +496,8 @@ func _input(ev: InputEvent) -> void:
 		if not partida.pociones.is_empty() and _rect_bloque("pociones").grow(6).has_point(ev.position):
 			return
 		if _btn_cambiar.visible and _rect_bloque("cambiar").grow(6).has_point(ev.position):
+			return
+		if _btn_auto and _btn_auto.is_visible_in_tree() and _rect_bloque("auto").grow(6).has_point(ev.position):
 			return
 		var manual := bool(Opciones.v.get("apuntado_manual", false)) or Datos.clasico
 		if manual and ev.position.x > ancho * 0.5 and (_apu_dedo == -1 or ev.index == _apu_dedo):
@@ -880,6 +894,70 @@ func _boton(t: String, f: Callable) -> Button:
 		Sonido.efecto("SE_UIClick")
 		f.call())
 	return b
+
+## 2.1.12: el botón AUTO muestra si las mejoras automáticas están activas
+func _pintar_auto() -> void:
+	if _btn_auto == null:
+		return
+	var on := bool(Opciones.v.get("auto_mejoras", false))
+	_btn_auto.text = "AUTO ✓" if on else "AUTO"
+	_btn_auto.add_theme_color_override("font_color", Color(0.55, 1.0, 0.6) if on else Color(0.85, 0.85, 0.9))
+	_btn_auto.visible = bool(Opciones.v.get("boton_auto", true)) or editor != null
+
+## Panel del botón AUTO: lo que el juego hace solo por ti en esta partida
+func abrir_auto() -> void:
+	if partida.en_pausa or partida.terminada:
+		return
+	partida.en_pausa = true
+	_soltar_joy()
+	Sonido.efecto("SE_UIOpen")
+	var p := _panel_centrado(minf(560.0, get_viewport().get_visible_rect().size.x - 30.0), 520)
+	var fondo := p.get_parent()
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	var t := _texto(30); t.text = "Automático"; t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var AM = preload("res://scripts/juego/auto_mejoras.gd")
+	var cm := CheckButton.new()
+	cm.text = "Elegir las mejoras solo\n(perfil: %s)" % str(AM.perfil().nombre)
+	cm.add_theme_font_size_override("font_size", 20)
+	cm.button_pressed = bool(Opciones.v.get("auto_mejoras", false))
+	cm.toggled.connect(func(x):
+		Opciones.poner("auto_mejoras", x)
+		_pintar_auto())
+	v.add_child(cm)
+	var ex := _texto(15)
+	ex.text = "Sube de nivel lo que ya llevas, busca los hechizos que van con tu personaje, pide ranuras cuando no hay hueco y te cura si vas mal. Ves la elección un momento y puedes tocar otra."
+	ex.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ex.modulate = Color(1, 1, 1, 0.75)
+	v.add_child(ex)
+	var lp := _texto(20); lp.text = "Pociones automáticas"
+	v.add_child(lp)
+	var op := OptionButton.new()
+	op.add_theme_font_size_override("font_size", 19)
+	op.clip_text = true
+	op.fit_to_longest_item = false
+	var modos := ["inteligente", "emergencia", "no"]
+	for x in ["Inteligente", "Solo emergencias", "No"]:
+		op.add_item(x)
+	op.selected = maxi(0, modos.find(str(Opciones.v.get("pociones_auto", "inteligente"))))
+	op.item_selected.connect(func(i): Opciones.poner("pociones_auto", modos[i]))
+	v.add_child(op)
+	var ca := CheckButton.new()
+	ca.text = "Armar las varitas solo"
+	ca.add_theme_font_size_override("font_size", 20)
+	ca.button_pressed = bool(Opciones.v.get("auto_armar", true))
+	ca.toggled.connect(func(x): Opciones.poner("auto_armar", x))
+	v.add_child(ca)
+	var nota := _texto(14)
+	nota.text = "Puedes mover o agrandar este botón en Pausa > Editar HUD, y ocultarlo en Opciones > Mod Plus."
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.modulate = Color(1, 1, 1, 0.6)
+	v.add_child(nota)
+	v.add_child(_boton("Listo", func():
+		fondo.queue_free()
+		partida.en_pausa = false))
 
 func _abrir_pausa() -> void:
 	if partida.en_pausa or partida.terminada:

@@ -51,6 +51,32 @@ func _ready() -> void:
 		caja.add_child(_btn_renovar)
 		_btn_renovar.text = "Renovar opciones (%d)" % _renovaciones
 	Sonido.efecto("SE_RewardShow", -4)
+	_auto(caja)
+
+## 2.1.12: con "Mejoras automáticas" activo se marca la mejor opción para tu personaje y se elige sola en un momento
+## (puedes tocar otra antes si prefieres).
+func _auto(caja: VBoxContainer) -> void:
+	var AM = preload("res://scripts/juego/auto_mejoras.gd")
+	if not AM.activo() or opciones.is_empty():
+		return
+	var o: Dictionary = AM.elegir(partida, opciones)
+	var i := opciones.find(o)
+	if i < 0:
+		return
+	var aviso := Label.new()
+	aviso.text = "Auto · %s: eligiendo la mejor para tu personaje…" % str(AM.perfil().nombre)
+	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aviso.add_theme_font_size_override("font_size", 20)
+	aviso.add_theme_color_override("font_color", Color(0.6, 1.0, 0.7))
+	caja.add_child(aviso)
+	caja.move_child(aviso, 1)
+	var tarjeta: Control = _fila.get_child(_fila.get_child_count() - opciones.size() + i)
+	tarjeta.modulate = Color(1.25, 1.2, 0.8)
+	tarjeta.call_deferred("grab_focus")
+	await get_tree().create_timer(float(Opciones.v.get("auto_mejoras_espera", 0.8)), true).timeout
+	if is_inside_tree() and not is_queued_for_deletion() and opciones.has(o):
+		elegido.emit(o)
 
 func _poner_tarjetas() -> void:
 	for c in _fila.get_children():

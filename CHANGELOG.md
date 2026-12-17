@@ -1,5 +1,16 @@
 # Cambios
 
+## 2.1.12 — Mejoras automáticas según tu personaje y botón AUTO
+
+- **Elegir las mejoras solo** (subida de nivel y cofres), pensando en el personaje que llevas. Cada personaje tiene un perfil sacado de su varita y su reliquia del original:
+  - Inicial: equilibrado (Bala mágica, salvas, lanzamiento múltiple…) · Conjunto de mago: área (explosión arcana, nova, meteorito, tormenta, aumento de área) · Invocador: invocaciones · Carrera veloz: lanzamiento rápido · Alma: más varitas · Combate cuerpo a cuerpo: espadas · Bi'an: espadas voladoras y órbitas · Reaper: quemadura y veneno · Bing: flechas · Boticario: alquimia y pociones · Dave: disparo triple · Mago rúnico: runas y reliquias.
+  - Prioriza subir de nivel lo que ya llevas, luego los hechizos de su perfil y su tipo (proyectil, modificador, invocación); pide ranuras cuando no hay hueco libre y te cura si vas con poca vida.
+  - La elección se ve marcada un momento antes de aplicarse; si tocas otra antes, manda la tuya.
+- **Botón flotante AUTO** en la partida (arriba a la derecha): abre un panel con las mejoras automáticas, las pociones automáticas y armar las varitas solo. Muestra «AUTO ✓» cuando las mejoras automáticas están activas.
+  - Se mueve y se agranda con Pausa > Editar HUD como el resto del HUD, y se puede ocultar en Opciones > Mod Plus.
+- Las mejoras automáticas vienen apagadas; se activan con el botón AUTO o en Mod Plus.
+- Nueva prueba automática: el perfil elige bien (subir lo que llevas, curarse con poca vida, invocaciones para el invocador, cristal de llama para la Segadora) y la pantalla de nivel se resuelve sola.
+
 ## 2.1.11 — Mapas y dificultades por orden
 
 - **Cada mapa se abre al ganar el anterior**: para jugar el mapa 3 tienes que ganar el 2 (con cualquier dificultad), y así hasta el 10; el piso extra (Legión mecánica) sigue abriéndose al ganar el 10. Los mapas cerrados salen oscuros con «Gana el piso N para abrirlo».
