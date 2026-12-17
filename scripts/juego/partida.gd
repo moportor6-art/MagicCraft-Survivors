@@ -403,6 +403,7 @@ func _cuantas(n_p: int, n_l: int) -> String:
 	return " y ".join(l)
 
 func _exit_tree() -> void:
+	_fin_parada()   # 2.1.14: nunca dejar el juego frenado
 	# si se sale de la partida terminada sin elegir, se guarda en el baúl lo que quepa y se vende el resto
 	if _cerrada and not sobrante_resuelto:
 		resolver_sobrante("guardar")
@@ -421,6 +422,8 @@ func pos_jugador() -> Vector2:
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
+	if _parada_hasta > 0 and Time.get_ticks_usec() >= _parada_hasta:
+		_fin_parada()
 	if en_pausa or terminada:
 		return
 	delta = minf(delta, 0.05)
@@ -775,6 +778,24 @@ func _mover_enemigos(delta: float) -> void:
 					jugador.recibir(e.dano_contacto)
 	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
 
+## 2.1.14: pausa de impacto (skill game-feel): el juego se frena un instante en los golpes grandes.
+## Un solo dueño de la velocidad del juego, plazo en tiempo real y se respeta si ya había otra más lenta.
+var _parada_hasta := 0
+var _parada_antes := 1.0
+
+func pausa_impacto(seg: float) -> void:
+	if seg <= 0.0 or not bool(Opciones.v.get("pausa_impacto", true)) or not is_inside_tree():
+		return
+	if _parada_hasta == 0:
+		_parada_antes = Engine.time_scale
+	_parada_hasta = maxi(_parada_hasta, Time.get_ticks_usec() + ceili(minf(seg, 0.15) * 1000000.0))
+	Engine.time_scale = minf(Engine.time_scale, 0.05)
+
+func _fin_parada() -> void:
+	if _parada_hasta > 0:
+		Engine.time_scale = _parada_antes
+		_parada_hasta = 0
+
 func enemigo_muerto(e: Enemigo) -> void:
 	bajas += 1
 	if e.es_jefe and not e.es_segador:
@@ -812,6 +833,10 @@ func enemigo_muerto(e: Enemigo) -> void:
 			_soltar("oro", e.position + Vector2.from_angle(i) * 30, 1)
 	if e.es_jefe or e.es_elite:
 		explosion(e.position, 2.5 if e.es_jefe else 1.4, Color(1.0, 0.4, 0.2))
+		# 2.1.14: golpe grande (jefe) y mediano (élite)
+		pausa_impacto(0.12 if e.es_jefe else 0.05)
+		if hud:
+			hud.sacudir(12.0 if e.es_jefe else 5.0)
 		Sonido.efecto("SE_Boss13Explosion_Big_01" if e.es_jefe else "SE_Boss13Explosion_Small_01", -4)
 	if e.es_jefe:
 		hud.jefe(null)

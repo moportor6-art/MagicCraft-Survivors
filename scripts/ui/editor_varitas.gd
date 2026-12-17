@@ -125,7 +125,16 @@ func _tarjeta_varita(vi: int) -> Control:
 	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(nv)
 	nv.add_child(_texto(v.nombre(), 22))
-	nv.add_child(_texto("PM %d · +%.1f/s · intervalo %.2f s · recarga %.2f s · lanza %d" % [int(v.mp_max), v.mp_regen, float(v.datos.get("shootInterval", 0)), v._tiempo_recarga(), int(v.datos.get("shootCount", 1))], 15))
+	var extra := ""
+	if float(v.datos.get("criticalChance", 0)) > 0:
+		extra += " · crítico %d %%" % int(v.datos.criticalChance)
+	if int(v.datos.get("damageCorrection", 100)) != 100:
+		extra += " · daño %d %%" % int(v.datos.damageCorrection)
+	if int(v.datos.get("costCorrection", 100)) != 100:
+		extra += " · coste de maná %d %%" % int(v.datos.costCorrection)
+	if float(v.datos.get("angle", 0)) > 0:
+		extra += " · dispersión %d°" % int(v.datos.angle)
+	nv.add_child(_texto("PM %d · +%.1f/s · intervalo %.2f s · recarga %.2f s · lanza %d" % [int(v.mp_max), v.mp_regen, float(v.datos.get("shootInterval", 0)), v._tiempo_recarga(), int(v.datos.get("shootCount", 1))] + extra, 15))
 	var ap := _boton("Apuntar: " + Varita.NOMBRE_APUNTADO.get(v.apuntado, v.apuntado), func():
 		v.apuntado = Varita.APUNTADOS[(Varita.APUNTADOS.find(v.apuntado) + 1) % Varita.APUNTADOS.size()]
 		_rehacer())

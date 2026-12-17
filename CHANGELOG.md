@@ -1,5 +1,22 @@
 # Cambios
 
+## 2.1.14 — Transparencia en las mejoras, icono y sensación de golpe
+
+- **Cada mejora dice exactamente qué da**, con números:
+  - **Personajes:** debajo de "Mejorar" sale qué cambia al subir de nivel: la varita inicial (estadísticas antes → después), los hechizos con los que empiezas (p. ej. "Bala mágica ★ ×4 (antes ×3)") y los valores de su reliquia (p. ej. "4 → 4.5 m", "75 → 60 %"). Si un nivel no cambia nada en el port, lo dice.
+  - **Reliquias al subir de nivel** (subida de nivel, cofres y tienda): "Nv.1 → Nv.2" y cada número que cambia como "20 → 40". Si el texto original no enseña el número, se añade aparte ("potencia del efecto: 5 → 9").
+  - **Varitas nuevas:** todas sus estadísticas (ranuras, maná, maná por segundo, tiempo entre hechizos, recarga, cuántos lanza, dispersión, crítico, daño y coste de maná) y la comparación con tu varita, marcando cada cambio como mejor o peor.
+  - **Hechizos que ya tienes:** qué cambia al subir de ★ (daño y maná antes → después). En la tienda, los hechizos también muestran daño y maná.
+  - **Grimorio:** cada reliquia muestra sus valores de nivel 1 al nivel máximo.
+  - **Editor de varitas:** añade crítico, daño, coste de maná y dispersión cuando no son los normales.
+  - Las tarjetas de subir de nivel crecen si el detalle no cabe.
+- **Icono del juego**: en el menú principal y como icono de la ventana en PC. El icono del lanzador de Android (y el del .exe) ya está preparado, pero solo cambia con una APK nueva, porque va dentro de la APK.
+- **Sensación de golpe** (Opciones → Mod Plus):
+  - La sacudida de cámara ya no vibra como estática: se mueve suave y se apaga sola. Fuerza ajustable: Nada / Suave / Normal / Fuerte.
+  - **Pausa de impacto:** el juego se frena un instante (0,05–0,12 s) al matar élites y jefes y en los cambios de fase. Se puede quitar.
+- Pruebas nuevas: todos los scripts compilan; sacudida y pausa de impacto vuelven siempre a la normalidad.
+- Esta es la **primera actualización por capas**: se descarga solo lo que cambió.
+
 ## 2.1.13 — Actualizaciones pequeñas (solo lo que cambia)
 
 - **El actualizador ya no baja el juego entero en cada versión.** Hasta ahora cada versión era un parche acumulado desde la APK (~100 MB aunque solo cambiara un número). Desde esta versión se publican **capas**: solo los archivos que cambiaron, normalmente de unos KB a pocos MB.

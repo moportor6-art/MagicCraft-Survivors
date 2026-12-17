@@ -132,7 +132,7 @@ func _elementos() -> Array:
 				var d: Dictionary = Datos.reliquias[id]
 				if bool(d.get("personaje", false)):
 					continue
-				r.append({"icono": Datos.icono_reliquia(id), "nombre": str(d.nombre), "desc": Datos.texto_con_valores(str(d.desc), d, 1), "visto": Datos.visto("reliquias", id)})
+				r.append({"icono": Datos.icono_reliquia(id), "nombre": str(d.nombre), "desc": (preload("res://scripts/ui/detalle.gd").texto_cambio(str(d.desc), d, 1, int(d.max)) + "  (Nv.1 → Nv.%d)" % int(d.max)) if int(d.get("max", 1)) > 1 and preload("res://scripts/ui/detalle.gd").reliquia_cambia(d, 1, int(d.max)) else Datos.texto_con_valores(str(d.desc), d, 1), "visto": Datos.visto("reliquias", id)})
 		"pociones":
 			for id in Datos.pociones:
 				var p: Dictionary = Datos.pociones[id]

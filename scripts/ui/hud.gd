@@ -658,11 +658,7 @@ func _process(delta: float) -> void:
 	if _jefe and is_instance_valid(_jefe) and _jefe.vivo:
 		_jefe_bar.max_value = _jefe.vida_max
 		_jefe_bar.value = _jefe.vida
-	if _sacudida > 0:
-		_sacudida = maxf(0.0, _sacudida - delta * 30.0)
-		partida.camara.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _sacudida
-	else:
-		partida.camara.offset = Vector2.ZERO
+	_mover_sacudida()
 
 func _refrescar_pociones() -> void:
 	var f := str(partida.pociones) + str(partida.pociones_max)
@@ -867,8 +863,33 @@ func jefe(e: Enemigo) -> void:
 			partida.cinematica("jefe:%s" % e.clave)
 			partida.al_aparecer_jefe()
 
+## 2.1.14: sacudida por "trauma" (skill game-feel): se suma, baja con el tiempo real (también durante la pausa
+## de impacto) y mueve la cámara con senos suaves en vez de saltos aleatorios cada fotograma, que vibraban como estática.
+## f es la fuerza de antes (5 = golpe normal, 10 = fase de jefe); la opción "sacudida" la escala de 0 a 100 %.
+var _trauma := 0.0
+var _trauma_us := 0
+var _trauma_fase := 0.0
+
 func sacudir(f: float = 5.0) -> void:
-	_sacudida = maxf(_sacudida, f)
+	if _trauma <= 0.0:
+		_trauma_us = Time.get_ticks_usec()
+	_trauma = minf(1.0, _trauma + f / 14.0)
+	_sacudida = _trauma
+
+func _mover_sacudida() -> void:
+	if partida == null or partida.camara == null:
+		return
+	if _trauma <= 0.0:
+		partida.camara.offset = Vector2.ZERO
+		return
+	var ahora := Time.get_ticks_usec()
+	var dt := (ahora - _trauma_us) / 1000000.0
+	_trauma_us = ahora
+	_trauma = maxf(0.0, _trauma - 1.6 * dt)
+	_sacudida = _trauma
+	var fuerza := _trauma * _trauma * float(Opciones.v.get("sacudida", 70)) / 100.0
+	_trauma_fase += dt * 30.0
+	partida.camara.offset = Vector2(sin(_trauma_fase * 1.7), sin(_trauma_fase * 2.3)) * Vector2(22, 15) * fuerza
 
 # ---------------------------------------------------------------- pausa y final
 func _panel_centrado(ancho: float, alto: float) -> PanelContainer:

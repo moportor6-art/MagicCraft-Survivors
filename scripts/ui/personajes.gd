@@ -133,6 +133,9 @@ func _tarjeta(p: Dictionary) -> Control:
 		desc += "\n" + str(Datos.reliquias[rid].nombre) + ": " + Datos.texto_con_valores(str(Datos.reliquias[rid].desc), Datos.reliquias[rid], mini(nv, int(Datos.reliquias[rid].max)))
 	v.add_child(_lbl(desc, 13, Color(0.85, 0.82, 0.92)))
 	v.add_child(_lbl("Nivel %d / %d" % [nv, costes.size() + 1], 16, Color(0.6, 1.0, 0.7)))
+	# 2.1.14: qué da exactamente subir de nivel
+	if nv <= costes.size():
+		v.add_child(_lbl(_siguiente_nivel(p, nv), 13, Color(0.75, 0.9, 1.0)))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	v.add_child(h)
@@ -164,3 +167,49 @@ func _tarjeta(p: Dictionary) -> Control:
 			_refrescar())
 		h.add_child(bm)
 	return caja
+
+## 2.1.14: lo que cambia al pasar del nivel nv al nv+1: la varita inicial (con sus estadísticas) y los valores de la reliquia
+func _siguiente_nivel(p: Dictionary, nv: int) -> String:
+	var D := preload("res://scripts/ui/detalle.gd")
+	var partes: Array = []
+	var vids: Array = p.varitas
+	if not vids.is_empty():
+		var va := int(vids[mini(nv, vids.size()) - 1])
+		var vb := int(vids[mini(nv + 1, vids.size()) - 1])
+		if va != vb and Datos.varitas.has(va) and Datos.varitas.has(vb):
+			var wa: Dictionary = Datos.varitas[va]
+			var wb: Dictionary = Datos.varitas[vb]
+			var lineas: Array = []
+			if str(wa.nombre) != str(wb.nombre):
+				lineas.append("Varita: %s → %s" % [str(wa.nombre), str(wb.nombre)])
+			var cmp: String = D.comparar_varitas(wa, wb)
+			if cmp != "Mismas estadísticas":
+				lineas.append(cmp)
+			var ca := _contar(D.hechizos_de_inicio(wa, Datos.hechizos))
+			var cb := _contar(D.hechizos_de_inicio(wb, Datos.hechizos))
+			if ca != cb:
+				var l: Array = []
+				for k in cb:
+					var x := int(cb[k])
+					var y := int(ca.get(k, 0))
+					l.append("%s ×%d" % [k, x] + (" (antes ×%d)" % y if y != x else ""))
+				lineas.append("Empieza con: " + ", ".join(l))
+			var t := "\n".join(lineas)
+			if t != "":
+				partes.append(t)
+	var rid := int(p.reliquia)
+	if rid > 0 and Datos.reliquias.has(rid):
+		var r: Dictionary = Datos.reliquias[rid]
+		var la := mini(nv, int(r.max))
+		var lb := mini(nv + 1, int(r.max))
+		if la != lb and D.reliquia_cambia(r, la, lb):
+			partes.append("%s: %s" % [str(r.nombre), D.reliquia_subida(r, la, lb)])
+	if partes.is_empty():
+		return "Al subir a nivel %d: sin cambios en varita ni reliquia." % (nv + 1)
+	return "Al subir a nivel %d:\n%s" % [nv + 1, "\n".join(partes)]
+
+static func _contar(l: Array) -> Dictionary:
+	var r := {}
+	for x in l:
+		r[x] = int(r.get(x, 0)) + 1
+	return r

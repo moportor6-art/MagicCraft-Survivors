@@ -238,6 +238,16 @@ func _pestana_mod_plus() -> Control:
 	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
 	c.add_child(marca)
 	c.add_child(_check("Estelas de hechizos (estilo Remaster)", "estelas"))
+	c.add_child(_titulo("Sensación de golpe"))
+	c.add_child(_texto("Sacudida de la cámara"))
+	var sac := _lista()
+	var fuerzas := [0, 35, 70, 100]
+	for x in ["Nada", "Suave", "Normal", "Fuerte"]:
+		sac.add_item(x)
+	sac.selected = maxi(0, fuerzas.find(int(Opciones.v.get("sacudida", 70))))
+	sac.item_selected.connect(func(i): Opciones.poner("sacudida", fuerzas[i]))
+	c.add_child(sac)
+	c.add_child(_check("Pausa de impacto: el juego se frena un instante al matar jefes y élites y en sus cambios de fase", "pausa_impacto"))
 	c.add_child(_titulo("Personaje"))
 	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas...)", "reliquias_visibles"))
 	c.add_child(_titulo("Automático"))

@@ -153,6 +153,13 @@ func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 	d.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tx.add_child(d)
+	# 2.1.14: la tarjeta crece si el detalle (antes → después, estadísticas) no cabe
+	var alto_base := b.custom_minimum_size.y
+	var ajustar := func():
+		if is_instance_valid(b) and is_instance_valid(c):
+			b.custom_minimum_size.y = maxf(alto_base, c.get_combined_minimum_size().y + 24.0)
+	c.minimum_size_changed.connect(ajustar)
+	ajustar.call_deferred()
 	b.pressed.connect(func(): elegido.emit(o))
 	# Bloqueo de hechizos (Nimiao): fijar una carta para que vuelva a salir en la próxima elección
 	if Datos.puede_fijar() and str(o.tipo) in ["hechizo", "reliquia", "varita"]:
@@ -174,6 +181,16 @@ func _tarjeta(o: Dictionary, vertical: bool) -> Control:
 		b.add_child(fj)
 	return b
 
+const Detalle := preload("res://scripts/ui/detalle.gd")
+
+## El hechizo de esa familia y nivel (para comparar al subir de ★)
+static func _hechizo_de(familia: int, nivel: int) -> Dictionary:
+	for k in Datos.hechizos:
+		var h: Dictionary = Datos.hechizos[k]
+		if int(h.familia) == familia and int(h.level) == nivel:
+			return h
+	return {}
+
 func _info(o: Dictionary) -> Dictionary:
 	match o.tipo:
 		"hechizo":
@@ -182,9 +199,11 @@ func _info(o: Dictionary) -> Dictionary:
 			var tipo: String = {"proyectil": "Hechizo", "modificador": "Modificador", "pasivo": "Pasivo", "invocacion": "Invocación"}.get(str(h.tipo), "")
 			var mejora := false
 			var hueco := false
+			var nivel_tengo := 0
 			for v in partida.varitas:
 				if v.tiene_familia(int(h.familia)) > 0:
 					mejora = true
+					nivel_tengo = maxi(nivel_tengo, v.tiene_familia(int(h.familia)))
 				if v.huecos() > 0:
 					hueco = true
 			for b in partida.bolsa:
@@ -197,15 +216,25 @@ func _info(o: Dictionary) -> Dictionary:
 			var desc := Datos.texto_con_valores(str(h.desc), h)
 			if str(h.tipo) in ["proyectil", "invocacion"]:
 				desc = ("Daño %d · Maná %d" % [int(h.damage), int(h.mpCost)]) + ("\n" + desc if desc != "" else "")
+			# 2.1.14: si ya lo tienes, qué cambia exactamente
+			if nivel_tengo > 0:
+				var antes := _hechizo_de(int(h.familia), nivel_tengo)
+				var dif := Detalle.comparar_hechizos(antes, h) if not antes.is_empty() and nivel_tengo != int(h.level) else ""
+				if dif != "":
+					desc = "Tu %s %s → %s: %s\n%s" % [str(antes.nombre), "★".repeat(nivel_tengo), "★".repeat(int(h.level)), dif, desc]
 			var col: Color = {"proyectil": Color(0.75, 0.5, 1.0), "modificador": Color(0.4, 0.8, 1.0), "pasivo": Color(1.0, 0.8, 0.4), "invocacion": Color(0.5, 1.0, 0.55)}.get(str(h.tipo), Color.WHITE)
 			return {"nombre": nom, "tipo": tipo, "desc": desc, "icono": Datos.icono_hechizo(int(o.id)), "color": col}
 		"reliquia":
 			var r: Dictionary = Datos.reliquias[o.id]
 			var lv := int(partida.reliquias.get(o.id, 0)) + 1
-			return {"nombre": str(r.nombre) + (" Nv.%d" % lv if lv > 1 else ""), "tipo": "Reliquia", "desc": Datos.texto_con_valores(str(r.desc), r, lv), "icono": Datos.icono_reliquia(int(o.id)), "color": Color(1.0, 0.55, 0.45)}
+			# 2.1.14: al subirla, los números que cambian salen como "antes → después"
+			var dr := Detalle.reliquia_subida(r, lv - 1, lv) if lv > 1 else Datos.texto_con_valores(str(r.desc), r, lv)
+			return {"nombre": str(r.nombre) + (" Nv.%d → Nv.%d" % [lv - 1, lv] if lv > 1 else ""), "tipo": "Reliquia" + (" · nivel máximo %d" % int(r.max) if int(r.max) > 1 else ""), "desc": dr, "icono": Datos.icono_reliquia(int(o.id)), "color": Color(1.0, 0.55, 0.45)}
 		"varita":
 			var w: Dictionary = Datos.varitas[o.id]
-			var desc := "Ranuras %d · Maná %d · Recarga %.2f s" % [(w.ranuras as Array).size(), int(w.maxMP), float(w.coolDown)]
+			var desc := Detalle.texto_varita(w)
+			if not partida.varitas.is_empty():
+				desc += "\nFrente a tu %s:\n%s" % [partida.varitas[0].nombre(), Detalle.comparar_varitas(partida.varitas[0].datos, w)]
 			if str(w.get("desc", "")) != "":
 				desc += "\n" + Datos.texto_con_valores(str(w.desc), w)
 			var accion := "Varita nueva" if partida.varitas.size() < partida.varitas_max() else "Se guarda (cámbiala en el editor)"
@@ -214,5 +243,5 @@ func _info(o: Dictionary) -> Dictionary:
 			var pc: Dictionary = Datos.pociones.get(int(o.id), {})
 			return {"nombre": str(pc.get("nombre", "Poción")), "tipo": "Poción · úsala desde el HUD", "desc": Datos.texto_con_valores(str(pc.get("desc", "")), pc), "icono": Datos.icono_pocion(int(o.id)), "color": Color(1.0, 0.45, 0.75)}
 		"ranura":
-			return {"nombre": "Ranura extra", "tipo": "Varita", "desc": "Todas tus varitas ganan una ranura para hechizos.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
+			return {"nombre": "Ranura extra", "tipo": "Varita", "desc": "Todas tus varitas ganan +1 ranura para hechizos.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
 	return {"nombre": "Curación", "tipo": "", "desc": "Recupera el 30 % de la vida.", "icono": Datos.tex("res://assets/iconos/recursos/31.png"), "color": Color(1, 0.4, 0.4)}

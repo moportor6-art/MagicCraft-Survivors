@@ -2,6 +2,11 @@ extends Control
 ## Menú de inicio.
 
 func _ready() -> void:
+	# 2.1.14: icono de la ventana en PC (en Android el del lanzador viene en la APK)
+	if OS.get_name() != "Android" and DisplayServer.get_name() != "headless":
+		var im := Datos.tex("res://assets/ui/icono.png")
+		if im:
+			DisplayServer.set_icon(im.get_image())
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fondo := TextureRect.new()
 	fondo.texture = Datos.tex("res://assets/mapa/suelo0.png")
@@ -16,8 +21,9 @@ func _ready() -> void:
 	c.add_theme_constant_override("separation", 18)
 	add_child(c)
 	var ic := TextureRect.new()
-	ic.texture = Datos.icono_varita(1)
-	ic.custom_minimum_size = Vector2(120, 120)
+	# 2.1.14: el icono del juego
+	ic.texture = Datos.tex("res://assets/ui/icono.png")
+	ic.custom_minimum_size = Vector2(150, 150)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	c.add_child(ic)

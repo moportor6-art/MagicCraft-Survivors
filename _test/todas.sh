@@ -21,6 +21,8 @@ prueba "Visibilidad (eventos, hechizos, reliquias)" "AUDITORIA OK" 1500 res://_t
 prueba "Controles y mando"              "OK" 200 res://_test/controles.gd
 prueba "HUD por piezas (editor)"       "HUD PIEZAS OK" 200 res://_test/hud_piezas.gd
 prueba "Mejoras automáticas por personaje" "AUTO MEJORAS OK" 200 res://_test/auto_mejoras.gd
+prueba "Todos los scripts compilan" "COMPILADO OK" 120 res://_test/compilar.gd
+prueba "Sacudida y pausa de impacto" "SENSACION OK" 120 res://_test/sensacion.gd
 prueba "Bloqueo de mapas y dificultades" "BLOQUEO MAPAS OK" 200 res://_test/bloqueo_mapas.gd
 prueba "Suelo continuo en todos los mapas" "SUELO OK" 200 res://_test/suelo_continuo.gd
 prueba "Todos los menús caben en la pantalla" "MENUS MOVIL OK" 600 res://_test/menus_movil.gd

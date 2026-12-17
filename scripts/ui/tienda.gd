@@ -197,22 +197,28 @@ func _refrescar() -> void:
 		for i in partida.varitas_guardadas.size():
 			_lista.add_child(_tarjeta_venta_varita(i))
 
+const Detalle := preload("res://scripts/ui/detalle.gd")
+
 func _info(it: Dictionary) -> Dictionary:
 	match str(it.tipo):
 		"hechizo":
 			var h: Dictionary = Datos.hechizos[int(it.id)]
-			return {"nombre": "%s %s" % [h.nombre, "★".repeat(int(h.level))], "desc": Datos.texto_con_valores(str(h.desc), h), "icono": Datos.icono_hechizo(int(it.id)), "color": Color(0.75, 0.5, 1.0)}
+			var dh := Datos.texto_con_valores(str(h.desc), h)
+			if str(h.tipo) in ["proyectil", "invocacion"]:
+				dh = ("Daño %d · Maná %d" % [int(h.damage), int(h.mpCost)]) + ("\n" + dh if dh != "" else "")
+			return {"nombre": "%s %s" % [h.nombre, "★".repeat(int(h.level))], "desc": dh, "icono": Datos.icono_hechizo(int(it.id)), "color": Color(0.75, 0.5, 1.0)}
 		"reliquia":
 			var r: Dictionary = Datos.reliquias[int(it.id)]
 			var lv := int(partida.reliquias.get(int(it.id), 0)) + 1
-			return {"nombre": str(r.nombre) + (" Nv.%d" % lv if lv > 1 else ""), "desc": Datos.texto_con_valores(str(r.desc), r, lv), "icono": Datos.icono_reliquia(int(it.id)), "color": Color(1.0, 0.55, 0.45)}
+			var dr := Detalle.reliquia_subida(r, lv - 1, lv) if lv > 1 else Datos.texto_con_valores(str(r.desc), r, lv)
+			return {"nombre": str(r.nombre) + (" Nv.%d → Nv.%d" % [lv - 1, lv] if lv > 1 else ""), "desc": dr, "icono": Datos.icono_reliquia(int(it.id)), "color": Color(1.0, 0.55, 0.45)}
 		"pocion":
 			var p: Dictionary = Datos.pociones[int(it.id)]
 			return {"nombre": str(p.nombre), "desc": Datos.texto_con_valores(str(p.desc), p), "icono": Datos.icono_pocion(int(it.id)), "color": Color(1.0, 0.45, 0.75)}
 	if str(it.tipo) == "purificar":
 		var ultima: int = partida.maldiciones.keys()[partida.maldiciones.size() - 1] if not partida.maldiciones.is_empty() else 0
 		return {"nombre": "Purificar maldición", "desc": ("Quita: " + str(Datos.maldiciones[ultima].nombre)) if ultima else "No tienes maldiciones.", "icono": Datos.icono_maldicion(ultima) if ultima else Datos.tex("res://assets/fx/glow1.png"), "color": Color(0.6, 1.0, 0.85)}
-	return {"nombre": "Ranura extra", "desc": "Todas tus varitas ganan una ranura.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
+	return {"nombre": "Ranura extra", "desc": "Todas tus varitas ganan +1 ranura.", "icono": Datos.tex("res://assets/iconos/varitas/1.png"), "color": Color(0.9, 0.9, 0.9)}
 
 func _caja(info: Dictionary) -> Array:
 	var p := PanelContainer.new()
