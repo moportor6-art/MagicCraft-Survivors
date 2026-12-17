@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.1.9 — Pestaña «Mod Plus» en Opciones
+
+- **Nueva pestaña «Mod Plus»** (justo después de Gráficos) con todo lo que se añadió al port y no está en el Magicraft original, en un solo sitio:
+  - **Hechizos**: estilo (Original / Remaster), calidad de las partículas, tamaño de los hechizos, marca del enemigo y estelas del estilo Remaster.
+  - **Personaje**: reliquias visibles en el mago.
+  - **Automático**: pociones automáticas, umbral de curación y armar las varitas solo.
+  - **Pruebas**: modo libre.
+- Gráficos se queda con lo del juego (FPS, números de daño, sangre, trampas, cinemáticas, temporada, contadores y tope de proyectiles). La pestaña «Automático» pasa a ser parte de Mod Plus.
+
 ## 2.1.8 — Partículas originales de los hechizos (estilo Original / Remaster)
 
 - **Nuevo estilo "Original" para los hechizos** (Opciones > Gráficos > Estilo de los hechizos), activado por defecto: los rastros, impactos y explosiones usan las **partículas del juego original**, sacadas del cliente de Magicraft (1013 efectos con partículas de 2270 prefabs; 80 familias de hechizos), con su versión por elemento: normal, fuego, rayo, hielo, veneno, limo y vacío.

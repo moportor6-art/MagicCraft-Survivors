@@ -55,14 +55,14 @@ func _ready() -> void:
 	tabs.clip_tabs = true
 	v.add_child(tabs)
 	tabs.add_child(_pestana_graficos())
+	tabs.add_child(_pestana_mod_plus())
 	tabs.add_child(_pestana_sonido())
 	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
-	tabs.add_child(_pestana_automatico())
 	if Opciones.es_pc():
 		tabs.add_child(_pestana_pc())
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
-		tabs.current_tab = 3
+		tabs.current_tab = tabs.get_node("Actualizador").get_index() if tabs.has_node("Actualizador") else 0
 
 func _texto(s: String, t: int = 20) -> Label:
 	var l := Label.new()
@@ -133,48 +133,11 @@ func _pestana_graficos() -> Control:
 	fps.item_selected.connect(func(i): Opciones.poner("fps_max", valores[i]))
 	c.add_child(fps)
 	c.add_child(_check("Números de daño", "numeros"))
-	c.add_child(_check("Estelas de hechizos", "estelas"))
 	c.add_child(_check("Sangre y restos", "sangre"))
-	c.add_child(_check("Modo libre: todos los personajes desbloqueados", "modo_libre"))
 	c.add_child(_check("Apuntado manual: joystick derecho para apuntar (el izquierdo mueve)", "apuntado_manual"))
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_check("Trampas en el mapa (telarañas, pinchos, pozos, lanzallamas, cintas)", "trampas"))
 	c.add_child(_texto("Mando Bluetooth: stick izquierdo mueve, stick derecho apunta, Start pausa, Y abre las varitas, X cambia de varita, LB/RB beben las pociones 1 y 2, A acepta en los menús."))
-	# 2.1.1
-	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas... como en el original)", "reliquias_visibles"))
-	c.add_child(_texto("Marca del enemigo al que apuntan las varitas"))
-	var marca := _lista()
-	var marcas := ["auto", "mira", "cara", "nada"]
-	for x in ["Automática (mira en el móvil, nada en PC)", "Mira", "Carita del puntero (Aspectos)", "Ninguna"]:
-		marca.add_item(x)
-	marca.selected = maxi(0, marcas.find(str(Opciones.v.get("marca_objetivo", "auto"))))
-	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
-	c.add_child(marca)
-	# 2.1.8: estilo de los proyectiles y disparos
-	c.add_child(_texto("Estilo de los hechizos (proyectiles, impactos y explosiones)"))
-	var est := _lista()
-	var estilos := ["original", "remaster"]
-	for x in ["Original: partículas del juego original", "Remaster: efectos hechos para el port"]:
-		est.add_item(x)
-	est.selected = maxi(0, estilos.find(str(Opciones.v.get("estilo_hechizos", "original"))))
-	est.item_selected.connect(func(i): Opciones.poner("estilo_hechizos", estilos[i]))
-	c.add_child(est)
-	c.add_child(_texto("Calidad de las partículas"))
-	var cal := _lista()
-	var calidades := ["auto", "alta", "media", "baja"]
-	for x in ["Automática (media en el móvil, alta en PC)", "Alta", "Media", "Baja (para móviles modestos)"]:
-		cal.add_item(x)
-	cal.selected = maxi(0, calidades.find(str(Opciones.v.get("calidad_particulas", "auto"))))
-	cal.item_selected.connect(func(i): Opciones.poner("calidad_particulas", calidades[i]))
-	c.add_child(cal)
-	c.add_child(_texto("Tamaño de los hechizos en pantalla"))
-	var tam := _lista()
-	var tams := [0.0, 1.0, 1.25, 1.5, 1.8, 2.2]
-	for x in ["Automático (más grandes en el móvil)", "Original (x1)", "x1,25", "x1,5", "x1,8", "x2,2"]:
-		tam.add_item(x)
-	tam.selected = maxi(0, tams.find(float(Opciones.v.get("tam_hechizos", 0.0))))
-	tam.item_selected.connect(func(i): Opciones.poner("tam_hechizos", tams[i]))
-	c.add_child(tam)
 	c.add_child(_texto("Cinemáticas de la historia (se pueden saltar con el botón Saltar o con B)"))
 	var cine := _lista()
 	var modos_cine := ["primera", "siempre", "nunca"]
@@ -234,9 +197,50 @@ func _pestana_pc() -> Control:
 	c.add_child(_texto("Teclado: WASD o flechas para moverte, ratón para apuntar, rueda o Q para cambiar de varita, Tab o E para el editor de varitas, 1-3 para las pociones, Esc para pausar y F11 para la pantalla completa. El mando funciona igual que en el móvil."))
 	return c.get_parent()
 
-## 2.1.7: lo que el juego hace solo por ti
-func _pestana_automatico() -> Control:
-	var c := _caja("Automático")
+
+## 2.1.9: "Mod Plus": todo lo que se añadió al port (no está en el juego original) en un solo sitio.
+func _pestana_mod_plus() -> Control:
+	var c := _caja("Mod Plus")
+	var intro := _texto("Mejoras añadidas al port que no están en el Magicraft original. Puedes cambiarlas o apagarlas aquí.", 18)
+	intro.modulate = Color(0.75, 0.9, 1.0)
+	c.add_child(intro)
+	c.add_child(_titulo("Hechizos"))
+	c.add_child(_texto("Estilo de los hechizos (proyectiles, impactos y explosiones)"))
+	var est := _lista()
+	var estilos := ["original", "remaster"]
+	for x in ["Original: partículas del juego original", "Remaster: efectos hechos para el port"]:
+		est.add_item(x)
+	est.selected = maxi(0, estilos.find(str(Opciones.v.get("estilo_hechizos", "original"))))
+	est.item_selected.connect(func(i): Opciones.poner("estilo_hechizos", estilos[i]))
+	c.add_child(est)
+	c.add_child(_texto("Calidad de las partículas"))
+	var cal := _lista()
+	var calidades := ["auto", "alta", "media", "baja"]
+	for x in ["Automática (media en el móvil, alta en PC)", "Alta", "Media", "Baja (para móviles modestos)"]:
+		cal.add_item(x)
+	cal.selected = maxi(0, calidades.find(str(Opciones.v.get("calidad_particulas", "auto"))))
+	cal.item_selected.connect(func(i): Opciones.poner("calidad_particulas", calidades[i]))
+	c.add_child(cal)
+	c.add_child(_texto("Tamaño de los hechizos en pantalla"))
+	var tam := _lista()
+	var tams := [0.0, 1.0, 1.25, 1.5, 1.8, 2.2]
+	for x in ["Automático (más grandes en el móvil)", "Original (x1)", "x1,25", "x1,5", "x1,8", "x2,2"]:
+		tam.add_item(x)
+	tam.selected = maxi(0, tams.find(float(Opciones.v.get("tam_hechizos", 0.0))))
+	tam.item_selected.connect(func(i): Opciones.poner("tam_hechizos", tams[i]))
+	c.add_child(tam)
+	c.add_child(_texto("Marca del enemigo al que apuntan las varitas"))
+	var marca := _lista()
+	var marcas := ["auto", "mira", "cara", "nada"]
+	for x in ["Automática (mira en el móvil, nada en PC)", "Mira", "Carita del puntero (Aspectos)", "Ninguna"]:
+		marca.add_item(x)
+	marca.selected = maxi(0, marcas.find(str(Opciones.v.get("marca_objetivo", "auto"))))
+	marca.item_selected.connect(func(i): Opciones.poner("marca_objetivo", marcas[i]))
+	c.add_child(marca)
+	c.add_child(_check("Estelas de hechizos (estilo Remaster)", "estelas"))
+	c.add_child(_titulo("Personaje"))
+	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas...)", "reliquias_visibles"))
+	c.add_child(_titulo("Automático"))
 	c.add_child(_texto("Pociones automáticas"))
 	var modo := _lista()
 	var modos := ["inteligente", "emergencia", "no"]
@@ -263,7 +267,14 @@ func _pestana_automatico() -> Control:
 	ayuda.modulate = Color(1, 1, 1, 0.8)
 	c.add_child(ayuda)
 	c.add_child(_check("Armar las varitas solo: los hechizos nuevos van a la mejor ranura libre", "auto_armar"))
+	c.add_child(_titulo("Pruebas"))
+	c.add_child(_check("Modo libre: todos los personajes desbloqueados", "modo_libre"))
 	return c.get_parent()
+
+func _titulo(t: String) -> Label:
+	var l := _texto(t, 24)
+	l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.5))
+	return l
 
 func _pestana_sonido() -> Control:
 	var c := _caja("Sonido")
