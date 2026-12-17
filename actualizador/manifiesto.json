@@ -1,9 +1,9 @@
 {
- "version": "2.1.18.3",
+ "version": "2.1.18.4",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Órbita en hechizos especiales, veneno visible y aviso de modificadores sin efecto",
+ "notas": "Auditoría de modificadores: gatillos, Grimorio, efectos finales, cristales en invocaciones",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "536330a5c5f570fc420080eec751e4207d242d07",
+ "commit": "7fbdd9d3fc9588326c0e926048e5ef77f1f5c2b0",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -181,6 +181,20 @@
     "res://data/version.json",
     "res://scripts/juego/auto_mejoras.gd",
     "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/proyectil.gd",
+    "res://scripts/juego/varita.gd"
+   ]
+  },
+  {
+   "version": "2.1.18.4",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.4.pck",
+   "tam": 169328,
+   "sha256": "2c5854a7b00f3bc71e31d838f74d2b3027bdc7f745dab7809e7c09fceba2af49",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/invocacion.gd",
+    "res://scripts/juego/partida.gd",
     "res://scripts/juego/proyectil.gd",
     "res://scripts/juego/varita.gd"
    ]
