@@ -123,20 +123,39 @@ func golpear(pos: Vector2, radio: float, dano: float, todos: bool = false, exclu
 	return dio
 
 ## 2.1.17: golpe visible (antes un destello blanco casi invisible): tiembla, se pone rojo, saltan astillas y sale el daño
+var _etiquetas := 0   # 2.1.18: números de daño de objetos en pantalla (con tope)
+
 func _feedback(o: Dictionary, dano: float) -> void:
 	if not is_instance_valid(o.s):
 		return
+	# 2.1.18 (hotfix): los rayos y chorros golpean cada fotograma; antes cada golpe creaba un texto, dos chispas y una
+	# animación nuevos (cientos de nodos por segundo en partidas largas). Ahora el daño se acumula y se muestra
+	# como mucho ~8 veces por segundo por objeto, y nunca más de 20 textos a la vez.
+	o["acum"] = float(o.get("acum", 0.0)) + dano
+	var ahora := Time.get_ticks_msec()
+	if ahora - int(o.get("fb_t", 0)) < 120:
+		return
+	o["fb_t"] = ahora
+	dano = float(o.acum)
+	o["acum"] = 0.0
 	var s: Sprite2D = o.s
 	var base: Vector2 = o.get("base", s.position)
 	o["base"] = base
 	s.self_modulate = Color(1.8, 0.55, 0.5)
+	var previo = o.get("tw")
+	if previo is Tween and (previo as Tween).is_valid():
+		(previo as Tween).kill()
 	var tw := s.create_tween()
+	o["tw"] = tw
 	tw.tween_property(s, "position", base + Vector2(6, 0), 0.03)
 	tw.tween_property(s, "position", base + Vector2(-5, 0), 0.04)
 	tw.tween_property(s, "position", base, 0.04)
 	tw.parallel().tween_property(s, "self_modulate", Color.WHITE, 0.15)
 	for i in 2:
 		partida.chispa(o.pos + Vector2(randf_range(-14, 14), randf_range(-14, 14)), Color(0.8, 0.65, 0.45), 0.6)
+	if _etiquetas >= 20:
+		return
+	_etiquetas += 1
 	var l := Label.new()
 	l.text = str(int(ceilf(dano)))
 	l.add_theme_font_size_override("font_size", 20)
@@ -149,7 +168,9 @@ func _feedback(o: Dictionary, dano: float) -> void:
 	var tl := l.create_tween()
 	tl.tween_property(l, "position:y", l.position.y - 40.0, 0.5)
 	tl.parallel().tween_property(l, "modulate:a", 0.0, 0.5)
-	tl.tween_callback(l.queue_free)
+	tl.tween_callback(func():
+		_etiquetas -= 1
+		l.queue_free())
 
 ## 2.1.17: golpe a lo largo de un segmento (rayos, láseres, chorros)
 func golpear_segmento(a: Vector2, b: Vector2, ancho: float, dano: float) -> bool:
@@ -198,6 +219,9 @@ func _romper(o: Dictionary) -> void:
 	rotos_total += 1
 	Sonido.efecto(str(SONIDO.get(o.clase, "SE_Dead_Wooden")), -8, 0.04)
 	var s: Sprite2D = o.s
+	var previo = o.get("tw")
+	if previo is Tween and (previo as Tween).is_valid():
+		(previo as Tween).kill()
 	if is_instance_valid(s):
 		var base := s.scale
 		var tw := s.create_tween()

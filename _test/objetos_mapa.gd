@@ -57,6 +57,7 @@ func _initialize() -> void:
 	if p.bolsa.size() == antes and huecos2 == huecos: fallos.append("el cofre con pinchos no dio hechizo")
 	# espantapájaros: enciende el medidor; con la investigación se apaga
 	while D.progreso.lab.has(211): D.progreso.lab.erase(211)
+	while D.progreso.lab.has(211.0): D.progreso.lab.erase(211.0)
 	var lab0: Array = D.progreso.lab.duplicate()
 	var es = crear.call("espantapajaros")
 	es.actualizar(0.1)

@@ -1,5 +1,29 @@
 # Cambios
 
+## 2.1.18 — Auditoría original vs port III: el capítulo mecánico (lo que tiene arte) + hotfix + automático más listo
+
+**Hotfix (cierre en partidas largas):**
+- Los rayos, láseres y chorros golpean los objetos en cada fotograma, y cada golpe creaba un texto de daño, dos chispas y una animación nuevos. En partidas largas eso eran cientos de nodos por segundo.
+- Ahora el daño a cada objeto se acumula y se muestra como mucho ~8 veces por segundo. Hay un tope de 20 textos a la vez, y las animaciones viejas se cancelan antes de empezar otra.
+- Es la causa más probable del cierre al minuto ~22 del mapa 2. Con renderizado real no logré reproducirlo (30 minutos en el mapa 2 sin cerrarse), así que si vuelve a pasar, avísame.
+
+**Modo automático más inteligente:**
+- Con las varitas llenas ya no aprende hechizos nuevos que se quedarían sueltos en la bolsa. Prioriza subir de nivel los que llevas montados, y si no los ofrecen, coge ranura, varita o reliquia. Solo coge un hechizo suelto si no hay ninguna otra opción.
+- Con una varita nueva o una ranura nueva, monta solo los mejores hechizos de la bolsa para tu personaje. Después vuelve a aprender la magia ideal del personaje y la va mejorando.
+- La mejora de un hechizo va siempre al que llevas montado en la varita (antes, si tenías una copia en la bolsa, la mejora iba a la copia).
+
+- **8 monstruos mecánicos del original** en la **Legión mecánica** (mapa 11), con su arte, vida, velocidad e IA del original: Reptador, Tirador, Embestidor y Embestidor pesado, Monstruo volador y Monstruo volador pesado, Bobina y Torreta. Se mezclan con los enemigos que ya tenía el mapa y entran en las oleadas según su vida.
+- **Crías mecánicas**: la Matriz defensiva y el Comandante de la legión ya invocan Reptadores, Tiradores y Monstruos voladores en lugar de enemigos cualquiera.
+- **Sin Fin**: 8 unidades del capítulo mecánico que usaban un enemigo prestado ya usan el suyo.
+- **Lo que NO entra, y por qué**: al revisar el arte del cliente original resulta que **casi todo el capítulo mecánico no tiene dibujo propio**. Sus iconos son una imagen de relleno repetida (la calavera del Mago esqueleto fusionado), y los modelos de las élites «Súper» y de los jefes nuevos son todos el mismo retrato. En el juego original esos enemigos se dibujan con otro sistema cuyos sprites no vienen en los archivos que tenemos. Por eso no los he metido con un dibujo falso. Se quedan fuera:
+  - 21 monstruos: Cañón, Saltador, Monstruo láser, Teletransportador, drones, Aniquilador, Lanzamisiles, Peonza, Cubo de rayos, etc.;
+  - las 18 élites «Súper»;
+  - los 6 jefes: Arma hexápoda, Armadura de artillería flotante, Núcleo de control electrónico, Rueda rodante I y II, Portadrones.
+  
+  Los 5 jefes mecánicos que ya tenía el mapa (Horno, Tanque, Pionero, Matriz y Comandante) siguen igual.
+- Herramienta nueva: `tools/datos_218.py`. Detecta sola el arte de relleno; si algún día aparecen los sprites, basta con volver a ejecutarla.
+- Prueba nueva: los mecánicos aparecen con su arte, se mueven, mueren, están en las oleadas de la Legión mecánica, y la Matriz invoca sus crías.
+
 ## 2.1.17.1 — Arreglo: la magia rompe los objetos
 
 - **Todos los tipos de hechizo golpean ya los objetos rompibles**: antes solo los proyectiles normales. Los rayos y láseres, los chorros continuos (Rayo desintegrador, Chorro de alta presión, Aliento de dragón), los tajos de espada y las zonas de daño los atravesaban sin hacerles nada. Los chorros continuos, además, apuntan a la caja marcada cuando no hay enemigos.

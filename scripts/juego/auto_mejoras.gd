@@ -54,6 +54,17 @@ static func elegir(partida: Node, opciones: Array) -> Dictionary:
 			mejor = o
 	return mejor
 
+## 2.1.18: lo bueno que es un hechizo para el personaje (para montar los de la bolsa al tener huecos nuevos)
+static func valor_hechizo(id: int) -> float:
+	var h: Dictionary = Datos.hechizos.get(id, {})
+	if h.is_empty():
+		return 0.0
+	var pf := perfil()
+	var s := float(pf.tipos.get(str(h.get("tipo", "proyectil")), 0.8)) + 0.4 * float(h.get("level", 1))
+	if int(h.familia) in pf.familias:
+		s += 2.0
+	return s
+
 static func puntuar(partida: Node, o: Dictionary) -> float:
 	var pf := perfil()
 	var j = partida.jugador
@@ -74,11 +85,13 @@ static func puntuar(partida: Node, o: Dictionary) -> float:
 			for v in partida.varitas:
 				tengo = maxi(tengo, v.tiene_familia(fam))
 			if tengo > 0:
-				s += 2.2 + 0.4 * float(h.get("level", 1))   # subir de nivel lo que ya llevas
+				s += 2.8 + 0.4 * float(h.get("level", 1))   # subir de nivel lo que ya llevas (lo primero)
 			elif not hueco:
-				s -= 1.2                                     # iría a la bolsa
+				# 2.1.18: con las varitas llenas un hechizo nuevo se quedaría suelto en la bolsa sin usarse:
+				# solo se coge si no hay nada mejor (subir lo montado, ranura, varita, reliquia...)
+				s -= 6.0
 			if fam in pf.familias:
-				s += 1.6
+				s += 1.6 if tengo > 0 or not hueco else 2.2   # con hueco libre, la magia ideal del personaje
 			if str(h.get("comportamiento", "")) == "material":
 				s -= 2.0
 			return s

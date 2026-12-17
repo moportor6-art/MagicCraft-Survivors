@@ -1561,6 +1561,7 @@ func aplicar_opcion(o: Dictionary) -> void:
 			for v in varitas:
 				v.ranuras.append(0)
 				v.bloqueadas.append(false)
+			_armar_desde_bolsa()
 		"reliquia":
 			ganar_reliquia(int(o.id))
 		"pocion":
@@ -1569,6 +1570,7 @@ func aplicar_opcion(o: Dictionary) -> void:
 			var nueva := Varita.new(int(o.id))
 			if varitas.size() < varitas_max():
 				varitas.append(nueva)
+				_armar_desde_bolsa()
 			else:
 				varitas_guardadas.append(nueva)
 				hud.aviso("Varita guardada: cámbiala en el editor de varitas")
@@ -1576,18 +1578,35 @@ func aplicar_opcion(o: Dictionary) -> void:
 			jugador.curar(jugador.vida_max * 0.3)
 	_recalcular_reliquias()
 
+## 2.1.18: con el modo automático, al tener huecos nuevos (varita o ranura nueva) se montan los mejores hechizos de la
+## bolsa para tu personaje, de mejor a peor, en lugar de dejarlos sueltos
+func _armar_desde_bolsa() -> void:
+	var AM = preload("res://scripts/juego/auto_mejoras.gd")
+	if not AM.activo() or not bool(Opciones.v.get("auto_armar", true)) or bolsa.is_empty():
+		return
+	var orden: Array = bolsa.duplicate()
+	orden.sort_custom(func(a, b): return AM.valor_hechizo(int(a)) > AM.valor_hechizo(int(b)))
+	for sid in orden:
+		if str(Datos.hechizos[sid].get("comportamiento", "")) == "material":
+			continue
+		for v in varitas:
+			if v.huecos() > 0 and v.tiene_familia(int(Datos.hechizos[sid].familia)) == 0 and v.colocar(int(sid)):
+				bolsa.erase(sid)
+				break
+
 ## Hechizo nuevo: mejora de nivel donde esté (varita o bolsa); si no, se coloca solo (auto-armar) o va a la bolsa.
 func guardar_hechizo(s: int) -> void:
 	var h: Dictionary = Datos.hechizos[s]
+	# 2.1.18: primero la mejora de lo que va montado en las varitas (antes iba a la copia de la bolsa)
+	for v in varitas:
+		if v.tiene_familia(int(h.familia)) > 0 and v.colocar(s):
+			return
 	for i in bolsa.size():
 		var o: Dictionary = Datos.hechizos[bolsa[i]]
 		if int(o.familia) == int(h.familia) and int(o.level) < int(h.level):
 			bolsa[i] = s
 			return
 	var auto := bool(Opciones.v.get("auto_armar", true))
-	for v in varitas:
-		if v.tiene_familia(int(h.familia)) > 0 and v.colocar(s):
-			return
 	if auto:
 		for v in varitas:
 			if v.colocar(s):

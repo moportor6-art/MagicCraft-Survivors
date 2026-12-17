@@ -4209,7 +4209,12 @@
   ],
   "nombre": "Matriz defensiva",
   "desc": "Se divide en varias unidades armadas que cubren juntas el campo de batalla con proyectiles y láseres.",
-  "mecanico": true
+  "mecanico": true,
+  "crias": [
+   "u130101",
+   "u130201",
+   "u130401"
+  ]
  },
  "j_comandante": {
   "id": 505601,
@@ -4236,7 +4241,12 @@
   ],
   "nombre": "Comandante de la legión",
   "desc": "Convoca distintas unidades de élite para realizar bombardeos coordinados, luego combina ataques de filo y disparos a corta y larga distancia.",
-  "mecanico": true
+  "mecanico": true,
+  "crias": [
+   "u130101",
+   "u130201",
+   "u130401"
+  ]
  },
  "u100901": {
   "id": 100901,
@@ -5345,5 +5355,165 @@
   "nombre": "Cría de incubador",
   "desc": "Descendencia del incubador. Lo mejor es eliminarlos antes de que nazcan.",
   "cria": true
+ },
+ "u130101": {
+  "id": 130101,
+  "vida": 8,
+  "velocidad": 3.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.19,
+  "icono": true,
+  "nombre": "Reptador",
+  "auditoria": "2.1.18",
+  "desc": "Una criatura que se arrastra por el suelo y persigue sin descanso a los objetivos cercanos."
+ },
+ "u130201": {
+  "id": 130201,
+  "vida": 8,
+  "velocidad": 2.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.2,
+  "icono": true,
+  "nombre": "Tirador",
+  "auditoria": "2.1.18",
+  "desc": "Ajusta su distancia respecto al objetivo y luego se detiene para apuntar y disparar."
+ },
+ "u130301": {
+  "id": 130301,
+  "vida": 8,
+  "velocidad": 4.5,
+  "empuje": 1,
+  "vuela": false,
+  "ia": "rapido",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.2,
+  "icono": true,
+  "nombre": "Embestidor",
+  "auditoria": "2.1.18",
+  "desc": "Tras cargarse brevemente, se abalanza en línea recta contra su objetivo."
+ },
+ "u130302": {
+  "id": 130302,
+  "vida": 8,
+  "velocidad": 3.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "ia": "caminar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.56,
+  "icono": true,
+  "nombre": "Embestidor pesado",
+  "auditoria": "2.1.18",
+  "desc": "Una criatura más resistente que acumula energía antes de embestir a su objetivo en línea recta."
+ },
+ "u130401": {
+  "id": 130401,
+  "vida": 8,
+  "velocidad": 4.5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.2,
+  "icono": true,
+  "nombre": "Monstruo volador",
+  "auditoria": "2.1.18",
+  "desc": "Una criatura voladora que cambia de rumbo mientras persigue a su objetivo."
+ },
+ "u130402": {
+  "id": 130402,
+  "vida": 8,
+  "velocidad": 5.5,
+  "empuje": 0.3,
+  "vuela": true,
+  "ia": "volar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.56,
+  "icono": true,
+  "nombre": "Monstruo volador pesado",
+  "auditoria": "2.1.18",
+  "desc": "Una criatura voladora más resistente que acelera periódicamente mientras persigue a su objetivo."
+ },
+ "u130501": {
+  "id": 130501,
+  "vida": 8,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 3,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.24,
+  "icono": true,
+  "nombre": "Bobina",
+  "auditoria": "2.1.18",
+  "desc": "Un dispositivo eléctrico inmóvil que se carga antes de liberar un anillo eléctrico y dañar a los objetivos a su alcance."
+ },
+ "u130601": {
+  "id": 130601,
+  "vida": 8,
+  "velocidad": 1.0,
+  "empuje": 0.3,
+  "vuela": false,
+  "ia": "disparar",
+  "tipo": 3,
+  "restos": 8,
+  "tipo_restos": 34,
+  "sonidos_muerte": [
+   "SE_Dead_EndlessMonster"
+  ],
+  "efecto_muerte": "EF_EndlessMonsterDead",
+  "tam": 1.23,
+  "icono": true,
+  "nombre": "Torreta",
+  "auditoria": "2.1.18",
+  "desc": "Una torreta inmóvil que gira para apuntar al objetivo y dispara repetidamente."
  }
 }

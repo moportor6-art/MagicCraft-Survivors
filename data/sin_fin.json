@@ -420,7 +420,7 @@
  "unidades": [
   {
    "id": 130101,
-   "enemigo": "arana",
+   "enemigo": "u130101",
    "grupo": 1,
    "prob": 1,
    "etapa": 1,
@@ -429,7 +429,7 @@
   },
   {
    "id": 130201,
-   "enemigo": "gusano",
+   "enemigo": "u130201",
    "grupo": 4,
    "prob": 1,
    "etapa": 1,
@@ -438,7 +438,7 @@
   },
   {
    "id": 130301,
-   "enemigo": "u300301",
+   "enemigo": "u130301",
    "grupo": 2,
    "prob": 1,
    "etapa": 1,
@@ -447,7 +447,7 @@
   },
   {
    "id": 130302,
-   "enemigo": "u300302",
+   "enemigo": "u130302",
    "grupo": 3,
    "prob": 0.2,
    "etapa": 1,
@@ -456,7 +456,7 @@
   },
   {
    "id": 130401,
-   "enemigo": "limo_agua",
+   "enemigo": "u130401",
    "grupo": 2,
    "prob": 1,
    "etapa": 1,
@@ -465,7 +465,7 @@
   },
   {
    "id": 130402,
-   "enemigo": "limo_moco",
+   "enemigo": "u130402",
    "grupo": 3,
    "prob": 0.2,
    "etapa": 1,
@@ -474,7 +474,7 @@
   },
   {
    "id": 130501,
-   "enemigo": "bolita",
+   "enemigo": "u130501",
    "grupo": 6,
    "prob": 0.2,
    "etapa": 1,
@@ -483,7 +483,7 @@
   },
   {
    "id": 130601,
-   "enemigo": "u100601",
+   "enemigo": "u130601",
    "grupo": 5,
    "prob": 0.2,
    "etapa": 1,

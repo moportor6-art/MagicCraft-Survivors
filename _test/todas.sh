@@ -30,6 +30,8 @@ prueba "Capas sobre la APK" "CAPAS APK OK" 120 res://_test/capas_apk.gd
 prueba "Objetos rompibles" "ROMPIBLES OK" 200 res://_test/rompibles.gd
 prueba "Objetos de mapa y trampas nuevas" "OBJETOS MAPA OK" 200 res://_test/objetos_mapa.gd
 prueba "Enemigos y crías del original (2.1.17)" "ENEMIGOS 217 OK" 300 res://_test/enemigos_217.gd
+prueba "Capítulo mecánico (2.1.18)" "ENEMIGOS 218 OK" 300 res://_test/enemigos_218.gd
+prueba "Automático inteligente (2.1.18)" "AUTO INTELIGENTE OK" 200 res://_test/auto_inteligente.gd
 prueba "Bloqueo de mapas y dificultades" "BLOQUEO MAPAS OK" 200 res://_test/bloqueo_mapas.gd
 prueba "Suelo continuo en todos los mapas" "SUELO OK" 200 res://_test/suelo_continuo.gd
 prueba "Todos los menús caben en la pantalla" "MENUS MOVIL OK" 600 res://_test/menus_movil.gd
