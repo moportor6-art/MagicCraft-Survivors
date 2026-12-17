@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/Circle18.png-f0989b7b6d6b8794ef67f609813d9af8
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

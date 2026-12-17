@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/fire2_6x3.png-6e712ec0aecb4f8f6abad2fcb8a41ca
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

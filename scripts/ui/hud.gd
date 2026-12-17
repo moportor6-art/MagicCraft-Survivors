@@ -56,7 +56,7 @@ const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"nivel": "Nivel", "estado": "Vida", "reliquias": "Reliquias", "fps": "FPS", "tiempo": "Tiempo", "datos": "Bajas", "monedas": "Monedas", "llaves": "Llaves", "pausa": "Pausa", "varitas": "Varita 1", "varita2": "Varita 2", "varita3": "Varita 3", "varita4": "Varita 4", "varita5": "Varita 5", "jefe": "Barra de jefe", "minimapa": "Minimapa", "pociones": "Pociones", "cambiar": "Cambiar varita", "auto": "Botón AUTO"}
 const POR_DEFECTO := {
 	"horizontal": {"nivel": [0.052, 0.04, 1.0], "estado": [0.116, 0.079, 1.0], "reliquias": [0.155, 0.129, 1.0], "fps": [0.5, 0.215, 1.0], "tiempo": [0.5, 0.06, 1.0], "datos": [0.7, 0.045, 1.0], "monedas": [0.78, 0.045, 1.0], "llaves": [0.86, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "varitas": [0.99, 0.917, 1.0], "varita2": [0.99, 0.753, 1.0], "varita3": [0.99, 0.589, 1.0], "varita4": [0.99, 0.425, 1.0], "varita5": [0.99, 0.261, 1.0], "jefe": [0.5, 0.14, 1.0], "minimapa": [0.07, 0.37, 1.0], "pociones": [0.5, 0.92, 1.0], "cambiar": [0.33, 0.92, 1.0], "auto": [0.965, 0.165, 1.0], "joystick": "libre"},
-	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.7, 0.115, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.99, 0.965, 1.0], "varita2": [0.99, 0.897, 1.0], "varita3": [0.99, 0.829, 1.0], "varita4": [0.99, 0.761, 1.0], "varita5": [0.99, 0.693, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.2, 0.885, 1.0], "auto": [0.92, 0.1, 1.0], "joystick": "libre"},
+	"vertical": {"nivel": [0.099, 0.022, 1.0], "estado": [0.213, 0.053, 1.0], "reliquias": [0.232, 0.076, 1.0], "fps": [0.65, 0.125, 1.0], "tiempo": [0.5, 0.03, 1.0], "datos": [0.55, 0.058, 1.0], "monedas": [0.69, 0.058, 1.0], "llaves": [0.83, 0.058, 1.0], "pausa": [0.935, 0.03, 1.0], "varitas": [0.99, 0.965, 1.0], "varita2": [0.99, 0.897, 1.0], "varita3": [0.99, 0.829, 1.0], "varita4": [0.99, 0.761, 1.0], "varita5": [0.99, 0.693, 1.0], "jefe": [0.5, 0.29, 1.0], "minimapa": [0.12, 0.215, 1.0], "pociones": [0.2, 0.93, 1.0], "cambiar": [0.2, 0.855, 1.0], "auto": [0.92, 0.1, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -326,8 +326,11 @@ func _ready() -> void:
 	var bpo := _bloque("pociones", raiz)
 	bpo.custom_minimum_size = Vector2(4 * 70, 66)
 	bpo.mouse_filter = Control.MOUSE_FILTER_PASS
-	_pociones_box = HBoxContainer.new()
-	_pociones_box.add_theme_constant_override("separation", 6)
+	# 2.1.15: rejilla de 3 por fila (con muchas ranuras de poción del laboratorio ya no se sale ni pisa otras piezas)
+	_pociones_box = GridContainer.new()
+	_pociones_box.columns = 3
+	_pociones_box.add_theme_constant_override("h_separation", 6)
+	_pociones_box.add_theme_constant_override("v_separation", 6)
 	bpo.add_child(_pociones_box)
 	# escudo encima de la barra de vida
 	_escudo_bar = _barra(Color(0.55, 0.75, 1.0, 0.85), Color(0, 0, 0, 0))
@@ -373,7 +376,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func(): call_deferred("aplicar_perfil"))
 	call_deferred("aplicar_perfil")
 
-var _pociones_box: HBoxContainer
+var _pociones_box: GridContainer
 var _escudo_bar: ProgressBar
 var _firma_pociones := ""
 var _minimapa: Control
@@ -834,6 +837,48 @@ func ayuda_teclas() -> void:
 	tw.tween_property(l, "modulate:a", 0.0, 1.5)
 	tw.tween_callback(l.queue_free)
 
+## 2.1.15: aviso pequeño que no tapa nada ni para la partida (lo elegido en automático sin pausa)
+var _notas: VBoxContainer = null
+func nota(t: String, icono: Texture2D = null, color: Color = Color.WHITE) -> void:
+	if _notas == null or not is_instance_valid(_notas):
+		_notas = VBoxContainer.new()
+		_notas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_notas.add_theme_constant_override("separation", 4)
+		_notas.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		add_child(_notas)
+	var vp := get_viewport().get_visible_rect().size
+	_notas.position = Vector2(vp.x * 0.5 - 190.0, vp.y * (0.16 if vp.y > vp.x else 0.2))
+	_notas.size = Vector2(380, 0)
+	while _notas.get_child_count() >= 4:
+		var vieja := _notas.get_child(0)
+		_notas.remove_child(vieja)
+		vieja.queue_free()
+	var fila := HBoxContainer.new()
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	fila.add_theme_constant_override("separation", 6)
+	if icono:
+		var ic := TextureRect.new()
+		ic.texture = icono
+		ic.custom_minimum_size = Vector2(30, 30)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fila.add_child(ic)
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", 18)
+	l.add_theme_color_override("font_color", color.lightened(0.3))
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.02, 0.1))
+	l.add_theme_constant_override("outline_size", 6)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fila.add_child(l)
+	_notas.add_child(fila)
+	var tw := fila.create_tween()
+	tw.tween_interval(2.2)
+	tw.tween_property(fila, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(fila.queue_free)
+
 func aviso(t: String) -> void:
 	var ancho := minf(get_viewport().get_visible_rect().size.x - 40.0, 800.0)
 	_aviso.offset_left = -ancho / 2.0; _aviso.offset_right = ancho / 2.0
@@ -949,10 +994,21 @@ func abrir_auto() -> void:
 		_pintar_auto())
 	v.add_child(cm)
 	var ex := _texto(15)
-	ex.text = "Sube de nivel lo que ya llevas, busca los hechizos que van con tu personaje, pide ranuras cuando no hay hueco y te cura si vas mal. Ves la elección un momento y puedes tocar otra."
+	ex.text = "Sube de nivel lo que ya llevas, busca los hechizos que van con tu personaje, pide ranuras cuando no hay hueco y te cura si vas mal."
 	ex.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ex.modulate = Color(1, 1, 1, 0.75)
 	v.add_child(ex)
+	# 2.1.15: con pausa (ves la elección y puedes tocar otra) o sin pausa (aviso pequeño)
+	var om := OptionButton.new()
+	om.add_theme_font_size_override("font_size", 19)
+	om.clip_text = true
+	om.fit_to_longest_item = false
+	var amodos := ["pausa", "sin_pausa"]
+	for x in ["Con pausa (ves la elección)", "Sin pausa (aviso pequeño)"]:
+		om.add_item(x)
+	om.selected = maxi(0, amodos.find(str(Opciones.v.get("auto_mejoras_modo", "pausa"))))
+	om.item_selected.connect(func(i): Opciones.poner("auto_mejoras_modo", amodos[i]))
+	v.add_child(om)
 	var lp := _texto(20); lp.text = "Pociones automáticas"
 	v.add_child(lp)
 	var op := OptionButton.new()
@@ -1019,6 +1075,13 @@ func _abrir_pausa() -> void:
 				if is_instance_valid(x):
 					x.terminar()
 			aviso("Invocaciones devueltas")))
+	if not partida.registro_auto.is_empty():
+		var ta := _texto(15)
+		var ult: Array = partida.registro_auto.slice(maxi(0, partida.registro_auto.size() - 8))
+		ta.text = "Elegido solo en esta partida (%d): %s" % [partida.registro_auto.size(), ", ".join(ult)] + (" …" if partida.registro_auto.size() > 8 else "")
+		ta.add_theme_color_override("font_color", Color(0.7, 0.85, 1.0))
+		ta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(ta)
 	if not partida.grupos_activos.is_empty():
 		var tg := _texto(16)
 		tg.text = "Conjuntos: " + ", ".join(partida.grupos_activos.map(func(g): return str(g.nombre)))
@@ -1117,9 +1180,20 @@ func _bloque_sobrante(v: VBoxContainer) -> void:
 	nota.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nota.modulate = Color(1, 1, 1, 0.7)
 	v.add_child(nota)
+	# 2.1.15: si elegiste "recordar", se hace solo
+	var auto := str(Opciones.v.get("sobrante_auto", "preguntar"))
+	if auto in ["guardar", "vender"]:
+		t.text = partida.resolver_sobrante(auto) + "\n(automático: cámbialo en Opciones → Mod Plus)"
+		t.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
+		nota.visible = false
+		return
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	v.add_child(fila)
+	var rec := CheckBox.new()
+	rec.text = "Recordar mi elección para las próximas partidas"
+	rec.add_theme_font_size_override("font_size", 16)
+	v.add_child(rec)
 	var bg := _boton("Guardar en el baúl" + (" (+%d ◆)" % partida.precio_sobrante("guardar") if partida.precio_sobrante("guardar") > 0 else ""), func(): pass)
 	var bv := _boton("Vender todo (+%d ◆)" % partida.precio_sobrante("vender"), func(): pass)
 	for b in [bg, bv]:
@@ -1128,6 +1202,9 @@ func _bloque_sobrante(v: VBoxContainer) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		fila.add_child(b)
 	var hecho := func(como: String):
+		if rec.button_pressed:
+			Opciones.poner("sobrante_auto", como)
+		rec.visible = false
 		t.text = partida.resolver_sobrante(como)
 		t.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
 		nota.visible = false

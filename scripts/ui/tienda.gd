@@ -286,7 +286,17 @@ func _comprar(it: Dictionary) -> void:
 				v.bloqueadas.append(false)
 			partida._recalcular_reliquias()
 	_guardar()
-	_refrescar()
+	if _oro != null:   # 2.1.15: la tienda automática compra sin abrir la pantalla
+		_refrescar()
+
+## 2.1.15: carga el surtido del mercader (o lo genera) sin crear la pantalla
+func preparar_surtido() -> Array:
+	if is_instance_valid(evento) and evento.has_meta("surtido"):
+		_items = evento.get_meta("surtido")
+		_renovaciones = int(evento.get_meta("renovaciones", 0))
+	else:
+		_generar()
+	return _items
 
 func precio_venta(id: int) -> int:
 	var h: Dictionary = Datos.hechizos[id]

@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/T12_Ornament_6.png-b3989a98f327829ebbfc41719b
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

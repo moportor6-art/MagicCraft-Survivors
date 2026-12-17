@@ -10,7 +10,7 @@ signal resultado(tipo: String)  # al_dia | disponible | apk | error | listo
 signal progreso(recibido: int, total: int)
 
 const PROTOCOLO := 1
-const VERSION_APK := "0.2"
+const VERSION_APK := "2.1.15"   # APK 2.1.15 (la 0.2 era la anterior): los parches de otra APK no se usan
 const REPO_RAW := "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/"
 const URL_MANIFIESTO := REPO_RAW + "actualizador/manifiesto.json"
 const DIR := "user://actualizador/"

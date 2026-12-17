@@ -53,7 +53,10 @@ static func cargar_al_arrancar() -> Dictionary:
 	var e := _leer_estado()
 	var est = JSON.parse_string(FileAccess.get_file_as_string("user://actualizador/estado.json")) if FileAccess.file_exists("user://actualizador/estado.json") else null
 	var base_activa := str(est.get("activo_version", "")) if est is Dictionary else ""
-	if base_activa != "":
+	if not (est is Dictionary) or str(est.get("activo", "")) == "":
+		# 2.1.15: sin parche acumulado, la base de las capas es la propia APK (su data/version.json)
+		base_activa = version_del_juego()
+	elif base_activa != "":
 		# la versión real del parche base es la de su data/version.json (el actualizador viejo lo guardaba con la del manifiesto)
 		var real := version_del_juego()
 		if real != "":
@@ -90,9 +93,10 @@ static func cargar_al_arrancar() -> Dictionary:
 
 ## Datos._enter_tree(): el Actualizador ya está en el árbol
 static func informar(act: Node, r: Dictionary) -> void:
-	if act == null or r.is_empty() or str(act.estado_guardado.get("activo", "")) == "":
+	if act == null or r.is_empty():
 		return
-	if str(act.estado_guardado.get("activo_version", "")) != str(r.base):
+	var con_parche := str(act.estado_guardado.get("activo", "")) != ""
+	if con_parche and str(act.estado_guardado.get("activo_version", "")) != str(r.base):
 		# corrige la etiqueta del parche base (p. ej. instalado por el actualizador viejo con la versión de la última capa)
 		act.estado_guardado["activo_version"] = str(r.base)
 		act._guardar()
@@ -103,6 +107,16 @@ static func informar(act: Node, r: Dictionary) -> void:
 	if int(r.cargadas) > 0:
 		act.version_actual = str(r.ultima)
 		act.parche_cargado = (str(act.parche_cargado) if str(act.parche_cargado) != "" else "APK") + " + %d capa%s" % [int(r.cargadas), "" if int(r.cargadas) == 1 else "s"]
+
+## Versión sobre la que van las capas: el parche acumulado activo o, si no hay, la APK
+func base_actual() -> String:
+	var act = Actualizador
+	if str(act.estado_guardado.get("activo", "")) != "":
+		return str(act.estado_guardado.get("activo_version", ""))
+	var e := _leer_estado()
+	if not e.is_empty() and str(e.get("base", "")) != "":
+		return str(e.base)
+	return str(act.version_actual)
 
 static func version_del_juego() -> String:
 	var v = JSON.parse_string(FileAccess.get_file_as_string("res://data/version.json")) if FileAccess.file_exists("res://data/version.json") else null
@@ -162,9 +176,12 @@ func evaluar(m: Dictionary) -> String:
 	if Actualizador.comparar(str(m.get("version", "0")), str(act.version_actual)) <= 0:
 		return "al_dia"
 	var capas: Array = m.get("capas", [])
+	Actualizador.manifiesto = m   # para el botón de descargar el juego completo
 	var base := str(m.get("capas_base", m.get("version", "")))
-	var mi_base := str(act.estado_guardado.get("activo_version", ""))
-	if base != mi_base:
+	var mi_base := base_actual()
+	# 2.1.15: con la APK como base (sin parche), vale cualquier APK igual o más nueva que la base de las capas
+	var base_ok := base == mi_base or (str(act.estado_guardado.get("activo", "")) == "" and Actualizador.comparar(mi_base, base) >= 0)
+	if not base_ok:
 		# falta el parche acumulado de base: va primero y luego todas sus capas
 		if m.get("parche", null) == null:
 			return "apk"
@@ -250,7 +267,7 @@ func _al_completar(res: int, codigo: int, _h: PackedStringArray, cuerpo: PackedB
 		DirAccess.rename_absolute(tmp, DIR + nombre)
 		var e := _leer_estado()
 		if e.is_empty():
-			e = {"base": str(Actualizador.estado_guardado.get("activo_version", "")), "base_apk": Actualizador.VERSION_APK, "lista": []}
+			e = {"base": base_actual(), "base_apk": Actualizador.VERSION_APK, "lista": []}
 		var lista: Array = e.get("lista", [])
 		lista = lista.filter(func(x): return str(x.version) != str(c.version))
 		lista.append({"version": str(c.version), "archivo": nombre, "solo_datos": bool(c.get("solo_datos", false))})

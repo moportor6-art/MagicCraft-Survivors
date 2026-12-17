@@ -315,7 +315,15 @@ func _refrescar() -> void:
 	var mks := ["normal", "dificil", "pesadilla"]
 	for i in _modos.size():
 		_modos[i].button_pressed = mks[i] == Datos.modo
+		# 2.1.15: Normal → Difícil → Pesadilla, en cada mapa
+		var abierto := Datos.modo_abierto(mks[i])
+		_modos[i].disabled = not abierto
+		_modos[i].modulate = Color.WHITE if abierto else Color(0.5, 0.5, 0.55)
 	_desc.text += "\n" + {"normal": "Normal: enemigos del original.", "dificil": "Difícil: casi todos los enemigos son su versión reforzada; élites y jefes +25 % de vida; ×1,5 diamantes.", "pesadilla": "Pesadilla: versiones de pesadilla, élites y jefes +60 %, empiezas con una maldición; ×2 diamantes."}[Datos.modo]
+	if not Datos.modo_abierto("dificil"):
+		_desc.text += "\nGana este mapa en Normal para abrir Difícil."
+	elif not Datos.modo_abierto("pesadilla"):
+		_desc.text += "\nGana este mapa en Difícil para abrir Pesadilla."
 	var lm: Array = []
 	for mi in Datos.misiones(Datos.mapa_id):
 		lm.append("%s %s (+%d ◆)" % ["✓" if Datos.mision_hecha(str(mi.id)) else "·", str(mi.texto), int(mi.premio)])

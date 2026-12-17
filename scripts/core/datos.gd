@@ -370,6 +370,9 @@ func ajustar_eleccion() -> void:
 				ultimo = int(p.id)
 		mapa_id = ultimo
 	estrellas = clampi(estrellas, 1, estrellas_abiertas(mapa_id))
+	for m in ["pesadilla", "dificil"]:
+		if modo == m and not modo_abierto(m):
+			modo = "dificil" if m == "pesadilla" and modo_abierto("dificil") else "normal"
 
 # ---------------------------------------------------------------- modo Sin Fin (0.19)
 ## Reliquias "(modificada)": en Sin Fin varias reliquias usan los valores de EndlessReplaceID del original.
@@ -507,7 +510,28 @@ func recorrido() -> bool:
 func registrar_victoria() -> void:
 	var k := str(mapa_id)
 	progreso.mapas[k] = maxi(int(progreso.mapas.get(k, 0)), estrellas)
+	# 2.1.15: modo del original encadenado: ganar en Normal abre Difícil en ese mapa, y Difícil abre Pesadilla
+	_migrar_modos()
+	progreso.modos[k] = maxi(int(progreso.modos.get(k, 0)), RANGO_MODO.get(modo, 1))
 	guardar_progreso()
+
+const RANGO_MODO := {"normal": 1, "dificil": 2, "pesadilla": 3}
+
+## Partidas guardadas de antes de la 2.1.15: cada mapa ya ganado cuenta como ganado en Normal
+func _migrar_modos() -> void:
+	if progreso.has("modos") and progreso.modos is Dictionary:
+		return
+	progreso["modos"] = {}
+	for k in progreso.mapas:
+		if int(progreso.mapas[k]) > 0:
+			progreso.modos[str(k)] = 1
+
+func modo_abierto(m: String, id: int = -1) -> bool:
+	if opciones_libre() or m == "normal":
+		return true
+	_migrar_modos()
+	var ganado := int(progreso.modos.get(str(mapa_id if id < 0 else id), 0))
+	return ganado >= int(RANGO_MODO.get(m, 1)) - 1
 
 # ---------------------------------------------------------------- personajes y meta-progresión (0.11)
 func personaje(id: int = -1) -> Dictionary:

@@ -1340,10 +1340,14 @@ func _abrir_mejora() -> void:
 			hud.aviso("¡Cofre infinito!")
 	else:
 		mejoras_pendientes -= 1
+	var ops: Array = generar_opciones(cofre) if _reabrir.is_empty() else _reabrir
+	_reabrir = []
+	# 2.1.15: automático sin pausa: se elige y se aplica al momento, con un aviso pequeño, sin parar la partida
+	if _auto_sin_pausa(ops, cofre):
+		return
 	var ui := preload("res://scripts/ui/mejora.gd").new()
 	ui.partida = self
-	ui.opciones = generar_opciones(cofre) if _reabrir.is_empty() else _reabrir
-	_reabrir = []
+	ui.opciones = ops
 	ui.es_cofre = cofre
 	hud.add_child(ui)
 	ui.elegido.connect(func(o):
@@ -1351,6 +1355,28 @@ func _abrir_mejora() -> void:
 		_quizas_reabrir(ui.opciones, o)
 		ui.queue_free()
 		en_pausa = false)
+
+var registro_auto: Array = []   # 2.1.15: lo elegido solo en esta partida (se ve en la pausa)
+
+func _auto_sin_pausa(ops: Array, cofre: bool) -> bool:
+	var AM = preload("res://scripts/juego/auto_mejoras.gd")
+	if ops.is_empty() or not AM.activo() or str(Opciones.v.get("auto_mejoras_modo", "pausa")) != "sin_pausa":
+		return false
+	var o: Dictionary = AM.elegir(self, ops)
+	if o.is_empty():
+		return false
+	var tmp = preload("res://scripts/ui/mejora.gd").new()
+	tmp.partida = self
+	var info: Dictionary = tmp._info(o)
+	tmp.free()
+	aplicar_opcion(o)
+	_quizas_reabrir(ops, o)
+	registro_auto.append(str(info.nombre))
+	en_pausa = false
+	Sonido.efecto("SE_UILevelRewardPickSpell", -10)
+	if hud:
+		hud.nota(("Cofre: " if cofre else "Aprendido: ") + str(info.nombre), info.icono, info.color)
+	return true
 
 func generar_opciones(cofre: bool) -> Array:
 	var m: Dictionary = Datos.balance.mejoras
@@ -2973,6 +2999,19 @@ func abrir_tienda(ev: Node, solo_vender: bool = false, solo_pociones: bool = fal
 		return
 	if not solo_vender and auto_pociones:
 		auto_pociones.antes_de_tienda()   # 2.1.7: descuento, riqueza y sacrificio antes de comprar
+	# 2.1.15: tienda automática: compra sola, sin abrir la pantalla ni parar la partida
+	var AT = preload("res://scripts/juego/auto_tienda.gd")
+	if not solo_vender and AT.activa():
+		var compradas: Array = AT.comprar(self, ev, solo_pociones)
+		_recalcular_reliquias()
+		if hud:
+			if compradas.is_empty():
+				hud.nota("Tienda: nada que te convenga o no te alcanza", null, Color(0.8, 0.8, 0.8))
+			for x in compradas:
+				hud.nota("Comprado: " + str(x), null, Color(0.6, 1.0, 0.6))
+		for x in compradas:
+			registro_auto.append("Tienda: " + str(x))
+		return
 	tienda_abierta = true
 	en_pausa = true
 	hud._soltar_joy()

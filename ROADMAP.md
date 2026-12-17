@@ -59,6 +59,7 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | 2.1.12 | **Automatización II**: mejoras automáticas según el personaje y **botón flotante AUTO** editable en el HUD | ✅ |
 | 2.1.13 | **Actualizador por capas**: solo se descarga lo que cambia (KB en lugar de ~100 MB); datos, texturas y sonidos se aplican sin reiniciar; el código pide reinicio (en PC se reabre solo) | ✅ |
 | 2.1.14 | **Transparencia en las mejoras** (personajes, reliquias, varitas y hechizos con sus números antes → después), **icono del juego** y **sensación de golpe** (sacudida suave y pausa de impacto); primera actualización por capas | ✅ |
+| 2.1.15 | **APK nueva de 81 MB** (texturas WebP; icono en el lanzador; las capas van sobre la APK), **automático sin pausa** (mejoras y cofres), **tienda automática**, **recordar lo que sobra**, **eventos inteligentes** y **modo del original encadenado** (Normal → Difícil → Pesadilla) | ✅ |
 | — | **Pausa de MagicCraft-Survivors**: con la 2.1 el juego queda terminado. Se hace el **port survivor de *Wizards and Guns*** en su propio repo (mismo actualizador y formato de roadmap) | — |
 | 2.2 | **Crossover con *Wizards and Guns***, cuando su port esté hecho: su mago como personaje invitado aquí (su arma como varita especial, sus disparos como hechizos de ranura), su bioma, enemigos y jefe como piso extra (también en Sin Fin y en el modo clásico), reliquias inspiradas en su juego; y el mago de Magicraft como invitado en su port. Mismo actualizador y guardado compartido | ⬜ |
 
@@ -75,6 +76,8 @@ Las correcciones 2.1.x salieron de jugar en el móvil de verdad. En otro juego c
 | Balance (cada versión con contenido) | Jefes con **tope de daño por segundo** (que siempre duren un mínimo); dificultad por defecto que sea un reto; economía revisada (oro y botín) con el bot | 2.1.4, 2.1.5 |
 | Mapas | **Progresión por orden** (mapa y dificultad) y suelo que no da saltos con texturas de cualquier tamaño | 2.1.10, 2.1.11 |
 | Automatización (versión propia) | Pociones, mejoras y armado automáticos según el personaje, con **botón flotante AUTO** editable en el HUD y desactivable | 2.1.7, 2.1.12 |
+| Exportación (primera APK) | **APK de menos de 100 MB desde el principio** (límite de GitHub): texturas grandes en WebP con pérdida (calidad 0,85), interfaz e iconos sin pérdida | 2.1.15 |
+| Automatización | Todo lo automático, **con pausa o sin pausa** a elegir; tienda, eventos y fin de partida también automáticos | 2.1.15 |
 | Interfaz de mejoras | **Transparencia desde el principio**: toda mejora muestra sus números (estadísticas completas y antes → después) | 2.1.14 |
 | Sensación | Sacudida de cámara suave por "trauma" y pausa de impacto en golpes grandes, con opción para quitarlas | 2.1.14 |
 | Opciones | Una pestaña **Mod Plus** para todo lo que no viene del juego original, desde la primera opción añadida | 2.1.9 |

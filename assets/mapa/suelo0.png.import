@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/suelo0.png-4c471aafc7ea9aa5054b1ab17e3d2f2a.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

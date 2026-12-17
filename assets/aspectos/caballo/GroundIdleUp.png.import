@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/GroundIdleUp.png-8775b6ea654f0d2a6b09615e7827
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

@@ -43,7 +43,8 @@ Los **aspectos de colaboración** (Dave the Diver, Lost Castle 2, TV Man…), lo
 ## Actualizaciones
 El juego se actualiza solo desde **Opciones → Actualizador** con lo que hay en la rama `builds` (`actualizador/`).
 Desde la 2.1.13 hay dos tipos de entrega:
-- **Parche acumulado** (`parche-<versión>.pck`, ~93 MB): todo lo cambiado desde la APK. Es la *base*.
+- **APK** (`apk/MagicCraft-Survivors-<versión>.apk`, ~81 MB desde la 2.1.15): el juego completo. Es la *base* de las capas.
+- **Parche acumulado** (`parche-<versión>.pck`): todo lo cambiado desde la APK, solo si hace falta una base nueva sin cambiar de APK.
 - **Capas** (`capa-<versión>.pck`, normalmente unos KB o pocos MB): solo los archivos que cambiaron desde la versión anterior. Se cargan encima de la base, en orden.
   - Si una capa solo trae datos, texturas o sonidos, se aplica **sin reiniciar**. Si trae código o escenas, hay que reiniciar (en PC se vuelve a abrir solo; en Android se cierra y lo abres tú).
   - Si una capa no deja arrancar el juego dos veces seguidas, se quita sola y vuelves a la versión anterior.

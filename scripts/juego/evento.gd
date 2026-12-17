@@ -109,6 +109,33 @@ func _texto() -> void:
 		"cofre_maldito": _lbl.text = "Cofre maldito"
 		"desafio": _lbl.text = "Desafío: entra al círculo" if not activo else "¡Aguanta! %d" % ceili(tiempo_desafio)
 
+var _avisado := false
+
+## 2.1.15: por qué no conviene aceptar este evento ahora ("" = sí conviene o los eventos van "siempre")
+func _no_conviene() -> String:
+	if str(Opciones.v.get("eventos_auto", "inteligente")) != "inteligente":
+		return ""
+	var j = partida.jugador
+	var vida: float = j.vida / maxf(1.0, j.vida_max)
+	var malds: int = partida.maldiciones.size()
+	match tipo:
+		"altar_maldito":
+			if vida < 0.5: return "vida baja"
+			if malds >= 3: return "ya llevas %d maldiciones" % malds
+		"cofre_maldito":
+			if vida < 0.7: return "vida baja para 3 élites"
+			if malds >= 3: return "ya llevas %d maldiciones" % malds
+		"bendicion_sangre":
+			if vida < 0.6: return "vida baja"
+		"estatua":
+			if partida.oro < coste_estatua() + 10: return "te dejaría sin oro"
+		"desafio":
+			if vida < 0.5: return "vida baja"
+	return ""
+
+func _nombre_corto() -> String:
+	return {"altar_maldito": "Altar maldito", "cofre_maldito": "Cofre maldito", "bendicion_sangre": "Altar de sangre", "estatua": "Estatua", "desafio": "Desafío"}.get(tipo, tipo)
+
 func radio_px() -> float:
 	return float(RADIO.get(tipo, 1.5)) * PX
 
@@ -118,6 +145,18 @@ func actualizar(delta: float) -> bool:
 		return false
 	_t += delta
 	var dentro: bool = partida.pos_jugador().distance_to(position) < radio_px()
+	# 2.1.15: eventos inteligentes: los peligrosos no se aceptan solos si vas mal (sal y vuelve a entrar para reintentar)
+	if tipo in ["altar_maldito", "cofre_maldito", "bendicion_sangre", "estatua"] or (tipo == "desafio" and not activo):
+		if not dentro:
+			_avisado = false
+		elif _avisado:
+			return true
+		else:
+			var por_que := _no_conviene()
+			if por_que != "":
+				_avisado = true
+				partida.hud.nota("%s: no lo acepto (%s)" % [_nombre_corto(), por_que], null, Color(1.0, 0.8, 0.5))
+				return true
 	match tipo:
 		"mercader":
 			# se abre al entrar; para volver a abrir hay que salir y entrar

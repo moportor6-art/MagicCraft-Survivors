@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/d2_h22.png-903acc73cef87c0e1ba327bf9e1c5463.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

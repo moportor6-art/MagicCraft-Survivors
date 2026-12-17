@@ -38,7 +38,11 @@ var v := {
 	"pociones_auto": "inteligente",
 	"sacudida": 70,                  # 2.1.14: fuerza de la sacudida de cámara (0 = nada, 100 = máxima)
 	"pausa_impacto": true,           # 2.1.14: el juego se frena un instante al matar jefes y élites
-	"auto_mejoras": false,           # 2.1.12: elegir solas las mejoras de nivel y cofres según el personaje
+	"auto_mejoras": false,
+	"auto_mejoras_modo": "pausa",
+	"tienda_auto": "no",             # 2.1.15: no (abres tú la tienda) / sin_pausa (compra sola según tu personaje)
+	"sobrante_auto": "preguntar",    # 2.1.15: qué hacer con lo que sobra al terminar: preguntar / guardar / vender
+	"eventos_auto": "inteligente",   # 2.1.15: inteligente (no acepta lo peligroso si vas mal) / siempre (como el original)    # 2.1.15: pausa (se ve la elección un momento) / sin_pausa (aviso pequeño y sigues jugando)           # 2.1.12: elegir solas las mejoras de nivel y cofres según el personaje
 	"auto_mejoras_espera": 0.8,      # segundos que se ve la elección antes de aplicarse
 	"boton_auto": true,              # botón flotante AUTO en la partida  # 2.1.7: inteligente / emergencia (solo curar y salvarte) / no
 	"pociones_umbral": 40.0,         # % de vida por debajo del cual se bebe una poción de curación   # las reliquias se ven puestas en el mago, como en el original

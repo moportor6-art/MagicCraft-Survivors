@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/10192Point.png-2740e8e619c6ec53976f9673e040dc
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

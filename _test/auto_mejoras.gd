@@ -40,13 +40,36 @@ func _initialize() -> void:
 	var nivel_antes: int = p.mejoras_pendientes
 	p.mejoras_pendientes = 1
 	p._abrir_mejora()
-	for i in 40: await process_frame
-	var abierta := false
+	var pant: Node = null
 	for n in p.hud.get_children():
-		if n.has_signal("elegido") and not n.is_queued_for_deletion():
-			abierta = true
-	print("pantalla de nivel cerrada sola: ", not abierta, " en_pausa=", p.en_pausa)
-	ok = ok and not abierta and not p.en_pausa
+		if n.has_signal("elegido"): pant = n
+	var hubo := pant != null
+	await create_timer(0.8).timeout
+	await process_frame
+	await process_frame
+	var abierta := is_instance_valid(pant) and not pant.is_queued_for_deletion()
+	print("pantalla de nivel cerrada sola: ", not abierta)
+	ok = ok and hubo and not abierta
+	# cerrar lo que se haya abierto mientras tanto (la partida sigue y se puede subir de nivel)
+	for n in p.hud.get_children():
+		if n.has_signal("elegido"): n.free()
+	p.en_pausa = false
+	# 6) 2.1.15: sin pausa: no se abre ninguna pantalla, la partida no se para y queda en el registro
+	O.v["auto_mejoras_modo"] = "sin_pausa"
+	var reg0: int = p.registro_auto.size()
+	p.mejoras_pendientes = 3
+	p.cofres_pendientes = 1
+	var pausada := false
+	var pantalla := false
+	for i in 12:
+		p._process(0.016)
+		if p.en_pausa: pausada = true
+		for n in p.hud.get_children():
+			if n.has_signal("elegido"): pantalla = true
+		await process_frame
+	print("sin pausa: elegidas ", p.registro_auto.size() - reg0, " ", p.registro_auto, " pausada=", pausada, " pantalla=", pantalla)
+	ok = ok and p.registro_auto.size() - reg0 >= 4 and not pausada and not pantalla
+	O.v["auto_mejoras_modo"] = "pausa"
 	O.v["auto_mejoras"] = false
 	D.personaje_id = pj0
 	print("AUTO MEJORAS ", "OK" if ok else "FALLA")

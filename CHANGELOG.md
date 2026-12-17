@@ -1,5 +1,20 @@
 # Cambios
 
+## 2.1.15 — APK nueva de 81 MB y más automático
+
+- **APK nueva (2.1.15) de 81 MB** (antes 128): las texturas grandes (personajes, aspectos, enemigos, jefes, mapas, efectos) se guardan en WebP con calidad 0,85. A simple vista son iguales (35–42 dB de diferencia media); la interfaz y los iconos siguen sin pérdida.
+  - Con ella llegan el **icono nuevo en el lanzador de Android** y en el `.exe`.
+  - Se instala encima de la anterior y **conservas tu progreso** (misma firma).
+  - Desde esta APK, **las capas van directamente sobre la APK**: ya no hace falta bajar nunca más un parche grande de base.
+  - Si usas la APK 0.2 con el actualizador, el juego te avisará de que hay APK nueva: descárgala desde ahí o desde GitHub.
+- **Mejoras automáticas sin pausa** (Mod Plus y botón AUTO): elige "Sin pausa" y al subir de nivel o abrir cofres se escoge lo mejor para tu personaje sin abrir la pantalla ni parar el juego; sale un aviso pequeño ("Aprendido: Bola de fuego ★★"). En la pausa se ve todo lo elegido solo en la partida.
+- **Tienda automática** (Mod Plus → Tienda del mercader): compra sola sin pausa. Primero quita maldiciones, luego compra lo que más le va a tu personaje mientras te alcance el oro (misma puntuación que las mejoras automáticas) y pociones solo si te queda hueco y oro de sobra. Avisa de cada compra.
+- **Recordar lo que sobra**: al terminar, marca "Recordar mi elección" (o elígelo en Mod Plus) y se guardará en el baúl o se venderá solo.
+- **Eventos inteligentes** (activado por defecto; se puede poner "Siempre" como el original): el altar maldito y el cofre maldito no se aceptan con poca vida o con 3 maldiciones o más; el altar de sangre, con poca vida; la estatua, si te deja sin oro; el círculo de desafío, con menos de la mitad de vida. Se avisa y no pasa nada; sal y vuelve a entrar para intentarlo de nuevo.
+- **Modo del original encadenado**: en cada mapa, ganar en Normal abre Difícil y ganar en Difícil abre Pesadilla. Si ya habías ganado un mapa, ese mapa ya tiene Difícil abierto. El modo libre lo abre todo.
+- HUD: con muchas ranuras de poción (laboratorio) las pociones van en filas de 3 y ya no se salen de la pantalla ni pisan el botón de cambiar varita; en vertical, el FPS ya no queda bajo el botón AUTO.
+- Pruebas nuevas: mejoras sin pausa, tienda/eventos/sobrante automáticos, modos encadenados; el HUD se prueba también en vertical y horizontal.
+
 ## 2.1.14 — Transparencia en las mejoras, icono y sensación de golpe
 
 - **Cada mejora dice exactamente qué da**, con números:

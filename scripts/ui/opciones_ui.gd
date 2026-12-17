@@ -252,6 +252,13 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_check("Reliquias visibles en el mago (sombreros, coronas, hombreras, capas...)", "reliquias_visibles"))
 	c.add_child(_titulo("Automático"))
 	c.add_child(_check("Elegir las mejoras solo (nivel y cofres), según tu personaje", "auto_mejoras"))
+	var am := _lista()
+	var amodos := ["pausa", "sin_pausa"]
+	for x in ["Con pausa: ves la elección un momento", "Sin pausa: aviso pequeño y sigues jugando"]:
+		am.add_item(x)
+	am.selected = maxi(0, amodos.find(str(Opciones.v.get("auto_mejoras_modo", "pausa"))))
+	am.item_selected.connect(func(i): Opciones.poner("auto_mejoras_modo", amodos[i]))
+	c.add_child(am)
 	c.add_child(_check("Botón flotante AUTO en la partida (se mueve con Editar HUD)", "boton_auto"))
 	c.add_child(_texto("Pociones automáticas"))
 	var modo := _lista()
@@ -279,6 +286,16 @@ func _pestana_mod_plus() -> Control:
 	ayuda.modulate = Color(1, 1, 1, 0.8)
 	c.add_child(ayuda)
 	c.add_child(_check("Armar las varitas solo: los hechizos nuevos van a la mejor ranura libre", "auto_armar"))
+	_lista_opcion(c, "Tienda del mercader", "tienda_auto", ["no", "sin_pausa"],
+		["La abro yo", "Compra sola sin pausa (según tu personaje)"])
+	_lista_opcion(c, "Lo que sobra al terminar la partida", "sobrante_auto", ["preguntar", "guardar", "vender"],
+		["Preguntar cada vez", "Guardar siempre en el baúl", "Vender siempre"])
+	_lista_opcion(c, "Eventos y altares peligrosos", "eventos_auto", ["inteligente", "siempre"],
+		["Inteligente: no los acepta si vas mal", "Siempre: como el original"])
+	var ayuda2 := _texto("• Tienda sola: primero quita maldiciones; luego compra lo que más le va a tu personaje (lo mismo que elegiría al subir de nivel) mientras te alcance; pociones solo si te queda hueco y dinero de sobra.\n" +
+		"• Eventos inteligentes: el altar maldito y el cofre maldito solo con vida alta y menos de 3 maldiciones; el altar de sangre solo con vida alta; la estatua solo si te sobra oro; el círculo de desafío solo con la mitad de la vida o más. Si no conviene, se avisa y no pasa nada; sal y vuelve a entrar para intentarlo otra vez.", 17)
+	ayuda2.modulate = Color(1, 1, 1, 0.8)
+	c.add_child(ayuda2)
 	c.add_child(_titulo("Pruebas"))
 	c.add_child(_check("Modo libre: todos los personajes desbloqueados", "modo_libre"))
 	return c.get_parent()
@@ -421,3 +438,13 @@ func _cerrar() -> void:
 			s[0].disconnect(s[1])
 	cerrada.emit()
 	queue_free()
+
+## 2.1.15: un título y una lista desplegable para una opción de texto
+func _lista_opcion(c: Control, titulo: String, clave: String, valores: Array, textos: Array) -> void:
+	c.add_child(_texto(titulo))
+	var l := _lista()
+	for x in textos:
+		l.add_item(x)
+	l.selected = maxi(0, valores.find(str(Opciones.v.get(clave, valores[0]))))
+	l.item_selected.connect(func(i): Opciones.poner(clave, valores[i]))
+	c.add_child(l)
