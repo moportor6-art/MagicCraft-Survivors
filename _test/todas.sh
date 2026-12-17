@@ -26,6 +26,7 @@ prueba "Mejoras automáticas por personaje" "AUTO MEJORAS OK" 200 res://_test/au
 prueba "Todos los scripts compilan" "COMPILADO OK" 120 res://_test/compilar.gd
 prueba "Sacudida y pausa de impacto" "SENSACION OK" 120 res://_test/sensacion.gd
 prueba "Tienda, eventos y sobrante automáticos" "AUTOMATICO OK" 200 res://_test/automatico.gd
+prueba "Capas sobre la APK" "CAPAS APK OK" 120 res://_test/capas_apk.gd
 prueba "Bloqueo de mapas y dificultades" "BLOQUEO MAPAS OK" 200 res://_test/bloqueo_mapas.gd
 prueba "Suelo continuo en todos los mapas" "SUELO OK" 200 res://_test/suelo_continuo.gd
 prueba "Todos los menús caben en la pantalla" "MENUS MOVIL OK" 600 res://_test/menus_movil.gd
