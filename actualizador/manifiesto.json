@@ -1,13 +1,13 @@
 {
- "version": "2.1.12",
+ "version": "2.1.13",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Mejoras automáticas según el personaje y botón flotante AUTO",
+ "notas": "Actualizaciones por capas: solo se descarga lo que cambia",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.12.pck",
-  "tam": 94990816,
-  "sha256": "2e7c9aa79b5375f08d89ae2f7edefb1d3c1a3b6844765f3378c77282c63a7e24"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.13.pck",
+  "tam": 95001088,
+  "sha256": "d106644546c4207297f59fdf51cf083e5faee2524532e20883ee7530f0ce8701"
  },
  "apk": {
   "version": "0.2",
@@ -15,5 +15,9 @@
  },
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
- }
+ },
+ "commit": "66a76373f87e32447a983cfdc374a601fb5c7246",
+ "capas_base": "2.1.13",
+ "capas": [],
+ "tipo": "acumulado (primera versión con capas)"
 }
