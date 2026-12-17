@@ -18,6 +18,23 @@ var _cordon: Line2D
 var _bichos: Array = []
 var _explota_al_final := false
 var vivo := true
+# 2.1.18.1: enjambre. Cada invocación elige su propio enemigo dentro del rango, vuela a por él sin amontonarse
+# sobre el mismo que las demás, lo rodea a su distancia de combate y vuelve contigo cuando no queda nadie.
+const RANGO_CAZA := 7.5    # metros alrededor del mago en los que salen a cazar
+const CORREA := 10.5       # si el objetivo se aleja más que esto del mago, lo sueltan y vuelven
+# distancia de combate (metros) y velocidad (px/s) de cada tipo: les da su papel en el enjambre
+const ROL := {
+	"inv_pop": [1.6, 430.0], "inv_craneo": [0.3, 300.0], "inv_mano": [0.0, 380.0],
+	"inv_grimorio": [2.6, 340.0], "inv_genio": [3.6, 250.0], "inv_nido": [2.2, 320.0],
+}
+var objetivo: Enemigo = null
+var _buscar_t := 0.0
+var _vel := Vector2.ZERO
+var _giro := 0.0           # ángulo propio alrededor del objetivo: así se reparten en círculo
+var _giro_dir := 1.0
+var _cazando := false
+var _estela: Line2D
+var _puntos_estela: Array[Vector2] = []
 
 func iniciar(par: Dictionary, pos: Vector2, padre: Node) -> void:
 	p = par
@@ -59,6 +76,19 @@ func iniciar(par: Dictionary, pos: Vector2, padre: Node) -> void:
 		add_child(_cordon)
 	if comp == "inv_pilar":
 		position = pos + Vector2.from_angle(randf() * TAU) * randf_range(80, 220)
+	_giro = randf() * TAU
+	_giro_dir = 1.0 if randf() < 0.5 else -1.0
+	if comp != "inv_pilar":
+		_estela = Line2D.new()
+		_estela.top_level = true
+		_estela.width = 10.0 if comp != "inv_genio" else 16.0
+		_estela.material = Datos.mat_suma
+		var gr := Gradient.new()
+		gr.set_color(0, Color(0.75, 0.55, 1.0, 0.0))
+		gr.set_color(1, Color(0.85, 0.7, 1.0, 0.45))
+		_estela.gradient = gr
+		_estela.z_index = -1
+		add_child(_estela)
 
 func actualizar(delta: float) -> void:
 	if not vivo:
@@ -66,17 +96,8 @@ func actualizar(delta: float) -> void:
 	_t += delta
 	vida_t -= delta
 	var j: Vector2 = partida.jugador.position
-	match comp:
-		"inv_mano":
-			# persigue al enemigo más cercano
-			var e: Enemigo = partida.enemigo_mas_cercano(position, 9.0 * Datos.PX)
-			var meta := e.position if e else j + _offset
-			position = position.move_toward(meta, float(p.get("vel_inv", 6.0)) * Datos.PX * 1.5 * delta)
-		"inv_pilar":
-			pass  # fijo en el suelo
-		_:
-			var meta2 := j + _offset.rotated(_t * 0.6) + Vector2(0, -40)
-			position = position.lerp(meta2, minf(1.0, delta * 4.0))
+	if comp != "inv_pilar":  # el pilar sigue fijo en el suelo
+		_mover_enjambre(delta, j)
 	_spr.position.y = sin(_t * 3.0) * 4.0
 	if _cordon:
 		_cordon.clear_points()
@@ -95,8 +116,78 @@ func actualizar(delta: float) -> void:
 	if vida_t <= 0.0:
 		terminar()
 
+## Busca presa: el enemigo cercano al mago que menos invocaciones tenga ya encima (y mejor si está cerca).
+func _elegir_objetivo(j: Vector2) -> void:
+	var r := RANGO_CAZA * Datos.PX
+	var mejor: Enemigo = null
+	var mejor_v := INF
+	var tomados := {}
+	for o in partida.invocaciones:
+		if o != self and is_instance_valid(o) and o.objetivo != null and is_instance_valid(o.objetivo):
+			var k: int = o.objetivo.get_instance_id()
+			tomados[k] = int(tomados.get(k, 0)) + 1
+	for e: Enemigo in partida.enemigos_cerca(j, r):
+		if not e.vivo or e.position.distance_squared_to(j) > r * r:
+			continue
+		var v := position.distance_to(e.position) + 260.0 * int(tomados.get(e.get_instance_id(), 0))
+		if e == objetivo:
+			v -= 120.0  # no cambian de presa a cada rato
+		if e.es_jefe:
+			v -= 60.0
+		if v < mejor_v:
+			mejor_v = v
+			mejor = e
+	if mejor != null and mejor != objetivo:
+		partida.chispa(position, Color(0.85, 0.6, 1.0), 0.8)
+	objetivo = mejor
+
+func _mover_enjambre(delta: float, j: Vector2) -> void:
+	var rol: Array = ROL.get(comp, [2.0, 330.0])
+	var vel_max: float = rol[1]
+	if comp == "inv_mano":
+		vel_max = maxf(vel_max, float(p.get("vel_inv", 6.0)) * Datos.PX * 1.5)
+	if objetivo != null and (not is_instance_valid(objetivo) or not objetivo.vivo \
+			or objetivo.position.distance_to(j) > CORREA * Datos.PX):
+		objetivo = null
+		_buscar_t = 0.0
+	_buscar_t -= delta
+	if _buscar_t <= 0.0:
+		_buscar_t = randf_range(0.45, 0.7)
+		_elegir_objetivo(j)
+	var meta: Vector2
+	_cazando = objetivo != null
+	if _cazando:
+		# rodean a su presa a su distancia de combate, cada una por su lado
+		_giro += delta * _giro_dir * (1.4 if comp != "inv_genio" else 0.6)
+		var dist: float = float(rol[0]) * Datos.PX + objetivo.radio * Datos.PX * 0.5
+		meta = objetivo.position + Vector2.from_angle(_giro) * dist + Vector2(0, -objetivo.radio * Datos.PX * 0.5)
+	else:
+		# sin enemigos: vuelven con el mago y lo escoltan en corro
+		meta = j + _offset.rotated(_t * 0.6) + Vector2(0, -40)
+		vel_max *= 1.3
+	var falta := meta - position
+	var deseada := falta.normalized() * vel_max * clampf(falta.length() / 90.0, 0.0, 1.0)
+	_vel = _vel.lerp(deseada, minf(1.0, delta * (7.0 if _cazando else 5.0)))
+	position += _vel * delta
+	# personalidad: se inclinan al volar, miran hacia donde van y dejan estela al ir rápido
+	if absf(_vel.x) > 20.0:
+		_spr.flip_h = _vel.x < 0.0
+	_spr.rotation = lerpf(_spr.rotation, clampf(_vel.x / vel_max, -1.0, 1.0) * 0.3, minf(1.0, delta * 8.0))
+	_glow.modulate = _glow.modulate.lerp(Color(1.0, 0.5, 0.75, 0.7) if _cazando else Color(0.75, 0.55, 1.0, 0.55), minf(1.0, delta * 4.0))
+	if _estela:
+		_puntos_estela.push_front(global_position)
+		if _puntos_estela.size() > 9:
+			_puntos_estela.pop_back()
+		_estela.clear_points()
+		if _vel.length() > vel_max * 0.45:
+			for k in range(_puntos_estela.size() - 1, -1, -1):
+				_estela.add_point(_puntos_estela[k])
+
 func _atacar() -> void:
 	var e: Enemigo = partida.enemigo_mas_cercano(position, 8.5 * Datos.PX)
+	if objetivo != null and is_instance_valid(objetivo) and objetivo.vivo \
+			and objetivo.position.distance_to(position) < 8.5 * Datos.PX:
+		e = objetivo
 	match comp:
 		"inv_craneo":
 			# aura de daño alrededor
@@ -106,9 +197,10 @@ func _atacar() -> void:
 					o.recibir(float(p.dano), Vector2.ZERO, false)
 			partida.anillo(position, r / Datos.PX, Color(0.6, 1.0, 0.5))
 		"inv_mano":
-			if e and e.position.distance_to(position) < 60.0:
+			if e and e.position.distance_to(position) < 60.0 + e.radio * Datos.PX:
 				e.recibir(float(p.dano), (e.position - position).normalized() * 80.0, false)
 				partida.chispa(e.position, Color(0.7, 0.4, 1.0))
+				_vel -= (e.position - position).normalized() * 220.0  # rebote del zarpazo
 		"inv_pilar":
 			if e:
 				partida.rayo(position + Vector2(0, -120), e.position, Color(1.0, 0.95, 0.6), 6.0)

@@ -1106,6 +1106,8 @@ func _abrir_pausa() -> void:
 		var lineas: Array = []
 		for k in ks.slice(0, 6):
 			var nom := "Quemadura y otros"
+			if int(k) == -2:
+				nom = "Duendecillos guardianes"
 			if int(k) >= 0 and Datos.familias.has(int(k)):
 				nom = str(Datos.hechizos[Datos.familias[int(k)][0]].nombre)
 			elif int(k) >= 0 and Datos.familias.has(float(k)):

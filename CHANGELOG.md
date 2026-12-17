@@ -1,5 +1,20 @@
 # Cambios
 
+## 2.1.18.1 — Invocaciones en enjambre y duendecillos con láser
+
+- **Las invocaciones cazan en enjambre**: antes flotaban a tu lado y atacaban desde ahí. Ahora, si hay enemigos a unos 7,5 m, cada una elige su propia presa y vuela a por ella. Se reparten entre los enemigos en vez de ir todas al mismo, y prefieren a los jefes. Rodean a su presa, cada una por su lado, y cuando no queda nadie vuelven contigo. Si la presa se aleja más de 10,5 m de ti, la sueltan.
+- **Cada invocación tiene su papel**:
+  - **Mano de Cthulhu**: cuerpo a cuerpo, rebota tras cada zarpazo.
+  - **Cráneo de Cthulhu**: se mete en medio de la horda con su aura.
+  - **Pop**: a corta distancia.
+  - **Grimorio autómata** y **Nido explosivo**: a media distancia.
+  - **Genio**: se queda atrás y gira más despacio.
+  - **Pilar de luz**: sigue fijo en el suelo.
+- Al volar se inclinan, miran hacia donde van y dejan una estela. Su brillo se vuelve rosado mientras cazan.
+- **Duendecillo guardián**: siguen girando a tu alrededor y borrando balas. Además, cuando hay un enemigo a menos de 5,5 m, cada uno se separa, se estira en un **láser verde** que atraviesa la fila de enemigos y vuelve a ser bolita en su sitio. Cada duendecillo va a por un enemigo distinto. Mientras vuelan siguen borrando las balas que tocan. Daño por golpe: 5 + 0,5 por nivel, con tus bonus de daño.
+- El monitor de daño por hechizo ya cuenta el daño de las invocaciones bajo su hechizo y tiene una línea nueva, «Duendecillos guardianes».
+- Prueba nueva: `_test/enjambre.gd`. Comprueba que las invocaciones se reparten las presas y vuelven al acabar, y que los duendecillos se separan, disparan el láser y vuelven a su forma.
+
 ## 2.1.18 — Auditoría original vs port III: el capítulo mecánico (lo que tiene arte) + hotfix + automático más listo
 
 **Hotfix (cierre en partidas largas):**

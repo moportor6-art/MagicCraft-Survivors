@@ -88,7 +88,7 @@ var _rapidez_t := 0.0
 var _rapidez_pct := 0.0
 var _quieto_t := 0.0
 var _cuenta_muertes := 0
-var _duendes: Array[Sprite2D] = []
+var _duendes: Array = []   # 2.1.18.1: {n, linea, estado, obj, t, cd, pos}
 var _mercader_minutos := [3.0, 8.0, 13.0, 18.0, 23.0, 28.0]
 var tienda_abierta := false
 # 0.11: personaje, estadísticas y Grimorio
@@ -479,7 +479,9 @@ func _process(delta: float) -> void:
 		pr.actualizar(delta)
 	_fuente = -1
 	for inv in invocaciones:
+		_fuente = int(inv.p.get("familia", -1))
 		inv.actualizar(delta)
+	_fuente = -1
 	invocaciones = invocaciones.filter(func(x): return is_instance_valid(x) and x.vivo)
 	_limpiar_proyectiles()
 	if _puntero:
@@ -2906,8 +2908,14 @@ func _reliquias_vivas(delta: float) -> void:
 			hud.aviso("¡Chasquido!")
 			Sonido.efecto("SE_Relic_FiniteGlove_Snap")
 			hud.sacudir(8.0)
-	# duendecillos guardianes: orbitan y borran las balas que tocan
-	var n := int(rel.get("duendes", 0))
+	_actualizar_duendes(delta, int(rel.get("duendes", 0)))
+
+## Duendecillos guardianes (2.1.18.1): orbitan y borran las balas que tocan, como siempre. Además, si hay un
+## enemigo cerca, cada uno se separa, se estira en un láser verde que atraviesa la fila y vuelve a ser bolita.
+## El rango es corto a propósito: siguen cerca para no dejarte sin protección contra las balas.
+const DUENDE_RANGO := 5.5
+const DUENDE_LASER := 0.32
+func _actualizar_duendes(delta: float, n: int) -> void:
 	while _duendes.size() < n:
 		var d := Sprite2D.new()
 		d.texture = Datos.tex("res://assets/fx/glow1.png")
@@ -2915,11 +2923,95 @@ func _reliquias_vivas(delta: float) -> void:
 		d.modulate = Color(0.5, 1.0, 0.7, 0.9)
 		d.scale = Vector2.ONE * 0.35
 		_capa_fx.add_child(d)
-		_duendes.append(d)
+		var l := Line2D.new()
+		l.material = Datos.mat_suma
+		l.default_color = Color(0.55, 1.0, 0.65, 0.95)
+		l.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		l.end_cap_mode = Line2D.LINE_CAP_ROUND
+		l.visible = false
+		_capa_fx.add_child(l)
+		_duendes.append({"n": d, "linea": l, "estado": 0, "obj": null, "t": 0.0, "cd": randf_range(0.2, 1.2), "pos": jugador.position})
+	var tomados := {}
+	for du in _duendes:
+		if du.obj != null and is_instance_valid(du.obj):
+			tomados[du.obj.get_instance_id()] = true
+	var cant := maxf(1.0, _duendes.size())
 	for i in _duendes.size():
-		var pos := jugador.position + Vector2(0, -24) + Vector2.from_angle(tiempo * 2.4 + TAU * i / maxf(1.0, _duendes.size())) * 1.4 * PX
-		_duendes[i].position = pos
+		var du: Dictionary = _duendes[i]
+		var nodo: Sprite2D = du.n
+		var orbita: Vector2 = jugador.position + Vector2(0, -24) + Vector2.from_angle(tiempo * 2.4 + TAU * i / cant) * 1.4 * PX
+		var pos: Vector2 = du.pos
+		du.cd = float(du.cd) - delta
+		var obj: Enemigo = du.obj if du.obj != null and is_instance_valid(du.obj) and du.obj.vivo else null
+		if obj == null and int(du.estado) in [1, 2]:
+			du.estado = 3
+		match int(du.estado):
+			0:  # en órbita
+				pos = orbita
+				if float(du.cd) <= 0.0:
+					du.cd = 0.25
+					var e := enemigo_mas_cercano(jugador.position, DUENDE_RANGO * PX, tomados)
+					if e == null:
+						e = enemigo_mas_cercano(jugador.position, DUENDE_RANGO * PX)
+					if e:
+						du.obj = e
+						du.estado = 1
+						du.t = 0.0
+						tomados[e.get_instance_id()] = true
+			1:  # se separa y vuela a por su enemigo
+				du.t = float(du.t) + delta
+				var meta: Vector2 = obj.position + (pos - obj.position).normalized() * 1.8 * PX
+				pos = pos.move_toward(meta, 900.0 * delta)
+				if pos.distance_to(meta) < 8.0 or float(du.t) > 0.45:
+					du.estado = 2
+					du.t = 0.0
+					_duende_disparo(pos, obj)
+			2:  # láser: se estira hacia el enemigo y se encoge de vuelta
+				du.t = float(du.t) + delta
+				if float(du.t) >= DUENDE_LASER:
+					du.estado = 3
+			3:  # vuelve a su sitio en la órbita
+				pos = pos.move_toward(orbita, 1100.0 * delta)
+				if pos.distance_to(orbita) < 10.0:
+					du.estado = 0
+					du.obj = null
+					du.cd = randf_range(1.2, 1.7)
+		du.pos = pos
+		nodo.position = pos
+		var l: Line2D = du.linea
+		if int(du.estado) == 2 and obj != null:
+			# la bolita se convierte en el láser y vuelve a su forma al acabar
+			var k := sin(PI * clampf(float(du.t) / DUENDE_LASER, 0.0, 1.0))
+			var dir: Vector2 = (obj.position + Vector2(0, -obj.radio * PX * 0.5) - pos).normalized()
+			l.visible = true
+			l.clear_points()
+			l.add_point(pos)
+			l.add_point(pos + dir * (1.8 + 2.4) * PX * k)
+			l.width = 16.0 * k
+			nodo.rotation = dir.angle()
+			nodo.scale = Vector2(0.35 * (1.0 + 1.6 * k), 0.35 * (1.0 - 0.55 * k))
+			nodo.modulate = Color(0.75, 1.0, 0.8, 1.0)
+		else:
+			l.visible = false
+			nodo.rotation = 0.0
+			nodo.scale = nodo.scale.lerp(Vector2.ONE * 0.35, minf(1.0, delta * 12.0))
+			nodo.modulate = Color(0.5, 1.0, 0.7, 0.9)
 		borrar_balas(pos, 22.0)
+
+## Golpe del láser de un duendecillo: atraviesa la fila de enemigos hasta ~4 metros.
+func _duende_disparo(desde: Vector2, obj: Enemigo) -> void:
+	var hasta := desde + (obj.position - desde).normalized() * 4.2 * PX
+	var dano := (5.0 + nivel * 0.5) * float(rel.dano_mult)
+	var antes := _fuente
+	_fuente = -2
+	for e: Enemigo in enemigos_cerca((desde + hasta) * 0.5, 2.3 * PX):
+		if not e.vivo:
+			continue
+		var q := Geometry2D.get_closest_point_to_segment(e.position, desde, hasta)
+		if q.distance_to(e.position) < 18.0 + e.radio * PX:
+			e.recibir(dano, Vector2.ZERO, false)
+	_fuente = antes
+	chispa(obj.position, Color(0.55, 1.0, 0.65), 0.9)
 
 # ---------------------------------------------------------------- pociones (0.6)
 func _pocion_al_azar() -> int:

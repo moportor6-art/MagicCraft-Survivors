@@ -27,6 +27,7 @@ prueba "Todos los scripts compilan" "COMPILADO OK" 120 res://_test/compilar.gd
 prueba "Sacudida y pausa de impacto" "SENSACION OK" 120 res://_test/sensacion.gd
 prueba "Tienda, eventos y sobrante automáticos" "AUTOMATICO OK" 200 res://_test/automatico.gd
 prueba "Capas sobre la APK" "CAPAS APK OK" 120 res://_test/capas_apk.gd
+prueba "Invocaciones en enjambre y duendecillos" "ENJAMBRE OK" 300 res://_test/enjambre.gd
 prueba "Objetos rompibles" "ROMPIBLES OK" 200 res://_test/rompibles.gd
 prueba "Objetos de mapa y trampas nuevas" "OBJETOS MAPA OK" 200 res://_test/objetos_mapa.gd
 prueba "Enemigos y crías del original (2.1.17)" "ENEMIGOS 217 OK" 300 res://_test/enemigos_217.gd
