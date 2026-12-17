@@ -1,9 +1,9 @@
 {
- "version": "2.1.18.2",
+ "version": "2.1.18.3",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Actualizador de un solo botón en el menú",
+ "notas": "Órbita en hechizos especiales, veneno visible y aviso de modificadores sin efecto",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "8b552802c56108f4642e3c5eb3486fe99c74f63f",
+ "commit": "536330a5c5f570fc420080eec751e4207d242d07",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -169,6 +169,20 @@
    "archivos": [
     "res://data/version.json",
     "res://scripts/ui/menu.gd"
+   ]
+  },
+  {
+   "version": "2.1.18.3",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.3.pck",
+   "tam": 68288,
+   "sha256": "3972de9b0229cf4c63ea64660a860ca087ecc2b723b93bbcf55bdcee72b473e1",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/auto_mejoras.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/proyectil.gd",
+    "res://scripts/juego/varita.gd"
    ]
   }
  ],
