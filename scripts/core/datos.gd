@@ -310,7 +310,7 @@ func _cargar_progreso_desde_memoria() -> void:
 		progreso["mapas_v"] = 2
 	if not progreso.has("mapas"):
 		progreso["mapas"] = {}
-	for k in ["pj", "stats", "vistos"]:
+	for k in ["pj", "stats", "vistos", "entreno"]:
 		if not (progreso.get(k) is Dictionary):
 			progreso[k] = {}
 	# 0.16: núcleos del caos para Nimiao; quien ya jugaba recibe núcleos por los jefes que derrotó
@@ -554,6 +554,68 @@ func carpeta_personaje() -> String:
 ## Nivel del personaje (1 = recién desbloqueado). Sube con diamantes: mejor varita inicial y reliquia de más nivel.
 func nivel_pj(id: int) -> int:
 	return maxi(1, int(progreso.pj.get(str(id), 1)))
+
+## 2.1.20: entrenamiento permanente de cada personaje (menú Personajes), pagado con diamantes.
+## Las claves son las mismas que las bendiciones de la partida (ver tienda.gd PASIVAS).
+const ENTRENO := [
+	{"clave": "pm_regen", "cant": 1.5, "nombre": "Regeneración de PM", "fmt": "+%s/s"},
+	{"clave": "pm_regen_pct", "cant": 6.0, "nombre": "Regeneración de PM", "fmt": "+%s %%"},
+	{"clave": "pm", "cant": 8.0, "nombre": "PM máximos", "fmt": "+%s"},
+	{"clave": "recarga_pct", "cant": 4.0, "nombre": "Recarga de varitas", "fmt": "−%s %%"},
+	{"clave": "coste_pm_pct", "cant": 4.0, "nombre": "Coste de maná", "fmt": "−%s %%"},
+	{"clave": "enfriamiento", "cant": 5.0, "nombre": "Recarga de la habilidad", "fmt": "−%s %%"},
+	{"clave": "vida", "cant": 6.0, "nombre": "PS máximos", "fmt": "+%s"},
+]
+
+## Carencias según la varita inicial: poca regeneración, pocos PM o recarga lenta.
+func carencias(id: int) -> Array:
+	var l: Array = personaje(id).get("varitas", [])
+	var w: Dictionary = varitas.get(int(l[0]) if not l.is_empty() else 0, {})
+	if w.is_empty():
+		return []
+	var r: Array = []
+	var poca_regen := float(w.get("mpRecovery", 10)) <= 9.0
+	var pocos_pm := float(w.get("maxMP", 50)) <= 50.0
+	if poca_regen:
+		r.append_array(["pm_regen", "pm_regen_pct"])
+	if pocos_pm:
+		r.append("pm")
+	if float(w.get("coolDown", 0.5)) >= 0.8 or float(w.get("shootInterval", 0.2)) >= 0.5:
+		r.append("recarga_pct")
+	if poca_regen or pocos_pm:
+		r.append("coste_pm_pct")
+	return r
+
+func entreno_nivel(id: int, clave: String) -> int:
+	return int((progreso.entreno.get(str(id), {}) as Dictionary).get(clave, 0))
+
+func entreno_tope(id: int, clave: String) -> int:
+	return 8 if clave in carencias(id) else 5
+
+func entreno_coste(id: int, clave: String) -> int:
+	var c := 15 + 15 * entreno_nivel(id, clave)
+	return int(round(c * 0.6)) if clave in carencias(id) else c
+
+## Suma total por clave para la partida.
+func entreno_total(id: int) -> Dictionary:
+	var r := {}
+	for e in ENTRENO:
+		var n := entreno_nivel(id, str(e.clave))
+		if n > 0:
+			r[e.clave] = float(e.cant) * n
+	return r
+
+## Compra un nivel. Devuelve false si no alcanza o está al tope.
+func entrenar(id: int, clave: String) -> bool:
+	var c := entreno_coste(id, clave)
+	if entreno_nivel(id, clave) >= entreno_tope(id, clave) or int(progreso.diamantes) < c:
+		return false
+	progreso.diamantes = int(progreso.diamantes) - c
+	if not (progreso.entreno.get(str(id)) is Dictionary):
+		progreso.entreno[str(id)] = {}
+	progreso.entreno[str(id)][clave] = entreno_nivel(id, clave) + 1
+	guardar_progreso()
+	return true
 
 func stat(k: String) -> float:
 	return float(progreso.stats.get(k, 0.0))

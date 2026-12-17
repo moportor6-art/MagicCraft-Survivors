@@ -166,7 +166,95 @@ func _tarjeta(p: Dictionary) -> Control:
 			Datos.guardar_progreso()
 			_refrescar())
 		h.add_child(bm)
+	# 2.1.20: entrenamiento permanente (maná, recarga, coste, habilidad, vida)
+	var car := Datos.carencias(id)
+	var bt := Button.new()
+	bt.text = "Entrenar" + (" (carencias: %d)" % car.size() if not car.is_empty() else "")
+	bt.custom_minimum_size = Vector2(0, 50)
+	bt.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		_entrenar(p))
+	v.add_child(bt)
 	return caja
+
+## 2.1.20: panel de entrenamiento de un personaje. Las carencias cuestan menos y tienen más niveles.
+func _entrenar(p: Dictionary) -> void:
+	var id := int(p.id)
+	var capa := ColorRect.new()
+	capa.color = Color(0.02, 0.01, 0.05, 0.97)
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(capa)
+	var m := MarginContainer.new()
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for k in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 18)
+	capa.add_child(m)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	m.add_child(v)
+	var cab := HBoxContainer.new()
+	v.add_child(cab)
+	var t := _lbl("Entrenar: " + str(p.nombre), 30, Color(0.95, 0.8, 1.0))
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(t)
+	var dia := _lbl("", 26, Color(0.55, 0.9, 1.0))
+	dia.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cab.add_child(dia)
+	v.add_child(_lbl("Mejoras permanentes de este personaje. Las marcadas como carencia son más baratas y llegan a nivel 8.", 15, Color(0.8, 0.78, 0.9)))
+	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var lista := VBoxContainer.new()
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lista.add_theme_constant_override("separation", 8)
+	sc.add_child(lista)
+	var rellenar := func(f: Callable) -> void:
+		dia.text = "◆ %d" % int(Datos.progreso.diamantes)
+		for c in lista.get_children():
+			c.queue_free()
+		var car := Datos.carencias(id)
+		for e in Datos.ENTRENO:
+			var cl := str(e.clave)
+			var nv := Datos.entreno_nivel(id, cl)
+			var tope := Datos.entreno_tope(id, cl)
+			var fila := HBoxContainer.new()
+			fila.add_theme_constant_override("separation", 8)
+			var txt := "%s %s · Nv.%d/%d" % [str(e.nombre), str(e.fmt) % str(snappedf(float(e.cant) * maxi(nv, 1), 0.1)), nv, tope]
+			if nv == 0:
+				txt = "%s (%s por nivel) · Nv.0/%d" % [str(e.nombre), str(e.fmt) % str(e.cant), tope]
+			var l := _lbl(txt + ("\nCARENCIA" if cl in car else ""), 17, Color(1.0, 0.7, 0.45) if cl in car else Color(0.9, 0.9, 1.0))
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fila.add_child(l)
+			var b := Button.new()
+			b.custom_minimum_size = Vector2(190, 56)
+			b.add_theme_font_size_override("font_size", 19)
+			if nv >= tope:
+				b.text = "Máximo"
+				b.disabled = true
+			else:
+				var coste := Datos.entreno_coste(id, cl)
+				b.text = "Mejorar %d ◆" % coste
+				b.disabled = int(Datos.progreso.diamantes) < coste
+				b.pressed.connect(func():
+					if Datos.entrenar(id, cl):
+						Sonido.efecto("SE_UILevelRewardPickSpell")
+						f.call(f))
+			fila.add_child(b)
+			lista.add_child(fila)
+	rellenar.call(rellenar)
+	var volver := Button.new()
+	volver.text = "Volver"
+	volver.custom_minimum_size = Vector2(0, 70)
+	volver.add_theme_font_size_override("font_size", 28)
+	volver.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		capa.queue_free()
+		_refrescar())
+	v.add_child(volver)
 
 ## 2.1.14: lo que cambia al pasar del nivel nv al nv+1: la varita inicial (con sus estadísticas) y los valores de la reliquia
 func _siguiente_nivel(p: Dictionary, nv: int) -> String:

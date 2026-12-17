@@ -1,6 +1,20 @@
 # Cambios
 
-## 2.1.20 — Pasivas del mercader (maná y recarga)
+## 2.1.20 — Entrenamiento de personajes y pasivas del mercader (maná y recarga)
+
+**Entrenamiento (menú Personajes → botón Entrenar):** cada personaje desbloqueado se mejora para siempre con diamantes en 7 aspectos:
+- Regeneración de PM +1.5/s y +6 % por nivel.
+- PM máximos +8.
+- Recarga de varitas −4 %.
+- Coste de maná −4 %.
+- Recarga de la habilidad −5 %.
+- PS máximos +6.
+
+**Carencias:** se detectan con su varita inicial (poca regeneración, pocos PM o recarga lenta) y salen marcadas. Cuestan un 40 % menos y llegan a nivel 8 (el resto, a nivel 5). Precio: 15 ◆ + 15 por nivel.
+
+Recarga y coste de maná tienen un tope total de −40 % sumando entrenamiento y mercader.
+
+### Pasivas del mercader
 
 El mercader vende **3 pasivas al azar** por visita, con el oro de la partida. Cubren las carencias de maná y recarga de los personajes:
 - **Flujo arcano**: regeneración de PM +3/s (hasta 8 veces).

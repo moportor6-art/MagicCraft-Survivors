@@ -1805,17 +1805,22 @@ func _recalcular_reliquias() -> void:
 			_:
 				if not (reliquias.has(11) and str(md.efecto) in ["friccion", "inestable", "reloj"]):
 					rel["m_" + str(md.efecto)] = [m1, m2, mf]
-	dano_pct += float(bendiciones.get("dano", 0.0))
-	vida_extra += float(bendiciones.get("vida", 0.0))
-	_sumar("velocidad", float(bendiciones.get("velocidad", 0.0)))
-	_sumar("critico", float(bendiciones.get("critico", 0.0)))
-	_sumar("pm_regen", float(bendiciones.get("pm_regen", 0.0)))
-	_sumar("pm", float(bendiciones.get("pm", 0.0)))
-	# 2.1.20: pasivas del mercader (recarga y coste con tope del 40 %)
-	_sumar("pm_regen_pct", float(bendiciones.get("pm_regen_pct", 0.0)))
-	_sumar("enfriamiento", float(bendiciones.get("enfriamiento", 0.0)))
-	rel.recarga = float(rel.get("recarga", 1.0)) * (1.0 - minf(40.0, float(bendiciones.get("recarga_pct", 0.0))) / 100.0)
-	rel.coste_pm = float(rel.get("coste_pm", 1.0)) * (1.0 - minf(40.0, float(bendiciones.get("coste_pm_pct", 0.0))) / 100.0)
+	# 2.1.20: bendiciones de la partida + entrenamiento permanente del personaje (menú Personajes)
+	var bx := bendiciones.duplicate()
+	var ent: Dictionary = Datos.entreno_total(int(personaje.get("id", Datos.personaje_id)))
+	for k in ent:
+		bx[k] = float(bx.get(k, 0.0)) + float(ent[k])
+	dano_pct += float(bx.get("dano", 0.0))
+	vida_extra += float(bx.get("vida", 0.0))
+	_sumar("velocidad", float(bx.get("velocidad", 0.0)))
+	_sumar("critico", float(bx.get("critico", 0.0)))
+	_sumar("pm_regen", float(bx.get("pm_regen", 0.0)))
+	_sumar("pm", float(bx.get("pm", 0.0)))
+	# 2.1.20: pasivas del mercader y entrenamiento (recarga y coste con tope del 40 %)
+	_sumar("pm_regen_pct", float(bx.get("pm_regen_pct", 0.0)))
+	_sumar("enfriamiento", float(bx.get("enfriamiento", 0.0)))
+	rel.recarga = float(rel.get("recarga", 1.0)) * (1.0 - minf(40.0, float(bx.get("recarga_pct", 0.0))) / 100.0)
+	rel.coste_pm = float(rel.get("coste_pm", 1.0)) * (1.0 - minf(40.0, float(bx.get("coste_pm_pct", 0.0))) / 100.0)
 	if rel.has("pico"):
 		dano_pct += floorf(oro / maxf(1.0, float(rel.pico[0]))) * float(rel.pico[1])
 	if rel.has("ira"):
