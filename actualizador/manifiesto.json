@@ -1,9 +1,10 @@
 {
- "version": "2.1.15",
+ "version": "2.1.16",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "APK nueva de 81 MB (icono nuevo), automático sin pausa, tienda/eventos/sobrante automáticos y modo del original encadenado. Instálala encima: conservas tu progreso.",
+ "notas": "Auditoría I: objetos rompibles con recursos del original y objetos de mapa",
+ "parche": null,
  "apk": {
   "version": "2.1.15",
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/apk/MagicCraft-Survivors-2.1.15.apk"
@@ -11,9 +12,35 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "parche": null,
- "commit": "450319bcc291aab0b4c5d49755514bc07dd9c185",
+ "commit": "e2280ce4d87e653081344f741dbd4e7ecf361bec",
  "capas_base": "2.1.15",
- "capas": [],
- "tipo": "apk nueva (base de las capas)"
+ "capas": [
+  {
+   "version": "2.1.16",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.16.pck",
+   "tam": 286208,
+   "sha256": "31c3adc39c66c362b271dc2e228cdb88e05274d9681939c3c40db4f25ca59373",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/mapa/objetos/SO226_Main.png",
+    "res://assets/mapa/objetos/SO29_1.png",
+    "res://assets/mapa/objetos/SO36_Close.png",
+    "res://assets/mapa/objetos/SO36_Disable.png",
+    "res://assets/mapa/objetos/SO36_Open.png",
+    "res://assets/mapa/objetos/SO4_2_Close_Default.png",
+    "res://assets/mapa/objetos/SO9_1.png",
+    "res://assets/mapa/objetos/SO9_6.png",
+    "res://data/laboratorio.json",
+    "res://data/version.json",
+    "res://scripts/juego/clasico.gd",
+    "res://scripts/juego/evento.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/juego/proyectil.gd",
+    "res://scripts/juego/rompibles.gd",
+    "res://scripts/juego/trampa.gd",
+    "res://scripts/ui/hud.gd"
+   ]
+  }
+ ],
+ "tipo": "capa"
 }
