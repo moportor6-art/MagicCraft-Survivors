@@ -1,9 +1,9 @@
 {
- "version": "2.1.13",
+ "version": "2.1.14",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-16",
- "notas": "Actualizaciones por capas: solo se descarga lo que cambia",
+ "fecha": "2026-12-17",
+ "notas": "Transparencia en las mejoras, icono del juego y sensación de golpe",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.13.pck",
   "tam": 95001088,
@@ -16,8 +16,36 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "66a76373f87e32447a983cfdc374a601fb5c7246",
+ "commit": "d1b9563defdca058d0752f0a9d0faa51825b1e93",
  "capas_base": "2.1.13",
- "capas": [],
- "tipo": "acumulado (primera versión con capas)"
+ "capas": [
+  {
+   "version": "2.1.14",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.14.pck",
+   "tam": 896800,
+   "sha256": "0d8c9cbcd05a5842b47ebeeecbcc7240dd47f8a4ed6454b69642318c60d8499e",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/ui/icono.ico",
+    "res://assets/ui/icono.png",
+    "res://assets/ui/icono_192.png",
+    "res://assets/ui/icono_android_fondo.png",
+    "res://assets/ui/icono_android_frente.png",
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/detalle.gd",
+    "res://scripts/ui/editor_varitas.gd",
+    "res://scripts/ui/grimorio.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/mejora.gd",
+    "res://scripts/ui/menu.gd",
+    "res://scripts/ui/opciones_ui.gd",
+    "res://scripts/ui/personajes.gd",
+    "res://scripts/ui/tienda.gd"
+   ]
+  }
+ ],
+ "tipo": "capa"
 }
