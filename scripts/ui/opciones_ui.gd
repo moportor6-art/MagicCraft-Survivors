@@ -58,6 +58,7 @@ func _ready() -> void:
 	tabs.add_child(_pestana_sonido())
 	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
+	tabs.add_child(_pestana_automatico())
 	if Opciones.es_pc():
 		tabs.add_child(_pestana_pc())
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
@@ -214,6 +215,37 @@ func _pestana_pc() -> Control:
 	c.add_child(_check("Usar el ratón como dedo (joystick táctil, para portátiles con pantalla táctil)", "toque_raton"))
 	c.add_child(_check("Mostrar los controles al empezar la partida", "ayuda_teclas"))
 	c.add_child(_texto("Teclado: WASD o flechas para moverte, ratón para apuntar, rueda o Q para cambiar de varita, Tab o E para el editor de varitas, 1-3 para las pociones, Esc para pausar y F11 para la pantalla completa. El mando funciona igual que en el móvil."))
+	return c.get_parent()
+
+## 2.1.7: lo que el juego hace solo por ti
+func _pestana_automatico() -> Control:
+	var c := _caja("Automático")
+	c.add_child(_texto("Pociones automáticas"))
+	var modo := _lista()
+	var modos := ["inteligente", "emergencia", "no"]
+	for x in ["Inteligente: cada una cuando conviene", "Solo emergencias: curarte y salvarte", "No: las bebo yo"]:
+		modo.add_item(x)
+	modo.selected = maxi(0, modos.find(str(Opciones.v.get("pociones_auto", "inteligente"))))
+	modo.item_selected.connect(func(i): Opciones.poner("pociones_auto", modos[i]))
+	c.add_child(modo)
+	c.add_child(_texto("Curarte cuando la vida baje del"))
+	var um := _lista()
+	var umbrales := [25.0, 40.0, 55.0, 70.0]
+	for x in umbrales:
+		um.add_item("%d %% de la vida" % int(x))
+	um.selected = maxi(0, umbrales.find(float(Opciones.v.get("pociones_umbral", 40.0))))
+	um.item_selected.connect(func(i): Opciones.poner("pociones_umbral", umbrales[i]))
+	c.add_child(um)
+	var ayuda := _texto("• Curación (hidra, protectora, emergencia): al bajar del umbral, la que mejor cubre lo que te falta.\n" +
+		"• Salvavidas (invencibilidad, invisibilidad, petrificadora): si estás muy mal y rodeado.\n" +
+		"• Mejoras permanentes (agilidad, poder, crítica, reliquia, cristal...): al momento.\n" +
+		"• De situación: despertar y levitación con un jefe cerca; Midas con muchos enemigos; duplicadora con mucho botín; " +
+		"maestro de llaves con 2 o más llaves; agua sagrada y lágrima para quitar maldiciones; descuento, riqueza y sacrificio al abrir la tienda.\n" +
+		"• Nunca solas: reforja, renovación, definitiva, purificadora, transformación y caos (se quedan para que decidas tú).\n" +
+		"Siempre puedes tocar una poción para beberla tú.", 17)
+	ayuda.modulate = Color(1, 1, 1, 0.8)
+	c.add_child(ayuda)
+	c.add_child(_check("Armar las varitas solo: los hechizos nuevos van a la mejor ranura libre", "auto_armar"))
 	return c.get_parent()
 
 func _pestana_sonido() -> Control:

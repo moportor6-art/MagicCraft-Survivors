@@ -156,7 +156,12 @@ var _ultima_dir := Vector2.RIGHT
 var _ceguera: ColorRect
 var _cerrada := false
 
+var auto_pociones: Node = null   # 2.1.7: pociones automáticas
+
 func _ready() -> void:
+	auto_pociones = preload("res://scripts/juego/auto_pociones.gd").new()
+	auto_pociones.partida = self
+	add_child(auto_pociones)
 	randomize()
 	duracion = float(Datos.b("partida", "duracion_seg", 1800))
 	dano_critico = float(Datos.b("combate", "dano_critico", 200))
@@ -277,6 +282,7 @@ func _ready_resto() -> void:
 		cofres_pendientes += Datos.lab("llavero")
 		if not Datos.sin_fin and Datos.lab_atajo(int(mapa.get("id", 1))):
 			mejoras_pendientes += 2
+		_sacar_del_baul()
 	if not Datos.partida_a_cargar.is_empty():
 		_cargada = true
 		cargar_estado(Datos.partida_a_cargar)
@@ -306,6 +312,98 @@ func _ready_resto() -> void:
 	Sonido.musica(musica_mapa())
 	Sonido.ambiente(str(mapa.get("ambiente", "")))
 
+# ---------------------------------------------------------------- 2.1.7: lo que sobra al terminar (baúl o venta)
+## Al acabar la partida, lo que te sobra se guarda en el baúl para la siguiente (pociones y llaves, con tope)
+## o se vende barato por diamantes. El oro y los hechizos de la bolsa no se pueden guardar: solo venderse.
+## Precios a propósito bajos: un puñado de diamantes por partida como mucho.
+const BAUL_POCIONES := 3
+const BAUL_LLAVES := 2
+const PRECIO_POCION := 1         # ◆ por poción
+const PRECIO_LLAVE := 1          # ◆ por llave
+const ORO_POR_DIAMANTE := 50     # monedas por ◆ (como mucho 4 ◆)
+const HECHIZOS_POR_DIAMANTE := 3 # hechizos de la bolsa por ◆ (como mucho 2 ◆)
+var sobrante_resuelto := false
+var sobrante_texto := ""
+
+func sobrante() -> Dictionary:
+	return {"pociones": Array(pociones), "llaves": int(llaves), "oro": int(oro), "hechizos": bolsa.size()}
+
+func _venta(n_pociones: int, n_llaves: int, oro_v: int, hechizos: int) -> int:
+	return n_pociones * PRECIO_POCION + n_llaves * PRECIO_LLAVE + mini(4, oro_v / ORO_POR_DIAMANTE) + mini(2, hechizos / HECHIZOS_POR_DIAMANTE)
+
+## Cuánto dan: "vender" todo, o "guardar" (pociones y llaves al baúl hasta el tope, el resto se vende)
+func precio_sobrante(como: String) -> int:
+	var s := sobrante()
+	if como == "vender":
+		return _venta((s.pociones as Array).size(), s.llaves, s.oro, s.hechizos)
+	var hueco_p := maxi(0, BAUL_POCIONES - (Datos.progreso.get("baul", {}).get("pociones", []) as Array).size())
+	var hueco_l := maxi(0, BAUL_LLAVES - int(Datos.progreso.get("baul", {}).get("llaves", 0)))
+	return _venta(maxi(0, (s.pociones as Array).size() - hueco_p), maxi(0, int(s.llaves) - hueco_l), s.oro, s.hechizos)
+
+func resolver_sobrante(como: String) -> String:
+	if sobrante_resuelto:
+		return sobrante_texto
+	sobrante_resuelto = true
+	var s := sobrante()
+	var dia := precio_sobrante(como)
+	var guardadas := 0
+	var llaves_g := 0
+	if como == "guardar":
+		if not Datos.progreso.has("baul") or not Datos.progreso.baul is Dictionary:
+			Datos.progreso["baul"] = {"pociones": [], "llaves": 0}
+		var b: Dictionary = Datos.progreso.baul
+		var lp: Array = b.get("pociones", [])
+		for id in s.pociones:
+			if lp.size() < BAUL_POCIONES:
+				lp.append(int(id))
+				guardadas += 1
+		b["pociones"] = lp
+		llaves_g = mini(int(s.llaves), maxi(0, BAUL_LLAVES - int(b.get("llaves", 0))))
+		b["llaves"] = int(b.get("llaves", 0)) + llaves_g
+	Datos.progreso.diamantes = int(Datos.progreso.diamantes) + dia
+	Datos.guardar_progreso()
+	pociones.clear()
+	llaves = 0
+	var partes: Array = []
+	if guardadas > 0 or llaves_g > 0:
+		partes.append("Al baúl: " + _cuantas(guardadas, llaves_g))
+	if dia > 0:
+		partes.append("Vendido: +%d ◆" % dia)
+	sobrante_texto = " · ".join(partes) if not partes.is_empty() else "No te sobró nada que guardar o vender"
+	return sobrante_texto
+
+## Al empezar: lo del baúl entra en la partida (las pociones que no quepan se quedan en el baúl)
+func _sacar_del_baul() -> void:
+	var b: Dictionary = Datos.progreso.get("baul", {})
+	if b.is_empty():
+		return
+	var lp: Array = b.get("pociones", [])
+	var n := 0
+	while not lp.is_empty() and pociones.size() < pociones_max:
+		var id := int(lp.pop_front())
+		if Datos.pociones.has(id):
+			pociones.append(id)
+			n += 1
+	var ll := int(b.get("llaves", 0))
+	if ll > 0:
+		cambiar_llaves(ll)
+	b["pociones"] = lp
+	b["llaves"] = 0
+	Datos.guardar_progreso()
+	if n > 0 or ll > 0:
+		hud.aviso("Del baúl: " + _cuantas(n, ll))
+
+func _cuantas(n_p: int, n_l: int) -> String:
+	var l: Array = []
+	if n_p > 0: l.append("%d poción%s" % [n_p, "" if n_p == 1 else "es"])
+	if n_l > 0: l.append("%d llave%s" % [n_l, "" if n_l == 1 else "s"])
+	return " y ".join(l)
+
+func _exit_tree() -> void:
+	# si se sale de la partida terminada sin elegir, se guarda en el baúl lo que quepa y se vende el resto
+	if _cerrada and not sobrante_resuelto:
+		resolver_sobrante("guardar")
+
 func musica_mapa() -> String:
 	return str(mapa.get("musica", "BGM_Chapter1"))
 
@@ -325,6 +423,8 @@ func _process(delta: float) -> void:
 	delta = minf(delta, 0.05)
 	tiempo += delta
 	tiempo_piso += delta
+	if auto_pociones:
+		auto_pociones.paso(delta)
 	enemigos = enemigos.filter(func(x): return is_instance_valid(x) and x.vivo)
 	_cuadro += 1
 	_rehacer_grid()
@@ -2835,6 +2935,8 @@ func _mercader(_delta: float) -> void:
 func abrir_tienda(ev: Node, solo_vender: bool = false, solo_pociones: bool = false) -> void:
 	if tienda_abierta:
 		return
+	if not solo_vender and auto_pociones:
+		auto_pociones.antes_de_tienda()   # 2.1.7: descuento, riqueza y sacrificio antes de comprar
 	tienda_abierta = true
 	en_pausa = true
 	hud._soltar_joy()

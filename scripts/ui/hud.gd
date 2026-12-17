@@ -990,9 +990,51 @@ func final(victoria: bool) -> void:
 			ln.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
 			ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			v.add_child(ln)
+	_bloque_sobrante(v)
 	v.add_child(_boton("Jugar otra vez", func(): get_tree().change_scene_to_file("res://escenas/partida.tscn")))
 	v.add_child(_boton("Menú", func(): get_tree().change_scene_to_file("res://escenas/menu.tscn")))
 	v.get_child(v.get_child_count() - 2).call_deferred("grab_focus")
+
+## 2.1.7: lo que te sobró: guardarlo en el baúl para la próxima partida o venderlo barato por diamantes
+func _bloque_sobrante(v: VBoxContainer) -> void:
+	var so: Dictionary = partida.sobrante()
+	var n_p: int = (so.pociones as Array).size()
+	if n_p == 0 and int(so.llaves) == 0 and int(so.oro) < partida.ORO_POR_DIAMANTE and int(so.hechizos) < partida.HECHIZOS_POR_DIAMANTE:
+		partida.sobrante_resuelto = true
+		return
+	var partes: Array = []
+	if n_p > 0: partes.append("%d poción%s" % [n_p, "" if n_p == 1 else "es"])
+	if int(so.llaves) > 0: partes.append("%d llave%s" % [int(so.llaves), "" if int(so.llaves) == 1 else "s"])
+	if int(so.oro) > 0: partes.append("%d monedas" % int(so.oro))
+	if int(so.hechizos) > 0: partes.append("%d hechizos en la bolsa" % int(so.hechizos))
+	var t := _texto(18)
+	t.text = "Te sobró: " + ", ".join(partes)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var nota := _texto(14)
+	nota.text = "El baúl guarda hasta %d pociones y %d llaves para tu próxima partida. Las monedas y los hechizos solo se venden." % [partida.BAUL_POCIONES, partida.BAUL_LLAVES]
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nota.modulate = Color(1, 1, 1, 0.7)
+	v.add_child(nota)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 8)
+	v.add_child(fila)
+	var bg := _boton("Guardar en el baúl" + (" (+%d ◆)" % partida.precio_sobrante("guardar") if partida.precio_sobrante("guardar") > 0 else ""), func(): pass)
+	var bv := _boton("Vender todo (+%d ◆)" % partida.precio_sobrante("vender"), func(): pass)
+	for b in [bg, bv]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 19)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fila.add_child(b)
+	var hecho := func(como: String):
+		t.text = partida.resolver_sobrante(como)
+		t.add_theme_color_override("font_color", Color(0.55, 0.9, 1.0))
+		nota.visible = false
+		fila.visible = false
+	bg.pressed.connect(hecho.bind("guardar"))
+	bv.pressed.connect(hecho.bind("vender"))
 
 func abrir_editor() -> void:
 	partida.en_pausa = true

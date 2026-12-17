@@ -1,5 +1,21 @@
 # Cambios
 
+## 2.1.7 — Pociones automáticas y baúl para lo que sobra
+
+- **Las pociones se beben solas cuando conviene** (Opciones > Automático; viene activado en «Inteligente»):
+  - **Curación** (Sangre de hidra, Protectora, Emergencia): cuando la vida baja del umbral (40 % por defecto; se puede poner 25, 55 o 70 %), eligiendo la que mejor cubre lo que te falta.
+  - **Salvavidas** (Invencibilidad, Invisibilidad; Petrificadora solo en el último momento): si estás muy mal y rodeado o con un jefe encima.
+  - **Mejoras permanentes** (Agilidad, Cristal, Poder, Crítica, Reliquia, Roja, Azul, Cofre, Proliferativa, Cerrajera, Tamaño): al momento, porque guardarlas no da nada.
+  - **De situación**: Despertar y Levitación con un jefe cerca; Midas con 12 o más enemigos alrededor; Duplicadora con mucho botín en el suelo; Conversión con la vida llena y un jefe; Maestro de llaves con 2 o más llaves; Agua sagrada y Lágrima cuando quitan maldiciones; Descuento, Riqueza y Sacrificio justo antes de comprar al mercader.
+  - **Nunca solas** (son decisiones tuyas o arriesgadas): Reforja, Renovación, Definitiva, Purificadora, Transformación y Caos.
+  - Modos: Inteligente, Solo emergencias (curarte y salvarte) o No. Siempre puedes tocar una poción para bebértela tú.
+- **Lo que sobra al terminar la partida se guarda o se vende** (en la pantalla final):
+  - **Guardar en el baúl**: hasta 3 pociones y 2 llaves pasan a tu próxima partida (las que no quepan se venden).
+  - **Vender todo**: a precio bajo, para que no sea una forma de hacerse rico: 1 ◆ por poción, 1 ◆ por llave, 1 ◆ por cada 50 monedas (máx. 4 ◆) y 1 ◆ por cada 3 hechizos de la bolsa (máx. 2 ◆).
+  - Las monedas y los hechizos de la bolsa no se pueden guardar, solo vender. Si sales sin elegir, se guarda en el baúl lo que quepa y se vende el resto.
+- La opción «Armar las varitas solo» también está en la nueva pestaña Automático.
+- Nueva prueba automática: pociones automáticas en cada situación, baúl y venta.
+
 ## 2.1.6 — Los menús ya no se salen de la pantalla
 
 - **El menú principal y la elección de mapa se salían por la derecha en el móvil.** Dos causas:

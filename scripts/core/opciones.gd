@@ -32,7 +32,9 @@ var v := {
 	# 2.1.1
 	"marca_objetivo": "auto",     # auto (mira en el móvil, cara en PC) / mira / cara / nada
 	"tam_hechizos": 0.0,          # 0 = automático (1.5 en el móvil, 1.0 en PC)
-	"reliquias_visibles": true,   # las reliquias se ven puestas en el mago, como en el original
+	"reliquias_visibles": true,
+	"pociones_auto": "inteligente",  # 2.1.7: inteligente / emergencia (solo curar y salvarte) / no
+	"pociones_umbral": 40.0,         # % de vida por debajo del cual se bebe una poción de curación   # las reliquias se ven puestas en el mago, como en el original
 }
 const RESOLUCIONES := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]
 const ARCHIVO := "user://opciones.json"

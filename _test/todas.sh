@@ -33,6 +33,7 @@ prueba "Clásico: salas, guardar y cargar" "OK" 300 res://_test/clasico_guardado
 prueba "Clásico (bot, 20 min)"          "^FIN" 600 res://_test/clasico.gd -- 1200 inmortal
 prueba "Contenido 2.0 (llaves, reliquias, pociones, maldiciones)" "OK" 500 res://_test/contenido200.gd
 prueba "Listas: arrastrar sin pulsar botones" "ARRASTRE OK" 300 res://_test/arrastre.gd
+prueba "Pociones automáticas y baúl" "AUTO POCIONES OK" 300 res://_test/auto_pociones.gd
 prueba "Aguante de los jefes (tope de daño)" "AGUANTE JEFES OK" 300 res://_test/jefe_aguante.gd
 prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
 for m in 1 3 5 7 9 10 11; do
