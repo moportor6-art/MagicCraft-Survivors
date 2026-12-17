@@ -354,6 +354,9 @@ func mejor_estrella(id: int) -> int:
 func mapa_abierto(id: int) -> bool:
 	if opciones_libre() or id <= 1:
 		return true
+	# 2.1.19: los pisos extra (Legión mecánica, la Armería) se abren al ganar el piso 10
+	if id > 10:
+		return mejor_estrella(10) > 0
 	return mejor_estrella(id - 1) > 0
 
 func estrellas_abiertas(id: int) -> int:

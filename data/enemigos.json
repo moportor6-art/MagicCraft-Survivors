@@ -5515,5 +5515,768 @@
   "nombre": "Torreta",
   "auditoria": "2.1.18",
   "desc": "Una torreta inmóvil que gira para apuntar al objetivo y dispara repetidamente."
+ },
+ "u110101": {
+  "id": 110101,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo escopeta rojo",
+  "desc": "Un monstruo escopeta rojo que dispara ráfagas en abanico. Ten cuidado con la densa dispersión de balas cuando te acerques.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "abanico",
+   "n": 5,
+   "abanico": 50,
+   "cada": 2.6,
+   "vel": 5.5,
+   "dist": 4.0
+  }
+ },
+ "u110102": {
+  "id": 110102,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo escopeta azul",
+  "desc": "Un monstruo escopeta azul cuyas ráfagas en abanico cubren una zona frente a él.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "abanico",
+   "n": 4,
+   "abanico": 70,
+   "cada": 2.4,
+   "vel": 5.5,
+   "dist": 4.5
+  }
+ },
+ "u110103": {
+  "id": 110103,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo escopeta experto",
+  "desc": "Un monstruo escopeta experimentado que anticipa la dirección de movimiento de su objetivo antes de disparar.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "abanico",
+   "n": 5,
+   "abanico": 45,
+   "cada": 2.4,
+   "vel": 6.0,
+   "dist": 4.5,
+   "prever": true
+  }
+ },
+ "u110201": {
+  "id": 110201,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo bala",
+  "desc": "Un monstruo bala equipado con un arma de fuego, que apunta y dispara a los objetivos cercanos.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "simple",
+   "cada": 2.2,
+   "vel": 6.0,
+   "dist": 5.0
+  }
+ },
+ "u110202": {
+  "id": 110202,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo bala encapuchado",
+  "desc": "Un monstruo bala con un pañuelo en la cabeza que dispara repetidamente para mantener a su objetivo bajo presión.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "rafaga",
+   "n": 4,
+   "cada": 2.8,
+   "vel": 6.5,
+   "dist": 5.0
+  }
+ },
+ "u110203": {
+  "id": 110203,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo bala veterano",
+  "desc": "Un monstruo bala veterano que predice la posición de su objetivo antes de abrir fuego.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "simple",
+   "n": 1,
+   "cada": 1.9,
+   "vel": 7.0,
+   "dist": 5.5,
+   "prever": true
+  }
+ },
+ "u110301": {
+  "id": 110301,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Bala francotiradora",
+  "desc": "Una criatura experta en disparos a distancia. Primero apunta al objetivo y después dispara balas.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "simple",
+   "cada": 3.4,
+   "vel": 12.0,
+   "dist": 8.0,
+   "apuntar": 0.8
+  }
+ },
+ "u110401": {
+  "id": 110401,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo granada",
+  "desc": "Un monstruo granada que se acerca a su objetivo y se autodestruye. La explosión alcanza a las criaturas cercanas.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "kamikaze",
+  "tam": 1.1,
+  "arma": {
+   "radio": 1.8,
+   "dano": 2.5,
+   "acelera": 1.5
+  }
+ },
+ "u110501": {
+  "id": 110501,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Aprendiz de mago pistolero",
+  "desc": "Un aprendiz de mago pistolero que controla balas mágicas, lanza ráfagas y se teletransporta para cambiar de posición.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.3,
+  "arma": {
+   "patron": "rafaga",
+   "n": 6,
+   "rafaga_cada": 0.09,
+   "cada": 3.0,
+   "vel": 5.5,
+   "dist": 6.0,
+   "teleporte": true
+  }
+ },
+ "u110601": {
+  "id": 110601,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": true,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Murciélago bala",
+  "desc": "Una criatura voladora con forma de bala que dispara proyectiles a su objetivo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.0,
+  "arma": {
+   "patron": "simple",
+   "cada": 2.4,
+   "vel": 5.5,
+   "dist": 4.0
+  }
+ },
+ "u110602": {
+  "id": 110602,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": true,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Murciélago pistola",
+  "desc": "Una criatura con aspecto de murciélago equipada con un arma de fuego, que ataca a su objetivo con balas.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.0,
+  "arma": {
+   "patron": "rafaga",
+   "n": 2,
+   "cada": 2.4,
+   "vel": 6.0,
+   "dist": 4.5
+  }
+ },
+ "u110603": {
+  "id": 110603,
+  "vida": 18,
+  "velocidad": 2,
+  "empuje": 1,
+  "vuela": true,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo murciélago rey",
+  "desc": "Una poderosa criatura con aspecto de murciélago que lanza ráfagas de balas contra su objetivo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.6,
+  "arma": {
+   "patron": "abanico",
+   "n": 7,
+   "abanico": 90,
+   "cada": 3.0,
+   "vel": 5.0,
+   "dist": 5.0
+  }
+ },
+ "u110701": {
+  "id": 110701,
+  "vida": 18,
+  "velocidad": 1.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Maníaco de las armas",
+  "desc": "Un monstruo fanático equipado con un arma de fuego, que dispara balas repetidamente a su objetivo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.5,
+  "arma": {
+   "patron": "rafaga",
+   "n": 7,
+   "rafaga_cada": 0.1,
+   "cada": 3.2,
+   "vel": 6.0,
+   "dist": 5.0
+  }
+ },
+ "u110702": {
+  "id": 110702,
+  "vida": 18,
+  "velocidad": 1.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Artillero de cadena",
+  "desc": "Una criatura que empuña un arma de cadena. Persigue a los objetivos cercanos y balancea su cadena para atacar.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.6,
+  "arma": {
+   "patron": "cadena",
+   "n": 3,
+   "cada": 2.4,
+   "vel": 5.0,
+   "dist": 1.6
+  }
+ },
+ "u110801": {
+  "id": 110801,
+  "vida": 18,
+  "velocidad": 1.5,
+  "empuje": 0.5,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Doncella de plomo",
+  "desc": "Una criatura de plomo que dispara ráfagas circulares. Presta atención a las balas de su alrededor cuando te acerques.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.5,
+  "arma": {
+   "patron": "anillo",
+   "n": 12,
+   "cada": 3.0,
+   "vel": 4.5,
+   "dist": 3.5
+  }
+ },
+ "u110901": {
+  "id": 110901,
+  "vida": 12,
+  "velocidad": 1.5,
+  "empuje": 0.1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "icono": true,
+  "nombre": "Monstruo Kiki",
+  "desc": "Una criatura que lanza proyectiles con forma de huevo, que se rompen y liberan una gran cantidad de balas.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.1,
+  "arma": {
+   "patron": "huevo",
+   "n": 8,
+   "cada": 3.4,
+   "dist": 6.0
+  }
+ },
+ "u111001": {
+  "id": 111001,
+  "vida": 22,
+  "velocidad": 4.2,
+  "empuje": 0.1,
+  "vuela": false,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "icono": true,
+  "nombre": "Monstruo cubo de hielo",
+  "desc": "Una criatura con forma de cubo de hielo que se desliza hacia su objetivo para embestirlo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "embestir",
+  "tam": 1.2
+ },
+ "u111101": {
+  "id": 111101,
+  "vida": 26,
+  "velocidad": 1.5,
+  "empuje": 0.1,
+  "vuela": true,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "icono": true,
+  "nombre": "Bala fantasmal",
+  "desc": "Un monstruo bala espectral que puede volverse invisible y dispara a su objetivo después de reaparecer.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 1.1,
+  "arma": {
+   "patron": "simple",
+   "n": 3,
+   "cada": 2.6,
+   "vel": 6.0,
+   "dist": 5.0,
+   "invisible": true
+  }
+ },
+ "u111201": {
+  "id": 111201,
+  "vida": 47,
+  "velocidad": 1.5,
+  "empuje": 0.1,
+  "vuela": true,
+  "tipo": 3,
+  "restos": 0,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Blood",
+  "icono": true,
+  "nombre": "Banshee bomba",
+  "desc": "Una banshee que lanza chillidos, puede abalanzarse sobre su objetivo y explota tras el impacto.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "kamikaze",
+  "tam": 1.3,
+  "arma": {
+   "radio": 2.2,
+   "dano": 3.0,
+   "acelera": 1.0,
+   "chillido": true
+  }
+ },
+ "u110801_elite": {
+  "id": 110801,
+  "vida": 1000,
+  "velocidad": 1.5,
+  "empuje": 0.0,
+  "vuela": false,
+  "tipo": 4,
+  "restos": 14,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Doncella de plomo de hierro",
+  "desc": "Una criatura de plomo que dispara ráfagas circulares. Presta atención a las balas de su alrededor cuando te acerques.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 2.3,
+  "arma": {
+   "patron": "anillo",
+   "n": 18,
+   "cada": 2.4,
+   "vel": 4.5,
+   "dist": 3.5
+  }
+ },
+ "u110603_elite": {
+  "id": 110603,
+  "vida": 1000,
+  "velocidad": 2,
+  "empuje": 0.0,
+  "vuela": true,
+  "tipo": 4,
+  "restos": 14,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Monstruo murciélago rey furioso",
+  "desc": "Una poderosa criatura con aspecto de murciélago que lanza ráfagas de balas contra su objetivo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 2.3,
+  "arma": {
+   "patron": "abanico",
+   "n": 11,
+   "abanico": 120,
+   "cada": 2.4,
+   "vel": 5.0,
+   "dist": 5.0
+  }
+ },
+ "u110501_elite": {
+  "id": 110501,
+  "vida": 1000,
+  "velocidad": 2,
+  "empuje": 0.0,
+  "vuela": false,
+  "tipo": 4,
+  "restos": 14,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Bone",
+   "SE_Dead_Bone2"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Mago pistolero",
+  "desc": "Un aprendiz de mago pistolero que controla balas mágicas, lanza ráfagas y se teletransporta para cambiar de posición.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "pistolero",
+  "tam": 2.3,
+  "arma": {
+   "patron": "rafaga",
+   "n": 10,
+   "rafaga_cada": 0.07,
+   "cada": 2.6,
+   "vel": 6.0,
+   "dist": 6.0,
+   "teleporte": true
+  }
+ },
+ "j_doncella": {
+  "id": 110801,
+  "vida": 9000,
+  "velocidad": 1.5,
+  "empuje": 0.0,
+  "vuela": false,
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Doncella de plomo colosal",
+  "desc": "Una criatura de plomo que dispara ráfagas circulares. Presta atención a las balas de su alrededor cuando te acerques.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "jefe_fases",
+  "tam": 3.4,
+  "patrones": [
+   "anillo",
+   "espiral",
+   "lluvia"
+  ],
+  "crias": [
+   "u110201",
+   "u110202"
+  ]
+ },
+ "j_rey_murcielago": {
+  "id": 110603,
+  "vida": 10000,
+  "velocidad": 2,
+  "empuje": 0.0,
+  "vuela": true,
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Rey de los murciélagos bala",
+  "desc": "Una poderosa criatura con aspecto de murciélago que lanza ráfagas de balas contra su objetivo.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "jefe_fases",
+  "tam": 3.4,
+  "patrones": [
+   "abanico",
+   "invocar",
+   "anillo",
+   "embestida"
+  ],
+  "crias": [
+   "u110601",
+   "u110602"
+  ]
+ },
+ "j_artillero": {
+  "id": 110702,
+  "vida": 11000,
+  "velocidad": 1.5,
+  "empuje": 0.0,
+  "vuela": false,
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Gran artillero de cadena",
+  "desc": "Una criatura que empuña un arma de cadena. Persigue a los objetivos cercanos y balancea su cadena para atacar.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "jefe_fases",
+  "tam": 3.6,
+  "patrones": [
+   "embestida",
+   "anillo",
+   "lluvia",
+   "abanico"
+  ],
+  "crias": [
+   "u110101",
+   "u110102"
+  ]
+ },
+ "j_mago_pistolero": {
+  "id": 110501,
+  "vida": 16000,
+  "velocidad": 2,
+  "empuje": 0.0,
+  "vuela": false,
+  "tipo": 5,
+  "restos": 24,
+  "tipo_restos": 3,
+  "sonidos_muerte": [
+   "SE_Dead_Flesh5"
+  ],
+  "efecto_muerte": "EF_Dead_Smoke",
+  "icono": true,
+  "nombre": "Archimago pistolero",
+  "desc": "Un aprendiz de mago pistolero que controla balas mágicas, lanza ráfagas y se teletransporta para cambiar de posición.",
+  "auditoria": "2.1.19",
+  "gungeon": true,
+  "ia": "jefe_fases",
+  "tam": 3.4,
+  "patrones": [
+   "teleporte",
+   "espiral",
+   "abanico",
+   "invocar",
+   "lluvia"
+  ],
+  "crias": [
+   "u110201",
+   "u110301",
+   "u110501"
+  ]
  }
 }

@@ -511,6 +511,7 @@ func _process(delta: float) -> void:
 	_eventos(delta)
 	_mercader(delta)
 	_reliquias_vivas(delta)
+	_frases_enemigos(delta)
 	if maldicion_t > 0.0:
 		maldicion_t -= delta
 	_levita_t = maxf(0.0, _levita_t - delta)
@@ -2914,6 +2915,33 @@ func _reliquias_vivas(delta: float) -> void:
 			Sonido.efecto("SE_Relic_FiniteGlove_Snap")
 			hud.sacudir(8.0)
 	_actualizar_duendes(delta, int(rel.get("duendes", 0)))
+
+## 2.1.19: los monstruos mecánicos hablan en combate, con las frases del original («¡Alerta! ¡Intruso humano
+## detectado!»…). Uno al azar de los que se ven, cada 14-24 s, y nunca encima de lo que esté diciendo un NPC.
+var _frases: Dictionary = {}
+var _frase_t := 8.0
+func _frases_enemigos(delta: float) -> void:
+	_frase_t -= delta
+	if _frase_t > 0.0:
+		return
+	_frase_t = randf_range(14.0, 24.0)
+	if _frases.is_empty():
+		var f := FileAccess.open("res://data/frases_enemigos.json", FileAccess.READ)
+		var d: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		_frases = d if d is Dictionary else {"mecanico": []}
+	var lista: Array = _frases.get("mecanico", [])
+	if lista.is_empty() or (hud._bocadillo != null and is_instance_valid(hud._bocadillo)):
+		return
+	var cerca: Array = []
+	for e in enemigos:
+		if is_instance_valid(e) and e.vivo and not e.es_jefe and e.position.distance_to(jugador.position) < 7.0 * PX:
+			var id := int(Datos.enemigos.get(e.clave, {}).get("id", 0))
+			if (id >= 130000 and id < 140000) or bool(Datos.enemigos.get(e.clave, {}).get("mecanico", false)):
+				cerca.append(e)
+	if cerca.is_empty():
+		return
+	var e: Enemigo = cerca[randi() % cerca.size()]
+	hud.bocadillo(str(Datos.enemigos[e.clave].get("nombre", "")), str(lista[randi() % lista.size()]), e.position + Vector2(0, -e.radio * PX * 2.2), 2.8, e)
 
 ## Duendecillos guardianes (2.1.18.1): orbitan y borran las balas que tocan, como siempre. Además, si hay un
 ## enemigo cerca, cada uno se separa, se estira en un láser verde que atraviesa la fila y vuelve a ser bolita.

@@ -1,5 +1,43 @@
 # Cambios
 
+## 2.1.19 — Auditoría original vs port IV: la Armería (Enter the Gungeon) y los diálogos del original
+
+**La Armería, piso extra 12 (colaboración con Enter the Gungeon):**
+- Los **19 monstruos** de la colaboración del original, con el arte que trae el cliente y no con un dibujo de relleno.
+  - En la mayoría, el cuerpo, la mano y el arma vienen compuestos tal como están en su prefab.
+  - Los murciélagos y la Doncella de plomo traen su animación original.
+  - El Artillero de cadena y el Maníaco de las armas salen de su Spine.
+- **Cada uno con su arma**, según su descripción del original:
+  - Monstruo escopeta rojo, azul y experto: ráfagas en abanico (el experto apunta a donde vas).
+  - Monstruo bala: dispara; el encapuchado, en ráfaga; el veterano anticipa tu movimiento.
+  - Bala francotiradora: te apunta con una mira láser roja antes de disparar.
+  - Monstruo granada y Banshee bomba: se lanzan contra ti y explotan (la Banshee además chilla anillos de balas).
+  - Aprendiz de mago pistolero: ráfagas y teletransporte.
+  - Murciélago bala, Murciélago pistola y Murciélago rey: vuelan y disparan (el rey, en abanico ancho).
+  - Maníaco de las armas: ráfagas largas.
+  - Artillero de cadena: barre a su alrededor con la cadena.
+  - Doncella de plomo: anillos de balas.
+  - Monstruo Kiki: lanza huevos que estallan en balas.
+  - Monstruo cubo de hielo: embiste deslizándose.
+  - Bala fantasmal: se vuelve invisible y reaparece para disparar.
+- En el original salen en una zona propia de 50 salas, sin jefe. Aquí son un piso extra como la Legión mecánica, con oleadas que van sumando monstruos.
+  - **Élites**: Doncella de plomo de hierro, Murciélago rey furioso y Mago pistolero.
+  - **Jefes**: versiones gigantes de sus monstruos (Doncella de plomo colosal, Rey de los murciélagos bala, Gran artillero de cadena y el **Archimago pistolero** como jefe final).
+- **Los pisos extra (Legión mecánica y la Armería) se abren al ganar el piso 10.** La tarjeta dice «Colaboración con Enter the Gungeon».
+
+**Diálogos del original:** comparé las 907 líneas de historia del cliente con las del port. Faltaban 70:
+- Una línea suelta en las escenas de Dave, Bancho y John Watson, ya puesta en su sitio y con quien la dice.
+- **Tras vencer a Watson**, el final que faltaba: Dave encuentra el espejo del pueblo del mar y descubre cómo volver a casa.
+- **El productor** ahora te cuenta una de sus tres charlas (el modo multijugador, Magicraft 2 o por qué parece un perro), una al azar. En el original eliges la pregunta.
+- **El prólogo del original**: la partida de rol con el grupo («¡Tanque, mantén la amenaza!»), el «voy al baño»… y el despertar en otro mundo («¿Un bastón?»). En el final, el grupo sigue esperando a que vuelvas del baño.
+- **Los monstruos mecánicos hablan en combate** con sus 29 frases del original («¡Alerta! ¡Intruso humano detectado!», «¡¿Por qué dispara ese palo?!»…) en un bocadillo. Sale uno cada 14-24 s y nunca tapa lo que diga un NPC.
+- **Lo que no se añade**: los textos de la demo («has llegado a lo más profundo de esta versión…»), porque el port es el juego completo.
+- Las **salas de acertijos** se quedan fuera: son minijuegos que no encajan en un survivor y no tienen diálogos propios.
+
+**Herramientas y pruebas:**
+- Herramientas nuevas: `tools/datos_219.py`, `tools/dialogos_219.py` y `tools/extraer/compone_prefab.py`. Esta última compone el aspecto de una unidad desde su prefab.
+- Pruebas nuevas: `_test/gungeon.gd` (cada monstruo dispara o explota, y todos tienen arte) y el bot de 30 minutos en la Armería.
+
 ## 2.1.18.4 — Auditoría completa de modificadores, invocaciones y pasivos
 
 Revisé uno por uno los 40 hechizos de ataque e invocaciones combinados con los 50 modificadores (2.040 combinaciones) y los 26 pasivos. Cada combinación se lanza contra una fila de enemigos y se mide si el modificador cambia algo: daño, enemigos golpeados, duración, distancia, velocidad, estados, copias, teletransporte. Lo que estaba roto:

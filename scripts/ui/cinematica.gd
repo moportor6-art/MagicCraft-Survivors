@@ -39,6 +39,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var tam := get_viewport_rect().size
+	# 2.1.19: escenas con varias ramas (en el original eliges una pregunta): se añade una al azar
+	var ramas: Array = datos.get("ramas", [])
+	if not ramas.is_empty():
+		datos = datos.duplicate()
+		datos.lineas = (datos.get("lineas", []) as Array) + (ramas[randi() % ramas.size()] as Array)
 	var tema := str(datos.get("tema", ""))
 	if tema == "" and get_tree().current_scene and get_tree().current_scene.get("mapa") is Dictionary:
 		tema = str(get_tree().current_scene.mapa.get("tema", "bosque"))

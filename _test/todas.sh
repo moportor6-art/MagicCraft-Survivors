@@ -31,6 +31,7 @@ prueba "Invocaciones en enjambre y duendecillos" "ENJAMBRE OK" 300 res://_test/e
 prueba "Botón de actualizar del menú" "MENU ACTUALIZAR OK" 120 res://_test/menu_actualizar.gd
 prueba "Órbita y modificadores en hechizos especiales" "ORBITA MODS OK" 200 res://_test/orbita_mods.gd
 prueba "Auditoría de modificadores (gatillos, Grimorio, instantáneos, invocaciones)" "AUDITORIA MODS OK" 300 res://_test/matriz_mods.gd -- comprobar
+prueba "La Armería (Enter the Gungeon)" "GUNGEON OK" 300 res://_test/gungeon.gd
 prueba "Objetos rompibles" "ROMPIBLES OK" 200 res://_test/rompibles.gd
 prueba "Objetos de mapa y trampas nuevas" "OBJETOS MAPA OK" 200 res://_test/objetos_mapa.gd
 prueba "Enemigos y crías del original (2.1.17)" "ENEMIGOS 217 OK" 300 res://_test/enemigos_217.gd
@@ -54,7 +55,7 @@ prueba "Listas: arrastrar sin pulsar botones" "ARRASTRE OK" 300 res://_test/arra
 prueba "Pociones automáticas y baúl" "AUTO POCIONES OK" 300 res://_test/auto_pociones.gd
 prueba "Aguante de los jefes (tope de daño)" "AGUANTE JEFES OK" 300 res://_test/jefe_aguante.gd
 prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
-for m in 1 3 5 7 9 10 11; do
+for m in 1 3 5 7 9 10 11 12; do
 	prueba "Piso $m (bot, 30 min)"       "^FIN" 400 res://_test/smoke.gd -- 1900 inmortal fuerte mapa=$m
 done
 prueba "Sin Fin (bot, 15 min)"          "^FIN" 500 res://_test/smoke.gd -- 900 inmortal fuerte sinfin

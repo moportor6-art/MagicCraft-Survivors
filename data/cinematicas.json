@@ -7,6 +7,102 @@
   "musica": "BGM_MainMenu",
   "lineas": [
    {
+    "r": 0,
+    "n": "Líder del grupo",
+    "t": "El jefe está a punto de lanzar su ataque definitivo, ¡preparaos!",
+    "lado": "der"
+   },
+   {
+    "r": 0,
+    "n": "Líder del grupo",
+    "t": "¡Tanque, mantén la amenaza!",
+    "lado": "der"
+   },
+   {
+    "r": 0,
+    "n": "Líder del grupo",
+    "t": "Mago, está todo en tus manos, ¡aguanta!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Chss, ¡no me distraigas!",
+    "lado": "izq"
+   },
+   {
+    "r": 0,
+    "n": "El grupo",
+    "t": "¡Lo conseguimos!",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿Qué tal si me dais algo de reconocimiento, eh?",
+    "lado": "izq"
+   },
+   {
+    "r": 0,
+    "n": "Compañero",
+    "t": "¡Eso ha sido increíble! ¿Ya te vas a la siguiente mazmorra, mago?",
+    "lado": "der"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Por supuesto, la noche es joven. Iré al baño un momento.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Los magos son tan poderosos.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Ojalá fuera un mago.",
+    "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "...",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡¿Pero qué coño?!",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡!",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Qué demonios es este lugar?",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¿Un bastón?",
+    "lado": "izq"
+   },
+   {
+    "r": 10002,
+    "n": "Tú",
+    "t": "¡¡Ah!!",
+    "lado": "izq"
+   },
+   {
     "r": 10002,
     "n": "Tú",
     "t": "¡Vaya! ¡¿Qué demonios acaba de pasar?! ¡Solo vi una sombra blanca salir disparada hacia mí!",
@@ -1823,6 +1919,36 @@
     "n": "Tú",
     "t": "Espero que haya aprendido la lección.",
     "lado": "izq"
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "Parece que se ha caído algo del submarino. Vamos a echar un vistazo.",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "lado": "der",
+    "t": "¡Es el espejo del pueblo del mar! Parece el de la Sala de registros, pero ¿cómo ha acabado aquí?"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "lado": "der",
+    "t": "Te permite viajar de un punto a otro. Pero Tenzhin dijo que puede reconocer rostros, solo puedo utilizarlo yo."
+   },
+   {
+    "r": 10001,
+    "n": "Tú",
+    "t": "¿O sea que Sea Blue intentó descifrar el secreto del espejo y por error causó este caos espacio-temporal?",
+    "lado": "izq"
+   },
+   {
+    "r": 9992,
+    "n": "Dave",
+    "lado": "der",
+    "t": "Con este espejo debería poder volver a casa. Será mejor que se lo cuente a todos en el campamento."
    }
   ]
  },
@@ -2099,6 +2225,24 @@
     "n": "Lilian",
     "t": "Me preocupa mucho.",
     "lado": "der"
+   },
+   {
+    "r": 0,
+    "n": "Líder del grupo",
+    "t": "... ¿Dónde está ese tío? No ha vuelto aún.",
+    "lado": "der"
+   },
+   {
+    "r": 0,
+    "n": "Compañero",
+    "t": "¿No fue al baño?",
+    "lado": "der"
+   },
+   {
+    "r": 0,
+    "n": "El grupo",
+    "t": "¿No se habrá caído dentro del váter?",
+    "lado": "der"
    }
   ]
  },
@@ -2127,6 +2271,86 @@
     "t": "Vaya, ¡no puedo creer que esté conociendo al productor en persona!",
     "lado": "izq"
    }
+  ],
+  "ramas": [
+   [
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "Por cierto, ¿cuándo se actualizará Magicraft para tener un modo multijugador?",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "¿Modo multijugador? Olvídalo. ¿Es que tu ordenador no va ya lo bastante lento?"
+    },
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "¿No es por una optimización cutre?",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "Cierto. La arquitectura inicial del juego se hizo en una fase temprana del desarrollo, así que cambiarla ahora probablemente significaría reconstruir el juego de cero, lo cual es duro."
+    }
+   ],
+   [
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "Por cierto, ¿cuándo se lanzará Magicraft 2?",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "Ay, si ni siquiera hemos terminado el primero. ¿Cómo puedes estar pensando ya en el segundo? Me falta el aire."
+    },
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "Tómate un respiro entonces.",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "Tengo algunas ideas para el 2, pero será más grande y necesitaré bastantes fondos. No tengo claro cómo conseguirlos, la verdad."
+    }
+   ],
+   [
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "Por cierto, ¿por qué pareces un perro?",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "Ah... Simplemente estoy algo cansado, así que estoy aquí sentado. ¿Quién no se cansa? Tú también te cansas a veces, ¿verdad?"
+    },
+    {
+     "r": 10001,
+     "n": "Tú",
+     "t": "Cierto, pero sentarte así te hace parecer un perro.",
+     "lado": "izq"
+    },
+    {
+     "r": 9999,
+     "n": "Productor • Li Shujian",
+     "lado": "der",
+     "t": "¡Ah! ¿Has terminado? ¡Parece que es el momento de darte una lección!"
+    }
+   ]
   ]
  },
  {

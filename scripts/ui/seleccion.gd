@@ -67,7 +67,7 @@ func _ready() -> void:
 		var ros: Array = p.get("roster", [])
 		if not ros.is_empty():
 			var ic := TextureRect.new()
-			ic.texture = Datos.tex("res://assets/enemigos/%s/0.png" % str(ros[ros.size() - 1]))
+			ic.texture = Datos.tex("res://assets/enemigos/%s/0.png" % str(p.get("icono", ros[ros.size() - 1])))
 			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			ic.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
@@ -80,7 +80,8 @@ func _ready() -> void:
 		b.add_child(l)
 		var pis: Array = p.get("pisos_originales", [])
 		var best := Datos.mejor_estrella(int(p.id))
-		var l2 := _lbl("Pisos %s del original\n%s" % [", ".join(pis.map(func(x): return str(int(x)))), ("Ganado " + "★".repeat(best)) if best > 0 else "Sin ganar"], 16)
+		var origen := ("Pisos %s del original" % ", ".join(pis.map(func(x): return str(int(x))))) if not pis.is_empty() else ("Colaboración con %s" % str(p.colaboracion) if p.has("colaboracion") else "Piso extra")
+		var l2 := _lbl("%s\n%s" % [origen, ("Ganado " + "★".repeat(best)) if best > 0 else "Sin ganar"], 16)
 		l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		l2.position = Vector2(12, 46)
 		l2.add_theme_color_override("font_color", Color(1, 0.88, 0.5) if best > 0 else Color(0.85, 0.85, 0.9))
@@ -89,7 +90,7 @@ func _ready() -> void:
 		# 2.1.11: cada mapa se abre al ganar el anterior (el piso extra, al ganar el 10)
 		if not Datos.mapa_abierto(id):
 			b.disabled = true
-			l2.text = ("Piso extra\n" if bool(p.get("extra", false)) else "Bloqueado\n") + "Gana el piso %d para abrirlo" % (id - 1)
+			l2.text = ("Piso extra\n" if bool(p.get("extra", false)) else "Bloqueado\n") + "Gana el piso %d para abrirlo" % (mini(id - 1, 10))
 			l2.add_theme_color_override("font_color", Color(1.0, 0.6, 0.6))
 			tr.modulate = Color(0.35, 0.35, 0.4)
 			l.modulate = Color(0.6, 0.6, 0.65)

@@ -1796,5 +1796,179 @@
    }
   ],
   "extra": true
+ },
+ {
+  "id": 12,
+  "nombre": "La Armería",
+  "pisos_originales": [],
+  "tema": "ruinas",
+  "musica": "BGM_Chapter3",
+  "ambiente": "Ambient_T5",
+  "vida_mult": 1.35,
+  "roster": [
+   "u110201",
+   "u110101",
+   "u110601",
+   "u110401",
+   "u110202",
+   "u110102",
+   "u110901",
+   "u110602",
+   "u110301",
+   "u111001",
+   "u110203",
+   "u110103",
+   "u110801",
+   "u110701",
+   "u111101",
+   "u110501",
+   "u110603",
+   "u110702",
+   "u111201"
+  ],
+  "elites": [
+   "u110801_elite",
+   "u110603_elite",
+   "u110501_elite"
+  ],
+  "oleadas": [
+   {
+    "desde": 0,
+    "cada_seg": 2.6,
+    "grupo": 2,
+    "tipos": {
+     "u110201": 3,
+     "u110101": 4,
+     "u110601": 5,
+     "u110401": 3,
+     "u110202": 4
+    }
+   },
+   {
+    "desde": 2,
+    "cada_seg": 2.3,
+    "grupo": 3,
+    "tipos": {
+     "u110601": 3,
+     "u110401": 4,
+     "u110202": 5,
+     "u110102": 3,
+     "u110901": 4,
+     "u110602": 5
+    }
+   },
+   {
+    "desde": 5,
+    "cada_seg": 2.1,
+    "grupo": 3,
+    "tipos": {
+     "u110202": 3,
+     "u110102": 4,
+     "u110901": 5,
+     "u110602": 3,
+     "u110301": 4,
+     "u111001": 5,
+     "u110203": 3
+    }
+   },
+   {
+    "desde": 9,
+    "cada_seg": 1.8,
+    "grupo": 4,
+    "tipos": {
+     "u110901": 3,
+     "u110602": 4,
+     "u110301": 5,
+     "u111001": 3,
+     "u110203": 4,
+     "u110103": 5,
+     "u110801": 3
+    }
+   },
+   {
+    "desde": 14,
+    "cada_seg": 1.5,
+    "grupo": 4,
+    "tipos": {
+     "u110301": 3,
+     "u111001": 4,
+     "u110203": 5,
+     "u110103": 3,
+     "u110801": 4,
+     "u110701": 5,
+     "u111101": 3,
+     "u110501": 4
+    }
+   },
+   {
+    "desde": 20,
+    "cada_seg": 1.25,
+    "grupo": 5,
+    "tipos": {
+     "u110203": 3,
+     "u110103": 4,
+     "u110801": 5,
+     "u110701": 3,
+     "u111101": 4,
+     "u110501": 5,
+     "u110603": 3,
+     "u110702": 4,
+     "u111201": 5
+    }
+   },
+   {
+    "desde": 25,
+    "cada_seg": 1.05,
+    "grupo": 5,
+    "tipos": {
+     "u110801": 3,
+     "u110701": 4,
+     "u111101": 5,
+     "u110501": 3,
+     "u110603": 4,
+     "u110702": 5,
+     "u111201": 3
+    }
+   }
+  ],
+  "jefes": [
+   {
+    "minuto": 6,
+    "tipo": "j_doncella",
+    "vida_mult": 0.4,
+    "escolta": [],
+    "final": false,
+    "ajuste_10": true
+   },
+   {
+    "minuto": 14,
+    "tipo": "j_rey_murcielago",
+    "vida_mult": 0.6,
+    "escolta": [],
+    "final": false
+   },
+   {
+    "minuto": 22,
+    "tipo": "j_artillero",
+    "vida_mult": 1.0,
+    "escolta": [
+     "u110801_elite"
+    ],
+    "final": false
+   },
+   {
+    "minuto": 30,
+    "tipo": "j_mago_pistolero",
+    "vida_mult": 2.2,
+    "escolta": [
+     "u110501_elite",
+     "u110603_elite"
+    ],
+    "final": true
+   }
+  ],
+  "extra": true,
+  "colaboracion": "Enter the Gungeon",
+  "icono": "u110201"
  }
 ]

@@ -58,6 +58,14 @@ var _barra_vida: Line2D
 
 ## 2.1.17: élites que sueltan crías en el original (el Incubador): cada cierto tiempo, 2 crías a su lado
 var _cria_t := 4.0
+# 2.1.19: enemigos de Enter the Gungeon (colaboración del original): cada uno con su arma
+var arma: Dictionary = {}
+var _rafaga := 0
+var _rafaga_t := 0.0
+var _rafaga_dir := Vector2.ZERO
+var _apunta: Line2D
+var _jug_prev := Vector2.ZERO
+var _jug_vel := Vector2.ZERO
 func _invocar_crias(delta: float) -> void:
 	var d: Dictionary = Datos.enemigos.get(clave, {})
 	if not d.has("crias") or partida == null:
@@ -92,6 +100,8 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 		if Datos.recorrido():
 			vida_max *= 1.0 + (0.22 if es_jefe else 0.15) * float(Datos.mapa_id - 1)
 	_patrones = d.get("patrones", [])
+	arma = d.get("arma", {})
+	_estado_t = randf_range(0.8, 2.0) if not arma.is_empty() else _estado_t
 	_anims = d.get("anims", {})
 	vida = vida_max
 	var vmin: Dictionary = Datos.b("enemigos", "velocidad_minima", {})
@@ -268,6 +278,10 @@ func actualizar(delta: float, objetivo: Vector2) -> void:
 			mov = _ia_embestida(delta, dir, v)
 		"disparar":
 			mov = _ia_tirador(delta, dir, dist, v)
+		"pistolero":
+			mov = _ia_pistolero(delta, dir, dist, v, objetivo)
+		"kamikaze":
+			mov = _ia_kamikaze(delta, dir, dist, v)
 		"volar":
 			mov = (dir + dir.orthogonal() * sin(_t * 2.0) * 0.6).normalized() * v
 			_altura = 18.0 + sin(_t * 3.0) * 6.0
@@ -395,6 +409,128 @@ func _ia_tirador(delta: float, dir: Vector2, dist: float, v: float) -> Vector2:
 	if dist > ideal:
 		return dir * v
 	return -dir * v * 0.6
+
+## 2.1.19: tiradores de Enter the Gungeon. "arma" (datos): patron (simple, rafaga, abanico, anillo, huevo, cadena),
+## n, abanico (grados), cada (s), vel (m/s), dist (m, distancia que mantienen), prever (apuntan a donde vas),
+## apuntar (s de mira láser antes del disparo, francotirador), teleporte, invisible.
+func _ia_pistolero(delta: float, dir: Vector2, dist: float, v: float, objetivo: Vector2) -> Vector2:
+	_estado_t -= delta
+	if delta > 0.0:
+		_jug_vel = _jug_vel.lerp((objetivo - _jug_prev) / delta, minf(1.0, delta * 6.0)) if _jug_prev != Vector2.ZERO else Vector2.ZERO
+	_jug_prev = objetivo
+	_animar_ciclo(8.0)
+	if vuela:
+		_altura = 18.0 + sin(_t * 3.0) * 6.0
+	# ráfaga en curso
+	if _rafaga > 0:
+		_rafaga_t -= delta
+		if _rafaga_t <= 0.0:
+			_rafaga -= 1
+			_rafaga_t = float(arma.get("rafaga_cada", 0.12))
+			_tiro(_rafaga_dir.rotated(deg_to_rad(randf_range(-6, 6))))
+	# invisible (Bala fantasmal): se desvanece entre disparos y reaparece para disparar
+	if arma.get("invisible", false):
+		_spr.modulate.a = lerpf(_spr.modulate.a, 0.12 if _estado_t > 0.9 else 1.0, minf(1.0, delta * 6.0))
+	var desde := position + Vector2(0, -_tam * Datos.PX * 0.4 - _altura)
+	var apuntar := float(arma.get("apuntar", 0.0))
+	if apuntar > 0.0 and _estado_t <= apuntar and _estado_t > 0.0 and dist < 12.0 * Datos.PX:
+		if _apunta == null:
+			_apunta = Line2D.new()
+			_apunta.width = 2.0
+			_apunta.default_color = Color(1.0, 0.2, 0.2, 0.7)
+			_apunta.top_level = true
+			add_child(_apunta)
+		_apunta.visible = true
+		_apunta.points = PackedVector2Array([desde, objetivo])
+		return Vector2.ZERO
+	elif _apunta:
+		_apunta.visible = false
+	if _estado_t <= 0.0:
+		_estado_t = float(arma.get("cada", 2.0)) * randf_range(0.85, 1.15)
+		if dist < 12.0 * Datos.PX and partida:
+			var meta := objetivo
+			if arma.get("prever", false):
+				meta += _jug_vel * clampf(dist / (float(arma.get("vel", 6.0)) * Datos.PX), 0.0, 1.2)
+			var d2 := (meta - desde).normalized()
+			_disparar_arma(desde, d2, dist)
+			if arma.get("teleporte", false) and randf() < 0.45:
+				partida.chispa(position, Color(1.0, 0.85, 0.3), 1.5)
+				position = objetivo + Vector2.from_angle(randf() * TAU) * randf_range(4.0, 6.5) * Datos.PX
+				partida.chispa(position, Color(1.0, 0.85, 0.3), 1.5)
+	var ideal := float(arma.get("dist", 5.0)) * Datos.PX
+	if dist > ideal:
+		return dir * v
+	if dist < ideal * 0.6:
+		return -dir * v * 0.7
+	return dir.orthogonal() * v * 0.5 * (1.0 if int(get_instance_id()) % 2 == 0 else -1.0)
+
+func _tiro(d: Vector2) -> void:
+	var desde := position + Vector2(0, -_tam * Datos.PX * 0.4 - _altura)
+	partida.bala_enemiga(desde, d, float(arma.get("vel", 6.0)))
+
+func _disparar_arma(desde: Vector2, d: Vector2, dist: float) -> void:
+	var n := int(arma.get("n", 1))
+	match str(arma.get("patron", "simple")):
+		"rafaga":
+			_rafaga = n
+			_rafaga_t = 0.0
+			_rafaga_dir = d
+		"abanico":
+			var ab := deg_to_rad(float(arma.get("abanico", 40.0)))
+			for k in n:
+				partida.bala_enemiga(desde, d.rotated(-ab * 0.5 + ab * k / maxf(1.0, n - 1.0)), float(arma.get("vel", 6.0)) * randf_range(0.9, 1.1))
+		"anillo":
+			var a0 := randf() * TAU
+			for k in n:
+				partida.bala_enemiga(desde, Vector2.from_angle(a0 + TAU * k / n), float(arma.get("vel", 5.0)))
+		"huevo":
+			# Kiki: un huevo lento que al romperse suelta un anillo de balas donde cae
+			var vel := 4.0
+			partida.bala_enemiga(desde, d, vel)
+			var t := clampf(dist / (vel * Datos.PX), 0.4, 1.2)
+			var donde := desde + d * vel * Datos.PX * t
+			partida.get_tree().create_timer(t, false).timeout.connect(func():
+				if partida and is_instance_valid(partida) and not partida.terminada:
+					partida.chispa(donde, Color(1.0, 0.6, 0.3), 1.6)
+					for k in n:
+						partida.bala_enemiga(donde, Vector2.from_angle(TAU * k / n), 4.5))
+		"cadena":
+			# Artillero de cadena: barre a su alrededor con la cadena
+			partida.anillo(position, 2.2, Color(0.8, 0.8, 0.85))
+			if partida.jugador.position.distance_to(position) < 2.3 * Datos.PX:
+				partida.jugador.recibir(dano_contacto)
+			for k in n:
+				partida.bala_enemiga(desde, d.rotated(deg_to_rad(-30.0 + 60.0 * k / maxf(1.0, n - 1.0))), 5.0)
+		_:
+			for k in n:
+				partida.bala_enemiga(desde, d.rotated(deg_to_rad(randf_range(-4, 4))), float(arma.get("vel", 6.0)))
+
+## 2.1.19: Monstruo granada y Banshee bomba: se lanzan contra ti y explotan al llegar (o al morir cerca).
+func _ia_kamikaze(delta: float, dir: Vector2, dist: float, v: float) -> Vector2:
+	_animar_ciclo(10.0)
+	if vuela:
+		_altura = 18.0 + sin(_t * 4.0) * 6.0
+	_estado_t -= delta
+	# la Banshee chilla: anillo de balas de vez en cuando
+	if arma.get("chillido", false) and _estado_t <= 0.0:
+		_estado_t = 3.5
+		if dist < 9.0 * Datos.PX:
+			for k in 8:
+				partida.bala_enemiga(position, Vector2.from_angle(TAU * k / 8.0), 4.0)
+	var r := float(arma.get("radio", 1.6)) * Datos.PX
+	if dist < maxf(0.9 * Datos.PX, radio * Datos.PX + 20.0):
+		partida.anillo(position, r / Datos.PX, Color(1.0, 0.5, 0.2))
+		partida.chispa(position, Color(1.0, 0.6, 0.2), 2.5)
+		Sonido.efecto("SE_Spell1012Explosion", -6, 0.1)
+		if partida.jugador.position.distance_to(position) < r:
+			partida.jugador.recibir(dano_contacto * float(arma.get("dano", 2.0)))
+		for o in partida.enemigos_cerca(position, r):
+			if o != self and o.vivo and o.position.distance_to(position) < r:
+				o.recibir(o.vida_max * 0.3, (o.position - position).normalized() * 200.0, false, false)
+		recibir(vida + 1.0, Vector2.ZERO, false, false)
+		return Vector2.ZERO
+	var acel := 1.0 + clampf(1.0 - dist / (6.0 * Datos.PX), 0.0, 1.0) * float(arma.get("acelera", 1.2))
+	return dir * v * acel
 
 func _ia_elite(delta: float, dir: Vector2, v: float) -> Vector2:
 	_estado_t -= delta
