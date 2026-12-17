@@ -1,13 +1,13 @@
 {
- "version": "2.1.4",
+ "version": "2.1.5",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Fixes urgentes: listas que se arrastran, diálogos en viñeta de cómic y jefes que aguantan",
+ "notas": "Más reto: dificultad por defecto ★★ Normal, más vida a enemigos y élites, oro y botín a la mitad",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.4.pck",
-  "tam": 88383216,
-  "sha256": "0ad28aca54ed205be7999859571aa052544e3bd2bc779776a99e0f7e14292563"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.5.pck",
+  "tam": 88383936,
+  "sha256": "92a4ee340b01a37a2741fb72f9d89c330ebc726feefc275635fd1b0991772f55"
  },
  "apk": {
   "version": "0.2",
