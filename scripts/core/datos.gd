@@ -306,6 +306,7 @@ func _cargar_progreso_desde_memoria() -> void:
 		personaje_id = 1
 	mapa_id = int(progreso.get("ultimo_mapa", 1))
 	estrellas = int(progreso.get("ultimas_estrellas", 2))
+	call_deferred("ajustar_eleccion")
 	# 2.1.5: antes la dificultad empezaba en ★ Paseo aunque el modo dijera "Normal". Si nunca la elegiste a mano, pasa a ★★ Normal.
 	if not progreso.has("estrellas_elegidas") and estrellas == 1:
 		estrellas = 2
@@ -325,6 +326,29 @@ func guardar_progreso() -> void:
 ## Estrellas máximas con las que se ganó un mapa (0 = nunca)
 func mejor_estrella(id: int) -> int:
 	return int(progreso.mapas.get(str(id), 0))
+
+## 2.1.11: progreso por mapas y dificultades. El mapa N se abre al ganar el N-1 (con cualquier dificultad) y,
+## dentro de un mapa, cada dificultad se abre al ganar la anterior en ese mapa (★ abre ★★, ★★ abre ★★★...).
+## El modo libre (Mod Plus > Pruebas) lo abre todo.
+func mapa_abierto(id: int) -> bool:
+	if opciones_libre() or id <= 1:
+		return true
+	return mejor_estrella(id - 1) > 0
+
+func estrellas_abiertas(id: int) -> int:
+	if opciones_libre():
+		return 5
+	return clampi(mejor_estrella(id) + 1, 1, 5)
+
+## Deja el mapa y las estrellas elegidas dentro de lo que está abierto
+func ajustar_eleccion() -> void:
+	if not mapa_abierto(mapa_id):
+		var ultimo := 1
+		for p in pisos:
+			if mapa_abierto(int(p.id)):
+				ultimo = int(p.id)
+		mapa_id = ultimo
+	estrellas = clampi(estrellas, 1, estrellas_abiertas(mapa_id))
 
 # ---------------------------------------------------------------- modo Sin Fin (0.19)
 ## Reliquias "(modificada)": en Sin Fin varias reliquias usan los valores de EndlessReplaceID del original.

@@ -86,13 +86,18 @@ func _ready() -> void:
 		l2.add_theme_color_override("font_color", Color(1, 0.88, 0.5) if best > 0 else Color(0.85, 0.85, 0.9))
 		b.add_child(l2)
 		var id := int(p.id)
-		# 1.2: el piso extra (Legión mecánica) se abre al ganar el piso 10
-		if bool(p.get("extra", false)) and Datos.mejor_estrella(10) <= 0 and not Datos.opciones_libre():
+		# 2.1.11: cada mapa se abre al ganar el anterior (el piso extra, al ganar el 10)
+		if not Datos.mapa_abierto(id):
 			b.disabled = true
-			l2.text = "Piso extra\nGana el piso 10 para abrirlo"
+			l2.text = ("Piso extra\n" if bool(p.get("extra", false)) else "Bloqueado\n") + "Gana el piso %d para abrirlo" % (id - 1)
+			l2.add_theme_color_override("font_color", Color(1.0, 0.6, 0.6))
+			tr.modulate = Color(0.35, 0.35, 0.4)
+			l.modulate = Color(0.6, 0.6, 0.65)
 		b.pressed.connect(func():
 			Sonido.efecto("SE_UIClick")
 			Datos.mapa_id = id
+			# al cambiar de mapa: la dificultad más alta abierta en él, sin pasar de la que tenías
+			Datos.estrellas = clampi(Datos.estrellas, 1, Datos.estrellas_abiertas(id))
 			_refrescar())
 		g.add_child(b)
 		_tarjetas.append(b)
@@ -127,6 +132,8 @@ func _ready() -> void:
 		bd.add_theme_font_size_override("font_size", 20)
 		var e := i + 1
 		bd.pressed.connect(func():
+			if e > Datos.estrellas_abiertas(Datos.mapa_id):
+				return
 			Sonido.efecto("SE_UIClick")
 			Datos.estrellas = e
 			Datos.progreso["estrellas_elegidas"] = true
@@ -199,6 +206,7 @@ func _ready() -> void:
 	ir.add_theme_font_size_override("font_size", 32)
 	ir.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
+		Datos.ajustar_eleccion()
 		Datos.sin_fin = false
 		Datos.mundo = false
 		Datos.clasico = false
@@ -295,9 +303,15 @@ func _refrescar() -> void:
 	for i in _tarjetas.size():
 		_tarjetas[i].button_pressed = int(Datos.pisos[i].id) == Datos.mapa_id
 		_tarjetas[i].modulate = Color.WHITE if _tarjetas[i].button_pressed else Color(0.75, 0.75, 0.8)
+	Datos.ajustar_eleccion()
+	var abiertas := Datos.estrellas_abiertas(Datos.mapa_id)
 	for i in _dif.size():
 		_dif[i].button_pressed = i + 1 == Datos.estrellas
+		_dif[i].disabled = i + 1 > abiertas
+		_dif[i].modulate = Color.WHITE if i + 1 <= abiertas else Color(0.5, 0.5, 0.55)
 	_desc.text = DESC_DIF[clampi(Datos.estrellas, 1, 5) - 1]
+	if abiertas < 5:
+		_desc.text += "\nGana %s en este mapa para abrir %s." % ["★".repeat(abiertas), "★".repeat(abiertas + 1)]
 	var mks := ["normal", "dificil", "pesadilla"]
 	for i in _modos.size():
 		_modos[i].button_pressed = mks[i] == Datos.modo

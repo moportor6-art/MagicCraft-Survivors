@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.11 — Mapas y dificultades por orden
+
+- **Cada mapa se abre al ganar el anterior**: para jugar el mapa 3 tienes que ganar el 2 (con cualquier dificultad), y así hasta el 10; el piso extra (Legión mecánica) sigue abriéndose al ganar el 10. Los mapas cerrados salen oscuros con «Gana el piso N para abrirlo».
+- **Cada dificultad se abre al ganar la anterior en ese mismo mapa**: en un mapa nuevo solo está ★ Paseo; al ganarlo se abre ★★ Normal, luego ★★★ y así hasta ★★★★★. Las estrellas cerradas salen grises y la pantalla te dice cuál ganar para abrir la siguiente.
+- Lo que ya habías ganado cuenta: si ganaste el mapa 1 con ★★, en ese mapa tienes abiertas hasta ★★★ y el mapa 2 abierto.
+- El **modo libre** (Mod Plus > Pruebas) lo sigue abriendo todo.
+- Nueva prueba automática del bloqueo de mapas y dificultades.
+
 ## 2.1.10 — El suelo ya no da saltos (mapa 2 en adelante)
 
 - **Arreglado el "trompicón" al moverse desde el mapa 2.** El suelo es una imagen que se va recolocando cerca del jugador; se movía siempre en pasos de 512 px, pero los suelos de los mapas 2, 5 a 11 (Bosque profundo, ruinas, templos y abismos) miden 1024 px. Cada vez que cruzabas una de esas líneas, todo el suelo se desplazaba media baldosa de golpe: parecía que el terreno (y el personaje) daba un salto, aunque los FPS no bajaban. Ahora se recoloca en pasos del tamaño de su propia textura y el dibujo queda fijo en el mundo.
