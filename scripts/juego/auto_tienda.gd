@@ -19,6 +19,8 @@ static func puntuar(partida: Node, it: Dictionary) -> float:
 			return 1.35 if hueco else 0.0
 		"ranura":
 			return AM.puntuar(partida, {"tipo": "ranura"})
+		"pasiva":
+			return 1.6   # 2.1.20: pasivas del mercader, por detrás de subir hechizos y reliquias
 	return AM.puntuar(partida, {"tipo": str(it.tipo), "id": it.id})
 
 ## Compra sola en la tienda del evento. Devuelve los nombres de lo comprado.

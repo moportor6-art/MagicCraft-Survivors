@@ -1,5 +1,18 @@
 # Cambios
 
+## 2.1.20 — Pasivas del mercader (maná y recarga)
+
+El mercader vende **3 pasivas al azar** por visita, con el oro de la partida. Cubren las carencias de maná y recarga de los personajes:
+- **Flujo arcano**: regeneración de PM +3/s (hasta 8 veces).
+- **Fuente de maná**: regeneración de PM +15 % (hasta 6).
+- **Reserva arcana**: PM máximos +15 (hasta 8).
+- **Reloj de arena**: recarga de las varitas −8 % (hasta −40 %).
+- **Canalización eficiente**: coste de maná −8 % (hasta −40 %).
+- **Mente serena**: habilidades del personaje +10 % más rápidas (hasta 5).
+- **Vigor**: PS máximos +10 (hasta 6).
+
+Cada compra sube su precio un 50 %. Duran toda la partida y se guardan con ella. La tienda automática también las compra.
+
 ## 2.1.19 — Auditoría original vs port IV: la Armería (Enter the Gungeon) y los diálogos del original
 
 **La Armería, piso extra 12 (colaboración con Enter the Gungeon):**

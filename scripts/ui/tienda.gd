@@ -16,6 +16,24 @@ var _vertical := false
 var solo_vender := false
 var solo_pociones := false
 
+## 2.1.20: pasivas del mercader. Cubren las carencias de maná y recarga; se compran con oro, suben de precio
+## con cada compra y se guardan como bendiciones de la partida (contador en bendiciones["tienda_<clave>"]).
+const PASIVAS := [
+	{"clave": "pm_regen", "cant": 3.0, "tope": 8, "precio": 18, "nombre": "Flujo arcano", "desc": "Regeneración de PM +3/s en todas tus varitas.", "rel": 23},
+	{"clave": "pm_regen_pct", "cant": 15.0, "tope": 6, "precio": 22, "nombre": "Fuente de maná", "desc": "Regeneración de PM +15 %.", "pocion": 17},
+	{"clave": "pm", "cant": 15.0, "tope": 8, "precio": 15, "nombre": "Reserva arcana", "desc": "PM máximos +15 en todas tus varitas.", "rel": 22},
+	{"clave": "recarga_pct", "cant": 8.0, "tope": 5, "precio": 25, "nombre": "Reloj de arena", "desc": "Recarga de las varitas −8 % (máx. −40 %).", "rel": 4},
+	{"clave": "coste_pm_pct", "cant": 8.0, "tope": 5, "precio": 25, "nombre": "Canalización eficiente", "desc": "Coste de maná de los hechizos −8 % (máx. −40 %).", "pocion": 19},
+	{"clave": "enfriamiento", "cant": 10.0, "tope": 5, "precio": 20, "nombre": "Mente serena", "desc": "Las habilidades del personaje se recargan un 10 % más rápido.", "rel": 76},
+	{"clave": "vida", "cant": 10.0, "tope": 6, "precio": 15, "nombre": "Vigor", "desc": "PS máximos +10.", "rel": 1},
+]
+
+static func pasiva_compras(partida: Node, i: int) -> int:
+	return int(partida.bendiciones.get("tienda_" + str(PASIVAS[i].clave), 0.0))
+
+static func pasiva_precio(partida: Node, i: int) -> int:
+	return int(round(float(PASIVAS[i].precio) * (1.0 + 0.5 * pasiva_compras(partida, i))))
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -146,6 +164,13 @@ func _generar() -> void:
 		var pid: int = partida._pocion_al_azar()
 		_items.append({"tipo": "pocion", "id": pid, "precio": int(Datos.pociones[pid].precio)})
 	_items.append({"tipo": "ranura", "id": 0, "precio": 30 + 15 * int(partida.get_meta("ranuras_tienda", 0))})
+	var pas: Array = []
+	for i in PASIVAS.size():
+		if pasiva_compras(partida, i) < int(PASIVAS[i].tope):
+			pas.append(i)
+	pas.shuffle()
+	for i in pas.slice(0, 3):
+		_items.append({"tipo": "pasiva", "id": i, "precio": pasiva_precio(partida, i)})
 	for i in int(partida.rel.get("tienda_menos", 0.0)):
 		if _items.size() > 2:
 			_items.remove_at(randi() % _items.size())
@@ -215,6 +240,11 @@ func _info(it: Dictionary) -> Dictionary:
 		"pocion":
 			var p: Dictionary = Datos.pociones[int(it.id)]
 			return {"nombre": str(p.nombre), "desc": Datos.texto_con_valores(str(p.desc), p), "icono": Datos.icono_pocion(int(it.id)), "color": Color(1.0, 0.45, 0.75)}
+	if str(it.tipo) == "pasiva":
+		var ps: Dictionary = PASIVAS[int(it.id)]
+		var nv := pasiva_compras(partida, int(it.id))
+		var ico: Texture2D = Datos.icono_reliquia(int(ps.rel)) if ps.has("rel") else Datos.icono_pocion(int(ps.pocion))
+		return {"nombre": "%s Nv.%d/%d" % [ps.nombre, nv + (0 if bool(it.get("vendido", false)) else 1), int(ps.tope)], "desc": "Pasiva de la partida.\n" + str(ps.desc), "icono": ico, "color": Color(0.45, 0.75, 1.0)}
 	if str(it.tipo) == "purificar":
 		var ultima: int = partida.maldiciones.keys()[partida.maldiciones.size() - 1] if not partida.maldiciones.is_empty() else 0
 		return {"nombre": "Purificar maldición", "desc": ("Quita: " + str(Datos.maldiciones[ultima].nombre)) if ultima else "No tienes maldiciones.", "icono": Datos.icono_maldicion(ultima) if ultima else Datos.tex("res://assets/fx/glow1.png"), "color": Color(0.6, 1.0, 0.85)}
@@ -279,6 +309,10 @@ func _comprar(it: Dictionary) -> void:
 		"reliquia": partida.ganar_reliquia(int(it.id))
 		"pocion": partida.dar_pocion(int(it.id))
 		"purificar": partida.purificar()
+		"pasiva":
+			var ps: Dictionary = PASIVAS[int(it.id)]
+			partida.bendiciones["tienda_" + str(ps.clave)] = float(pasiva_compras(partida, int(it.id)) + 1)
+			partida.bendecir(str(ps.clave), float(ps.cant))
 		"ranura":
 			partida.set_meta("ranuras_tienda", int(partida.get_meta("ranuras_tienda", 0)) + 1)
 			for v in partida.varitas:

@@ -1811,6 +1811,11 @@ func _recalcular_reliquias() -> void:
 	_sumar("critico", float(bendiciones.get("critico", 0.0)))
 	_sumar("pm_regen", float(bendiciones.get("pm_regen", 0.0)))
 	_sumar("pm", float(bendiciones.get("pm", 0.0)))
+	# 2.1.20: pasivas del mercader (recarga y coste con tope del 40 %)
+	_sumar("pm_regen_pct", float(bendiciones.get("pm_regen_pct", 0.0)))
+	_sumar("enfriamiento", float(bendiciones.get("enfriamiento", 0.0)))
+	rel.recarga = float(rel.get("recarga", 1.0)) * (1.0 - minf(40.0, float(bendiciones.get("recarga_pct", 0.0))) / 100.0)
+	rel.coste_pm = float(rel.get("coste_pm", 1.0)) * (1.0 - minf(40.0, float(bendiciones.get("coste_pm_pct", 0.0))) / 100.0)
 	if rel.has("pico"):
 		dano_pct += floorf(oro / maxf(1.0, float(rel.pico[0]))) * float(rel.pico[1])
 	if rel.has("ira"):
