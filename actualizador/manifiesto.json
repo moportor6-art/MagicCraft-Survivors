@@ -1,13 +1,13 @@
 {
- "version": "2.1.9",
+ "version": "2.1.10",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Pestaña Mod Plus en Opciones: todo lo añadido al port en un solo sitio",
+ "notas": "El suelo ya no da saltos al moverse (mapa 2 en adelante)",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.9.pck",
-  "tam": 94981872,
-  "sha256": "050cdd4e33afe74ee6c82b1e75312185fabf8460c4a31dda0c3cc9f13c07c8d4"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.10.pck",
+  "tam": 94981904,
+  "sha256": "ddd14c4842379a6ada09fe8fb14364328117d022ee7ed1839fdc659e3d47a339"
  },
  "apk": {
   "version": "0.2",
