@@ -36,6 +36,7 @@ func _ready() -> void:
 	cab.add_child(auto)
 	cab.add_child(_boton("Cerrar", _cerrar, 130))
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	raiz.add_child(sc)

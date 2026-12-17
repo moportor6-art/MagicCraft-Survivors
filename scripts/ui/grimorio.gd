@@ -46,6 +46,7 @@ func _ready() -> void:
 		pest.add_child(b)
 		_botones[clave] = b
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)

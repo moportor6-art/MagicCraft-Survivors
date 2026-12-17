@@ -29,6 +29,7 @@ func _initialize() -> void:
 	for k in 400:
 		for e in p.enemigos:
 			if is_instance_valid(e) and e.vivo:
+				e._tope_dps = 0.0
 				e.recibir(1e9, Vector2.ZERO, false)
 		for c in p.hud.get_children():
 			if is_instance_valid(c) and not c.is_queued_for_deletion():

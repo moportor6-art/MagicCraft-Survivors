@@ -31,6 +31,8 @@ prueba "Cinemáticas (todas + Saltar)"    "OK" 600 res://_test/cinematicas.gd
 prueba "Clásico: salas, guardar y cargar" "OK" 300 res://_test/clasico_guardado.gd
 prueba "Clásico (bot, 20 min)"          "^FIN" 600 res://_test/clasico.gd -- 1200 inmortal
 prueba "Contenido 2.0 (llaves, reliquias, pociones, maldiciones)" "OK" 500 res://_test/contenido200.gd
+prueba "Listas: arrastrar sin pulsar botones" "ARRASTRE OK" 300 res://_test/arrastre.gd
+prueba "Aguante de los jefes (tope de daño)" "AGUANTE JEFES OK" 300 res://_test/jefe_aguante.gd
 prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
 for m in 1 3 5 7 9 10 11; do
 	prueba "Piso $m (bot, 30 min)"       "^FIN" 400 res://_test/smoke.gd -- 1900 inmortal fuerte mapa=$m

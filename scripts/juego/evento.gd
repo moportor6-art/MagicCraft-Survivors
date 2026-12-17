@@ -195,7 +195,9 @@ func actualizar(delta: float) -> bool:
 				partida.cinematica("npc:%d" % int(npc.get("id", 0)))
 				_regalo_npc()
 				var fr: Array = npc.get("frases", [])
-				_fin("%s: «%s»" % [str(npc.get("nombre", "")), str(fr[randi() % fr.size()]) if not fr.is_empty() else "..."])
+				_fin("")
+				# 2.1.4: la frase sale en un bocadillo de cómic sobre el NPC (antes se salía de la pantalla del móvil)
+				partida.hud.bocadillo(str(npc.get("nombre", "")), str(fr[randi() % fr.size()]) if not fr.is_empty() else "...", position)
 		"altar_maldito":
 			if dentro:
 				partida.ganar_maldicion()
@@ -324,7 +326,8 @@ func _regalo_npc() -> void:
 
 func _fin(msg: String) -> void:
 	_hecho = true
-	partida.hud.aviso(msg)
+	if msg != "":
+		partida.hud.aviso(msg)
 	partida.anillo(position, float(RADIO.get(tipo, 1.5)), COLOR.get(tipo, Color.WHITE))
 	Sonido.efecto("SE_RewardShow", -6)
 

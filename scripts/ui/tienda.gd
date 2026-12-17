@@ -65,6 +65,7 @@ func _ready() -> void:
 			_refrescar())
 		pest.add_child(b)
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
@@ -94,7 +95,7 @@ func _ready() -> void:
 	pie.add_child(salir)
 	salir.call_deferred("grab_focus")
 	# el surtido se guarda en el mercader: al volver a entrar sigue igual
-	if evento and evento.has_meta("surtido"):
+	if is_instance_valid(evento) and evento.has_meta("surtido"):
 		_items = evento.get_meta("surtido")
 		_renovaciones = int(evento.get_meta("renovaciones", 0))
 	else:
@@ -160,7 +161,7 @@ func _generar() -> void:
 	_guardar()
 
 func _guardar() -> void:
-	if evento:
+	if is_instance_valid(evento):   # 2.1.4: el mercader puede haberse ido (cambio de piso) con la tienda abierta
 		evento.set_meta("surtido", _items)
 		evento.set_meta("renovaciones", _renovaciones)
 

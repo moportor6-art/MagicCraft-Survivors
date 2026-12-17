@@ -1926,6 +1926,7 @@ func _ajustar_a_dps(e: Enemigo, segundos: float) -> void:
 	if minimo > e.vida_max:
 		e.vida_max = minimo
 		e.vida = minimo
+		e.fijar_tope()
 
 # ---------------------------------------------------------------- cinemáticas (1.1)
 ## Pone en cola la cinemática de ese momento (si la hay y toca según Opciones) y pausa la partida mientras dura.

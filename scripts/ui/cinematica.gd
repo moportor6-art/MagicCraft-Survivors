@@ -103,7 +103,11 @@ func _ready() -> void:
 	_caja = PanelContainer.new()
 	_caja.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_caja.offset_left = 24; _caja.offset_right = -24
-	_caja.offset_top = -tam.y * 0.11 - 190; _caja.offset_bottom = -tam.y * 0.11 - 12
+	_caja.offset_top = -tam.y * 0.11 - 150; _caja.offset_bottom = -tam.y * 0.11 - 12
+	# 2.1.4: viñeta de cómic que crece hacia arriba con el texto (antes tenía alto fijo y en el móvil el texto se salía)
+	_caja.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_caja.add_theme_stylebox_override("panel", load("res://scripts/ui/bocadillo.gd").estilo())
+	_caja.draw.connect(_dibujar_cola)
 	_caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caja.modulate.a = 0.0
 	add_child(_caja)
@@ -112,17 +116,19 @@ func _ready() -> void:
 	_caja.add_child(vb)
 	_nombre = Label.new()
 	_nombre.add_theme_font_size_override("font_size", 26)
-	_nombre.add_theme_color_override("font_color", Color(1.0, 0.85, 0.5))
+	_nombre.add_theme_color_override("font_color", Color(0.45, 0.18, 0.55))
 	vb.add_child(_nombre)
 	_texto = Label.new()
 	_texto.add_theme_font_size_override("font_size", 23)
+	_texto.add_theme_color_override("font_color", Color(0.1, 0.07, 0.12))
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_texto.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_texto)
 	_pista = Label.new()
 	_pista.text = "Toca para seguir"
 	_pista.add_theme_font_size_override("font_size", 15)
-	_pista.modulate = Color(1, 1, 1, 0.55)
+	_pista.add_theme_color_override("font_color", Color(0.3, 0.25, 0.35))
+	_pista.modulate = Color(1, 1, 1, 0.7)
 	_pista.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vb.add_child(_pista)
 	_titulo = Label.new()
@@ -161,6 +167,17 @@ func _ready() -> void:
 	if str(datos.get("musica", "")) != "":
 		Sonido.musica(str(datos.musica))
 	_entrada(tam)
+
+var _cola_izq := true
+
+## Colita de la viñeta: sale de arriba hacia el retrato del que habla
+func _dibujar_cola() -> void:
+	var w := _caja.size.x
+	var x := w * (0.2 if _cola_izq else 0.8)
+	var borde := Color(0.06, 0.04, 0.08)
+	var punta := Vector2(x + (-26.0 if _cola_izq else 26.0), -34.0)
+	_caja.draw_colored_polygon(PackedVector2Array([Vector2(x - 20, 3), Vector2(x + 20, 3), punta + Vector2(0, -6)]), borde)
+	_caja.draw_colored_polygon(PackedVector2Array([Vector2(x - 14, 6), Vector2(x + 14, 6), punta]), Color(0.99, 0.97, 0.92))
 
 func _retrato(izq: bool, tam: Vector2) -> TextureRect:
 	var r := TextureRect.new()
@@ -276,6 +293,9 @@ func _siguiente() -> void:
 	activo.scale = Vector2.ONE
 	_nombre.text = str(l.n)
 	_texto.text = str(l.t)
+	_texto.add_theme_font_size_override("font_size", 23 if str(l.t).length() < 110 else 20)
+	_cola_izq = izq
+	_caja.queue_redraw()
 	_texto.visible_ratio = 0.0
 	_escribiendo = true
 	_pista.visible = false

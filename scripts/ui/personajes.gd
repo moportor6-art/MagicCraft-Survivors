@@ -31,6 +31,7 @@ func _ready() -> void:
 	_dia.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cab.add_child(_dia)
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)

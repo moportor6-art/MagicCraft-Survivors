@@ -1,5 +1,18 @@
 # Cambios
 
+## 2.1.4 — Fixes urgentes: listas que se arrastran, diálogos en viñeta y jefes que aguantan
+
+- **Las listas se arrastran con el dedo aunque empieces encima de una tarjeta o un botón** (Personajes, Aspectos, Tienda, Laboratorio, Grimorio, Historia, Opciones, editor de varitas...). Antes solo se movían si tocabas justo un hueco libre. Ahora tienen inercia, y soltar después de arrastrar ya no pulsa el botón que había debajo; un toque normal lo sigue pulsando.
+- **Lo que dicen los NPC sale en un bocadillo de cómic** sobre el personaje, con colita, texto que baja de línea y ancho ajustado a la pantalla. Antes era un aviso de una sola línea que se salía del móvil. Los avisos del centro también bajan de línea.
+- **Los diálogos de las cinemáticas son viñetas de cómic** que crecen hacia arriba con el texto (antes la caja tenía un alto fijo y el texto largo se salía), con la colita apuntando a quien habla.
+- **Los jefes ya no caen en 5 segundos.** Había dos causas:
+  - La vida de los jefes no subía con el tiempo (los enemigos normales sí). Ahora suben igual: +6 % por minuto.
+  - No había ningún tope al daño que recibe un jefe. Ahora tiene un **aguante**: puede perder como mucho su vida en unos 30 s (en normal; más en dificultades altas), con una reserva de 3 s para los golpes fuertes. El daño que pasa del tope casi no cuenta. Con una build absurda un jefe del primer mundo dura unos 15 s; con una build normal muere a tu ritmo de siempre.
+  - **Fallo encontrado de paso:** en Difícil y Pesadilla los jefes y élites empezaban con la vida a medias (se subía la vida máxima pero no la actual). Arreglado.
+  - Las reliquias y las maldiciones sí tenían límite (cada una tiene su nivel máximo del original); lo que se disparaba era el daño contra los jefes.
+- Arreglado un cierre de la partida: si el mercader desaparecía (al cambiar de piso) con la tienda abierta, el juego daba error al guardar el surtido.
+- Nuevas pruebas automáticas: arrastrar listas sin pulsar botones y aguante de los jefes.
+
 ## 2.1.3 — Cada varita en su propio bloque del HUD
 
 - **Las varitas se colocan por separado en el editor de HUD**: Varita 1, Varita 2, Varita 3 (y 4 y 5 si alguna reliquia da más ranuras de varita) son recuadros propios, cada uno con su posición y su tamaño.

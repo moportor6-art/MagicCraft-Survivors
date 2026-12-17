@@ -26,6 +26,7 @@ func _ready() -> void:
 	_fondo.modulate = Color(0.45, 0.42, 0.55)
 	add_child(_fondo)
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)

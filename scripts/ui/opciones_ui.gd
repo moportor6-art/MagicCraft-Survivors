@@ -112,6 +112,7 @@ func _lista() -> OptionButton:
 
 func _caja(nombre: String) -> VBoxContainer:
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.name = nombre
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var c := VBoxContainer.new()

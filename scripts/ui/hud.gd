@@ -339,6 +339,8 @@ func _ready() -> void:
 	_aviso = _texto(36)
 	_aviso.set_anchors_preset(Control.PRESET_CENTER)
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# 2.1.4: el aviso baja de línea y nunca es más ancho que la pantalla
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.offset_left = -400; _aviso.offset_right = 400; _aviso.offset_top = -160
 	_aviso.modulate.a = 0
 	raiz.add_child(_aviso)
@@ -820,12 +822,24 @@ func ayuda_teclas() -> void:
 	tw.tween_callback(l.queue_free)
 
 func aviso(t: String) -> void:
+	var ancho := minf(get_viewport().get_visible_rect().size.x - 40.0, 800.0)
+	_aviso.offset_left = -ancho / 2.0; _aviso.offset_right = ancho / 2.0
+	_aviso.add_theme_font_size_override("font_size", 36 if t.length() < 40 else 28)
 	_aviso.text = t
 	var tw := create_tween()
 	_aviso.modulate.a = 1.0
 	tw.tween_property(_aviso, "modulate:a", 0.0, 1.2).set_delay(1.5)
 
 var _jefe_nombre: Label
+var _bocadillo: Control = null
+
+## 2.1.4: lo que dice un NPC sale en un bocadillo de cómic sobre él (antes era un aviso que se salía de la pantalla)
+func bocadillo(nombre: String, texto: String, pos_mundo: Vector2, seg: float = -1.0, sigue: Node2D = null) -> void:
+	if _bocadillo and is_instance_valid(_bocadillo):
+		_bocadillo.queue_free()
+	_bocadillo = load("res://scripts/ui/bocadillo.gd").new()
+	_bocadillo.configurar(nombre, texto, pos_mundo, seg if seg > 0.0 else 2.5 + texto.length() / 18.0, sigue)
+	_aviso.get_parent().add_child(_bocadillo)
 
 func jefe(e: Enemigo) -> void:
 	_jefe = e

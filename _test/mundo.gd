@@ -39,12 +39,14 @@ func _initialize() -> void:
 	q._siguiente_piso()
 	q._victoria()   # piso 10 superado -> jefe final
 	print("final=", q.en_final, " jefe=", q._final_jefe.clave, " vida=", int(q._final_jefe.vida_max))
+	q._final_jefe._tope_dps = 0.0   # 2.1.4: sin el aguante de jefe para probar el flujo de un golpe
 	q._final_jefe.recibir(1e9, Vector2.ZERO, false)
 	for k in 40:
 		_elegir(q)
 		q._process(1.0 / 30.0)
 		await process_frame
 	print("secreto=", q._secreto.clave if q._secreto else "-", " vida=", int(q._secreto.vida_max) if q._secreto else 0)
+	q._secreto._tope_dps = 0.0
 	q._secreto.recibir(1e9, Vector2.ZERO, false)
 	for k in 40:
 		_elegir(q)

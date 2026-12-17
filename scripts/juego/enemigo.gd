@@ -49,6 +49,9 @@ var _hoja_anim := ""
 var _hoja_fps := 10.0
 var _anims: Dictionary = {}
 var es_segador := false
+var _tope_dps := 0.0
+var _reserva := 0.0
+var _fuga := 0.0
 var _barra_vida: Line2D
 
 func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void:
@@ -60,7 +63,8 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	es_segador = ia == "segador"
 	vuela = bool(d.get("vuela", false)) or ia == "volar"
 	var esc_min := 1.0 + float(Datos.b("enemigos", "vida_por_minuto", 0.06)) * minuto
-	vida_max = float(d.get("vida", 20)) * mult_vida * (1.0 if es_jefe else esc_min)
+	# 2.1.4: los jefes también se endurecen con el tiempo, como el resto (antes un jefe del minuto 20 tenía la vida del minuto 0)
+	vida_max = float(d.get("vida", 20)) * mult_vida * esc_min
 	if not es_segador:
 		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult", 1.0))
 		# 1.0: en Mundo completo la build se conserva de piso en piso, así que cada piso pega más fuerte
@@ -82,6 +86,11 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 		dano_contacto = 9999.0 if k != "caracol" else 12.0
 	if es_elite or es_jefe:
 		vida_max *= float(Datos.MODOS.get(Datos.modo, [0, 1.0])[1])
+		vida = vida_max   # 2.1.4: antes la vida actual se quedaba sin multiplicar y los jefes empezaban a medias
+	# 2.1.4: aguante de jefe. Con una build fuerte los jefes caían en 5 segundos: ahora el daño que reciben por segundo
+	# tiene un tope (vida / ~30 s en normal) con una reserva de 3 s para los golpes fuertes; lo que pasa del tope
+	# casi no hace daño (3 %). Una build mejor sigue notándose, pero el jefe dura y deja ver sus ataques.
+	fijar_tope()
 	if partida and partida.rel.has("sangre_furiosa"):
 		set_meta("regen", float(partida.rel.sangre_furiosa))
 	if d.has("hoja"):
@@ -177,8 +186,18 @@ func _montar_arana() -> void:
 		move_child(l, 1)
 		_patas.append(l)
 
+func fijar_tope() -> void:
+	_tope_dps = 0.0
+	if es_jefe and not es_segador:
+		_tope_dps = vida_max / (float(Datos.b("enemigos", "jefe_segundos_min", 30.0)) * sqrt(Datos.dif("vida")))
+		_reserva = _tope_dps * 3.0
+		_fuga = _tope_dps * 1.5
+
 func actualizar(delta: float, objetivo: Vector2) -> void:
 	_t += delta
+	if _tope_dps > 0.0:
+		_reserva = minf(_tope_dps * 3.0, _reserva + _tope_dps * delta)
+		_fuga = minf(_tope_dps * 1.5, _fuga + _tope_dps * 0.5 * delta)
 	if es_segador:
 		congelado = 0.0
 		lento = 0.0
@@ -552,6 +571,13 @@ func en_el_aire() -> bool:
 func recibir(d: float, dir: Vector2, critico: bool, mostrar: bool = true) -> void:
 	if not vivo or es_segador:
 		return
+	if _tope_dps > 0.0:
+		if d > _reserva:
+			# lo que pasa del tope cuenta poco (y como mucho medio tope más por segundo)
+			var extra := minf((d - _reserva) * 0.25, _fuga)
+			_fuga -= extra
+			d = _reserva + extra
+		_reserva = maxf(0.0, _reserva - d)
 	if partida and not es_jefe and dir != Vector2.ZERO:
 		var r: Dictionary = partida.rel
 		# Máscara de segadora: muerte instantánea; Capa multicolor: efecto elemental al azar
