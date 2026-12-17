@@ -1,9 +1,9 @@
 {
- "version": "2.1.18.1",
+ "version": "2.1.18.2",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Invocaciones en enjambre y duendecillos con láser",
+ "notas": "Actualizador de un solo botón en el menú",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "36680d3a52116e26d93b78d19d959a03bb75655a",
+ "commit": "8b552802c56108f4642e3c5eb3486fe99c74f63f",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -158,6 +158,17 @@
     "res://scripts/juego/invocacion.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/hud.gd"
+   ]
+  },
+  {
+   "version": "2.1.18.2",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.2.pck",
+   "tam": 9504,
+   "sha256": "699c070e9312038387af022c8d543c893aec8ce65e021b00db98c7ab6a582a21",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/ui/menu.gd"
    ]
   }
  ],
