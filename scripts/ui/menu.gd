@@ -139,11 +139,12 @@ func _ready() -> void:
 	Sonido.musica("BGM_MainMenu")
 	Sonido.ambiente("")
 	Actualizador.confirmar_arranque()
+	Datos.capas.confirmar_arranque()
 	if Actualizador.aviso_arranque != "":
 		_mostrar_aviso(Actualizador.aviso_arranque)
 	if bool(Opciones.v.buscar_al_iniciar):
-		Actualizador.resultado.connect(_al_buscar)
-		Actualizador.buscar()
+		Datos.capas.resultado.connect(_al_buscar)
+		Datos.capas.buscar()
 
 var _aviso: Button
 var _dia: Label
@@ -157,11 +158,11 @@ func _mostrar_aviso(t: String) -> void:
 	_aviso.visible = true
 
 func _al_buscar(tipo: String) -> void:
-	if Actualizador.resultado.is_connected(_al_buscar):
-		Actualizador.resultado.disconnect(_al_buscar)
+	if Datos.capas.resultado.is_connected(_al_buscar):
+		Datos.capas.resultado.disconnect(_al_buscar)
 	match tipo:
-		"disponible": _mostrar_aviso("¡Versión %s disponible! Toca para actualizar" % Actualizador.manifiesto.get("version", "?"))
-		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Actualizador.manifiesto.get("version", "?"))
+		"disponible": _mostrar_aviso("¡Versión %s disponible (%s)! Toca para actualizar" % [Datos.capas.manifiesto.get("version", "?"), Actualizador.tam_texto(Datos.capas.tam_plan)])
+		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Datos.capas.manifiesto.get("version", "?"))
 
 func abrir_opciones(actualizador: bool) -> void:
 	var o := preload("res://scripts/ui/opciones_ui.gd").new()

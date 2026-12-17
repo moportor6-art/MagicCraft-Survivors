@@ -58,7 +58,27 @@ const PX := 64.0
 ## Material aditivo compartido: un solo material para todos los brillos permite dibujarlos en lote.
 var mat_suma: CanvasItemMaterial
 
+var capas: Node = null   # 2.1.13: actualizaciones por capas (scripts/core/capas.gd)
+
+## 2.1.13: antes de cargar nada del juego, se cargan las capas de actualización instaladas
+var _capas_inicio: Dictionary = {}
+func _init() -> void:
+	_capas_inicio = load("res://scripts/core/capas.gd").cargar_al_arrancar()
+
+func _enter_tree() -> void:
+	load("res://scripts/core/capas.gd").informar(get_node_or_null("/root/Actualizador"), _capas_inicio)
+
+## Vuelve a leer todos los datos (lo usa la actualización en caliente)
+func recargar_datos() -> void:
+	for d in [hechizos, familias, varitas, reliquias, pociones, maldiciones]:
+		(d as Dictionary).clear()
+	_ready()
+
 func _ready() -> void:
+	if capas == null:
+		capas = load("res://scripts/core/capas.gd").new()
+		capas.name = "Capas"
+		add_child(capas)
 	mat_suma = CanvasItemMaterial.new()
 	mat_suma.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	balance = _leer("res://data/balance.json")
@@ -101,7 +121,8 @@ func _ready() -> void:
 	pisos = ps if ps is Array else []
 	_cargar_progreso()
 	aplicar_tema()
-	get_tree().root.size_changed.connect(_orientacion)
+	if not get_tree().root.size_changed.is_connected(_orientacion):
+		get_tree().root.size_changed.connect(_orientacion)
 	_orientacion()
 
 ## Horizontal (teléfono acostado) o vertical: la resolución base se gira con la pantalla.

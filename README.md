@@ -41,9 +41,16 @@ Los **aspectos de colaboración** (Dave the Diver, Lost Castle 2, TV Man…), lo
 - `_test/`: pruebas automáticas, bots y capturas.
 
 ## Actualizaciones
-El juego se actualiza solo desde **Opciones → Actualizador** con parches de la rama `builds`.
-Para publicar un parche (solo cambios de `scripts/`, `escenas/`, `data/` y `assets/`):
-1. `python3 tools/hacer_parche.py <commit de la APK base> <versión> salida/ --notas "texto"`
-2. Subir `salida/parche-<versión>.pck` y `salida/manifiesto.json` a la carpeta `actualizador/` de la rama `builds`.
+El juego se actualiza solo desde **Opciones → Actualizador** con lo que hay en la rama `builds` (`actualizador/`).
+Desde la 2.1.13 hay dos tipos de entrega:
+- **Parche acumulado** (`parche-<versión>.pck`, ~93 MB): todo lo cambiado desde la APK. Es la *base*.
+- **Capas** (`capa-<versión>.pck`, normalmente unos KB o pocos MB): solo los archivos que cambiaron desde la versión anterior. Se cargan encima de la base, en orden.
+  - Si una capa solo trae datos, texturas o sonidos, se aplica **sin reiniciar**. Si trae código o escenas, hay que reiniciar (en PC se vuelve a abrir solo; en Android se cierra y lo abres tú).
+  - Si una capa no deja arrancar el juego dos veces seguidas, se quita sola y vuelves a la versión anterior.
+
+Para publicar (después de hacer commit de la versión):
+`python3 tools/hacer_capa.py <commit de la APK base> <versión> salida/ <manifiesto.json publicado ahora> --notas "texto"`
+y subir a `actualizador/` lo que deje en `salida/` (`capa-<versión>.pck` o `parche-<versión>.pck`, y `manifiesto.json`).
+Hace un acumulado nuevo en vez de capa si cambió `scripts/core/datos.gd` o `scripts/core/capas.gd` (se cargan antes que las capas), si ya hay 40 capas o con `--acumulado`.
 
 Cambios en `project.godot`, los autoloads o `scripts/core/actualizador.gd` necesitan una APK nueva (en `builds/apk/`, firmada con la misma clave) y un manifiesto `--sin-parche`.

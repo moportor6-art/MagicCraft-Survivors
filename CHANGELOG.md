@@ -1,5 +1,15 @@
 # Cambios
 
+## 2.1.13 — Actualizaciones pequeñas (solo lo que cambia)
+
+- **El actualizador ya no baja el juego entero en cada versión.** Hasta ahora cada versión era un parche acumulado desde la APK (~100 MB aunque solo cambiara un número). Desde esta versión se publican **capas**: solo los archivos que cambiaron, normalmente de unos KB a pocos MB.
+  - Esta 2.1.13 es la última descarga grande (~93 MB): deja instalada la base. Las siguientes ya son capas.
+  - Si te saltas varias versiones, bajas solo las capas que te faltan, una tras otra.
+- **Sin reiniciar cuando se puede:** si la actualización solo trae datos, texturas o sonidos (ajustes de equilibrio, mejoras de imágenes…), se aplica en el momento y vuelves al menú con la versión nueva.
+- **Si hay que reiniciar** (la actualización trae código): en PC el juego se cierra y se vuelve a abrir solo. En Android el juego se cierra y lo abres tú; que se reabra solo en Android necesitaría una APK nueva.
+- Seguridad: cada capa se comprueba (SHA-256) antes de instalarla; si una capa no deja arrancar el juego dos veces seguidas, se quita sola y vuelves a la versión anterior.
+- Opciones > Actualizador muestra cuánto vas a bajar y cuántas capas llevas.
+
 ## 2.1.12 — Mejoras automáticas según tu personaje y botón AUTO
 
 - **Elegir las mejoras solo** (subida de nivel y cofres), pensando en el personaje que llevas. Cada personaje tiene un perfil sacado de su varita y su reliquia del original:

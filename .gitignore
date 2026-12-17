@@ -9,3 +9,4 @@ extraido/
 .godot/
 build/
 *.keystore
+__pycache__/
