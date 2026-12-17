@@ -1,13 +1,13 @@
 {
- "version": "2.1.5",
+ "version": "2.1.6",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Más reto: dificultad por defecto ★★ Normal, más vida a enemigos y élites, oro y botín a la mitad",
+ "notas": "Los menús ya no se salen de la pantalla del móvil",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.5.pck",
-  "tam": 88383936,
-  "sha256": "92a4ee340b01a37a2741fb72f9d89c330ebc726feefc275635fd1b0991772f55"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.6.pck",
+  "tam": 88384144,
+  "sha256": "9549d7a318791ca8f883f8c76561512737229ff8950cec820c08637f4ec8bb32"
  },
  "apk": {
   "version": "0.2",
