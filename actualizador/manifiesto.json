@@ -1,13 +1,13 @@
 {
- "version": "2.1.7",
+ "version": "2.1.8",
  "base_apk": "0.2",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Pociones automáticas según la situación y baúl o venta barata de lo que sobra al terminar",
+ "notas": "Partículas originales de los hechizos: estilo Original o Remaster y calidad de partículas",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.7.pck",
-  "tam": 88395616,
-  "sha256": "f02cf40dc6fb960b6e87717491164bd870ab0fa685245bef147588363e6d921a"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.8.pck",
+  "tam": 94981376,
+  "sha256": "1527115954cec8c67d23bc5bb2ccca99063eaf5305093117c12ccbf32144d29b"
  },
  "apk": {
   "version": "0.2",
