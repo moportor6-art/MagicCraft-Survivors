@@ -1,9 +1,9 @@
 {
- "version": "2.1.18",
+ "version": "2.1.18.1",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Capítulo mecánico (8 monstruos con arte), hotfix del cierre en partidas largas y automático más inteligente",
+ "notas": "Invocaciones en enjambre y duendecillos con láser",
  "parche": null,
  "apk": {
   "version": "2.1.15",
@@ -12,7 +12,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "8d35a98ff25ace1ca2f40bee85da3c74f56a314b",
+ "commit": "36680d3a52116e26d93b78d19d959a03bb75655a",
  "capas_base": "2.1.15",
  "capas": [
   {
@@ -145,6 +145,19 @@
     "res://scripts/juego/auto_mejoras.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/juego/rompibles.gd"
+   ]
+  },
+  {
+   "version": "2.1.18.1",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.18.1.pck",
+   "tam": 159920,
+   "sha256": "9e88e1115ce53e4738b3d9770333805ba428e74f49a1cf9e41e1fabcd52363a5",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/invocacion.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/hud.gd"
    ]
   }
  ],
