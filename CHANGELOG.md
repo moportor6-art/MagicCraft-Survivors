@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.1.5 — Más reto: menos oro y botín, enemigos con más vida
+
+- **La dificultad empezaba en ★ Paseo** (enemigos con 75 % de vida y 70 % de daño) aunque el modo dijera "Normal": son dos selectores distintos (las estrellas y el "Modo del original"). Ahora empieza en **★★ Normal**, y si nunca elegiste las estrellas a mano tu guardado pasa a ★★.
+- **Más vida para los enemigos en todas las dificultades**: Normal +30 %, y las demás suben en proporción. Además crecen más rápido con el tiempo (+5 % por minuto en vez de +3,5 %).
+- **Las élites aguantan +50 %** sobre eso.
+- **El oro sale a la mitad**: cada moneda vale medio (se acumulan los medios, no se pierde nada).
+- **Menos botín**: los corazones caen la mitad de veces, las élites sueltan cofre la mitad de las veces (los jefes, siempre) y poción el 15 % en vez del 30 %.
+- La experiencia y los diamantes no cambian.
+
 ## 2.1.4 — Fixes urgentes: listas que se arrastran, diálogos en viñeta y jefes que aguantan
 
 - **Las listas se arrastran con el dedo aunque empieces encima de una tarjeta o un botón** (Personajes, Aspectos, Tienda, Laboratorio, Grimorio, Historia, Opciones, editor de varitas...). Antes solo se movían si tocabas justo un hueco libre. Ahora tienen inercia, y soltar después de arrastrar ya no pulsa el botón que había debajo; un toque normal lo sigue pulsando.

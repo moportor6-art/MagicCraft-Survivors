@@ -66,14 +66,17 @@
   "probabilidad_moneda": 0.08,
   "valor_moneda": 1,
   "cofre_elite": true,
-  "probabilidad_corazon": 0.012
+  "probabilidad_corazon": 0.006,
+  "mult_monedas": 0.5,
+  "prob_pocion_elite": 0.15,
+  "prob_cofre_elite": 0.5
  },
  "enemigos": {
   "dano_contacto": 4,
   "dano_contacto_elite": 6,
   "dano_contacto_jefe": 10,
   "dano_bala": 3,
-  "vida_por_minuto": 0.035,
+  "vida_por_minuto": 0.05,
   "tam": {
    "arana": 1.3,
    "arana_roja": 1.4,
@@ -224,7 +227,8 @@
    }
   ],
   "elite_vida_mult": 1.0,
-  "elite_tipo": "gusano"
+  "elite_tipo": "gusano",
+  "mult_elite": 1.5
  },
  "audio": {
   "musica_db": -8,

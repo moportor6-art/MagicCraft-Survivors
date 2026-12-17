@@ -30,7 +30,7 @@ var modo := "normal"                 # normal / dificil / pesadilla (0.14)
 const MODOS := {"normal": ["Normal", 1.0, 1.0], "dificil": ["Difícil", 1.25, 1.5], "pesadilla": ["Pesadilla", 1.6, 2.0]}                # mapas jugables (0.8): uno por bioma del original
 ## Partida elegida en el menú de mapas
 var mapa_id := 1
-var estrellas := 1
+var estrellas := 2   # 2.1.5: por defecto ★★ Normal (antes ★ Paseo)
 var progreso: Dictionary = {"mapas": {}}
 var ARCHIVO_PROGRESO := "user://progreso.json"
 ## 0.12: ranuras de guardado, partida a medias, desafíos
@@ -46,11 +46,12 @@ const DESAFIOS := [
 ]
 ## Dificultad ★1..★5: vida, daño, intervalo de aparición, recompensas
 const DIFICULTAD := [
-	{"vida": 0.75, "dano": 0.7, "intervalo": 1.15, "premio": 0.9, "elites": 1.2},
-	{"vida": 1.0, "dano": 1.0, "intervalo": 1.0, "premio": 1.0, "elites": 1.0},
-	{"vida": 1.45, "dano": 1.3, "intervalo": 0.88, "premio": 1.2, "elites": 0.85},
-	{"vida": 2.0, "dano": 1.6, "intervalo": 0.78, "premio": 1.4, "elites": 0.72},
-	{"vida": 2.8, "dano": 2.0, "intervalo": 0.68, "premio": 1.7, "elites": 0.6},
+	# 2.1.5: más vida en todas las dificultades (Normal +30 %)
+	{"vida": 0.9, "dano": 0.7, "intervalo": 1.15, "premio": 0.9, "elites": 1.2},
+	{"vida": 1.3, "dano": 1.0, "intervalo": 1.0, "premio": 1.0, "elites": 1.0},
+	{"vida": 1.85, "dano": 1.3, "intervalo": 0.88, "premio": 1.2, "elites": 0.85},
+	{"vida": 2.5, "dano": 1.6, "intervalo": 0.78, "premio": 1.4, "elites": 0.72},
+	{"vida": 3.4, "dano": 2.0, "intervalo": 0.68, "premio": 1.7, "elites": 0.6},
 ]
 var _texturas: Dictionary = {}
 const PX := 64.0
@@ -304,7 +305,10 @@ func _cargar_progreso_desde_memoria() -> void:
 	if not pj_desbloqueado(personaje_id):
 		personaje_id = 1
 	mapa_id = int(progreso.get("ultimo_mapa", 1))
-	estrellas = int(progreso.get("ultimas_estrellas", 1))
+	estrellas = int(progreso.get("ultimas_estrellas", 2))
+	# 2.1.5: antes la dificultad empezaba en ★ Paseo aunque el modo dijera "Normal". Si nunca la elegiste a mano, pasa a ★★ Normal.
+	if not progreso.has("estrellas_elegidas") and estrellas == 1:
+		estrellas = 2
 
 func guardar_progreso() -> void:
 	progreso["ultimo_mapa"] = mapa_id

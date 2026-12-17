@@ -35,6 +35,7 @@ var nivel := 1
 var exp := 0.0
 var exp_siguiente := 6.0
 var oro := 0
+var _oro_resto := 0.0   # 2.1.5: medias monedas acumuladas
 var bajas := 0
 var dano_total := 0.0
 var en_pausa := false
@@ -697,7 +698,8 @@ func enemigo_muerto(e: Enemigo) -> void:
 		_soltar("oro", e.position + Vector2(randf_range(-10, 10), 6), 1)
 	if randf() < float(Datos.b("oro", "probabilidad_corazon", 0.012)):
 		_soltar("corazon", e.position + Vector2(8, -6), 1)
-	if e.es_elite or e.es_jefe:
+	# 2.1.5: las élites sueltan cofre la mitad de las veces (los jefes siempre)
+	if e.es_jefe or (e.es_elite and randf() < float(Datos.b("oro", "prob_cofre_elite", 0.5))):
 		_soltar("cofre", e.position, 1)
 		for i in 6:
 			_soltar("oro", e.position + Vector2.from_angle(i) * 30, 1)
@@ -711,7 +713,7 @@ func enemigo_muerto(e: Enemigo) -> void:
 			_jefe_final = null
 			_victoria()
 	_reliquias_al_matar(e)
-	if e.es_jefe or (e.es_elite and randf() < 0.3):
+	if e.es_jefe or (e.es_elite and randf() < float(Datos.b("oro", "prob_pocion_elite", 0.15))):
 		_soltar("pocion", e.position + Vector2(-12, 4), float(_pocion_al_azar()))
 	if e.es_elite and randf() < 0.15 and Datos.hechizos.has(40201):
 		bolsa.append(40202 if minuto() >= 15.0 and Datos.hechizos.has(40202) else 40201)
@@ -1168,7 +1170,10 @@ func _recoger(b: Dictionary) -> void:
 				mejoras_pendientes += 1
 				Sonido.efecto("SE_LevelProgressBar", -2)
 		"oro":
-			oro += int(b.valor) * (2 if rel.has("m_baja_pureza") and randf() < 0.5 else 1)
+			# 2.1.5: cada moneda vale la mitad (se acumulan los medios para no perder nada)
+			_oro_resto += float(b.valor) * float(Datos.b("oro", "mult_monedas", 0.5)) * (2 if rel.has("m_baja_pureza") and randf() < 0.5 else 1)
+			oro += int(_oro_resto)
+			_oro_resto -= int(_oro_resto)
 			if rel.has("m_corroida") and randf() * 100.0 < float(rel.m_corroida[0]):
 				jugador.recibir(float(rel.m_corroida[1]))
 			Sonido.efecto("SE_ItemPick_Coin", -10, 0.05)

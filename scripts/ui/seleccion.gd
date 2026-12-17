@@ -125,6 +125,7 @@ func _ready() -> void:
 		bd.pressed.connect(func():
 			Sonido.efecto("SE_UIClick")
 			Datos.estrellas = e
+			Datos.progreso["estrellas_elegidas"] = true
 			_refrescar())
 		h.add_child(bd)
 		_dif.append(bd)

@@ -67,6 +67,9 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	vida_max = float(d.get("vida", 20)) * mult_vida * esc_min
 	if not es_segador:
 		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult", 1.0))
+		# 2.1.5: las élites aguantan más (eran poco más que un enemigo grande)
+		if es_elite and not es_jefe:
+			vida_max *= float(Datos.b("enemigos", "mult_elite", 1.5))
 		# 1.0: en Mundo completo la build se conserva de piso en piso, así que cada piso pega más fuerte
 		if Datos.recorrido():
 			vida_max *= 1.0 + (0.22 if es_jefe else 0.15) * float(Datos.mapa_id - 1)
