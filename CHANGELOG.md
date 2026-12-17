@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.1.17.1 — Arreglo: la magia rompe los objetos
+
+- **Todos los tipos de hechizo golpean ya los objetos rompibles**: antes solo los proyectiles normales. Los rayos y láseres, los chorros continuos (Rayo desintegrador, Chorro de alta presión, Aliento de dragón), los tajos de espada y las zonas de daño los atravesaban sin hacerles nada. Los chorros continuos, además, apuntan a la caja marcada cuando no hay enemigos.
+- **Ahora se nota el golpe**: el objeto tiembla, se pone rojo, saltan astillas y sale el daño que le hiciste (antes era un destello blanco casi invisible).
+- Las columnas y los cristales (los más duros) aguantan menos: 60 de vida en lugar de 80; las cajas de hierro, 90 en lugar de 120.
+- Los hechizos que atraviesan (Perforar) siguen pasando a través, pero ahora les hacen daño visible al pasar.
+
 ## 2.1.17 — Auditoría original vs port II: enemigos de los pisos 1 a 10 y crías de jefes
 
 - **41 monstruos y 1 élite del original que faltaban**, cada uno en el mapa de su piso (sacados de las salas del original) y con su arte, vida (misma escala que el resto del mapa), velocidad y sonidos originales:

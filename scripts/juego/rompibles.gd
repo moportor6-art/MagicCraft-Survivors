@@ -9,7 +9,7 @@ extends RefCounted
 ##   · el resto (vasijas, tablones, huesos, cristales, pilares) solo se rompen.
 ## Sin class_name (se carga con preload).
 
-const VIDA := {"D1": 30.0, "D2": 20.0, "D3": 80.0, "D4": 15.0, "hierro": 120.0}
+const VIDA := {"D1": 30.0, "D2": 20.0, "D3": 60.0, "D4": 15.0, "hierro": 90.0}
 const SONIDO := {"D1": "SE_Dead_WoodenBox", "D2": "SE_Dead_Wooden", "D3": "SE_Dead_Rock", "D4": "SE_Dead_Bush", "hierro": "SE_Dead_Rock"}
 const TAM_CHUNK := 1024.0
 
@@ -116,13 +116,66 @@ func golpear(pos: Vector2, radio: float, dano: float, todos: bool = false, exclu
 				if float(o.vida) <= 0.0:
 					l.remove_at(j)
 					_romper(o)
-				elif is_instance_valid(o.s):
-					var s: Sprite2D = o.s
-					s.self_modulate = Color(1.6, 1.6, 1.6)
-					var tw := s.create_tween()
-					tw.tween_property(s, "self_modulate", Color.WHITE, 0.12)
+				else:
+					_feedback(o, dano)
 				if not todos:
 					return true
+	return dio
+
+## 2.1.17: golpe visible (antes un destello blanco casi invisible): tiembla, se pone rojo, saltan astillas y sale el daño
+func _feedback(o: Dictionary, dano: float) -> void:
+	if not is_instance_valid(o.s):
+		return
+	var s: Sprite2D = o.s
+	var base: Vector2 = o.get("base", s.position)
+	o["base"] = base
+	s.self_modulate = Color(1.8, 0.55, 0.5)
+	var tw := s.create_tween()
+	tw.tween_property(s, "position", base + Vector2(6, 0), 0.03)
+	tw.tween_property(s, "position", base + Vector2(-5, 0), 0.04)
+	tw.tween_property(s, "position", base, 0.04)
+	tw.parallel().tween_property(s, "self_modulate", Color.WHITE, 0.15)
+	for i in 2:
+		partida.chispa(o.pos + Vector2(randf_range(-14, 14), randf_range(-14, 14)), Color(0.8, 0.65, 0.45), 0.6)
+	var l := Label.new()
+	l.text = str(int(ceilf(dano)))
+	l.add_theme_font_size_override("font_size", 20)
+	l.add_theme_color_override("font_color", Color(1.0, 0.85, 0.6))
+	l.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.0))
+	l.add_theme_constant_override("outline_size", 5)
+	l.position = o.pos + Vector2(-10, -40)
+	l.z_index = 20
+	partida.add_child(l)
+	var tl := l.create_tween()
+	tl.tween_property(l, "position:y", l.position.y - 40.0, 0.5)
+	tl.parallel().tween_property(l, "modulate:a", 0.0, 0.5)
+	tl.tween_callback(l.queue_free)
+
+## 2.1.17: golpe a lo largo de un segmento (rayos, láseres, chorros)
+func golpear_segmento(a: Vector2, b: Vector2, ancho: float, dano: float) -> bool:
+	var dio := false
+	var largo := a.distance_to(b)
+	var vistos := {}
+	var cx := floori(((a + b) * 0.5).x / TAM_CHUNK)
+	var cy := floori(((a + b) * 0.5).y / TAM_CHUNK)
+	var alc := 1 + int(largo / TAM_CHUNK)
+	for x in range(cx - alc, cx + alc + 1):
+		for y in range(cy - alc, cy + alc + 1):
+			var l: Array = _por_chunk.get(Vector2i(x, y), [])
+			for j in range(l.size() - 1, -1, -1):
+				var o: Dictionary = l[j]
+				if vistos.has(o.clave):
+					continue
+				var q := Geometry2D.get_closest_point_to_segment(o.pos, a, b)
+				if q.distance_to(o.pos) <= ancho + float(o.r):
+					vistos[o.clave] = true
+					dio = true
+					o.vida = float(o.vida) - dano
+					if float(o.vida) <= 0.0:
+						l.remove_at(j)
+						_romper(o)
+					else:
+						_feedback(o, dano)
 	return dio
 
 ## 2.1.17: el objeto rompible más cercano (para que las varitas les disparen cuando no hay enemigos, como en el original)

@@ -71,6 +71,16 @@ func _initialize() -> void:
 	print("llaves %d -> %d · vida %.0f -> %.0f" % [ll0, p.llaves, v0, p.jugador.vida])
 	if p.llaves != ll0 + 1: fallos.append("no se recogió la llave")
 	if p.jugador.vida < v0 + 9.0: fallos.append("no curó la salud")
+	# 2.1.17: los rayos (segmento) también golpean y rompen
+	var s3 := Sprite2D.new()
+	s3.texture = D.tex("res://assets/mapa/deco/d1_1.png")
+	s3.position = p.jugador.position + Vector2(0, 300)
+	p.add_child(s3)
+	rr.registrar(Vector2i(floori(s3.position.x / 1024.0), floori(s3.position.y / 1024.0)), 997, s3, "D2", {})
+	var r0: int = rr.rotos_total
+	var dio_r: bool = rr.golpear_segmento(p.jugador.position, p.jugador.position + Vector2(0, 600), 12.0, 50.0)
+	print("rayo contra vasija: golpe ", dio_r, " rota ", rr.rotos_total > r0)
+	if not dio_r or rr.rotos_total <= r0: fallos.append("los rayos no rompen")
 	# 2.1.17: sin enemigos cerca, las varitas disparan solas a una caja y la rompen
 	for e in p.enemigos:
 		if is_instance_valid(e): e.queue_free()

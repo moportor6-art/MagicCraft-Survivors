@@ -501,6 +501,8 @@ func _danar(e: Enemigo, d: Vector2, mult: float = 1.0) -> void:
 
 func _zona_dps(delta: float, radio_m: float, atrae: bool) -> void:
 	_tick -= delta
+	if _tick <= 0 and partida.rompibles:
+		partida.rompibles.golpear(position, radio_m * Datos.PX, float(p.dano), true)
 	var lista: Array = partida.enemigos_cerca(position, radio_m * Datos.PX + 30.0)
 	for e: Enemigo in lista:
 		if not e.vivo or e.en_el_aire():
@@ -527,6 +529,8 @@ func _rayo() -> void:
 	var largo := 8.5 * Datos.PX * float(p.get("escala", 1.0))
 	var fin := position + dir * largo
 	partida.rayo(position, fin, _color, 10.0)
+	if partida.rompibles:   # 2.1.17: los rayos también rompen objetos
+		partida.rompibles.golpear_segmento(position, fin, 12.0, float(p.dano))
 	for e: Enemigo in partida.enemigos_cerca(position + dir * largo * 0.5, largo * 0.55):
 		if not e.vivo:
 			continue
@@ -538,6 +542,8 @@ func _rayo() -> void:
 func _continuo(delta: float) -> void:
 	position = partida.jugador.position + Vector2(0, -0.6 * Datos.PX)
 	var e: Enemigo = partida.enemigo_mas_cercano(position, 9.0 * Datos.PX)
+	if e == null and partida.objetivo_puntero is Enemigo and is_instance_valid(partida.objetivo_puntero):
+		e = partida.objetivo_puntero   # 2.1.17: sin enemigos, el chorro va a la caja marcada
 	if e:
 		dir = dir.slerp((e.position - position).normalized(), minf(1.0, delta * 10.0))
 	var largo := (5.0 if p.comp == "aliento" else 8.0) * Datos.PX * float(p.get("escala", 1.0))
@@ -551,6 +557,8 @@ func _continuo(delta: float) -> void:
 		return
 	_tick = maxf(0.08, float(p.intervalo_dps))
 	var ancho := (0.5 if p.comp != "aliento" else 1.6) * Datos.PX
+	if partida.rompibles:
+		partida.rompibles.golpear_segmento(position, fin, ancho, float(p.dano))
 	for o: Enemigo in partida.enemigos_cerca(position + dir * largo * 0.5, largo * 0.6):
 		if not o.vivo:
 			continue
@@ -564,6 +572,8 @@ func _tajo() -> void:
 	var r := maxf(2.3, float(p.radio)) * Datos.PX
 	var c: Vector2 = partida.jugador.position
 	partida.anillo(c + dir * r * 0.4, r / Datos.PX * 0.6, _color)
+	if partida.rompibles:
+		partida.rompibles.golpear(c + dir * r * 0.5, r * 0.6, float(p.dano), true)
 	for e: Enemigo in partida.enemigos_cerca(c, r + 40.0):
 		var d: Vector2 = e.position - c
 		if e.vivo and d.length() < r + e.radio * Datos.PX and absf(dir.angle_to(d)) < deg_to_rad(maxf(60.0, float(p.abanico)) * 0.5):
