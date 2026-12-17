@@ -44,8 +44,38 @@ Fangame sin fines de lucro de *Magicraft* (Wave Game / bilibili). Es un survivor
 | **1.2** | **Contenido extra del cliente**: las colaboraciones y aspectos que trae el juego (Dave the Diver, TV Man, Tomate, Rana, Halloween, Navidad, Primavera, LC2), con sus aspectos de reliquias, animaciones y jefe de Dave | ✅ |
 | **2.0** | **Juego completo en Android**: todo el contenido del original, todos los logros, Grimorio al 100 % y modo libre con todos los mapas | ✅ |
 | **2.1** | **Port a PC (Windows)**, al final del desarrollo de este juego: EXE con teclado y ratón (apuntado con el ratón opcional), mando, resoluciones y pantalla completa, opciones gráficas de PC (escalado, sombras, efectos completos sin el tope de móvil), HUD de PC con el editor de perfiles y el mismo actualizador por parches; el guardado se puede pasar entre Android y PC con exportar/importar | ✅ |
+| **2.1.x** | **Correcciones y mejoras tras jugarlo en el móvil** (parches pequeños, uno por tanda de fallos; detalle en `CHANGELOG.md`) | ✅ |
+| 2.1.1 | **Auditoría de visibilidad**: eventos, altares y mercaderes que no se veían, enemigos con la cara del mago, reliquias que ahora se ven en el mago (coronas, armaduras…), marca de objetivo y hechizos más grandes | ✅ |
+| 2.1.2 | **HUD por piezas sueltas** (nivel, vida, reliquias, FPS, bajas, monedas y llaves se mueven por separado) y **Opciones que caben en el móvil** (textos que bajan de línea, desplegables que no se estiran) | ✅ |
+| 2.1.3 | Cada varita en su propio bloque del editor de HUD | ✅ |
+| 2.1.4 | **Fixes urgentes**: listas que se arrastran con el dedo sin pulsar botones por error, diálogos de NPC en **viñeta de cómic**, jefes con tope de daño por segundo para que no mueran en 5 s aunque acumules pasivas | ✅ |
+| 2.1.5 | **Más reto**: dificultad por defecto ★★ Normal, más vida a enemigos y élites, oro y botín a la mitad | ✅ |
+| 2.1.6 | **Menús que no se salen de la pantalla** + prueba automática de todos los menús en 3 resoluciones (vertical, horizontal y PC) | ✅ |
+| 2.1.7 | **Automatización I**: pociones automáticas según la situación; al terminar, lo que sobra se guarda en un baúl pequeño o se vende barato | ✅ |
+| 2.1.8 | **Partículas originales** de los hechizos (1013 efectos del cliente) con estilo Original o Remaster y calidad de partículas | ✅ |
+| 2.1.9 | **Pestaña Mod Plus** en Opciones: todo lo añadido al port (que no está en el original) en un solo sitio | ✅ |
+| 2.1.10 | El suelo ya no da saltos al moverse (mapa 2 en adelante) | ✅ |
+| 2.1.11 | **Progresión por orden**: hay que ganar el mapa anterior para abrir el siguiente, y la dificultad anterior para abrir la siguiente | ✅ |
+| 2.1.12 | **Automatización II**: mejoras automáticas según el personaje y **botón flotante AUTO** editable en el HUD | ✅ |
+| 2.1.13 | **Actualizador por capas**: solo se descarga lo que cambia (KB en lugar de ~100 MB); datos, texturas y sonidos se aplican sin reiniciar; el código pide reinicio (en PC se reabre solo) | ✅ |
 | — | **Pausa de MagicCraft-Survivors**: con la 2.1 el juego queda terminado. Se hace el **port survivor de *Wizards and Guns*** en su propio repo (mismo actualizador y formato de roadmap) | — |
 | 2.2 | **Crossover con *Wizards and Guns***, cuando su port esté hecho: su mago como personaje invitado aquí (su arma como varita especial, sus disparos como hechizos de ranura), su bioma, enemigos y jefe como piso extra (también en Sin Fin y en el modo clásico), reliquias inspiradas en su juego; y el mago de Magicraft como invitado en su port. Mismo actualizador y guardado compartido | ⬜ |
+
+## Lecciones para el próximo roadmap
+
+Las correcciones 2.1.x salieron de jugar en el móvil de verdad. En otro juego conviene meterlas en el plan **desde el principio**, en la versión que corresponda, en lugar de arreglarlas al final:
+
+| Dónde entra | Qué planear desde el inicio | Lo aprendido en |
+|---|---|---|
+| Actualizador (primera versión) | **Por capas desde el día 1**: un parche base y capas pequeñas con solo lo cambiado; datos y texturas sin reiniciar; el código que carga las capas, separado del resto para poder parchearlo | 2.1.13 |
+| Interfaz (cada versión con menús) | **Todo menú cabe en un móvil vertical**: textos que bajan de línea, nada más ancho que la pantalla, listas que se arrastran con el dedo sin pulsar botones por error; prueba automática de todas las pantallas en vertical, horizontal y PC | 2.1.2, 2.1.4, 2.1.6 |
+| Diálogos e historia | Diálogos en **bocadillo de cómic** que crece hacia arriba y nunca se sale de la pantalla | 2.1.4 |
+| Visibilidad (cada versión con arte) | Comprobar con capturas que **cada objeto, NPC, altar y efecto se ve** y que cada enemigo usa su propio sprite; lo que se equipa (coronas, armaduras) se ve en el personaje | 2.1.1 |
+| Balance (cada versión con contenido) | Jefes con **tope de daño por segundo** (que siempre duren un mínimo); dificultad por defecto que sea un reto; economía revisada (oro y botín) con el bot | 2.1.4, 2.1.5 |
+| Mapas | **Progresión por orden** (mapa y dificultad) y suelo que no da saltos con texturas de cualquier tamaño | 2.1.10, 2.1.11 |
+| Automatización (versión propia) | Pociones, mejoras y armado automáticos según el personaje, con **botón flotante AUTO** editable en el HUD y desactivable | 2.1.7, 2.1.12 |
+| Opciones | Una pestaña **Mod Plus** para todo lo que no viene del juego original, desde la primera opción añadida | 2.1.9 |
+| Fin de partida | Qué pasa con lo que sobra (baúl pequeño o venta barata) para que no se pierda pero no haga rico al jugador | 2.1.7 |
 
 ## Plan de las próximas versiones
 
