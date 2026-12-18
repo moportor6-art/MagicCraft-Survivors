@@ -1,13 +1,13 @@
 {
- "version": "2.1.20",
+ "version": "2.1.21",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Entrenamiento de personajes (menú Personajes) y pasivas del mercader para el maná y la recarga",
+ "notas": "Más difícil en todas las dificultades y mapas; las balas enemigas ya suben con la dificultad",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.20.pck",
-  "tam": 3982384,
-  "sha256": "f21f06696066bb9fa5607b0bdbf5e4401a756c9dc3488c19938b2c9ef2ad346b"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.21.pck",
+  "tam": 3987376,
+  "sha256": "4b5c499bfe5dafb032d1538281d538d433634a7a1baefd345eba96de056f98eb"
  },
  "apk": {
   "version": "2.1.15",
@@ -16,8 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "be9118e1d83d4ba13acbc2e60a6522ab3344cad2",
- "capas_base": "2.1.20",
+ "commit": "9db1e911e3fad7adbb4d6e2529d24829ad57f2c6",
+ "capas_base": "2.1.21",
  "capas": [],
  "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
