@@ -566,6 +566,7 @@ const ENTRENO := [
 	{"clave": "coste_pm_pct", "cant": 4.0, "nombre": "Coste de maná", "fmt": "−%s %%"},
 	{"clave": "enfriamiento", "cant": 5.0, "nombre": "Recarga de la habilidad", "fmt": "−%s %%"},
 	{"clave": "vida", "cant": 6.0, "nombre": "PS máximos", "fmt": "+%s"},
+	{"clave": "regen_vida", "cant": 0.3, "nombre": "Regeneración de vida", "fmt": "+%s PS/s"},   # 2.1.24
 	# 2.1.22: daño, área, velocidad y críticos (los críticos cuestan el doble)
 	{"clave": "dano", "cant": 4.0, "nombre": "Daño", "fmt": "+%s %%"},
 	{"clave": "area", "cant": 5.0, "nombre": "Área de hechizo", "fmt": "+%s %%"},

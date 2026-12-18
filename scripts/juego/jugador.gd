@@ -17,6 +17,7 @@ var revivir := 0          # cargas del Reloj de arena temporal
 var revivir_pct := 50.0
 var regen_hasta := 0.0    # Colgante del espíritu del árbol
 var regen_ritmo := 0.0
+var regen_vida := 0.0     # 2.1.24: regeneración de vida (PS/s) del entrenamiento y del mercader, hasta el máximo
 var armadura_pct := 0.0
 var absorber: Callable
 var esquiva_pct := 0.0
@@ -242,6 +243,8 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 		_anim.modulate.a = 1.0
 	if regen_ritmo > 0 and vida < regen_hasta:
 		vida = minf(regen_hasta, vida + regen_ritmo * delta)
+	if regen_vida > 0.0 and vida > 0.0 and vida < vida_max and not muerto:
+		vida = minf(vida_max, vida + regen_vida * delta)
 
 func recibir(dano: float) -> void:
 	if muerto or invencible > 0 or petrificado > 0.0:

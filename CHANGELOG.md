@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.1.24 — Regeneración de vida
+
+- **Entrenar** (Personajes, con diamantes): nueva estadística **Regeneración de vida**, +0,3 PS por segundo por nivel (1,5 PS/s al nivel 5; 2,1 PS/s con los niveles abisales).
+- **Mercader** (en la partida, con oro): nueva pasiva **Savia**, +0,5 PS por segundo por compra, hasta 6 (3 PS/s).
+- Regenera hasta la vida máxima y se suma al Colgante del espíritu del árbol.
+- Los PS máximos ya estaban: Entrenar (+6 por nivel) y Vigor en el mercader (+10).
+
 ## 2.1.23 — Pasivas abisales y aura abisal
 
 En Personajes → Entrenar, nueva sección **Pasivas abisales ✦**: se compran **una vez por personaje** con esencia abisal.

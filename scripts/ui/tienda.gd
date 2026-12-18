@@ -26,6 +26,7 @@ const PASIVAS := [
 	{"clave": "coste_pm_pct", "cant": 8.0, "tope": 5, "precio": 25, "nombre": "Canalización eficiente", "desc": "Coste de maná de los hechizos −8 % (máx. −40 %).", "pocion": 19},
 	{"clave": "enfriamiento", "cant": 10.0, "tope": 5, "precio": 20, "nombre": "Mente serena", "desc": "Las habilidades del personaje se recargan un 10 % más rápido.", "rel": 76},
 	{"clave": "vida", "cant": 10.0, "tope": 6, "precio": 15, "nombre": "Vigor", "desc": "PS máximos +10.", "rel": 1},
+	{"clave": "regen_vida", "cant": 0.5, "tope": 6, "precio": 20, "nombre": "Savia", "desc": "Regeneras 0,5 PS por segundo.", "rel": 3},   # 2.1.24
 ]
 
 static func pasiva_compras(partida: Node, i: int) -> int:
