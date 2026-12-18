@@ -31,6 +31,16 @@ const PASIVAS := [
 	{"clave": "duracion_proy", "cant": 10.0, "tope": 5, "precio": 18, "nombre": "Persistencia", "desc": "Los proyectiles duran un 10 % más.", "pocion": 17},
 	{"clave": "duracion_inv", "cant": 12.0, "tope": 5, "precio": 18, "nombre": "Vínculo duradero", "desc": "Las invocaciones duran un 12 % más.", "rel": 22},
 	{"clave": "cantidad_extra", "cant": 1.0, "tope": 2, "precio": 90, "nombre": "Multicanalización", "desc": "+1 proyectil en cada hechizo (no en invocaciones). Cara: solo 2 compras.", "rel": 4},
+	# 2.1.26
+	{"clave": "armadura", "cant": 4.0, "tope": 5, "precio": 20, "nombre": "Piel de roble", "desc": "Recibes un 4 % menos de daño.", "rel": 1},
+	{"clave": "esquiva", "cant": 3.0, "tope": 4, "precio": 35, "nombre": "Paso etéreo", "desc": "+3 % de esquivar un golpe.", "rel": 76},
+	{"clave": "vampiro", "cant": 4.0, "tope": 4, "precio": 35, "nombre": "Sed de sangre", "desc": "+4 % de curarte 2 PS al matar.", "rel": 3},
+	{"clave": "vel_proy", "cant": 10.0, "tope": 4, "precio": 15, "nombre": "Viento de cola", "desc": "Los proyectiles van un 10 % más rápido.", "pocion": 17},
+	{"clave": "empuje", "cant": 15.0, "tope": 4, "precio": 15, "nombre": "Golpe firme", "desc": "Empujas un 15 % más a los enemigos.", "rel": 4},
+	{"clave": "pm_muerte", "cant": 1.0, "tope": 5, "precio": 18, "nombre": "Cosecha arcana", "desc": "+1 PM en todas tus varitas por cada baja.", "rel": 22},
+	{"clave": "iman", "cant": 20.0, "tope": 5, "precio": 12, "nombre": "Imán", "desc": "Recoges gemas y monedas desde un 20 % más lejos.", "rel": 23},
+	{"clave": "exp_pct", "cant": 8.0, "tope": 5, "precio": 18, "nombre": "Sabiduría", "desc": "+8 % de experiencia por gema.", "pocion": 19},
+	{"clave": "monedas", "cant": 20.0, "tope": 5, "precio": 15, "nombre": "Bolsa de la suerte", "desc": "+20 % de probabilidad de que caiga oro.", "rel": 22},
 ]
 
 static func pasiva_compras(partida: Node, i: int) -> int:

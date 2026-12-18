@@ -1,5 +1,21 @@
 # Cambios
 
+## 2.1.26 — Lista completa: defensa, control, recogida y economía
+
+**Entrenar** (por personaje, con diamantes; abisales con esencia):
+- **Armadura** −3 % de daño recibido por nivel.
+- **Esquiva** +2 % (cara, como los críticos).
+- **Robo de vida** +3 % de curarte 2 PS al matar (cara).
+- **Velocidad de proyectil** +6 %.
+- **Empuje** +10 %.
+- **Maná por baja** +0,5 PM en todas tus varitas.
+- **Imán** +12 % de radio de recogida.
+- **Experiencia** +5 % por gema.
+- **Probabilidad de oro** +10 %.
+- Nueva **carencia de daño**: personajes cuya varita inicial hace menos daño que la normal (Conjunto 8).
+
+**Mercader** (en la partida, con oro): Piel de roble (armadura +4 %), Paso etéreo (esquiva +3 %), Sed de sangre (robo de vida +4 %), Viento de cola (proyectiles +10 % de velocidad), Golpe firme (empuje +15 %), Cosecha arcana (+1 PM por baja), Imán (+20 %), Sabiduría (+8 % de experiencia) y **Bolsa de la suerte** (+20 % de oro).
+
 ## 2.1.25 — Duración de proyectiles e invocaciones y proyectiles extra
 
 **Entrenar** (Personajes, con diamantes):

@@ -577,6 +577,16 @@ const ENTRENO := [
 	{"clave": "duracion_proy", "cant": 6.0, "nombre": "Duración de proyectiles", "fmt": "+%s %%"},
 	{"clave": "duracion_inv", "cant": 8.0, "nombre": "Duración de invocaciones", "fmt": "+%s %%"},
 	{"clave": "cantidad_extra", "cant": 1.0, "nombre": "Proyectiles extra", "fmt": "+%s", "mult": 6, "tope": 2, "sin_abisal": true},
+	# 2.1.26: defensa, control, recogida y economía
+	{"clave": "armadura", "cant": 3.0, "nombre": "Armadura", "fmt": "−%s %% de daño recibido"},
+	{"clave": "esquiva", "cant": 2.0, "nombre": "Esquiva", "fmt": "+%s %%", "caro": true},
+	{"clave": "vampiro", "cant": 3.0, "nombre": "Robo de vida", "fmt": "+%s %% de curarte 2 PS al matar", "caro": true},
+	{"clave": "vel_proy", "cant": 6.0, "nombre": "Velocidad de proyectil", "fmt": "+%s %%"},
+	{"clave": "empuje", "cant": 10.0, "nombre": "Empuje", "fmt": "+%s %%"},
+	{"clave": "pm_muerte", "cant": 0.5, "nombre": "Maná por baja", "fmt": "+%s PM"},
+	{"clave": "iman", "cant": 12.0, "nombre": "Imán", "fmt": "+%s %% de radio de recogida"},
+	{"clave": "exp_pct", "cant": 5.0, "nombre": "Experiencia", "fmt": "+%s %%"},
+	{"clave": "monedas", "cant": 10.0, "nombre": "Probabilidad de oro", "fmt": "+%s %%"},
 ]
 ## 2.1.22: niveles abisales: con esencia abisal (solo en ★★★★, ★★★★★ o mapas 9 a 12) cada estadística sube 2 niveles más que su tope
 const NIVELES_ABISALES := 2
@@ -598,6 +608,8 @@ func carencias(id: int) -> Array:
 		r.append("recarga_pct")
 	if poca_regen or pocos_pm:
 		r.append("coste_pm_pct")
+	if float(w.get("damageCorrection", 100)) < 100.0:   # 2.1.26: varita de poco daño
+		r.append("dano")
 	return r
 
 func entreno_nivel(id: int, clave: String) -> int:

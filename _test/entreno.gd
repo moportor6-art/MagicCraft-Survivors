@@ -28,7 +28,7 @@ func _initialize() -> void:
 	print("abisal: pm_regen %d · vida %d · esencia %d" % [D.entreno_nivel(3, "pm_regen"), D.entreno_nivel(3, "vida"), D.esencia()])
 	# 2.1.25: proyectiles extra: tope 2, x6 de precio, sin niveles abisales
 	ok = ok and D.entreno_tope(3, "cantidad_extra") == 2 and D.entreno_coste(9, "cantidad_extra") == 90
-	for e in ["dano", "area", "velocidad", "critico", "dano_critico", "regen_vida", "duracion_proy", "duracion_inv", "cantidad_extra"]:
+	for e in ["dano", "area", "velocidad", "critico", "dano_critico", "regen_vida", "duracion_proy", "duracion_inv", "cantidad_extra", "armadura", "esquiva", "vampiro", "vel_proy", "empuje", "pm_muerte", "iman", "exp_pct", "monedas"]:
 		for k in 6:
 			D.entrenar(3, e)
 	# 2.1.23: pasivas abisales
@@ -60,6 +60,9 @@ func _initialize() -> void:
 	ok = ok and float(p.rel.get("duracion_proy", 0)) >= 30.0 and float(p.rel.get("duracion_inv", 0)) >= 40.0 and int(p.rel.get("cantidad_extra", 0)) == 2
 	var pr: Dictionary = v._parametros(D.hechizos[D.hechizos.keys()[0]], [], p.rel)
 	print("hechizo de prueba: cantidad %d" % int(pr.cantidad))
+	print("2.1.26: armadura %.0f · esquiva %.0f · robo %.0f · vel_proy %.2f · empuje %.2f · pm/baja %.1f · imán %.0f · exp %.0f · oro %.0f" % [p.jugador.armadura_pct, p.jugador.esquiva_pct, float(p.rel.get("vampiro", 0)), float(p.rel.get("vel_proy", 1)), float(p.rel.empuje_mult), float(p.rel.get("pm_muerte", 0)), float(p.rel.get("iman", 0)), float(p.rel.get("exp_pct", 0)), float(p.rel.get("monedas", 0))])
+	ok = ok and p.jugador.armadura_pct >= 15.0 and p.jugador.esquiva_pct >= 10.0 and float(p.rel.get("iman", 0)) >= 60.0 and float(p.rel.get("exp_pct", 0)) >= 25.0 and float(p.rel.get("monedas", 0)) >= 50.0
+	ok = ok and "dano" in D.carencias(8) and not "dano" in D.carencias(1)
 	print("regen vida entrenada: %.1f PS/s" % p.jugador.regen_vida)
 	ok = ok and p.jugador.regen_vida >= 1.4
 	ok = ok and float(p.rel.get("area", 0)) >= 25.0 and float(p.rel.get("critico", 0)) >= 10.0 and p.dano_critico >= 250.0

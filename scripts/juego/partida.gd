@@ -859,7 +859,7 @@ func enemigo_muerto(e: Enemigo) -> void:
 		gema = "gema_elite"
 	elif e.vida_max > 60:
 		gema = "gema_grande"
-	_soltar("exp", e.position, float(Datos.b("experiencia", gema, 1)) * Datos.dif("premio"))
+	_soltar("exp", e.position, float(Datos.b("experiencia", gema, 1)) * Datos.dif("premio") * (1.0 + float(rel.get("exp_pct", 0.0)) / 100.0))
 	var prob := float(Datos.b("oro", "probabilidad_moneda", 0.08)) * (1.0 + float(rel.get("monedas", 0)) / 100.0) * Datos.dif("premio")
 	if randf() < prob:
 		_soltar("oro", e.position + Vector2(randf_range(-10, 10), 6), 1)
@@ -1331,7 +1331,7 @@ func _botin(delta: float) -> void:
 				vivos.append(b)
 		botin = vivos
 	var jp := jugador.position + Vector2(0, -16)
-	var iman := float(Datos.b("jugador", "radio_recogida", 1.6)) * PX * (1.0 + float(rel.get("area", 0)) / 200.0)
+	var iman := float(Datos.b("jugador", "radio_recogida", 1.6)) * PX * (1.0 + float(rel.get("area", 0)) / 200.0) * (1.0 + float(rel.get("iman", 0.0)) / 100.0)
 	var quedan: Array = []
 	for b in botin:
 		var n: Sprite2D = b.n
@@ -1835,6 +1835,19 @@ func _recalcular_reliquias() -> void:
 	_sumar("duracion_proy", float(bx.get("duracion_proy", 0.0)))   # 2.1.25
 	_sumar("duracion_inv", float(bx.get("duracion_inv", 0.0)))
 	_sumar("cantidad_extra", float(bx.get("cantidad_extra", 0.0)))
+	# 2.1.26: defensa, control, recogida y economía
+	jugador.armadura_pct += float(bx.get("armadura", 0.0))
+	jugador.esquiva_pct += float(bx.get("esquiva", 0.0))
+	if float(bx.get("vampiro", 0.0)) > 0.0:
+		_sumar("vampiro", float(bx.vampiro))
+		rel.vampiro_ps = maxf(float(rel.get("vampiro_ps", 0.0)), 2.0)
+	if float(bx.get("vel_proy", 0.0)) > 0.0:
+		rel.vel_proy = float(rel.get("vel_proy", 1.0)) * (1.0 + float(bx.vel_proy) / 100.0)
+	rel.empuje_mult = float(rel.empuje_mult) * (1.0 + float(bx.get("empuje", 0.0)) / 100.0)
+	_sumar("pm_muerte", float(bx.get("pm_muerte", 0.0)))
+	_sumar("iman", float(bx.get("iman", 0.0)))
+	_sumar("exp_pct", float(bx.get("exp_pct", 0.0)))
+	_sumar("monedas", float(bx.get("monedas", 0.0)))
 	# 2.1.23: pasivas abisales del personaje
 	var pid := int(personaje.get("id", Datos.personaje_id))
 	if Datos.tiene_abisal(pid, "sobrecarga"):
