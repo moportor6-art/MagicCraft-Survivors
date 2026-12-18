@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.23 — Pasivas abisales y aura abisal
+
+En Personajes → Entrenar, nueva sección **Pasivas abisales ✦**: se compran **una vez por personaje** con esencia abisal.
+- **Sobrecarga arcana** (30 ✦): con la varita llena de maná, sus hechizos hacen **+15 % de daño**.
+- **Segundo aliento** (40 ✦): una vez por partida, al caer **revives con el 30 % de la vida** (se suma a las cargas del Reloj de arena si lo llevas).
+- **Eco del abismo** (35 ✦): cada **10 bajas**, el siguiente hechizo **no gasta maná** (sale aunque la varita esté vacía).
+- **Aura abisal**: el personaje con las tres lleva un anillo morado que late a sus pies, con chispas que suben.
+
 ## 2.1.22 — Esencia abisal y 5 estadísticas nuevas en Entrenar
 
 **Estadísticas nuevas** en Personajes → Entrenar (12 en total), con diamantes:

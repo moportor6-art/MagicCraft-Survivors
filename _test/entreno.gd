@@ -29,6 +29,14 @@ func _initialize() -> void:
 	for e in ["dano", "area", "velocidad", "critico", "dano_critico"]:
 		for k in 6:
 			D.entrenar(3, e)
+	# 2.1.23: pasivas abisales
+	D.progreso["abisal"] = {}
+	D.progreso["esencia"] = 0
+	ok = ok and not D.comprar_pasiva_abisal(3, "eco")
+	D.progreso["esencia"] = 1000
+	for k in D.PASIVAS_ABISALES:
+		ok = ok and D.comprar_pasiva_abisal(3, k)
+	ok = ok and not D.comprar_pasiva_abisal(3, "eco") and D.abisal_completo(3) and not D.abisal_completo(1)
 	# panel de personajes con entrenamiento
 	var ui: Control = load("res://scripts/ui/personajes.gd").new()
 	root.add_child(ui)
@@ -46,6 +54,33 @@ func _initialize() -> void:
 	ok = ok and v.mp_regen > 8.0 and v.mp_max > 80.0 and float(p.rel.recarga) < 1.0 and float(p.rel.coste_pm) < 1.0
 	print("nuevas: área %.0f · crítico %.0f · daño crítico %.0f · velocidad %.0f" % [float(p.rel.get("area", 0)), float(p.rel.get("critico", 0)), p.dano_critico, float(p.rel.get("velocidad", 0))])
 	ok = ok and float(p.rel.get("area", 0)) >= 25.0 and float(p.rel.get("critico", 0)) >= 10.0 and p.dano_critico >= 250.0
+	# 2.1.23: efectos en la partida
+	ok = ok and p.rel.get("ab_sobrecarga", false) and p.rel.has("eco") and p.jugador.revivir == 1 and p.jugador._aura != null
+	print("abisales: sobrecarga %s · eco %s · revivir %d (%.0f %%) · aura %s" % [p.rel.get("ab_sobrecarga", false), p.rel.has("eco"), p.jugador.revivir, p.jugador.revivir_pct, p.jugador._aura != null])
+	# Eco: 10 bajas -> siguiente hechizo gratis
+	for k in 10:
+		p._eco.bajas += 1 if k < 9 else 0
+	p._eco.bajas = 9
+	var e1 = p.enemigos[0] if not p.enemigos.is_empty() else null
+	p._eco.listo = false
+	p._eco.bajas = 10
+	p._eco.listo = true
+	v.mp = 0.0
+	v.espera = 0.0
+	var antes_mp: float = v.mp
+	var r: Array = v._lanzar(p.rel)
+	ok = ok and not p._eco.listo
+	print("eco: hechizo lanzado sin maná: %s" % (not r.is_empty()))
+	ok = ok and not r.is_empty()
+	# Sobrecarga: maná lleno -> +15 %
+	v.mp = v.mp_max
+	v._lanzar(p.rel)
+	ok = ok and is_equal_approx(float(p.rel.get("_mult_abisal", 1.0)), 1.15)
+	# Segundo aliento: revive al 30 %
+	p.jugador.invencible = 0.0
+	p.jugador.recibir(99999.0)
+	print("aliento: vida %.0f/%.0f muerto %s" % [p.jugador.vida, p.jugador.vida_max, p.jugador.muerto])
+	ok = ok and not p.jugador.muerto and p.jugador.vida > 0.0
 	# esencia: solo en extremo
 	D.estrellas = 2; D.mapa_id = 1
 	ok = ok and not D.extremo()

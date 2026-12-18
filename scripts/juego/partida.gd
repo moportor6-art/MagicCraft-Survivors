@@ -95,6 +95,7 @@ var tienda_abierta := false
 # 0.11: personaje, estadísticas y Grimorio
 var personaje: Dictionary = {}
 var jefes_muertos := 0
+var _eco := {"listo": false, "bajas": 0}   # 2.1.23: Eco del abismo
 var esencia_partida := 0   # 2.1.22: esencia abisal ganada (solo ★★★★, ★★★★★ o mapas 9 a 12)
 var pociones_bebidas := 0
 var reliquias_ganadas := 0
@@ -841,6 +842,11 @@ func enemigo_muerto(e: Enemigo) -> void:
 				mejoras_pendientes += 1
 	elif e.es_elite and randf() < 0.2:
 		cambiar_llaves(1)
+	if rel.has("eco") and not _eco.listo:   # 2.1.23: Eco del abismo
+		_eco.bajas += 1
+		if _eco.bajas >= 10:
+			_eco.bajas = 0
+			_eco.listo = true
 	if Datos.extremo() and (e.es_elite or e.es_jefe) and not e.es_segador:   # 2.1.22: esencia abisal
 		esencia_partida += 5 if e.es_jefe else 1
 	var d: Dictionary = Datos.enemigos.get(e.clave, {})
@@ -1669,6 +1675,7 @@ func _recalcular_reliquias() -> void:
 			"revivir":
 				jugador.revivir = maxi(0, lv - revivir_usados)
 				jugador.revivir_pct = i1
+				rel._revivir_reliquia = lv
 			"brasas":
 				rel.brasas = f1
 				rel.brasas_dano = 6.0 * lv
@@ -1824,6 +1831,17 @@ func _recalcular_reliquias() -> void:
 	_sumar("pm_regen_pct", float(bx.get("pm_regen_pct", 0.0)))
 	_sumar("enfriamiento", float(bx.get("enfriamiento", 0.0)))
 	_sumar("area", float(bx.get("area", 0.0)))   # 2.1.22
+	# 2.1.23: pasivas abisales del personaje
+	var pid := int(personaje.get("id", Datos.personaje_id))
+	if Datos.tiene_abisal(pid, "sobrecarga"):
+		rel.ab_sobrecarga = true
+	if Datos.tiene_abisal(pid, "eco"):
+		rel.eco = _eco
+	if Datos.tiene_abisal(pid, "aliento"):   # una carga más, sumada a las del Reloj de arena si lo llevas
+		var lv_r := int(rel.get("_revivir_reliquia", 0))
+		jugador.revivir = maxi(0, lv_r + 1 - revivir_usados)
+		if lv_r == 0:
+			jugador.revivir_pct = 30.0
 	dano_critico += float(bx.get("dano_critico", 0.0))
 	rel.recarga = float(rel.get("recarga", 1.0)) * (1.0 - minf(40.0, float(bx.get("recarga_pct", 0.0))) / 100.0)
 	rel.coste_pm = float(rel.get("coste_pm", 1.0)) * (1.0 - minf(40.0, float(bx.get("coste_pm_pct", 0.0))) / 100.0)

@@ -46,6 +46,11 @@ func _ready() -> void:
 	_sombra.modulate = Color(0, 0, 0, 0.35)
 	_sombra.scale = Vector2(0.55, 0.22)
 	add_child(_sombra)
+	# 2.1.23: aura abisal (personaje con las 3 pasivas abisales)
+	if Datos.abisal_completo(Datos.personaje_id):
+		_aura = Node2D.new()
+		_aura.draw.connect(_dibujar_aura)
+		add_child(_aura)
 	_cuerpo = Node2D.new()
 	add_child(_cuerpo)
 	_anim = AnimatedSprite2D.new()
@@ -174,6 +179,24 @@ func _sincronizar_capas() -> void:
 func _process(_d: float) -> void:
 	if not _capas.is_empty():
 		_sincronizar_capas()
+	if _aura:
+		_aura.queue_redraw()
+
+var _aura: Node2D = null
+## Anillo morado que late a los pies y chispas que suben
+func _dibujar_aura() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	var pul := 0.5 + 0.5 * sin(t * 3.0)
+	var morado := Color(0.62, 0.3, 1.0)
+	_aura.draw_set_transform(Vector2(0, 2), 0.0, Vector2(1.0, 0.38))
+	_aura.draw_circle(Vector2.ZERO, 34.0 + 4.0 * pul, Color(morado, 0.16 + 0.08 * pul))
+	_aura.draw_arc(Vector2.ZERO, 34.0 + 4.0 * pul, 0, TAU, 32, Color(0.85, 0.6, 1.0, 0.75), 2.5)
+	_aura.draw_arc(Vector2.ZERO, 24.0, t * 2.0, t * 2.0 + PI * 1.2, 20, Color(morado, 0.6), 2.0)
+	_aura.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	for k in 5:
+		var f := fmod(t * 0.6 + k * 0.2, 1.0)
+		var x := sin(k * 2.3 + t) * 22.0
+		_aura.draw_circle(Vector2(x, -f * 70.0), 2.5 * (1.0 - f), Color(0.85, 0.6, 1.0, 0.8 * (1.0 - f)))
 
 func _poner(nombre: String) -> void:
 	if _anim.animation == nombre and _anim.is_playing():

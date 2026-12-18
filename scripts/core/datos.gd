@@ -624,6 +624,33 @@ func abisal_coste(id: int, clave: String) -> int:
 	var extra := entreno_nivel(id, clave) - entreno_tope(id, clave)
 	return (6 + 6 * extra) * (2 if _entreno_caro(clave) else 1)
 
+## 2.1.23: pasivas exclusivas abisales, una compra por personaje con esencia
+const PASIVAS_ABISALES := {
+	"sobrecarga": {"nombre": "Sobrecarga arcana", "desc": "Con la varita llena de maná, sus hechizos hacen +15 % de daño.", "coste": 30},
+	"aliento": {"nombre": "Segundo aliento", "desc": "Una vez por partida, al caer revives con el 30 % de la vida.", "coste": 40},
+	"eco": {"nombre": "Eco del abismo", "desc": "Cada 10 bajas, el siguiente hechizo no gasta maná.", "coste": 35},
+}
+
+func tiene_abisal(id: int, k: String) -> bool:
+	return k in (progreso.get("abisal", {}) as Dictionary).get(str(id), [])
+
+## Las tres pasivas abisales: aura abisal en la partida
+func abisal_completo(id: int) -> bool:
+	return PASIVAS_ABISALES.keys().all(func(k): return tiene_abisal(id, k))
+
+func comprar_pasiva_abisal(id: int, k: String) -> bool:
+	var c := int(PASIVAS_ABISALES[k].coste)
+	if tiene_abisal(id, k) or esencia() < c:
+		return false
+	progreso.esencia = esencia() - c
+	if not (progreso.get("abisal") is Dictionary):
+		progreso["abisal"] = {}
+	if not (progreso.abisal.get(str(id)) is Array):
+		progreso.abisal[str(id)] = []
+	progreso.abisal[str(id)].append(k)
+	guardar_progreso()
+	return true
+
 func entrenar_abisal(id: int, clave: String) -> bool:
 	var tope := entreno_tope(id, clave)
 	var n := entreno_nivel(id, clave)

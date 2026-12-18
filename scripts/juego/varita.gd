@@ -329,6 +329,12 @@ func _lanzar(rel: Dictionary) -> Array:
 		return []
 	var r := _sacar(ranuras, indice, int(datos.get("shootCount", 1)), _virtuales())
 	var coste := float(r.coste) * coste_pm_mult(rel)
+	# 2.1.23: pasivas abisales: Eco del abismo (hechizo gratis) y Sobrecarga arcana (+15 % con maná lleno)
+	rel["_mult_abisal"] = 1.15 if rel.get("ab_sobrecarga", false) and mp >= mp_max * 0.98 else 1.0
+	var eco = rel.get("eco")
+	if eco is Dictionary and bool(eco.listo) and (r.grupo as Array).size() > 0:
+		eco.listo = false
+		coste = 0.0
 	if (r.grupo as Array).size() > 0 and mp < minf(coste, mp_max):
 		# Orbe energizante (Battery): otra varita puede prestar su maná
 		var prestamo: Varita = glob.get("bateria", null)
@@ -544,7 +550,7 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 	if pasivos.has("capacidad"):
 		dano_pct *= float(pasivos.capacidad) / 100.0
 	var base_dano := float(h.damage) + float(pasivos.get("prisma", 0.0))
-	p["dano"] = base_dano * dano_pct / 100.0 * float(datos.get("damageCorrection", 100)) / 100.0 * float(rel.get("dano_mult", 1.0))
+	p["dano"] = base_dano * dano_pct / 100.0 * float(datos.get("damageCorrection", 100)) / 100.0 * float(rel.get("dano_mult", 1.0)) * float(rel.get("_mult_abisal", 1.0))
 	if str(h.get("tipo", "")) == "invocacion":
 		p["invocacion"] = true
 		p["vida_inv"] = float(h.get("vida_inv", 60))

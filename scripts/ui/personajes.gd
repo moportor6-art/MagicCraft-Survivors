@@ -255,6 +255,34 @@ func _entrenar(p: Dictionary) -> void:
 						f.call(f))
 			fila.add_child(b)
 			lista.add_child(fila)
+		# 2.1.23: pasivas exclusivas abisales (una vez por personaje, con esencia)
+		var tit := _lbl("Pasivas abisales ✦" + ("  ·  ¡aura abisal desbloqueada!" if Datos.abisal_completo(id) else "  ·  con las tres: aura abisal"), 20, Color(0.8, 0.6, 1.0))
+		tit.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		lista.add_child(tit)
+		for k in Datos.PASIVAS_ABISALES:
+			var pa: Dictionary = Datos.PASIVAS_ABISALES[k]
+			var fila2 := HBoxContainer.new()
+			fila2.add_theme_constant_override("separation", 8)
+			var l2 := _lbl("%s\n%s" % [str(pa.nombre), str(pa.desc)], 16, Color(0.85, 0.75, 1.0))
+			l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fila2.add_child(l2)
+			var b2 := Button.new()
+			b2.custom_minimum_size = Vector2(190, 56)
+			b2.add_theme_font_size_override("font_size", 19)
+			var kk: String = k
+			if Datos.tiene_abisal(id, k):
+				b2.text = "Tienes"
+				b2.disabled = true
+			else:
+				b2.text = "Comprar %d ✦" % int(pa.coste)
+				b2.disabled = Datos.esencia() < int(pa.coste)
+				b2.pressed.connect(func():
+					if Datos.comprar_pasiva_abisal(id, kk):
+						Sonido.efecto("SE_UILevelRewardPickSpell")
+						f.call(f))
+			fila2.add_child(b2)
+			lista.add_child(fila2)
 	rellenar.call(rellenar)
 	var volver := Button.new()
 	volver.text = "Volver"
