@@ -1,13 +1,13 @@
 {
- "version": "2.1.24",
+ "version": "2.1.25",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Regeneración de vida en Entrenar y en el mercader",
+ "notas": "Duración de proyectiles e invocaciones y proyectiles extra",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.24.pck",
-  "tam": 4001712,
-  "sha256": "fd720e521998a4d70fd0fc6a4459a09e2d2cebc208d2b699d43dd63e19a52614"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.25.pck",
+  "tam": 4003008,
+  "sha256": "5f26bb729dae511158b927f0d54cf052f7e4493c6dd82ac40f1c22d260127cd1"
  },
  "apk": {
   "version": "2.1.15",
@@ -16,8 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "4c800d244c99108d36b3910bd1b143622f133954",
- "capas_base": "2.1.24",
+ "commit": "139732126586f8d7c5f99faebfd4308ad9dd3c82",
+ "capas_base": "2.1.25",
  "capas": [],
  "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
