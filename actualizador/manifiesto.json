@@ -1,13 +1,13 @@
 {
- "version": "2.1.21",
+ "version": "2.1.22",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Más difícil en todas las dificultades y mapas; las balas enemigas ya suben con la dificultad",
+ "notas": "Esencia abisal en modos extremos y 5 estadísticas nuevas en Entrenar",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.21.pck",
-  "tam": 3987376,
-  "sha256": "4b5c499bfe5dafb032d1538281d538d433634a7a1baefd345eba96de056f98eb"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.22.pck",
+  "tam": 3989152,
+  "sha256": "e0dcf9f7f1f1e72209cf5541adc05fc8d01f34f0710cb7d73d70d60348dcc3ae"
  },
  "apk": {
   "version": "2.1.15",
@@ -16,8 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "9db1e911e3fad7adbb4d6e2529d24829ad57f2c6",
- "capas_base": "2.1.21",
+ "commit": "c2d0f02ba7b579c74baff3f420d8f271ccedaf06",
+ "capas_base": "2.1.22",
  "capas": [],
  "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
