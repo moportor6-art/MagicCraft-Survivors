@@ -16,6 +16,19 @@ func _initialize() -> void:
 			D.entrenar(3, str(e.clave))
 		ok = ok and D.entreno_nivel(3, str(e.clave)) == D.entreno_tope(3, str(e.clave))
 	ok = ok and D.entreno_nivel(3, "pm_regen") == 8 and D.entreno_nivel(3, "vida") == 5
+	# 2.1.22: estadísticas nuevas (críticos al doble) y niveles abisales con esencia
+	ok = ok and D.entreno_coste(9, "critico") == 2 * D.entreno_coste(9, "area")
+	D.progreso["esencia"] = 0
+	ok = ok and not D.entrenar_abisal(3, "pm_regen")
+	D.progreso["esencia"] = 1000
+	for k in 5:
+		D.entrenar_abisal(3, "pm_regen")
+		D.entrenar_abisal(3, "vida")
+	ok = ok and D.entreno_nivel(3, "pm_regen") == 10 and D.entreno_nivel(3, "vida") == 7
+	print("abisal: pm_regen %d · vida %d · esencia %d" % [D.entreno_nivel(3, "pm_regen"), D.entreno_nivel(3, "vida"), D.esencia()])
+	for e in ["dano", "area", "velocidad", "critico", "dano_critico"]:
+		for k in 6:
+			D.entrenar(3, e)
 	# panel de personajes con entrenamiento
 	var ui: Control = load("res://scripts/ui/personajes.gd").new()
 	root.add_child(ui)
@@ -31,6 +44,18 @@ func _initialize() -> void:
 	var v = p.varitas[0]
 	print("pj3 entrenado: regen %.1f · pm %.0f · recarga %.2f · coste %.2f · enfr %.0f" % [v.mp_regen, v.mp_max, float(p.rel.recarga), float(p.rel.coste_pm), float(p.rel.enfriamiento)])
 	ok = ok and v.mp_regen > 8.0 and v.mp_max > 80.0 and float(p.rel.recarga) < 1.0 and float(p.rel.coste_pm) < 1.0
+	print("nuevas: área %.0f · crítico %.0f · daño crítico %.0f · velocidad %.0f" % [float(p.rel.get("area", 0)), float(p.rel.get("critico", 0)), p.dano_critico, float(p.rel.get("velocidad", 0))])
+	ok = ok and float(p.rel.get("area", 0)) >= 25.0 and float(p.rel.get("critico", 0)) >= 10.0 and p.dano_critico >= 250.0
+	# esencia: solo en extremo
+	D.estrellas = 2; D.mapa_id = 1
+	ok = ok and not D.extremo()
+	D.estrellas = 5
+	ok = ok and D.extremo()
+	var e0: int = D.esencia()
+	p.esencia_partida = 7
+	p.cerrar_partida(true)
+	print("esencia: %d -> %d" % [e0, D.esencia()])
+	ok = ok and D.esencia() == e0 + 7 + 20
 	D.progreso = copia
 	print("ENTRENO OK" if ok else "ENTRENO FALLO")
 	quit()

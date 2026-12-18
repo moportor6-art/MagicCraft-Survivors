@@ -201,7 +201,7 @@ func _entrenar(p: Dictionary) -> void:
 	var dia := _lbl("", 26, Color(0.55, 0.9, 1.0))
 	dia.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cab.add_child(dia)
-	v.add_child(_lbl("Mejoras permanentes de este personaje. Las marcadas como carencia son más baratas y llegan a nivel 8.", 15, Color(0.8, 0.78, 0.9)))
+	v.add_child(_lbl("Mejoras permanentes de este personaje. Las marcadas como carencia son más baratas y llegan a nivel 8. Los críticos cuestan el doble. Al tope, la esencia abisal ✦ (solo en ★★★★, ★★★★★ o mapas 9 a 12) sube 2 niveles más.", 15, Color(0.8, 0.78, 0.9)))
 	var sc := ScrollContainer.new()
 	preload("res://scripts/ui/arrastre.gd").activar(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -212,7 +212,7 @@ func _entrenar(p: Dictionary) -> void:
 	lista.add_theme_constant_override("separation", 8)
 	sc.add_child(lista)
 	var rellenar := func(f: Callable) -> void:
-		dia.text = "◆ %d" % int(Datos.progreso.diamantes)
+		dia.text = "◆ %d   ✦ %d" % [int(Datos.progreso.diamantes), Datos.esencia()]
 		for c in lista.get_children():
 			c.queue_free()
 		var car := Datos.carencias(id)
@@ -223,6 +223,8 @@ func _entrenar(p: Dictionary) -> void:
 			var fila := HBoxContainer.new()
 			fila.add_theme_constant_override("separation", 8)
 			var txt := "%s %s · Nv.%d/%d" % [str(e.nombre), str(e.fmt) % str(snappedf(float(e.cant) * maxi(nv, 1), 0.1)), nv, tope]
+			if nv > tope:
+				txt += " ✦+%d" % (nv - tope)
 			if nv == 0:
 				txt = "%s (%s por nivel) · Nv.0/%d" % [str(e.nombre), str(e.fmt) % str(e.cant), tope]
 			var l := _lbl(txt + ("\nCARENCIA" if cl in car else ""), 17, Color(1.0, 0.7, 0.45) if cl in car else Color(0.9, 0.9, 1.0))
@@ -232,9 +234,17 @@ func _entrenar(p: Dictionary) -> void:
 			var b := Button.new()
 			b.custom_minimum_size = Vector2(190, 56)
 			b.add_theme_font_size_override("font_size", 19)
-			if nv >= tope:
+			if nv >= tope + Datos.NIVELES_ABISALES:
 				b.text = "Máximo"
 				b.disabled = true
+			elif nv >= tope:   # 2.1.22: niveles abisales con esencia
+				var ca := Datos.abisal_coste(id, cl)
+				b.text = "Abisal %d ✦" % ca
+				b.disabled = Datos.esencia() < ca
+				b.pressed.connect(func():
+					if Datos.entrenar_abisal(id, cl):
+						Sonido.efecto("SE_UILevelRewardPickSpell")
+						f.call(f))
 			else:
 				var coste := Datos.entreno_coste(id, cl)
 				b.text = "Mejorar %d ◆" % coste

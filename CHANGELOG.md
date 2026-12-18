@@ -1,5 +1,18 @@
 # Cambios
 
+## 2.1.22 — Esencia abisal y 5 estadísticas nuevas en Entrenar
+
+**Estadísticas nuevas** en Personajes → Entrenar (12 en total), con diamantes:
+- **Daño** +4 % por nivel.
+- **Área de hechizo** +5 %.
+- **Velocidad de movimiento** +4 %.
+- **Probabilidad de crítico** +2 % y **Daño crítico** +10 %: cuestan **el doble**.
+
+**Esencia abisal ✦** (moneda nueva, solo en modos extremos: **★★★★, ★★★★★ o mapas 9 a 12**):
+- La sueltan las élites (1) y los jefes (5); al ganar, un bono de 10 por cada estrella por encima de ★★★ (mínimo 10) y 10 más en los mapas 9 a 12.
+- Sale en el resumen de la partida y se guarda con la partida en curso.
+- Sirve para los **niveles abisales**: cuando una estadística llega a su tope, la esencia la sube **2 niveles más** (carencias de 8 a 10; el resto de 5 a 7). 6 ✦ el primero y 12 ✦ el segundo (el doble en los críticos).
+
 ## 2.1.21 — Más difícil en todas las dificultades y mapas
 
 **Dificultades** (vida · daño · aparición · élites; antes → ahora):

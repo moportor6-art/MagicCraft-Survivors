@@ -95,6 +95,7 @@ var tienda_abierta := false
 # 0.11: personaje, estadísticas y Grimorio
 var personaje: Dictionary = {}
 var jefes_muertos := 0
+var esencia_partida := 0   # 2.1.22: esencia abisal ganada (solo ★★★★, ★★★★★ o mapas 9 a 12)
 var pociones_bebidas := 0
 var reliquias_ganadas := 0
 var _vistos: Dictionary = {"hechizos": {}, "varitas": {}, "reliquias": {}, "pociones": {}, "enemigos": {}}
@@ -840,6 +841,8 @@ func enemigo_muerto(e: Enemigo) -> void:
 				mejoras_pendientes += 1
 	elif e.es_elite and randf() < 0.2:
 		cambiar_llaves(1)
+	if Datos.extremo() and (e.es_elite or e.es_jefe) and not e.es_segador:   # 2.1.22: esencia abisal
+		esencia_partida += 5 if e.es_jefe else 1
 	var d: Dictionary = Datos.enemigos.get(e.clave, {})
 	var sons: Array = d.get("sonidos_muerte", ["SE_Dead_Flesh"])
 	Sonido.efecto(str(sons[randi() % sons.size()]) if not sons.is_empty() else "SE_Dead_Flesh", -8, 0.05)
@@ -1820,6 +1823,8 @@ func _recalcular_reliquias() -> void:
 	# 2.1.20: pasivas del mercader y entrenamiento (recarga y coste con tope del 40 %)
 	_sumar("pm_regen_pct", float(bx.get("pm_regen_pct", 0.0)))
 	_sumar("enfriamiento", float(bx.get("enfriamiento", 0.0)))
+	_sumar("area", float(bx.get("area", 0.0)))   # 2.1.22
+	dano_critico += float(bx.get("dano_critico", 0.0))
 	rel.recarga = float(rel.get("recarga", 1.0)) * (1.0 - minf(40.0, float(bx.get("recarga_pct", 0.0))) / 100.0)
 	rel.coste_pm = float(rel.get("coste_pm", 1.0)) * (1.0 - minf(40.0, float(bx.get("coste_pm_pct", 0.0))) / 100.0)
 	if rel.has("pico"):
@@ -2572,7 +2577,7 @@ func guardar_estado() -> bool:
 		"tiempo": tiempo, "nivel": nivel, "exp": exp, "exp_siguiente": exp_siguiente, "oro": oro, "bajas": bajas, "dano_total": dano_total,
 		"vida": jugador.vida, "escudo": jugador.escudo, "varitas": varitas.map(_varita_a_dic), "guardadas": varitas_guardadas.map(_varita_a_dic),
 		"bolsa": Array(bolsa), "reliquias": rel_g, "pociones": Array(pociones), "bendiciones": bendiciones, "vida_permanente": vida_permanente,
-		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "reciclajes": reciclajes, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "pociones_bebidas": pociones_bebidas,
+		"revivir_usados": revivir_usados, "maldiciones": maldiciones, "reciclajes": reciclajes, "modo": Datos.modo, "jefes_hechos": hechos, "jefes_muertos": jefes_muertos, "esencia_partida": esencia_partida, "pociones_bebidas": pociones_bebidas,
 		"reliquias_ganadas": reliquias_ganadas, "mercader": _mercader_minutos, "mejoras": mejoras_pendientes, "cofres": cofres_pendientes,
 		"meta": {"estatuas_usadas": int(get_meta("estatuas_usadas", 0)), "ranuras_tienda": int(get_meta("ranuras_tienda", 0))},
 		"sin_fin": sf.estado() if sf else {},
@@ -2616,6 +2621,7 @@ func cargar_estado(d: Dictionary) -> void:
 	for m in d.get("jefes_hechos", []):
 		_jefes_hechos[float(m)] = true
 	jefes_muertos = int(d.get("jefes_muertos", 0))
+	esencia_partida = int(d.get("esencia_partida", 0))
 	pociones_bebidas = int(d.get("pociones_bebidas", 0))
 	reliquias_ganadas = int(d.get("reliquias_ganadas", 0))
 	_mercader_minutos = d.get("mercader", [])
@@ -2681,6 +2687,12 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 		Datos.progreso.diamantes = int(Datos.progreso.diamantes) + extra
 		dia += extra
 		nuevos.push_front("¡Mundo completo! +%d ◆" % extra)
+	if Datos.extremo():   # 2.1.22: esencia abisal: élites y jefes, más un bono al ganar
+		var es := esencia_partida + ((10 * maxi(1, Datos.estrellas - 3) + (10 if Datos.mapa_id >= 9 else 0)) if victoria else 0)
+		if es > 0:
+			Datos.progreso["esencia"] = Datos.esencia() + es
+			Datos.guardar_progreso()
+			nuevos.push_front("+%d esencia abisal" % es)
 	resumen_meta = {"diamantes": dia, "nuevos": nuevos}
 	return resumen_meta
 

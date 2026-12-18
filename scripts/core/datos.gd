@@ -566,7 +566,15 @@ const ENTRENO := [
 	{"clave": "coste_pm_pct", "cant": 4.0, "nombre": "Coste de maná", "fmt": "−%s %%"},
 	{"clave": "enfriamiento", "cant": 5.0, "nombre": "Recarga de la habilidad", "fmt": "−%s %%"},
 	{"clave": "vida", "cant": 6.0, "nombre": "PS máximos", "fmt": "+%s"},
+	# 2.1.22: daño, área, velocidad y críticos (los críticos cuestan el doble)
+	{"clave": "dano", "cant": 4.0, "nombre": "Daño", "fmt": "+%s %%"},
+	{"clave": "area", "cant": 5.0, "nombre": "Área de hechizo", "fmt": "+%s %%"},
+	{"clave": "velocidad", "cant": 4.0, "nombre": "Velocidad de movimiento", "fmt": "+%s %%"},
+	{"clave": "critico", "cant": 2.0, "nombre": "Probabilidad de crítico", "fmt": "+%s %%", "caro": true},
+	{"clave": "dano_critico", "cant": 10.0, "nombre": "Daño crítico", "fmt": "+%s %%", "caro": true},
 ]
+## 2.1.22: niveles abisales: con esencia abisal (solo en ★★★★, ★★★★★ o mapas 9 a 12) cada estadística sube 2 niveles más que su tope
+const NIVELES_ABISALES := 2
 
 ## Carencias según la varita inicial: poca regeneración, pocos PM o recarga lenta.
 func carencias(id: int) -> Array:
@@ -593,9 +601,39 @@ func entreno_nivel(id: int, clave: String) -> int:
 func entreno_tope(id: int, clave: String) -> int:
 	return 8 if clave in carencias(id) else 5
 
+func _entreno_caro(clave: String) -> bool:
+	for e in ENTRENO:
+		if str(e.clave) == clave:
+			return bool(e.get("caro", false))
+	return false
+
 func entreno_coste(id: int, clave: String) -> int:
 	var c := 15 + 15 * entreno_nivel(id, clave)
+	if _entreno_caro(clave):
+		c *= 2
 	return int(round(c * 0.6)) if clave in carencias(id) else c
+
+## 2.1.22: esencia abisal y niveles abisales (por encima del tope)
+func extremo() -> bool:
+	return estrellas >= 4 or mapa_id >= 9
+
+func esencia() -> int:
+	return int(progreso.get("esencia", 0))
+
+func abisal_coste(id: int, clave: String) -> int:
+	var extra := entreno_nivel(id, clave) - entreno_tope(id, clave)
+	return (6 + 6 * extra) * (2 if _entreno_caro(clave) else 1)
+
+func entrenar_abisal(id: int, clave: String) -> bool:
+	var tope := entreno_tope(id, clave)
+	var n := entreno_nivel(id, clave)
+	var c := abisal_coste(id, clave)
+	if n < tope or n >= tope + NIVELES_ABISALES or esencia() < c:
+		return false
+	progreso.esencia = esencia() - c
+	progreso.entreno[str(id)][clave] = n + 1
+	guardar_progreso()
+	return true
 
 ## Suma total por clave para la partida.
 func entreno_total(id: int) -> Dictionary:
