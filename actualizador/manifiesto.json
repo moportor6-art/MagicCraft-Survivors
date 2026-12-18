@@ -1,13 +1,13 @@
 {
- "version": "2.1.22",
+ "version": "2.1.23",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Esencia abisal en modos extremos y 5 estadísticas nuevas en Entrenar",
+ "notas": "Pasivas abisales y aura abisal",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.22.pck",
-  "tam": 3989152,
-  "sha256": "e0dcf9f7f1f1e72209cf5541adc05fc8d01f34f0710cb7d73d70d60348dcc3ae"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.23.pck",
+  "tam": 4001168,
+  "sha256": "52761db64b6be868f7e9398db862cdb9e0ea594d149903b259f16fe87fdfd4b1"
  },
  "apk": {
   "version": "2.1.15",
@@ -16,8 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "c2d0f02ba7b579c74baff3f420d8f271ccedaf06",
- "capas_base": "2.1.22",
+ "commit": "8216dc2f9be971e19482e9414548f17531873522",
+ "capas_base": "2.1.23",
  "capas": [],
  "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
