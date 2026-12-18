@@ -1,13 +1,13 @@
 {
- "version": "2.1.23",
+ "version": "2.1.24",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Pasivas abisales y aura abisal",
+ "notas": "Regeneración de vida en Entrenar y en el mercader",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.23.pck",
-  "tam": 4001168,
-  "sha256": "52761db64b6be868f7e9398db862cdb9e0ea594d149903b259f16fe87fdfd4b1"
+  "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.24.pck",
+  "tam": 4001712,
+  "sha256": "fd720e521998a4d70fd0fc6a4459a09e2d2cebc208d2b699d43dd63e19a52614"
  },
  "apk": {
   "version": "2.1.15",
@@ -16,8 +16,8 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "8216dc2f9be971e19482e9414548f17531873522",
- "capas_base": "2.1.23",
+ "commit": "4c800d244c99108d36b3910bd1b143622f133954",
+ "capas_base": "2.1.24",
  "capas": [],
  "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
 }
