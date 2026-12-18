@@ -43,6 +43,7 @@ func iniciar(par: Dictionary, pos: Vector2, padre: Node) -> void:
 	position = pos
 	_offset = Vector2.from_angle(randf() * TAU) * randf_range(60.0, 110.0)
 	vida_t = maxf(18.0, float(p.duracion)) if float(p.duracion) > 0 else 25.0
+	vida_t *= 1.0 + float(partida.rel.get("duracion_inv", 0.0)) / 100.0   # 2.1.25: entrenamiento y mercader
 	_cada = {"inv_pop": 0.9, "inv_craneo": maxf(0.2, float(p.intervalo_dps)), "inv_mano": 0.5, "inv_pilar": 1.0,
 		"inv_grimorio": 1.2, "inv_genio": 2.0, "inv_nido": maxf(0.6, float(p.f2) * 2.0)}.get(comp, 1.0)
 	var dano_mult := 1.0

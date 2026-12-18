@@ -1832,6 +1832,9 @@ func _recalcular_reliquias() -> void:
 	_sumar("enfriamiento", float(bx.get("enfriamiento", 0.0)))
 	_sumar("area", float(bx.get("area", 0.0)))   # 2.1.22
 	jugador.regen_vida = float(bx.get("regen_vida", 0.0))   # 2.1.24
+	_sumar("duracion_proy", float(bx.get("duracion_proy", 0.0)))   # 2.1.25
+	_sumar("duracion_inv", float(bx.get("duracion_inv", 0.0)))
+	_sumar("cantidad_extra", float(bx.get("cantidad_extra", 0.0)))
 	# 2.1.23: pasivas abisales del personaje
 	var pid := int(personaje.get("id", Datos.personaje_id))
 	if Datos.tiene_abisal(pid, "sobrecarga"):

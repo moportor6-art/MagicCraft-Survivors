@@ -467,6 +467,10 @@ func _parametros(h: Dictionary, mods: Array, rel: Dictionary) -> Dictionary:
 		"espada": p.penetracion = 2
 		"laser", "serpiente", "agujero_negro", "explosion", "tormenta", "meteorito", "frasco": p.penetracion = 999
 	var radio_pct := 100.0 + float(rel.get("area", 0)) + float(glob.get("radio", 0.0))
+	# 2.1.25: entrenamiento y mercader: duración de proyectiles y proyectiles extra (las invocaciones no se multiplican)
+	p.duracion = float(p.duracion) * (1.0 + float(rel.get("duracion_proy", 0.0)) / 100.0)
+	if str(h.get("tipo", "")) != "invocacion":
+		p.cantidad = int(p.cantidad) + int(rel.get("cantidad_extra", 0))
 	for m in mods:
 		match str(m.comportamiento):
 			"penetracion": p.penetracion += int(m.int1)

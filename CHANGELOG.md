@@ -1,5 +1,17 @@
 # Cambios
 
+## 2.1.25 — Duración de proyectiles e invocaciones y proyectiles extra
+
+**Entrenar** (Personajes, con diamantes):
+- **Duración de proyectiles**: +6 % por nivel.
+- **Duración de invocaciones**: +8 % por nivel.
+- **Proyectiles extra**: +1 proyectil en cada hechizo (no en invocaciones). Muy fuerte: **tope 2**, **6 veces más cara** (90 ◆ y 180 ◆) y **sin niveles abisales**.
+
+**Mercader** (en la partida, con oro):
+- **Persistencia**: proyectiles +10 % de duración (hasta 5).
+- **Vínculo duradero**: invocaciones +12 % de duración (hasta 5).
+- **Multicanalización**: +1 proyectil por hechizo; 90 de oro y solo 2 compras.
+
 ## 2.1.24 — Regeneración de vida
 
 - **Entrenar** (Personajes, con diamantes): nueva estadística **Regeneración de vida**, +0,3 PS por segundo por nivel (1,5 PS/s al nivel 5; 2,1 PS/s con los niveles abisales).

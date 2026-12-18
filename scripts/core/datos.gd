@@ -573,6 +573,10 @@ const ENTRENO := [
 	{"clave": "velocidad", "cant": 4.0, "nombre": "Velocidad de movimiento", "fmt": "+%s %%"},
 	{"clave": "critico", "cant": 2.0, "nombre": "Probabilidad de crítico", "fmt": "+%s %%", "caro": true},
 	{"clave": "dano_critico", "cant": 10.0, "nombre": "Daño crítico", "fmt": "+%s %%", "caro": true},
+	# 2.1.25: duraciones y cantidad de proyectiles (muy fuerte: tope 2, sin niveles abisales y 6 veces más cara)
+	{"clave": "duracion_proy", "cant": 6.0, "nombre": "Duración de proyectiles", "fmt": "+%s %%"},
+	{"clave": "duracion_inv", "cant": 8.0, "nombre": "Duración de invocaciones", "fmt": "+%s %%"},
+	{"clave": "cantidad_extra", "cant": 1.0, "nombre": "Proyectiles extra", "fmt": "+%s", "mult": 6, "tope": 2, "sin_abisal": true},
 ]
 ## 2.1.22: niveles abisales: con esencia abisal (solo en ★★★★, ★★★★★ o mapas 9 a 12) cada estadística sube 2 niveles más que su tope
 const NIVELES_ABISALES := 2
@@ -599,20 +603,32 @@ func carencias(id: int) -> Array:
 func entreno_nivel(id: int, clave: String) -> int:
 	return int((progreso.entreno.get(str(id), {}) as Dictionary).get(clave, 0))
 
+func _entreno_def(clave: String) -> Dictionary:
+	for e in ENTRENO:
+		if str(e.clave) == clave:
+			return e
+	return {}
+
 func entreno_tope(id: int, clave: String) -> int:
+	var d := _entreno_def(clave)
+	if d.has("tope"):
+		return int(d.tope)
 	return 8 if clave in carencias(id) else 5
 
 func _entreno_caro(clave: String) -> bool:
-	for e in ENTRENO:
-		if str(e.clave) == clave:
-			return bool(e.get("caro", false))
-	return false
+	return bool(_entreno_def(clave).get("caro", false))
+
+## Multiplicador de precio: críticos x2, proyectiles extra x6
+func _entreno_mult(clave: String) -> int:
+	var d := _entreno_def(clave)
+	return int(d.get("mult", 2 if bool(d.get("caro", false)) else 1))
 
 func entreno_coste(id: int, clave: String) -> int:
-	var c := 15 + 15 * entreno_nivel(id, clave)
-	if _entreno_caro(clave):
-		c *= 2
+	var c := (15 + 15 * entreno_nivel(id, clave)) * _entreno_mult(clave)
 	return int(round(c * 0.6)) if clave in carencias(id) else c
+
+func niveles_abisales(clave: String) -> int:
+	return 0 if bool(_entreno_def(clave).get("sin_abisal", false)) else NIVELES_ABISALES
 
 ## 2.1.22: esencia abisal y niveles abisales (por encima del tope)
 func extremo() -> bool:
@@ -623,7 +639,7 @@ func esencia() -> int:
 
 func abisal_coste(id: int, clave: String) -> int:
 	var extra := entreno_nivel(id, clave) - entreno_tope(id, clave)
-	return (6 + 6 * extra) * (2 if _entreno_caro(clave) else 1)
+	return (6 + 6 * extra) * _entreno_mult(clave)
 
 ## 2.1.23: pasivas exclusivas abisales, una compra por personaje con esencia
 const PASIVAS_ABISALES := {
@@ -656,7 +672,7 @@ func entrenar_abisal(id: int, clave: String) -> bool:
 	var tope := entreno_tope(id, clave)
 	var n := entreno_nivel(id, clave)
 	var c := abisal_coste(id, clave)
-	if n < tope or n >= tope + NIVELES_ABISALES or esencia() < c:
+	if n < tope or n >= tope + niveles_abisales(clave) or esencia() < c:
 		return false
 	progreso.esencia = esencia() - c
 	progreso.entreno[str(id)][clave] = n + 1

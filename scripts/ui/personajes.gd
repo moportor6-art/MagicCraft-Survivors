@@ -234,7 +234,7 @@ func _entrenar(p: Dictionary) -> void:
 			var b := Button.new()
 			b.custom_minimum_size = Vector2(190, 56)
 			b.add_theme_font_size_override("font_size", 19)
-			if nv >= tope + Datos.NIVELES_ABISALES:
+			if nv >= tope + Datos.niveles_abisales(cl):
 				b.text = "Máximo"
 				b.disabled = true
 			elif nv >= tope:   # 2.1.22: niveles abisales con esencia

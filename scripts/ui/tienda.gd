@@ -27,6 +27,10 @@ const PASIVAS := [
 	{"clave": "enfriamiento", "cant": 10.0, "tope": 5, "precio": 20, "nombre": "Mente serena", "desc": "Las habilidades del personaje se recargan un 10 % más rápido.", "rel": 76},
 	{"clave": "vida", "cant": 10.0, "tope": 6, "precio": 15, "nombre": "Vigor", "desc": "PS máximos +10.", "rel": 1},
 	{"clave": "regen_vida", "cant": 0.5, "tope": 6, "precio": 20, "nombre": "Savia", "desc": "Regeneras 0,5 PS por segundo.", "rel": 3},   # 2.1.24
+	# 2.1.25
+	{"clave": "duracion_proy", "cant": 10.0, "tope": 5, "precio": 18, "nombre": "Persistencia", "desc": "Los proyectiles duran un 10 % más.", "pocion": 17},
+	{"clave": "duracion_inv", "cant": 12.0, "tope": 5, "precio": 18, "nombre": "Vínculo duradero", "desc": "Las invocaciones duran un 12 % más.", "rel": 22},
+	{"clave": "cantidad_extra", "cant": 1.0, "tope": 2, "precio": 90, "nombre": "Multicanalización", "desc": "+1 proyectil en cada hechizo (no en invocaciones). Cara: solo 2 compras.", "rel": 4},
 ]
 
 static func pasiva_compras(partida: Node, i: int) -> int:

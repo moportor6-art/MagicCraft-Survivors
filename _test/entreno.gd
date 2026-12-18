@@ -26,7 +26,9 @@ func _initialize() -> void:
 		D.entrenar_abisal(3, "vida")
 	ok = ok and D.entreno_nivel(3, "pm_regen") == 10 and D.entreno_nivel(3, "vida") == 7
 	print("abisal: pm_regen %d · vida %d · esencia %d" % [D.entreno_nivel(3, "pm_regen"), D.entreno_nivel(3, "vida"), D.esencia()])
-	for e in ["dano", "area", "velocidad", "critico", "dano_critico", "regen_vida"]:
+	# 2.1.25: proyectiles extra: tope 2, x6 de precio, sin niveles abisales
+	ok = ok and D.entreno_tope(3, "cantidad_extra") == 2 and D.entreno_coste(9, "cantidad_extra") == 90
+	for e in ["dano", "area", "velocidad", "critico", "dano_critico", "regen_vida", "duracion_proy", "duracion_inv", "cantidad_extra"]:
 		for k in 6:
 			D.entrenar(3, e)
 	# 2.1.23: pasivas abisales
@@ -53,6 +55,11 @@ func _initialize() -> void:
 	print("pj3 entrenado: regen %.1f · pm %.0f · recarga %.2f · coste %.2f · enfr %.0f" % [v.mp_regen, v.mp_max, float(p.rel.recarga), float(p.rel.coste_pm), float(p.rel.enfriamiento)])
 	ok = ok and v.mp_regen > 8.0 and v.mp_max > 80.0 and float(p.rel.recarga) < 1.0 and float(p.rel.coste_pm) < 1.0
 	print("nuevas: área %.0f · crítico %.0f · daño crítico %.0f · velocidad %.0f" % [float(p.rel.get("area", 0)), float(p.rel.get("critico", 0)), p.dano_critico, float(p.rel.get("velocidad", 0))])
+	ok = ok and not D.entrenar_abisal(3, "cantidad_extra") and D.entreno_nivel(3, "cantidad_extra") == 2
+	print("duraciones: proy %.0f %% · inv %.0f %% · proyectiles extra %d" % [float(p.rel.get("duracion_proy", 0)), float(p.rel.get("duracion_inv", 0)), int(p.rel.get("cantidad_extra", 0))])
+	ok = ok and float(p.rel.get("duracion_proy", 0)) >= 30.0 and float(p.rel.get("duracion_inv", 0)) >= 40.0 and int(p.rel.get("cantidad_extra", 0)) == 2
+	var pr: Dictionary = v._parametros(D.hechizos[D.hechizos.keys()[0]], [], p.rel)
+	print("hechizo de prueba: cantidad %d" % int(pr.cantidad))
 	print("regen vida entrenada: %.1f PS/s" % p.jugador.regen_vida)
 	ok = ok and p.jugador.regen_vida >= 1.4
 	ok = ok and float(p.rel.get("area", 0)) >= 25.0 and float(p.rel.get("critico", 0)) >= 10.0 and p.dano_critico >= 250.0
