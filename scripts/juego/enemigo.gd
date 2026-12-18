@@ -92,7 +92,8 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	# 2.1.4: los jefes también se endurecen con el tiempo, como el resto (antes un jefe del minuto 20 tenía la vida del minuto 0)
 	vida_max = float(d.get("vida", 20)) * mult_vida * esc_min
 	if not es_segador:
-		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult", 1.0))
+		# 2.1.21: cada mapa aguanta más; en Mundo completo la vida ya sube piso a piso más abajo, así que usa la de antes
+		vida_max *= Datos.dif("vida") * float(Datos.mapa().get("vida_mult_mundo" if Datos.recorrido() else "vida_mult", 1.0))
 		# 2.1.5: las élites aguantan más (eran poco más que un enemigo grande)
 		if es_elite and not es_jefe:
 			vida_max *= float(Datos.b("enemigos", "mult_elite", 1.5))
@@ -112,7 +113,7 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	var tams: Dictionary = Datos.b("enemigos", "tam", {})
 	_tam = float(tams.get(k, d.get("tam", 1.0)))
 	radio = _tam * 0.38
-	dano_contacto = float(Datos.b("enemigos", "dano_contacto_jefe" if es_jefe else ("dano_contacto_elite" if es_elite else "dano_contacto"), 5)) * Datos.dif("dano")
+	dano_contacto = float(Datos.b("enemigos", "dano_contacto_jefe" if es_jefe else ("dano_contacto_elite" if es_elite else "dano_contacto"), 5)) * Datos.dif("dano") * float(Datos.mapa().get("dano_mult", 1.0))   # 2.1.21: cada mapa pega más
 	if es_segador:
 		dano_contacto = 9999.0 if k != "caracol" else 12.0
 	if es_elite or es_jefe:

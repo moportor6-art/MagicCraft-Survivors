@@ -1,5 +1,23 @@
 # Cambios
 
+## 2.1.21 — Más difícil en todas las dificultades y mapas
+
+**Dificultades** (vida · daño · aparición · élites; antes → ahora):
+- ★ Paseo: 0.9 → 1.15 · 0.7 → 0.9 · aparición ×1.15 → ×1.05.
+- ★★ Normal: 1.3 → 1.75 · 1.0 → 1.35 · ×1.0 → ×0.86 · élites cada ×0.85 (≈ el ★★★ de antes).
+- ★★★: 1.85 → 2.55 · 1.3 → 1.75 · ×0.88 → ×0.76.
+- ★★★★: 2.5 → 3.5 · 1.6 → 2.2 · ×0.78 → ×0.67.
+- ★★★★★: 3.4 → 4.7 · 2.0 → 2.8 · ×0.68 → ×0.58.
+- Las recompensas de ★★★ en adelante también suben (×1.25, ×1.5 y ×1.85).
+
+**Mapas**: cada mapa pega y aguanta más que el anterior (vida ×1.0 en el 1 hasta ×2.1 en el 12; daño ×1.0 hasta ×1.5). En Mundo completo la vida por piso se queda como estaba (allí ya sube piso a piso) y el daño sí sube.
+
+**Enemigos**: daño de contacto 4 → 5 (élites 6 → 8, jefes 10 → 14), balas 3 → 4, y la vida crece un 7 % por minuto (antes 5 %).
+
+**Arreglo**: las balas de los enemigos no subían con la dificultad ni con el mapa (pegaban igual en ★ que en ★★★★★). Ahora sí.
+
+Bot de balance (mapa 1, sin ayudas): en ★★ Normal antes llegaba al minuto 10 casi sin daño; ahora tiene que esquivar y en ★★★★★ cae hacia el minuto 10 (antes aguantaba 15 minutos con la vida llena).
+
 ## 2.1.20 — Entrenamiento de personajes y pasivas del mercader (maná y recarga)
 
 **Entrenamiento (menú Personajes → botón Entrenar):** cada personaje desbloqueado se mejora para siempre con diamantes en 7 aspectos:

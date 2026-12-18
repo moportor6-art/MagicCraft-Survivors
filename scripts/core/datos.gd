@@ -47,11 +47,12 @@ const DESAFIOS := [
 ## Dificultad ★1..★5: vida, daño, intervalo de aparición, recompensas
 const DIFICULTAD := [
 	# 2.1.5: más vida en todas las dificultades (Normal +30 %)
-	{"vida": 0.9, "dano": 0.7, "intervalo": 1.15, "premio": 0.9, "elites": 1.2},
-	{"vida": 1.3, "dano": 1.0, "intervalo": 1.0, "premio": 1.0, "elites": 1.0},
-	{"vida": 1.85, "dano": 1.3, "intervalo": 0.88, "premio": 1.2, "elites": 0.85},
-	{"vida": 2.5, "dano": 1.6, "intervalo": 0.78, "premio": 1.4, "elites": 0.72},
-	{"vida": 3.4, "dano": 2.0, "intervalo": 0.68, "premio": 1.7, "elites": 0.6},
+	# 2.1.21: todo más difícil (vida, daño, aparición y élites) en las cinco; ★2 Normal ≈ el ★3 de antes
+	{"vida": 1.15, "dano": 0.9, "intervalo": 1.05, "premio": 0.9, "elites": 1.1},
+	{"vida": 1.75, "dano": 1.35, "intervalo": 0.86, "premio": 1.0, "elites": 0.85},
+	{"vida": 2.55, "dano": 1.75, "intervalo": 0.76, "premio": 1.25, "elites": 0.72},
+	{"vida": 3.5, "dano": 2.2, "intervalo": 0.67, "premio": 1.5, "elites": 0.62},
+	{"vida": 4.7, "dano": 2.8, "intervalo": 0.58, "premio": 1.85, "elites": 0.52},
 ]
 var _texturas: Dictionary = {}
 const PX := 64.0
