@@ -1,9 +1,9 @@
 {
- "version": "2.1.26",
+ "version": "2.1.27",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-17",
- "notas": "Armadura, esquiva, robo de vida, imán, experiencia, oro y más en Entrenar y el mercader",
+ "fecha": "2026-12-22",
+ "notas": "2.1.27: +50 % de dificultad en general (vida y daño de enemigos y jefes ×1,5; jefes de al menos 45 s).",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.26.pck",
   "tam": 4005248,
@@ -16,8 +16,21 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "5e661609c5a1f477c6fb7da820a1bcb33c483e7c",
+ "commit": "005bb634a3bd91d69dd3a7163230c6938db0c3a9",
  "capas_base": "2.1.26",
- "capas": [],
- "tipo": "acumulado (cambió ['scripts/core/datos.gd'])"
+ "capas": [
+  {
+   "version": "2.1.27",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.27.pck",
+   "tam": 146768,
+   "sha256": "ae4e96c8d56b6027c37f94632725bd6b251451326707ff53ba7501207cc14729",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/balance.json",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/partida.gd"
+   ]
+  }
+ ],
+ "tipo": "capa"
 }
