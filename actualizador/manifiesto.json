@@ -1,9 +1,9 @@
 {
- "version": "2.1.27",
+ "version": "2.1.28",
  "base_apk": "2.1.15",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-22",
- "notas": "2.1.27: +50 % de dificultad en general (vida y daño de enemigos y jefes ×1,5; jefes de al menos 45 s).",
+ "notas": "2.1.28: crossover con Wizards and Guns: el Gunmancer jugable (sus sprites, revólver, trabuco y carabina como varitas, esquiva con cargas, Armería y Árbol de investigación). Se desbloquea terminando el Mundo completo en ★★★★ o más.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/parche-2.1.26.pck",
   "tam": 4005248,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/MagicCraft-Survivors/tree/builds/pc"
  },
- "commit": "005bb634a3bd91d69dd3a7163230c6938db0c3a9",
+ "commit": "831e6e3e65ead44db23781fb0c6671d8e5ccad26",
  "capas_base": "2.1.26",
  "capas": [
   {
@@ -29,6 +29,34 @@
     "res://data/balance.json",
     "res://scripts/juego/enemigo.gd",
     "res://scripts/juego/partida.gd"
+   ]
+  },
+  {
+   "version": "2.1.28",
+   "url": "https://raw.githubusercontent.com/moportor6-art/MagicCraft-Survivors/builds/actualizador/capa-2.1.28.pck",
+   "tam": 1265936,
+   "sha256": "6def1a5f70c0023aac72b1e0b8618df6b69b9be4f72357101a9b054da4d47c5a",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/iconos/reliquias/940.png",
+    "res://assets/iconos/varitas/9141.png",
+    "res://assets/iconos/varitas/9142.png",
+    "res://assets/iconos/varitas/9143.png",
+    "res://assets/personajes/13/Dead.png",
+    "res://assets/personajes/13/GroundIdleDown.png",
+    "res://assets/personajes/13/GroundIdleUp.png",
+    "res://assets/personajes/13/GroundWalkDown.png",
+    "res://assets/personajes/13/GroundWalkUp.png",
+    "res://assets/personajes/13/meta.json",
+    "res://data/arbol_gunmancer.json",
+    "res://data/personajes.json",
+    "res://data/reliquias.json",
+    "res://data/varitas.json",
+    "res://data/version.json",
+    "res://scripts/core/arbol_gm.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/personajes.gd"
    ]
   }
  ],
