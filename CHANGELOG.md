@@ -1,5 +1,13 @@
 # Cambios
 
+## 2.1.27 — +50 % de dificultad en general
+
+Afecta a todos los mapas, las 5 dificultades y todos los modos (Mundo completo, clásico, sin fin, desafíos):
+- **Vida** de todos los enemigos, élites y jefes ×1,5.
+- **Daño** de los enemigos ×1,5: el de contacto, las balas y las ondas de los jefes. El segador no cambia.
+- **Jefes**: duran al menos un 50 % más aunque tu build sea muy fuerte. El aguante de jefe pasa de 30 s a 45 s como mínimo, ajustado por la dificultad.
+- Se ajusta en `data/balance.json` → `enemigos` (`dureza_vida`, `dureza_dano`, `jefe_segundos_min`).
+
 ## 2.1.26 — Lista completa: defensa, control, recogida y economía
 
 **Entrenar** (por personaje, con diamantes; abisales con esencia):

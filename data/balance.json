@@ -228,7 +228,11 @@
   ],
   "elite_vida_mult": 1.0,
   "elite_tipo": "gusano",
-  "mult_elite": 1.5
+  "mult_elite": 1.5,
+  "dureza_vida": 1.5,
+  "dureza_dano": 1.5,
+  "jefe_segundos_min": 45.0,
+  "_nota_2127": "2.1.27: +50 % de dificultad general: vida y daño de todos los enemigos y jefes ×1,5 y los jefes duran al menos un 50 % más (jefe_segundos_min)"
  },
  "audio": {
   "musica_db": -8,

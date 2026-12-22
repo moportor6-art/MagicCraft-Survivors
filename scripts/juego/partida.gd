@@ -1245,7 +1245,7 @@ func onda_jefe(pos: Vector2, radio_m: float, n: int, dano: float) -> void:
 
 func _balas(delta: float) -> void:
 	# 2.1.21: las balas enemigas también suben con la dificultad y el mapa (antes pegaban igual en ★1 que en ★5)
-	var dano := float(Datos.b("enemigos", "dano_bala", 4)) * Datos.dif("dano") * float(Datos.mapa().get("dano_mult", 1.0))
+	var dano := float(Datos.b("enemigos", "dano_bala", 4)) * Datos.dif("dano") * float(Datos.mapa().get("dano_mult", 1.0)) * float(Datos.b("enemigos", "dureza_dano", 1.0))   # 2.1.27
 	var r := (jugador.radio + 0.15) * PX
 	var gota := float(rel.get("gota", 0.0)) * PX
 	for b in balas:

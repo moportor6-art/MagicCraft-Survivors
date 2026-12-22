@@ -119,6 +119,10 @@ func configurar(k: String, minuto: float, mult_vida: float, elite: bool) -> void
 	if es_elite or es_jefe:
 		vida_max *= float(Datos.MODOS.get(Datos.modo, [0, 1.0])[1])
 		vida = vida_max   # 2.1.4: antes la vida actual se quedaba sin multiplicar y los jefes empezaban a medias
+	if not es_segador:   # 2.1.27: +50 % de dificultad general (todos los mapas, dificultades y modos)
+		vida_max *= float(Datos.b("enemigos", "dureza_vida", 1.0))
+		vida = vida_max
+		dano_contacto *= float(Datos.b("enemigos", "dureza_dano", 1.0))
 	# 2.1.4: aguante de jefe. Con una build fuerte los jefes caían en 5 segundos: ahora el daño que reciben por segundo
 	# tiene un tope (vida / ~30 s en normal) con una reserva de 3 s para los golpes fuertes; lo que pasa del tope
 	# casi no hace daño (3 %). Una build mejor sigue notándose, pero el jefe dura y deja ver sus ataques.

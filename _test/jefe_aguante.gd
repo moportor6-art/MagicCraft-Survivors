@@ -8,7 +8,8 @@ func _initialize() -> void:
 	var p: Node = load("res://escenas/partida.tscn").instantiate()
 	root.add_child(p)
 	await process_frame
-	for caso in [["jefe1", 100.0], ["j_gusano_jardin", 100.0], ["j_huevo", 100.0], ["j_trueno", 100.0], ["jefe1", 0.02], ["j_huevo", 0.02]]:
+	# 2.1.27: los jefes duran al menos 45 s (antes 30): una build floja (1,2 % de su vida por segundo) no llega al tope
+	for caso in [["jefe1", 100.0], ["j_gusano_jardin", 100.0], ["j_huevo", 100.0], ["j_trueno", 100.0], ["jefe1", 0.012], ["j_huevo", 0.012]]:
 		var e = p._crear_enemigo(str(caso[0]), p.jugador.position + Vector2(2000, 0), 1.0, false)
 		var dps: float = e.vida_max * float(caso[1])
 		var t := 0.0
