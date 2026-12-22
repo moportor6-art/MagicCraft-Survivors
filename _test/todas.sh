@@ -55,6 +55,7 @@ prueba "Listas: arrastrar sin pulsar botones" "ARRASTRE OK" 300 res://_test/arra
 prueba "Pociones automáticas y baúl" "AUTO POCIONES OK" 300 res://_test/auto_pociones.gd
 prueba "Pasivas del mercader"          "PASIVAS_TIENDA OK" 300 res://_test/tienda_pasivas.gd
 prueba "Entrenamiento de personajes"   "ENTRENO OK" 300 res://_test/entreno.gd
+prueba "Crossover: el Gunmancer"   "CRUCE GUNMANCER OK" 300 res://_test/cruce2128.gd
 prueba "Aguante de los jefes (tope de daño)" "AGUANTE JEFES OK" 300 res://_test/jefe_aguante.gd
 prueba "Hechizos (todas las familias)"  "SIN DAÑO: \[\]" 600 res://_test/hechizos.gd
 for m in 1 3 5 7 9 10 11 12; do

@@ -229,5 +229,25 @@
    "n": 350,
    "texto": "Consigue 350 reliquias en total"
   }
+ },
+ {
+  "id": 13,
+  "nombre": "Gunmancer",
+  "crossover": "Crossover de \"Wizards and Guns Survivor\"",
+  "varitas": [
+   141,
+   142,
+   143
+  ],
+  "reliquia": 940,
+  "costes": [
+   150,
+   300
+  ],
+  "desbloqueo": {
+   "tipo": "mundo_estrellas",
+   "n": 4,
+   "texto": "Termina el Mundo completo (los 10 pisos seguidos) en ★★★★ o más"
+  }
  }
 ]

@@ -1,0 +1,114 @@
+{
+ "_nota": "2.1.28: Árbol de investigación del Gunmancer (crossover con Wizards and Guns). Vale solo para él, en todas las partidas.",
+ "nodos": [
+  {
+   "id": "recamara",
+   "fila": 1,
+   "nombre": "Recámara extra",
+   "desc": "Tu arma inicial lleva una ranura más con una Bala mágica.",
+   "coste": 120,
+   "requiere": []
+  },
+  {
+   "id": "recarga",
+   "fila": 1,
+   "nombre": "Recarga rápida",
+   "desc": "Tus armas iniciales recargan un 15 % más rápido.",
+   "coste": 120,
+   "requiere": []
+  },
+  {
+   "id": "fuego",
+   "fila": 2,
+   "nombre": "Balas de fuego",
+   "desc": "Tu arma inicial lleva un Cristal de llama.",
+   "coste": 200,
+   "requiere": [
+    "recamara"
+   ]
+  },
+  {
+   "id": "hielo",
+   "fila": 2,
+   "nombre": "Balas de escarcha",
+   "desc": "Tu arma inicial lleva un Cristal glacial.",
+   "coste": 200,
+   "requiere": [
+    "recamara"
+   ]
+  },
+  {
+   "id": "rayo",
+   "fila": 2,
+   "nombre": "Balas de chispa",
+   "desc": "Tu arma inicial lleva una Cadena de rayos.",
+   "coste": 200,
+   "requiere": [
+    "recamara"
+   ]
+  },
+  {
+   "id": "veneno",
+   "fila": 2,
+   "nombre": "Balas venenosas",
+   "desc": "Tu arma inicial lleva un Cristal de veneno.",
+   "coste": 200,
+   "requiere": [
+    "recamara"
+   ]
+  },
+  {
+   "id": "esquiva",
+   "fila": 2,
+   "nombre": "Esquiva entrenada",
+   "desc": "Una carga de esquiva más.",
+   "coste": 220,
+   "requiere": [
+    "recarga"
+   ]
+  },
+  {
+   "id": "rastreo",
+   "fila": 3,
+   "nombre": "Balas buscadoras",
+   "desc": "Tu arma inicial lleva Rastreo.",
+   "coste": 300,
+   "requiere": [
+    "fuego",
+    "hielo",
+    "rayo",
+    "veneno"
+   ],
+   "uno_de": true
+  },
+  {
+   "id": "segunda",
+   "fila": 3,
+   "nombre": "Segunda arma",
+   "desc": "Empiezas también con el Trabuco del Gunmancer.",
+   "coste": 350,
+   "requiere": [
+    "esquiva"
+   ]
+  },
+  {
+   "id": "tercera",
+   "fila": 4,
+   "nombre": "Arsenal completo",
+   "desc": "Empiezas también con la Carabina del Gunmancer.",
+   "coste": 500,
+   "requiere": [
+    "segunda",
+    "rastreo"
+   ]
+  }
+ ],
+ "hechizos": {
+  "recamara": 10011,
+  "fuego": 31111,
+  "hielo": 30141,
+  "rayo": 30071,
+  "veneno": 30051,
+  "rastreo": 30101
+ }
+}

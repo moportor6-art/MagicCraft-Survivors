@@ -36,6 +36,12 @@ var _cuerpo: Node2D
 var _sombra: Sprite2D
 var _parpadeo := 0.0
 var _paso := 0.0
+# 2.1.28: personaje de otro juego (crossover): escala y lado del sprite según su meta; esquiva del Gunmancer
+var _meta_pj: Dictionary = {}
+var _mira_izq := false
+var gm_cargas := 0.0          # cargas de esquiva (reliquia Gunmancer)
+var gm_max := 0
+var gm_recarga := 2.2
 
 func _ready() -> void:
 	vida_max = float(Datos.b("jugador", "vida", 60))
@@ -57,7 +63,8 @@ func _ready() -> void:
 	_anim = AnimatedSprite2D.new()
 	_anim.sprite_frames = _crear_frames()
 	_anim.centered = false
-	var esc := float(Datos.b("jugador", "escala_sprite", 0.45))
+	var esc := float(Datos.b("jugador", "escala_sprite", 0.45)) * float(_meta_pj.get("escala", 1.0))
+	_mira_izq = bool(_meta_pj.get("mira_izquierda", false))
 	_anim.scale = Vector2(esc, esc)
 	_cuerpo.add_child(_anim)
 	_poner("GroundIdleDown")
@@ -65,6 +72,7 @@ func _ready() -> void:
 func _crear_frames() -> SpriteFrames:
 	var carpeta := Datos.carpeta_personaje()
 	var meta: Dictionary = Datos._leer(carpeta + "/meta.json")
+	_meta_pj = meta
 	var sf := SpriteFrames.new()
 	sf.remove_animation("default")
 	for nombre in meta.anims:
@@ -91,6 +99,8 @@ static var _cache_capas: Dictionary = {}
 static var _aspecto_reliquia: Dictionary = {}
 
 func poner_reliquias(reliquias: Dictionary) -> void:
+	if bool(_meta_pj.get("sin_capas", false)):   # 2.1.28: las piezas del mago no encajan en el Gunmancer
+		return
 	if _aspecto_reliquia.is_empty():
 		var f := FileAccess.open("res://data/reliquias_aspecto.json", FileAccess.READ)
 		if f:
@@ -225,7 +235,7 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 			mirando_arriba = direccion.y < 0
 		if absf(direccion.x) > 0.1:
 			# el sprite original mira a la derecha: se voltea al ir a la izquierda
-			_cuerpo.scale.x = -1.0 if direccion.x < 0 else 1.0
+			_cuerpo.scale.x = (-1.0 if direccion.x < 0 else 1.0) * (-1.0 if _mira_izq else 1.0)   # 2.1.28: el Gunmancer mira a la izquierda
 		_poner("GroundWalkUp" if mirando_arriba else "GroundWalkDown")
 		_anim.speed_scale = clampf(direccion.length() * mult_vel, 0.6, 1.6)
 		_paso -= delta
@@ -241,6 +251,8 @@ func mover(delta: float, entrada: Vector2, mult_vel: float) -> void:
 		_anim.modulate.a = 0.45 if int(_parpadeo) % 2 == 0 else 1.0
 	else:
 		_anim.modulate.a = 1.0
+	if gm_max > 0 and gm_cargas < gm_max:
+		gm_cargas = minf(float(gm_max), gm_cargas + delta / maxf(0.3, gm_recarga))
 	if regen_ritmo > 0 and vida < regen_hasta:
 		vida = minf(regen_hasta, vida + regen_ritmo * delta)
 	if regen_vida > 0.0 and vida > 0.0 and vida < vida_max and not muerto:
@@ -251,6 +263,15 @@ func recibir(dano: float) -> void:
 		return
 	if esquiva_pct > 0 and randf() * 100.0 < esquiva_pct:
 		invencible = 0.25
+		return
+	if gm_max > 0 and gm_cargas >= 1.0:   # 2.1.28: esquiva del Gunmancer: gasta una carga, evita el golpe y salta
+		gm_cargas -= 1.0
+		invencible = 0.45
+		var dir := direccion.normalized() if direccion.length() > 0.1 else Vector2.from_angle(randf() * TAU)
+		position += dir * 1.6 * Datos.PX
+		_anim.modulate = Color(0.7, 0.9, 1.4)
+		create_tween().tween_property(_anim, "modulate", Color.WHITE, 0.25)
+		Sonido.efecto("SE_PlayerFootStep", -4)
 		return
 	dano *= (1.0 - armadura_pct / 100.0) * dano_recibido_mult
 	if tope_dano > 0.0:

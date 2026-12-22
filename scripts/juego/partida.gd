@@ -268,6 +268,8 @@ func _ready_resto() -> void:
 	if not Datos.varitas.has(vid):
 		vid = int(Datos.b("varita", "varita_inicial", 1))
 	varitas.append(Varita.new(vid))
+	if int(personaje.get("id", 0)) == 13 and Datos.partida_a_cargar.is_empty():   # 2.1.28: Árbol del Gunmancer
+		load("res://scripts/core/arbol_gm.gd").aplicar(self)
 	if not Datos.sin_fin and not Datos.progreso.jugados.has(int(mapa.get("id", 1))):
 		Datos.progreso.jugados.append(int(mapa.get("id", 1)))
 	Datos.sumar_stat("partidas_empezadas", 1)
@@ -1770,6 +1772,9 @@ func _recalcular_reliquias() -> void:
 			"pj_espadachin": rel.pj_espadachin = maxf(0.5, f1)
 			"pj_bian": rel.pj_bian = lv
 			"pj_segadora": rel.quem_mult = maxf(1.0, f1)
+			"pj_gunmancer":   # 2.1.28: crossover con Wizards and Guns: esquiva con cargas y críticos
+				rel.pj_gm = [int(i1) + (1 if load("res://scripts/core/arbol_gm.gd").tiene("esquiva") else 0), f1]
+				_sumar("critico", i2)
 			"pj_forma": rel.pj_forma = [i1, i2, f1, maxf(1.0, f2)]
 			"pj_druida": rel.pj_druida = [i1, f1]
 			"pj_boticario":
@@ -1838,6 +1843,12 @@ func _recalcular_reliquias() -> void:
 	# 2.1.26: defensa, control, recogida y economía
 	jugador.armadura_pct += float(bx.get("armadura", 0.0))
 	jugador.esquiva_pct += float(bx.get("esquiva", 0.0))
+	var gmr: Array = rel.get("pj_gm", [0, 2.2])   # 2.1.28: esquiva del Gunmancer
+	var gm_antes: int = jugador.gm_max
+	jugador.gm_max = int(gmr[0])
+	jugador.gm_recarga = maxf(0.6, float(gmr[1]))
+	if jugador.gm_max > gm_antes:
+		jugador.gm_cargas = float(jugador.gm_max)
 	if float(bx.get("vampiro", 0.0)) > 0.0:
 		_sumar("vampiro", float(bx.vampiro))
 		rel.vampiro_ps = maxf(float(rel.get("vampiro_ps", 0.0)), 2.0)
@@ -2713,6 +2724,8 @@ func cerrar_partida(victoria: bool) -> Dictionary:
 			Datos.ver(c, id)
 	var nuc := jefes_muertos + (1 if victoria else 0)
 	Datos.progreso.nucleos = int(Datos.progreso.get("nucleos", 0)) + nuc
+	if _mundo_hecho:   # 2.1.28: el Gunmancer se desbloquea al terminar el Mundo completo en ★★★★+
+		Datos.max_stat("mundo_estrellas", Datos.estrellas)
 	var nuevos: Array = Datos.revisar_misiones(int(mapa.get("id", 1)), victoria, bajas, pociones_bebidas)
 	nuevos.append_array(Datos.revisar_desbloqueos())
 	if nuc > 0:

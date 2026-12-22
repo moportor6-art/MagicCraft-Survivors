@@ -3577,5 +3577,36 @@
   "nombre": "Ojo de cerradura mental",
   "desc": "Por cada int1 llaves que tengas, todo el DAÑO +int2%",
   "precio": 25
+ },
+ {
+  "id": 940,
+  "efecto": "pj_gunmancer",
+  "max": 3,
+  "rareza": 9,
+  "personaje": true,
+  "int1": [
+   1,
+   1
+  ],
+  "int2": [
+   5,
+   5
+  ],
+  "int3": [
+   0,
+   0
+  ],
+  "float1": [
+   2.2,
+   -0.4
+  ],
+  "float2": [
+   0,
+   0
+  ],
+  "icono": "940",
+  "nombre": "Gunmancer",
+  "desc": "Esquiva del Gunmancer: int1 cargas; cada una evita un golpe entero y te aparta, y se recarga en float1 s. Críticos +int2 %.",
+  "precio": 30
  }
 ]

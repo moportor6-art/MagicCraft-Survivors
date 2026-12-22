@@ -169,13 +169,105 @@ func _tarjeta(p: Dictionary) -> Control:
 	# 2.1.20: entrenamiento permanente (maná, recarga, coste, habilidad, vida)
 	var car := Datos.carencias(id)
 	var bt := Button.new()
-	bt.text = "Entrenar" + (" (carencias: %d)" % car.size() if not car.is_empty() else "")
+	bt.text = ("Armería (entrenar)" if id == 13 else "Entrenar") + (" (carencias: %d)" % car.size() if not car.is_empty() else "")
 	bt.custom_minimum_size = Vector2(0, 50)
 	bt.pressed.connect(func():
 		Sonido.efecto("SE_UIClick")
 		_entrenar(p))
 	v.add_child(bt)
+	if id == 13:   # 2.1.28: Árbol de investigación del Gunmancer (crossover con Wizards and Guns)
+		var A = load("res://scripts/core/arbol_gm.gd")
+		var ba := Button.new()
+		ba.text = "Árbol de investigación (%d/%d)" % [A.comprados().size(), A.nodos().size()]
+		ba.custom_minimum_size = Vector2(0, 50)
+		ba.pressed.connect(func():
+			Sonido.efecto("SE_UIClick")
+			_arbol(p))
+		v.add_child(ba)
 	return caja
+
+## 2.1.28: Árbol de investigación del Gunmancer: nodos de una vez, con diamantes; cada fila pide algo de la anterior
+func _arbol(p: Dictionary) -> void:
+	var A = load("res://scripts/core/arbol_gm.gd")
+	var capa := ColorRect.new()
+	capa.color = Color(0.02, 0.01, 0.05, 0.97)
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(capa)
+	var m := MarginContainer.new()
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for k in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 18)
+	capa.add_child(m)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	m.add_child(v)
+	var cab := HBoxContainer.new()
+	v.add_child(cab)
+	var t := _lbl("Árbol de investigación: " + str(p.nombre), 30, Color(1.0, 0.85, 0.55))
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(t)
+	var dia := _lbl("", 26, Color(0.55, 0.9, 1.0))
+	dia.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cab.add_child(dia)
+	v.add_child(_lbl("Como el árbol de la Torre de Wizard with a Gun: cada nodo se compra una vez y vale en todas las partidas del Gunmancer. Cada fila pide algún nodo de la anterior.", 15, Color(0.8, 0.78, 0.9)))
+	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var lista := VBoxContainer.new()
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lista.add_theme_constant_override("separation", 8)
+	sc.add_child(lista)
+	var rellenar := func(f: Callable) -> void:
+		dia.text = "◆ %d" % int(Datos.progreso.diamantes)
+		for c in lista.get_children():
+			c.queue_free()
+		var fila_act := 0
+		for n in A.nodos():
+			if int(n.fila) != fila_act:
+				fila_act = int(n.fila)
+				var tf := _lbl("Fila %d" % fila_act, 20, Color(1.0, 0.75, 0.4))
+				tf.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				lista.add_child(tf)
+			var nid := str(n.id)
+			var tiene: bool = A.tiene(nid)
+			var abierto: bool = A.abierto(nid)
+			var fila := HBoxContainer.new()
+			fila.add_theme_constant_override("separation", 8)
+			var req: Array = (n.get("requiere", []) as Array).map(func(r): return str(A.nodo(str(r)).get("nombre", r)))
+			var pide := "" if req.is_empty() else "\nPide: " + (" o " if bool(n.get("uno_de", false)) else " y ").join(req)
+			var l := _lbl("%s%s\n%s%s" % ["✓ " if tiene else "", str(n.nombre), str(n.desc), pide], 16,
+				Color(0.6, 1.0, 0.7) if tiene else (Color(0.95, 0.92, 1.0) if abierto else Color(0.55, 0.55, 0.6)))
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fila.add_child(l)
+			var b := Button.new()
+			b.custom_minimum_size = Vector2(190, 56)
+			b.add_theme_font_size_override("font_size", 19)
+			if tiene:
+				b.text = "Investigado"
+				b.disabled = true
+			else:
+				b.text = "%d ◆" % int(n.coste)
+				b.disabled = not abierto or int(Datos.progreso.diamantes) < int(n.coste)
+				b.pressed.connect(func():
+					if A.comprar(nid):
+						Sonido.efecto("SE_UILevelRewardPickSpell")
+						f.call(f))
+			fila.add_child(b)
+			lista.add_child(fila)
+	rellenar.call(rellenar)
+	var volver := Button.new()
+	volver.text = "Volver"
+	volver.custom_minimum_size = Vector2(0, 70)
+	volver.add_theme_font_size_override("font_size", 28)
+	volver.pressed.connect(func():
+		Sonido.efecto("SE_UIClick")
+		capa.queue_free()
+		_refrescar())
+	v.add_child(volver)
 
 ## 2.1.20: panel de entrenamiento de un personaje. Las carencias cuestan menos y tienen más niveles.
 func _entrenar(p: Dictionary) -> void:

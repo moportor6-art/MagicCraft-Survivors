@@ -1,5 +1,25 @@
 # Cambios
 
+## 2.1.28 — Crossover con Wizards and Guns: el Gunmancer
+
+**El Gunmancer**, de Wizards and Guns Survivor, como personaje 13 (*Conjunto del Gunmancer*), con sus habilidades:
+- **Desbloqueo, difícil**: termina el **Mundo completo** (los 10 pisos seguidos) en **★★★★ o más**.
+- **Sus sprites** de Wizards and Guns: quieto y andando, de frente y de espaldas, y su muerte. Sale a su tamaño y sin las piezas del mago encima, porque no le encajan.
+- **Sus armas como varitas**: el tambor es la fila de ranuras y la recarga, el enfriamiento, igual que en Wizard with a Gun.
+  - Nivel 1, **Revólver del Gunmancer**: 6 balas mágicas seguidas, recarga 1,1 s y crítico 8 %.
+  - Nivel 2, **Trabuco del Gunmancer**: lanzamiento múltiple, dispersión y disparo triple.
+  - Nivel 3, **Carabina del Gunmancer**: penetración, lanzamiento preciso y crítico 15 %.
+- **Su reliquia, Gunmancer**:
+  - la **esquiva del original** con cargas: cada carga evita un golpe entero, te aparta y se recarga en 2,2 s; de 1 a 3 cargas según el nivel;
+  - críticos +5 % por nivel.
+- **Armería**: su botón de Entrenar se llama así y entrena todo lo de siempre.
+- **Árbol de investigación** (botón nuevo en su tarjeta): 10 nodos en 4 filas, como el árbol de la Torre de Wizard with a Gun. Se pagan con diamantes, una vez, y valen en todas sus partidas.
+  - Fila 1: Recámara extra y Recarga rápida (−15 %).
+  - Fila 2: Balas de fuego, de escarcha, de chispa y venenosas (cristales en el arma), y Esquiva entrenada (+1 carga).
+  - Fila 3: Balas buscadoras (Rastreo) y Segunda arma (empiezas también con el Trabuco).
+  - Fila 4: Arsenal completo (empiezas también con la Carabina).
+- Herramienta `tools/cruce_2128.py` (sprites e iconos desde el repo de Guns, varitas, reliquia, personaje y árbol). Nueva prueba `_test/cruce2128.gd`.
+
 ## 2.1.27 — +50 % de dificultad en general
 
 Afecta a todos los mapas, las 5 dificultades y todos los modos (Mundo completo, clásico, sin fin, desafíos):
